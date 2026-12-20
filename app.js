@@ -623,11 +623,25 @@ function viewGuideline(topic, q) {
   bindReport(topic);
 }
 
+function topicContextHtml(topic) {
+  const source = Object.values(topic.sources)[0];
+  const { name, edition } = GUIDES[guideOf(topic)];
+  const review = reviewFor(topic.id);
+  const status = review.clinicalReview ? 'Clinically reviewed' : 'Draft · awaiting independent clinical review';
+  return `<div class="topic-context" aria-label="Guide, review and source">
+    <p><strong>${esc(name)}</strong> <span class="review-status${review.clinicalReview ? '' : ' badge-warn'}">${esc(status)}</span></p>
+    <p><a href="#/topic/${esc(topic.id)}/guideline">Source: STG/EML${source?.page ? ` p. ${esc(source.page)}` : ''}</a> <span>· ${esc(edition.edition)}</span></p>
+    ${review.sourceChecked ? `<p class="muted">AI source check: ${esc(review.sourceChecked.date)}.</p>` : ''}
+    ${review.open ? `<details><summary>Unresolved source question</summary><p>${esc(review.open)}</p></details>` : ''}
+  </div>`;
+}
+
 function headerHtml(topic, active) {
   const flow = flowForTopic(topic.id);
   const saved = getMarks().includes(topic.id);
   return `<p class="muted crumb"><span><a href="#/">Library</a> › ${esc(topic.specialty)}</span><button class="link" id="print" aria-label="Print or save as PDF">Print</button></p>
     <div class="titlerow"><h1>${esc(topic.title)}</h1><span class="titlebtns"><button class="btn save" id="mark" aria-pressed="${saved}" aria-label="${saved ? 'Remove from saved' : 'Save topic'}">${saved ? '★ Saved' : '☆ Save'}</button></span></div>
+    ${active === 'guideline' ? '' : topicContextHtml(topic)}
     <nav class="tabs" aria-label="Topic views"><a href="#/topic/${topic.id}" ${active === 'summary' ? 'aria-current="page"' : ''}>Summary</a>${flow ? `<a href="#/topic/${topic.id}/flow" ${active === 'flow' ? 'aria-current="page"' : ''}>Guided flow</a>` : ''}<a href="#/topic/${topic.id}/guideline" ${active === 'guideline' ? 'aria-current="page"' : ''}>Guideline</a></nav>`;
 }
 

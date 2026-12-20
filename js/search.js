@@ -7,21 +7,23 @@ const toks = (s) => norm(s).split(' ').filter((t) => t && !STOP.has(t));
 
 // Ward shorthand and lay wording mapped to words the topics use. Applied to the whole query first.
 const PHRASES = [
-  [/(sob|short(ness)? of breath|breathless(ness)?|dyspn(o)?ea)/g, 'wheeze breathlessness'],
-  [/high (k|potassium)|hyper ?k/g, 'hyperkalaemia'],
-  [/low (sugar|glucose|bg|hgt)|hypo/g, 'hypoglycaemia'],
-  [/high (sugar|glucose)|ketoacidosis/g, 'dka'],
-  [/(fit|fitting|convulsion|convulsing)s?/g, 'seizure'],
-  [/(collapse|collapsed|syncope|faint(ing)?)/g, 'collapse hypotension shock'],
-  [/(heart attack|mi|stemi|nstemi)/g, 'acs chest pain'],
-  [/(heart failure|chf|fluid on (the )?lungs?)/g, 'pulmonary oedema'],
-  [/(blood clot|dvt)/g, 'pulmonary embolism'],
-  [/(uti|kidney infection)/g, 'pyelonephritis'],
-  [/(vomiting blood|haematemesis|melaena|black stool)/g, 'gi bleed'],
-  [/(stroke|cva|tia)/g, 'stroke'],
-  [/(overdose|od|poisoning)/g, 'overdose'],
-  [/(allergic|allergy|swelling lips)/g, 'anaphylaxis'],
-  [/(high bp|high blood pressure|hypertensive crisis)/g, 'hypertensive emergency'],
+  [/\b(sob|short(ness)? of breath|breathless(ness)?|dyspn(o)?ea)\b/g, 'wheeze breathlessness'],
+  [/\bhigh (k|potassium)\b|\bhyper ?k\b/g, 'hyperkalaemia'],
+  [/\blow (sugar|glucose|bg|hgt)\b|\bhypo\b/g, 'hypoglycaemia'],
+  [/\bhigh (sugar|glucose)\b|\bketoacidosis\b/g, 'dka'],
+  [/\b(fit|fitting|convulsion|convulsing)s?\b/g, 'seizure'],
+  [/\b(collapse|collapsed|syncope|faint(ing)?)\b/g, 'collapse hypotension shock'],
+  [/\b(heart attack|mi|stemi|nstemi)\b/g, 'acs chest pain'],
+  [/\b(heart failure|chf|fluid on (the )?lungs?)\b/g, 'pulmonary oedema'],
+  [/\b(dvt|deep vein thrombosis)\b/g, 'deep vein thrombosis'],
+  [/\buti\b/g, 'urinary tract infection'],
+  [/\bblood clot\b/g, 'pulmonary embolism'],
+  [/\bkidney infection\b/g, 'pyelonephritis'],
+  [/\b(vomiting blood|haematemesis|melaena|black stool)\b/g, 'gi bleed'],
+  [/\b(stroke|cva|tia)\b/g, 'stroke'],
+  [/\b(overdose|od|poisoning)\b/g, 'overdose'],
+  [/\b(allergic|allergy|swelling lips)\b/g, 'anaphylaxis'],
+  [/\b(high bp|high blood pressure|hypertensive crisis)\b/g, 'hypertensive emergency'],
 ];
 export const expand = (q) => PHRASES.reduce((acc, [re, to]) => acc.replace(re, to), norm(q));
 
@@ -86,11 +88,27 @@ export function tier(t, q) {
 
 export function search(topics, query, { specialty = null, ids = null } = {}) {
   const pool = topics.filter((t) => (!specialty || t.specialty === specialty) && (!ids || ids.includes(t.id)));
-  const q = toks(expand(query));
-  if (!q.length) return pool.slice().sort((a, b) => a.title.localeCompare(b.title));
+  const literal = toks(query);
+  if (!literal.length) return pool.slice().sort((a, b) => a.title.localeCompare(b.title));
+  const expanded = toks(expand(query));
+  const hasExpansion = literal.join(' ') !== expanded.join(' ');
+
   return pool
-    .map((t) => ({ t, s: scoreTopic(t, q), r: tier(t, q) }))
-    .filter((x) => x.s > 0)
-    .sort((a, b) => b.r - a.r || b.s - a.s || a.t.title.localeCompare(b.t.title))
+    .map((t) => {
+      const literalScore = scoreTopic(t, literal);
+      const expandedScore = hasExpansion ? scoreTopic(t, expanded) : 0;
+      const literalTier = literalScore ? tier(t, literal) : 0;
+      const expandedTier = expandedScore ? tier(t, expanded) : 0;
+
+      // Exact wording wins. A canonical expansion can outrank an abbreviation
+      // shared by multiple topics, while literal matches remain in the results.
+      const title = toks(String(t.title).replace(/\(.*?\)/g, ' '));
+      const literalTitle = literal.length === title.length && literal.every((word, i) => word === title[i]);
+      const expandedTitle = expandedScore && expanded.every((word, i) => word === title[i]);
+      const rank = literalTitle ? 6 : expandedTitle ? 5 : Math.max(literalTier, expandedTier);
+      return { t, rank, score: Math.max(literalScore, expandedScore) };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.rank - a.rank || b.score - a.score || a.t.title.localeCompare(b.t.title))
     .map((x) => x.t);
 }
