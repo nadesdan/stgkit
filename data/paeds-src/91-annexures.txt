@@ -21,12 +21,13 @@ F Asthma Control Test at each visit: 19 or more suggests adequate control.
 ~ spacer; MDI technique; dry powder inhaler | inhaler not working
 > Use a spacer at all ages and show the technique more than once.
 x paed-chart-asthma-chronic
-M Under 3 years: 150–250 mL valved spacer with mask, tidal breathing.
-M 3–6 years: 500 mL valved spacer with mouthpiece, tidal breathing.
-M Over 7 years: 500 mL spacer, single breath and hold.
+M Under 1 year: 150–250 mL spacer with mask and valve.
+M 1–5 years: mask needed, valve highly recommended.
+M 6–11 years: mouthpiece may be used, valve still highly recommended. From 12 years: mouthpiece, valve preferred.
+M Tidal breathing needs a valve. Prime a new spacer with two doses.
 M One puff at a time; shake first; at least 30 seconds between puffs.
 M Tidal breathing: at least 6 breaths per puff.
-M Single breath: breathe in slowly, hold 5–10 seconds.
+M Single breath: breathe in slowly, hold 10 seconds.
 M Dry powder (over 6 years): do not shake; breathe in fast and hard.
 M Nebuliser: fill about 4 mL, oxygen 6–8 L a minute, mouthpiece if possible.
 F Rinse mouth after inhaled steroid; reteach when the device changes.

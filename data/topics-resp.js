@@ -142,8 +142,9 @@ export const RESP_TOPICS = [
       ],
       management: [
         s('Rifampicin-sensitive: RHZE (150/75/400/275 mg) for 2 months, then RH for 4 months.'),
-        s('Daily tablets by current weight (reweigh and adjust), intensive phase: 30–37 kg 2; 38–54 kg 3; 55–70 kg 4; 71 kg and over 5.'),
-        s('Continuation phase: 30–37 kg 2 tablets of RH 150/75; 38–54 kg 3 of RH 150/75; 55 kg and over 2 of RH 300/150.'),
+        s('Daily RHZE tablets by current weight, age 12 and over (reweigh and adjust): 25 to under 30 kg 2; 30 to under 40 kg 3; 40 to under 65 kg 4; 65 kg and over 5.'),
+        s('Continuation phase: the same number of RH 150/75 tablets (2, 3, 4 or 5). RH 300/150 instead: 1 tablet at 25 to under 30 kg, 2 at 40 to under 65 kg; not for the other bands.'),
+        s('Age 12 to under 15 with non-severe TB: may qualify for 4 months in total (2 RHZE, 2 RH). If unsure, treat for 6 months.'),
         s('At high risk of neuropathy (HIV, diabetes, alcohol): pyridoxine 25 mg daily while on isoniazid.'),
         s('Pleural TB is treated the same way. Large effusion with breathlessness: drain no more than 1 L at a time. TB empyema needs an intercostal drain.', 'pleural'),
       ],
@@ -173,7 +174,7 @@ export const RESP_TOPICS = [
         s('Pre-XDR: rifampicin plus a fluoroquinolone. XDR: those plus bedaquiline or linezolid.', 'rr'),
       ],
       management: [
-        s('Isoniazid monoresistance (fluoroquinolone sensitive): standard RHZE plus levofloxacin daily (30–45 kg 750 mg; 46 kg and over 1000 mg) for at least 6 months.'),
+        s('Isoniazid monoresistance (fluoroquinolone sensitive): standard RHZE plus levofloxacin daily (24 to under 30 kg 500 mg; 30 to under 46 kg 750 mg; 46 kg and over 1000 mg) for at least 6 months. High risk of neuropathy: pyridoxine 25 mg daily.'),
         s('If isoniazid is contraindicated: rifampicin 10 mg/kg, ethambutol 15 mg/kg, pyrazinamide 25 mg/kg and levofloxacin by weight, daily.'),
         s('RR and pre-XDR TB, not pregnant, 15 or older, lung or non-severe extrapulmonary: BPaL-L for 24 weeks. Bedaquiline 400 mg daily for 2 weeks then 100 mg daily; pretomanid 200 mg daily; linezolid 600 mg daily (30–35 kg 300 mg); levofloxacin 750 mg (30–45 kg) or 1000 mg (46 kg and over), stopped if fluoroquinolone resistant.', 'rr'),
         s('Not eligible for BPaL-L: TB meningitis, bone or disseminated TB, resistance to these medicines, pregnancy, under 15. Follow the latest national drug-resistant TB guideline.', 'rr'),

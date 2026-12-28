@@ -1,4 +1,4 @@
-= phc-tb-adult | Tuberculosis, 15 years and up | TB | 23.1.3
+= phc-tb-adult | Tuberculosis, 12 years and up | TB | 23.1.3
 ~ PTB; RHZE; pulmonary tuberculosis | cough; weight loss; night sweats; fever
 > TB-NAAT, then 2 months RHZE and 4 months RH by weight.
 x tuberculosis
@@ -6,18 +6,20 @@ A Send one sputum for TB-NAAT. Smear microscopy at baseline if positive.
 A TB-NAAT does not rule out TB with HIV: do chest X-ray, culture or urine LAM.
 A Treated within 2 years: confirm new disease with culture.
 M RHZE daily for 2 months, then RH daily for 4 months; 7 months continuation for meningitis or bone and joint TB.
-M Tablets by weight: 30–37 kg 2, 38–54 kg 3, 55–70 kg 4, 71 kg and over 5 (RHZE 150/75/400/275).
+M Tablets by weight, RHZE 150/75/400/275 then RH 150/75: 25 to under 30 kg 2, 30 to under 40 kg 3, 40 to under 65 kg 4, 65 kg and over 5.
+M RH 300/150 instead: 1 tablet at 25 to under 30 kg, 2 at 40 to under 65 kg; not for other bands.
+M Age 12 to under 15, non-severe TB: may qualify for 4 months in total. If unsure, treat for 6.
 M HIV, diabetes or alcohol use: pyridoxine 25 mg daily.
 M On dolutegravir: give it 12 hourly until 2 weeks after rifampicin stops.
 M Rifampicin weakens contraceptive pills and implants: advise IUD or DMPA, or add a method.
 M eGFR below 30: ethambutol and pyrazinamide three times weekly.
 F Smear at 7 and 23 weeks, not TB-NAAT. Weigh monthly.
-F Jaundice or nausea: same-day ALT. Vision change: stop ethambutol, urgent eye referral.
+F Jaundice or persistent nausea: ALT and bilirubin. Jaundiced, or no ALT within 24 hours: stop TB treatment and cotrimoxazole, refer urgently. Vision change: stop ethambutol, urgent eye referral.
 M Neuropathy: raise pyridoxine to 50 mg daily; over 100 mg may worsen it. (Section 3.5.2 gives 200 mg.)
 F Screen contacts.
 E Refer extrapulmonary TB (except confirmed node TB and simple effusion), poor response, serious adverse reactions.
 
-= phc-tb-child | Tuberculosis, child under 15 | TB | 23.1.2
+= phc-tb-child | Tuberculosis, child under 12 | TB | 23.1.2
 ~ paediatric TB | cough over 14 days; failure to thrive
 > Look for exposure, collect specimens, X-ray; a negative test does not exclude TB.
 A Cough over 14 days, weight loss, fever 2 weeks or more, less playful, night sweats.
@@ -43,11 +45,11 @@ E Exposed and well: medical officer for preventive therapy.
 > Six months of RHZE plus levofloxacin if fluoroquinolone susceptible.
 x tuberculosis-resistant
 A Send a further sample for fluoroquinolone susceptibility; recheck rifampicin if found after 28 days.
-M@23.2.1.1 Adult: RHZE daily for 6 months plus levofloxacin: 750 mg if 30 to 46 kg, 1000 mg from 46 kg.
-M@23.2.1.1 HIV, diabetes or alcohol use: pyridoxine 25 mg daily.
-E@23.2.1.1 Medical officer starts treatment; discuss with an expert if also fluoroquinolone resistant.
+M@23.2.1.2 Adult: RHZE daily for 6 months plus levofloxacin: 500 mg if 24 to under 30 kg, 750 mg if 30 to under 46 kg, 1000 mg from 46 kg.
+M@23.2.1.2 HIV, diabetes or alcohol use: pyridoxine 25 mg daily.
+E@23.2.1.2 Medical officer starts treatment; discuss with an expert if also fluoroquinolone resistant.
 
-= phc-tb-rr | Rifampicin-resistant TB | TB | 23.2.2
+= phc-tb-rr | Rifampicin-resistant TB | TB | 23.2.3
 ~ RR-TB; MDR; BPaL-L; XDR | resistance on TB-NAAT
 > Most adults get 6 months of BPaL-L under the national programme.
 x tuberculosis-resistant

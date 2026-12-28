@@ -133,7 +133,7 @@ export const NEURO_TOPICS = [
     abbreviations: ['TBM', 'CSF', 'GCS'], aliases: ['tuberculous meningitis', 'cryptococcal meningitis HIV negative', 'chronic meningitis'],
     symptoms: ['headache', 'fever', 'confusion', 'cranial nerve palsy'],
     keywords: ['dexamethasone', 'prednisone', 'amphotericin B', 'fluconazole'],
-    summary: 'TB meningitis: 9 months of treatment, steroids if HIV negative with grade II–III. HIV cryptococcus: see HIV section.',
+    summary: 'TB meningitis: 9 months of treatment, steroids unless an adult with HIV and CD4 200 or less. HIV cryptococcus: see HIV section.',
     sections: {
       assessment: [
         s('TB: usually lymphocytes, protein above 1 g/L, low glucose. If unsure, repeat LP after 2–3 days on ceftriaxone.'),
@@ -141,8 +141,8 @@ export const NEURO_TOPICS = [
       ],
       management: [
         u('TB: standard treatment for 9 months (2 intensive, 7 continuation).'),
-        u('HIV negative, or HIV with CD4 above 200, any grade: dexamethasone 0.3–0.4 mg/kg/day for 2 weeks, 0.2 week 3, 0.1 week 4, then 4 mg a day tapering by 1 mg weekly; or prednisone 60 mg for 2 weeks then taper over 6 weeks.'),
-        s('HIV with CD4 200 or less: do not use steroids routinely.'),
+        u('Under 18 (any HIV status), HIV negative, or HIV with CD4 above 200, any grade: dexamethasone 0.3–0.4 mg/kg/day for 2 weeks, 0.2 week 3, 0.1 week 4, then 4 mg a day tapering by 1 mg weekly; or prednisone 60 mg for 2 weeks then taper over 6 weeks.'),
+        s('Adults with HIV and CD4 200 or less: do not use steroids routinely.'),
         u('Cryptococcus, HIV negative: amphotericin B 1 mg/kg daily for 4 weeks (6 if complicated) plus fluconazole 800 mg for 2 weeks, then 400 mg for 2 months.', 'crypto'),
         s('Then fluconazole 200 mg daily for at least a year. Consider therapeutic LP.', 'crypto'),
       ],

@@ -42,14 +42,13 @@ test('emergency chapter calculators match the STG tables', () => {
   assert.equal(calcs.gtn.run({ dose: 20, conc: 200 }), '6 mL/hour');
 });
 
-test('TB tablets follow the STG 16.9 weight bands', () => {
+test('TB tablets follow the STG Table 27.3 weight bands', () => {
   const t = (kg) => calcs.tbDose.run({ kg });
-  assert.match(t(37), /2 tablets RHZE.*2 tablets RH 150/);
-  assert.match(t(38), /3 tablets RHZE.*3 tablets RH 150/);
-  assert.match(t(55), /4 tablets RHZE.*2 tablets RH 300/);
-  assert.match(t(70.5), /4 tablets RHZE/);
-  assert.match(t(71), /5 tablets RHZE/);
-  assert.match(t(25), /not covered/);
+  const bands = [[25, 2, 1], [29.9, 2, 1], [30, 3], [39.9, 3], [40, 4, 2], [64.9, 4, 2], [65, 5], [90, 5]];
+  for (const [kg, n, alt] of bands) {
+    assert.equal(t(kg), `2 months: ${n} tablets RHZE daily. Then 4 months: ${n} tablets RH 150/75${alt ? ` (or ${alt} tablet${alt > 1 ? 's' : ''} RH 300/150)` : ''} daily`, `${kg} kg`);
+  }
+  assert.match(t(24.9), /not covered/);
 });
 
 test('HIV chapter dose tables', () => {

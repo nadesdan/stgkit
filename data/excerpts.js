@@ -176,7 +176,7 @@ export const EXCERPTS = {
    7,
    8
   ],
-  "bytes": 750276
+  "bytes": 749977
  },
  "line-infection": {
   "file": "excerpts/line-infection.pdf",
@@ -772,11 +772,11 @@ export const EXCERPTS = {
    491,
    492,
    493,
-   20,
    21,
-   22
+   22,
+   23
   ],
-  "bytes": 721730
+  "bytes": 842100
  },
  "encephalitis-neuro-infections": {
   "file": "excerpts/encephalitis-neuro-infections.pdf",
@@ -2177,7 +2177,7 @@ export const EXCERPTS = {
    21,
    22
   ],
-  "bytes": 315045
+  "bytes": 314427
  },
  "asthma-chronic": {
   "file": "excerpts/asthma-chronic.pdf",
@@ -2192,7 +2192,7 @@ export const EXCERPTS = {
    15,
    16
   ],
-  "bytes": 612664
+  "bytes": 612172
  },
  "copd-chronic": {
   "file": "excerpts/copd-chronic.pdf",
@@ -2203,7 +2203,7 @@ export const EXCERPTS = {
    21,
    22
   ],
-  "bytes": 315045
+  "bytes": 314427
  },
  "bronchiectasis": {
   "file": "excerpts/bronchiectasis.pdf",
@@ -2212,7 +2212,7 @@ export const EXCERPTS = {
    17,
    18
   ],
-  "bytes": 163328
+  "bytes": 163382
  },
  "lung-abscess-empyema": {
   "file": "excerpts/lung-abscess-empyema.pdf",
@@ -2222,7 +2222,7 @@ export const EXCERPTS = {
    27,
    28
   ],
-  "bytes": 174892
+  "bytes": 162856
  },
  "aspiration-pneumonia": {
   "file": "excerpts/aspiration-pneumonia.pdf",
@@ -2230,7 +2230,7 @@ export const EXCERPTS = {
    26,
    27
   ],
-  "bytes": 139999
+  "bytes": 140841
  },
  "tuberculosis": {
   "file": "excerpts/tuberculosis.pdf",
@@ -2253,9 +2253,10 @@ export const EXCERPTS = {
    17,
    18,
    19,
-   20
+   20,
+   21
   ],
-  "bytes": 1246419
+  "bytes": 1275525
  },
  "tuberculosis-resistant": {
   "file": "excerpts/tuberculosis-resistant.pdf",
@@ -2265,9 +2266,10 @@ export const EXCERPTS = {
    26,
    27,
    28,
-   29
+   29,
+   30
   ],
-  "bytes": 301829
+  "bytes": 388493
  },
  "community-acquired-pneumonia": {
   "file": "excerpts/community-acquired-pneumonia.pdf",
@@ -2277,7 +2279,7 @@ export const EXCERPTS = {
    25,
    26
   ],
-  "bytes": 152497
+  "bytes": 153775
  },
  "anaphylaxis": {
   "file": "excerpts/anaphylaxis.pdf",

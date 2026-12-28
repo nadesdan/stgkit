@@ -94,7 +94,7 @@ export const kidCalcs = {
       return `Predicted ${v} L/min. 80% = ${Math.round(0.8 * v)} L/min`;
     } },
   kidPefVariability: { group: PAEDS_GROUP, title: 'Child peak flow variability (one day)', source: 'Paediatric STG Annexure 2, page A2.3: (highest − lowest) ÷ mean × 100, averaged over two weeks.',
-    notes: ['Annexure 2 uses over 12% in children; the chronic asthma chart on page 15.37 prints over 10% for 6 to 11 years.'],
+    notes: ['Annexure 2 uses over 12% in children; for 6 to 11 years, chapter 15 says over 13% (page 15.26) but its chart still prints over 10% (page 15.37).'],
     fields: [['a', 'Reading 1', 'L/min'], ['b', 'Reading 2', 'L/min'], ['c', 'Reading 3', 'L/min'], ['d', 'Reading 4', 'L/min']],
     run: ({ a, b, c, d }) => {
       const v = [a, b, c, d].map(num);

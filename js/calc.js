@@ -50,14 +50,13 @@ export const calcs = {
       if (!ok(dose, conc) || dose <= 0 || conc <= 0) return null;
       return `${r1((dose * 60) / conc)} mL/hour`;
     } },
-  tbDose: { group: 'Doses and fluids', source: 'STG 27.1.1 table for drug-sensitive TB, adults and 15 years or older, by body weight. Adjust as weight changes.', notes: ['Check the latest national TB guideline.'], title: 'TB tablets by weight', fields: [['kg', 'Pre-treatment weight', 'kg']],
+  tbDose: { group: 'Doses and fluids', source: 'STG 27.1.1, Table 27.3 (10 December 2026): drug-sensitive TB, 12 years and older, by body weight. Adjust as weight changes.', notes: ['Continue RH for 7 months, not 4, in TB meningitis and bone or joint TB.', 'Check the latest national TB guideline.'], title: 'TB tablets by weight', fields: [['kg', 'Current weight', 'kg']],
     run: ({ kg }) => {
       kg = num(kg);
       if (!ok(kg) || kg <= 0) return null;
-      if (kg < 30) return 'Under 30 kg: not covered by the STG table';
-      const w = Math.floor(kg);
-      const [rhze, rh] = w <= 37 ? [2, '2 tablets RH 150/75'] : w <= 54 ? [3, '3 tablets RH 150/75'] : w <= 70 ? [4, '2 tablets RH 300/150'] : [5, '2 tablets RH 300/150'];
-      return `2 months: ${rhze} tablets RHZE daily. Then 4 months: ${rh} daily`;
+      if (kg < 25) return 'Under 25 kg: not covered by the STG table';
+      const [n, alt] = kg < 30 ? [2, ' (or 1 tablet RH 300/150)'] : kg < 40 ? [3, ''] : kg < 65 ? [4, ' (or 2 tablets RH 300/150)'] : [5, ''];
+      return `2 months: ${n} tablets RHZE daily. Then 4 months: ${n} tablets RH 150/75${alt} daily`;
     } },
   flucytosine: { group: 'Doses and fluids', source: 'STG 10.2.4.2, Table 10.9: flucytosine by weight (cryptococcal meningitis).', notes: ['Adjust the dose in kidney impairment.'], title: 'Flucytosine dose by weight', fields: [['kg', 'Weight', 'kg']],
     run: ({ kg }) => {
