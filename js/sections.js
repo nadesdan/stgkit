@@ -1,9 +1,9 @@
 // Search over the guideline's section titles. Every word must start a word in the title.
-import { norm, expand } from './search.js';
+import { norm, expansions } from './search.js';
 
 export function searchSections(sections, query, limit = 25) {
   // try the words as typed first, then the ward-shorthand expansion
-  for (const q of [norm(query), expand(query)]) {
+  for (const q of [norm(query), ...expansions(query)]) {
     const words = q.split(' ').filter(Boolean);
     if (!words.length || q.length < 2) return [];
     const hits = sections.filter((s) => {
