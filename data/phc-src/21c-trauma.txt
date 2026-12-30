@@ -20,8 +20,8 @@ A Rabies advice (NICD): 082 883 9920. Rabies and tetanus are notifiable.
 > Wash, do not suture except face or head, tetanus, antibiotic, hepatitis B if bleeding.
 M! Wash with soap under running water for 5 to 10 minutes, then antiseptic. Do not suture unless head or face; review after 48 hours.
 M Tetanus toxoid 0.5 mL IM if not immunised within 5 years.
-M Amoxicillin/clavulanic acid 875/125 mg 12 hourly for 5 days; child up to 35 kg 45 mg/kg amoxicillin component 12 hourly.
-M Severe penicillin allergy: azithromycin 500 mg daily for 3 days plus metronidazole 400 mg 8 hourly for 5 days.
+M Amoxicillin/clavulanic acid 875/125 mg 12 hourly for 5 days; child up to 35 kg 45 mg/kg amoxicillin component 12 hourly (maximum 1.5 g per dose).
+M Severe penicillin allergy: azithromycin 500 mg daily for 3 days plus metronidazole 400 mg 8 hourly for 5 days. Child: azithromycin 10 mg/kg daily for 3 days plus metronidazole 7.5 mg/kg 8 hourly for 5 days.
 M Bite deep enough to bleed: hepatitis B prophylaxis. HIV prophylaxis is not indicated.
 E Refer deep or large wounds, shock or bleeding, hand bites, infection not responding.
 
@@ -29,10 +29,10 @@ E Refer deep or large wounds, shock or bleeding, hand bites, infection not respo
 ~ scorpion sting; spider bite; bee sting | sting; swelling; itch; weakness
 > Treat anaphylaxis, local care and analgesia, refer any systemic features.
 x scorpion-spider-sting
-A! Systemic signs mean envenomation: weakness, drooping eyelids, double vision, cramps, drooling, difficulty breathing or swallowing.
+A! Systemic signs mean envenomation: weakness, drooping eyelids, double vision, cramps, drooling, sweating, pins and needles, difficulty breathing, swallowing or speaking, or a restless child.
 M! Bee or wasp anaphylaxis: treat as anaphylaxis.
 M Calamine lotion; severe itch chlorphenamine 4 mg 6–8 hourly (child 0.1 mg/kg).
-M Paracetamol 500 mg to 1 g 4 to 6 hourly, maximum 4 g a day (child 10 to 15 mg/kg 6 hourly).
+M Paracetamol 500 mg to 1 g 4 to 6 hourly, maximum 15 mg/kg per dose and 4 g a day (child 10 to 15 mg/kg 6 hourly).
 M Very painful scorpion sting: lidocaine 2%, 2 mL around the sting; ice if tolerated.
 M No prophylactic antibiotics. Tetanus toxoid 0.5 mL IM if not immunised within 5 years.
 E! Refer systemic signs for possible antivenom and intensive care; send the creature if available.
