@@ -87,7 +87,7 @@ const FILES = [
  "manifest.webmanifest",
  "styles.css"
 ];
-const EXCERPTS = 'ahc-excerpts-ee760ed186';
+const EXCERPTS = 'ahc-excerpts-28c43cac21';
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
