@@ -22,4 +22,20 @@ for (const id of ["phc-sam", "phc-acs-nstemi", "phc-heart-failure-child", "phc-s
 // Changed lines only, against the chapters NDoH published in December 2026.
 for (const id of ['paed-croup', 'phc-croup', 'phc-pneumonia-child', 'paed-asthma-acute']) REVIEWS[id] = { ...REVIEWS[id], sourceChecked: { ...REVIEWS[id].sourceChecked, date: '2026-12-28', scope: `${REVIEWS[id].sourceChecked.scope}; on 28 December 2026 the changed doses and oxygen targets against the December 2026 chapter` } };
 
+// Read against the 21 December 2026 adult book on 30 December 2026.
+REVIEWS['tuberculosis'] = checked('2026-12-30', 'every step against Adult STG sections 27.1.1 and 27.3, 21 December 2026', 'Two follow-up lines are not in chapter 27: cotrimoxazole prophylaxis with HIV, and children under 5 as priority contacts.');
+REVIEWS['tuberculosis-resistant'] = checked('2026-12-30', 'every step against Adult STG section 27.10, 21 December 2026', '');
+REVIEWS['inhaler-spacer-devices'] = checked('2026-12-30', 'every step against Adult STG appendix VI, 21 December 2026', 'The STG gives two ages for the face mask: 1 to 5 years (page AVI.1) and under 3 years (page AVI.2).');
+
+// Clinician sign-offs. Only a named person may be recorded here, only when they have said which topic they reviewed.
+// 'topic-id': { by: 'Dr Name Surname', date: 'YYYY-MM-DD', edition: '<edition text of the guide on that date>' }
+export const SIGNOFFS = {};
+
+// When the app adopted newer guideline text. A check or sign-off made before that date no longer covers these chapters.
+export const SOURCE_UPDATES = [
+  { guide: 'adult', chapters: [16, 27], date: '2026-12-28', what: 'chapter files of 10 December 2026' },
+  { guide: 'phc', chapters: [17, 23], date: '2026-12-28', what: 'chapter files of 10 December 2026' },
+  { guide: 'paeds', chapters: [10, 15], date: '2026-12-28', what: 'chapter files of December 2026' },
+];
+
 export const reviewFor = (id) => REVIEWS[id] || DRAFT;

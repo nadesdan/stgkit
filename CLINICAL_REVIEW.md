@@ -32,7 +32,19 @@ Severity: High (could change treatment), Medium (could confuse), Low.
 
 ## Source checks by AI (not clinical review)
 
-2026-12-13: paediatric burns, PHC adult hypertension, adult DKA, 20 adult emergency topics, 24 paediatric emergency topics (main steps), 18 primary care emergency topics (main steps). Later the same day: the other 62 paediatric and 34 primary care emergency topics, including the six paediatric flow charts read from page images. Every topic marked as an emergency now has a record in `data/reviews.js`; drawn charts elsewhere were not read, and long sections were not always read to the end.
+2026-12-13: paediatric burns, PHC adult hypertension, adult DKA, 20 adult emergency topics, 24 paediatric emergency topics (main steps), 18 primary care emergency topics (main steps). Later the same day: the other 62 paediatric and 34 primary care emergency topics, including the six paediatric flow charts read from page images. These emergency topics have no record yet and show as pending: atrial-fibrillation, pulmonary-embolism, acute-kidney-injury, svt-atrial-flutter, wide-complex-tachycardia, bradycardia-heart-block, snakebite, scorpion-spider-sting, pep-occupational, phc-human-bite, phc-stings, paed-necrotic-spider. Drawn charts elsewhere were not read, and long sections were not always read to the end.
+
+2026-12-30: adult drug-sensitive TB, drug-resistant TB and inhaler topics, every step against the 21 December 2026 book.
+
+## Review states
+Each topic shows one of four states at the foot of its page; `js/review.js` works it out.
+
+- Source reconciliation pending: no step-by-step comparison with the source is on record.
+- Source reconciled, clinician review pending: an AI comparison is on record in `REVIEWS`.
+- Clinician reviewed: a named person is recorded in `SIGNOFFS`, for the current edition. Tests reject AI, roles and unnamed reviewers.
+- Review required following a source update: the chapter changed after the check or sign-off (`SOURCE_UPDATES`).
+
+To record a sign-off, add the topic to `SIGNOFFS` in `data/reviews.js` with the reviewer's name, the date and the edition. Do this only for topics the reviewer has named.
 
 ## Not yet checked
 - All non-emergency topics against current chapters, errata and EML.

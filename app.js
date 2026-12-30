@@ -22,7 +22,7 @@ import { pushRecent, getRecents } from './js/recents.js';
 import { getTheme, setTheme, applyTheme } from './js/theme.js';
 import { setPatient, getPatient, clearPatient, touchPatient, fillFor } from './js/patient.js';
 import { explain } from './js/problem.js';
-import { reviewFor } from './data/reviews.js';
+import { reviewState, STATES } from './js/review.js';
 import { viewHospital, localBox } from './js/hospital-view.js';
 import { buildIndex, searchMeds } from './js/eml.js';
 import { CAUTIONS } from './data/cautions.js';
@@ -755,7 +755,7 @@ function viewTopic(topic, query) {
     ${(topic.figures || []).map(figureHtml).join('')}
     ${localBox(topic.id, esc)}
     ${linkedHtml(topic)}
-    ${reviewHtml(topic.id)}
+    ${reviewHtml(topic)}
     <p class="printsrc">Source: ${esc(GUIDES[guideOf(topic)].edition.title)}, ${esc(GUIDES[guideOf(topic)].edition.edition)}, ${esc(Object.values(topic.sources)[0].section)}.</p>
     <p class="reportrow"><button class="link" id="report">Report an error</button></p><div id="reportbox"></div>`;
   const open = (key) => secKeys.forEach((k) => {
@@ -944,11 +944,13 @@ function patientBox(changed) {
   return el;
 }
 
-function reviewHtml(id) {
-  const r = reviewFor(id);
-  return `<p class="muted review">${r.sourceChecked
-    ? `Source checked by AI ${esc(r.sourceChecked.date)}: ${esc(r.sourceChecked.scope)}.${r.open ? ` Unresolved: ${esc(r.open)}` : ''}`
-    : 'Draft.'} Not reviewed by an independent clinician.</p>`;
+function reviewHtml(topic) {
+  const r = reviewState(topic, GUIDES[guideOf(topic)].edition);
+  const signed = r.reviewer ? ` · ${esc(r.reviewer)}, ${esc(r.reviewedOn)}` : '';
+  return `<details class="muted review"><summary>${esc(r.label)}${signed}</summary>
+    <p>Source: ${esc(r.edition)}, ${esc(r.section)}, page ${esc(r.page)}.<br>${r.checkedOn
+      ? `Compared with the source by AI on ${esc(r.checkedOn)}: ${esc(r.scope)}.`
+      : 'No step-by-step comparison with the source is on record.'}${r.open ? `<br>Unresolved: ${esc(r.open)}` : ''}${r.reviewer ? '' : '<br>No clinician has reviewed this topic.'}</p></details>`;
 }
 
 // Calculators and tables open over the page being read, so the reader keeps their place.
@@ -1013,9 +1015,10 @@ function viewAbout() {
   const TOPICS = topicsIn(guide), EDITION = GUIDES[guide].edition;
   const rows = TOPICS.flatMap((t) => Object.entries(t.sources).map(([k, s]) => ({ t, k, s })));
   const unver = rows.filter((r) => !r.s.verified).length;
+  const states = TOPICS.map((t) => reviewState(t, EDITION).state);
   $app.innerHTML = `<h1>Sources and review</h1>
     <p><strong>STGkit</strong>: South African clinical guidelines and bedside tools. Not endorsed by the National Department of Health or any hospital.</p>
-    <div class="banner urgent"><h2>Review status</h2><ul><li>All ${TOPICS.length} topics are drafts. None has been reviewed by an independent clinician.</li><li>Wording of all ${TOPICS.length} topics was reconciled by the app authors with the ${esc(EDITION.edition)}. ${unver} of ${rows.length} source rows are author notes not found in the STG text (shown as unverified).</li></ul></div>
+    <div class="banner urgent"><h2>Review status</h2><ul>${Object.entries(STATES).map(([k, label]) => `<li>${esc(label)}: ${states.filter((s) => s === k).length} of ${TOPICS.length} topics</li>`).join('')}<li>Comparisons with the source were made by AI. They are not clinical review. Each topic shows its own state at the foot of the page.</li><li>${unver} of ${rows.length} source rows are author notes not found in the STG text (shown as unverified).</li></ul></div>
     <h2>Official guideline</h2>${officialLinks(EDITION)}<h2>Guideline edition</h2><p>${esc(editionStatus(EDITION.updated).text)}</p><p>${esc(EDITION.title)}<br>${esc(EDITION.edition)}<br>Updates / errata recorded: ${EDITION.updates.length || 'none yet'}</p>
     <h2>Medicines list</h2><p>The Medicines section comes from the Department of Health consolidated EML spreadsheet (V3.0, 30 September 2026): <a href="${EML_PAGE}" target="_blank" rel="noopener">${EML_PAGE.replace('https://', '')}</a>. It lists which medicines are approved in the public sector, not how to use them. Each line shows its spreadsheet row number.</p><p class="muted" id="build"></p><h2>Reuse permissions</h2><ul>${REUSE.filter((r) => !r.item.includes("APC")).map((r) => `<li><strong>${esc(r.item)}</strong>: ${esc(r.status)}. ${esc(r.note)}</li>`).join('')}</ul>`;
   buildName().then((v) => { const el = document.getElementById('build'); if (el && v) el.textContent = `App version ${v}. Updates load by themselves when you are online.`; });
