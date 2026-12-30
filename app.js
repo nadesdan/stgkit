@@ -107,6 +107,7 @@ function route() {
   const section = parts[0] === 'section' && SECTIONS.find((s) => s.n === parts[1]);
   if (section) { nav('library'); return viewSection(section); }
   if (parts[0] === 'saved') { nav('saved'); return viewLibrary({ savedOnly: true }); }
+  if (parts[0] === 'recent') { nav('library'); return viewRecent(); }
   if (parts[0] === 'medicines') { nav('medicines'); return viewMedicines({ app: $app, esc, guide, slug: parts[1], topics: ALL_TOPICS }); }
   if (parts[0] === 'tools') { nav('tools'); return viewTools(parts[1], q.get('open')); }
   if (parts[0] === 'hospital') { nav('hospital'); return viewHospital({ app: $app, esc, redraw: route }); }
@@ -161,6 +162,7 @@ const searchBox = document.getElementById('q');
 // Set while the topic list is showing, so typing filters it in place.
 let repaint = null;
 searchBox.oninput = () => {
+  showSearches();
   libState.q = searchBox.value;
   if (repaint) repaint();
   else if (searchBox.value) location.hash = '#/';
@@ -169,6 +171,28 @@ searchBox.onkeydown = (e) => {
   if (e.key !== 'Enter' || !searchBox.value.trim()) return;
   const first = $app.querySelector('#results .item a');
   if (first) { searchBox.blur(); location.hash = first.getAttribute('href'); }
+};
+// Recent searches, under the search box while it is in use and empty.
+const searchesBox = document.getElementById('searches');
+function showSearches() {
+  const list = document.activeElement === searchBox && !searchBox.value ? getSearches() : [];
+  searchesBox.hidden = !list.length;
+  searchesBox.innerHTML = list.length ? `<div class="homehead"><h2>Recent searches</h2><button class="link" data-clear-searches>Clear</button></div>${list.map((q) => `<button data-search="${esc(q)}">${esc(q)}</button>`).join('')}` : '';
+}
+searchBox.addEventListener('focus', showSearches);
+searchBox.addEventListener('click', showSearches);
+document.querySelector('.top').addEventListener('focusout', (e) => { if (e.relatedTarget !== searchBox && !searchesBox.contains(e.relatedTarget)) searchesBox.hidden = true; });
+document.querySelector('.top').addEventListener('keydown', (e) => { if (e.key === 'Escape' && !searchesBox.hidden) { searchBox.focus(); searchesBox.hidden = true; } });
+// Pressing a suggestion must not take focus first, or the list closes before the tap lands.
+searchesBox.addEventListener('mousedown', (e) => e.preventDefault());
+searchesBox.onclick = (e) => {
+  if (e.target.closest('[data-clear-searches]')) { putSearches([]); searchBox.focus(); showSearches(); return; }
+  const again = e.target.closest('[data-search]');
+  if (!again) return;
+  searchBox.value = again.dataset.search;
+  searchBox.oninput();
+  searchesBox.hidden = true;
+  searchBox.blur();
 };
 function setGuide(g) {
   if (g !== guide) libState = { q: libState.q, specialty: null };
@@ -397,6 +421,47 @@ const SHORT = {
   'sepsis-shock': 'Septic shock: first hour',
 };
 
+// Shorter still, for the home screen only. A name is cut only where no other topic could be meant:
+// pneumonia and heart failure each have more than one topic, so they keep the part that tells them apart.
+const HOME_SHORT = {
+  'community-acquired-pneumonia': 'Pneumonia (CAP)',
+  'hospital-acquired-pneumonia': 'Pneumonia (HAP)',
+  'acute-heart-failure': 'Acute HF',
+  'chronic-heart-failure': 'Chronic HF',
+  tuberculosis: 'TB',
+  'tuberculosis-resistant': 'Drug-resistant TB',
+  'hypertensive-emergency': 'Hypertensive crisis',
+  'diabetic-ketoacidosis': 'DKA',
+  'acute-kidney-injury': 'AKI',
+  ckd: 'CKD',
+  'subarachnoid-haemorrhage': 'SAH',
+  'paed-dka': 'DKA',
+  'paed-aki': 'AKI',
+  'paed-ckd': 'CKD',
+  'paed-uti': 'UTI',
+  'phc-ckd': 'CKD',
+  'phc-uti': 'UTI',
+  crcl: 'CrCl',
+  corrNa: 'Corr. Na',
+  corrCa: 'Corr. Ca',
+  sofa: 'SOFA',
+  adrenaline: 'Adrenaline',
+  dobutamine: 'Dobutamine',
+  gtn: 'GTN',
+  kidEmergency: 'Child resus',
+  kidAnaphylaxis: 'Child anaphylaxis',
+  kidMaintenance: 'Child fluids',
+  kidDose: 'Child dose',
+  phcArrest: 'Child arrest',
+  phcAnaphylaxis: 'Child anaphylaxis',
+};
+// Fills the quick tools until four are starred or used often.
+const QUICK_DEFAULTS = {
+  adult: ['c:crcl', 'c:corrNa', 'c:sofa', 'c:adrenaline'],
+  phc: ['c:phcArrest', 'c:phcAnaphylaxis', 'c:kidDose', 'c:crcl'],
+  paeds: ['c:kidEmergency', 'c:kidAnaphylaxis', 'c:kidMaintenance', 'c:kidDose'],
+};
+
 const SEARCH_KEY = 'ahc.searches.v1';
 const getSearches = () => { try { return JSON.parse(localStorage.getItem(SEARCH_KEY) || '[]'); } catch { return []; } };
 const putSearches = (list) => { try { localStorage.setItem(SEARCH_KEY, JSON.stringify(list)); } catch { /* private mode */ } };
@@ -424,29 +489,42 @@ async function paintExtras() {
   box.innerHTML = toolHtml + list('Medicines', found.map((m) => `<li class="item"><a href="#/medicines/${m.slug}">${esc(m.name)}</a></li>`));
 }
 
-// Recently opened and saved items of the guide in use only, so a tap never lands in another guide.
-function mineHtml() {
-  const mine = (ids) => ids.map(byId).filter((t) => t && guideOf(t) === guide);
-  const chip = (href, label) => `<a href="${href}">${esc(label)}</a>`;
-  const topic = (t) => chip(`#/topic/${t.id}`, SHORT[t.id] || t.title);
-  const row = (title, links) => (links.length ? `<h2 class="sechead">${title}</h2><p class="mine">${links.join('')}</p>` : '');
+// Topics opened lately, of the guide in use only, so a tap never lands in another guide.
+const recentTopics = () => getRecents().map(byId).filter((t) => t && guideOf(t) === guide);
+
+// Four calculators: starred first, then the most used, then the defaults. Shown in the order Tools
+// lists them, so using one more often does not move the others about.
+function quickTools() {
+  const items = toolItems();
   const favs = getToolFavs();
   const use = getToolUse();
-  const items = favs.length || Object.keys(use).length ? toolItems() : [];
-  const toolChip = (i) => chip(`#/tools${i.key.startsWith('r:') ? '/ref' : ''}?open=${i.key.slice(2)}`, SHORT[i.key.slice(2)] || i.title);
-  const tools = items.filter((i) => favs.includes(i.key)).map(toolChip);
-  const often = items.filter((i) => use[i.key] > 1 && !favs.includes(i.key)).sort((a, b) => use[b.key] - use[a.key]).slice(0, 4).map(toolChip);
-  const searches = getSearches();
-  const searched = searches.length ? `<h2 class="sechead">Recent searches <button class="link" data-clear-searches>Clear</button></h2><p class="mine">${searches.map((q) => `<button data-search="${esc(q)}">${esc(q)}</button>`).join('')}</p>` : '';
-  return searched + row('Frequent tools', often) + row('Recent', mine(getRecents()).slice(0, 4).map(topic)) + row('Saved', [...mine(getMarks()).slice(0, 6).map(topic), ...tools.slice(0, 6)]);
+  const often = items.filter((i) => use[i.key] > 1).sort((a, b) => use[b.key] - use[a.key]).map((i) => i.key);
+  const known = new Set(items.map((i) => i.key));
+  const keys = [...new Set([...favs, ...often, ...QUICK_DEFAULTS[guide]])].filter((k) => known.has(k)).slice(0, 4);
+  return items.filter((i) => keys.includes(i.key));
+}
+
+function homeTopHtml() {
+  const link = (href, id, title) => {
+    const label = HOME_SHORT[id] || SHORT[id] || title;
+    return `<a href="${href}"${label === title ? '' : ` aria-label="${esc(title)}"`}>${esc(label)}</a>`;
+  };
+  const block = (title, all, name, cls, links) => (links.length ? `<section class="hometop"><div class="homehead"><h2>${title}</h2><a href="${all}" aria-label="${name}">All ›</a></div><div class="${cls}">${links.join('')}</div></section>` : '');
+  return block('Recent', '#/recent', 'All recent topics', 'recents', recentTopics().slice(0, 6).map((t) => link(`#/topic/${t.id}`, t.id, t.title)))
+    + block('Quick tools', '#/tools', 'All tools', 'quicktools', quickTools().map((i) => link(`#/tools${i.key.startsWith('r:') ? '/ref' : ''}?open=${i.key.slice(2)}`, i.key.slice(2), i.title)));
+}
+
+function viewRecent() {
+  const topics = recentTopics();
+  $app.innerHTML = `<p class="muted crumb"><span><a href="#/">Library</a> › Recent</span></p><h1>Recent topics</h1>
+    ${topics.length ? `<ul class="list" id="results">${topics.map((t) => `<li class="item"><a href="#/topic/${t.id}"><span class="rt"><strong>${esc(SHORT[t.id] || t.title)}</strong><span class="tag">${esc(t.specialty)}</span></span></a></li>`).join('')}</ul>` : '<p class="muted">No topics opened yet in this guide.</p>'}`;
 }
 
 function viewLibrary({ savedOnly = false }) {
   const marks = getMarks();
   $app.innerHTML = `
-    ${savedOnly ? '<h1>Saved topics</h1>' : `<div class="libbar"><select id="spec" aria-label="Specialty"><option value="">All</option>${GUIDES[guide].specialties.filter((sp) => topicsIn(guide).some((t) => t.specialty === sp)).map((sp) => `<option${libState.specialty === sp ? ' selected' : ''}>${esc(sp)}</option>`).join('')}</select></div>
-    <div id="mine">${mineHtml()}</div>`}
-    ${savedOnly ? '' : `<div class="guides order" role="group" aria-label="List order">${[['az', 'A–Z'], ['book', 'Book order']].map(([k, label]) => `<button data-order="${k}" aria-pressed="${k === listOrder}">${label}</button>`).join('')}</div>`}
+    ${savedOnly ? '<h1>Saved topics</h1>' : `<div id="mine">${homeTopHtml()}</div>
+    <div class="libbar"><div class="guides order" role="group" aria-label="List order">${[['az', 'A–Z', 'A to Z'], ['book', 'Book', 'Book order']].map(([k, label, name]) => `<button data-order="${k}" aria-label="${name}" aria-pressed="${k === listOrder}">${label}</button>`).join('')}</div><select id="spec" aria-label="Specialty"><option value="">All topics</option>${GUIDES[guide].specialties.filter((sp) => topicsIn(guide).some((t) => t.specialty === sp)).map((sp) => `<option${libState.specialty === sp ? ' selected' : ''}>${esc(sp)}</option>`).join('')}</select></div>`}
     <p class="muted" id="count" aria-live="polite"></p>
     <ul class="list" id="results"></ul>
     <div id="others"></div>
@@ -491,15 +569,7 @@ function viewLibrary({ savedOnly = false }) {
   function paint() {
     const m = getMarks();
     const mine = $app.querySelector('#mine');
-    if (mine) {
-      mine.hidden = Boolean(libState.q || libState.specialty);
-      mine.innerHTML = mineHtml();
-      mine.onclick = (e) => {
-        if (e.target.closest('[data-clear-searches]')) { putSearches([]); paint(); }
-        const again = e.target.closest('[data-search]');
-        if (again) { libState.q = again.dataset.search; searchBox.value = libState.q; paint(); }
-      };
-    }
+    if (mine) mine.hidden = Boolean(libState.q || libState.specialty);
     paintExtras();
     const wantEm = !savedOnly && libState.specialty === 'Emergency';
     const found = search(savedOnly ? ALL_TOPICS : topicsIn(guide), savedOnly ? '' : libState.q, { specialty: savedOnly || wantEm ? null : libState.specialty, ids: savedOnly ? m : null });

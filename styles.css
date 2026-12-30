@@ -207,8 +207,12 @@ details.orig[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.6r
 }
 @media (max-width:639px) and (prefers-color-scheme:dark){.top nav a[aria-current=page] svg{background:rgba(79,179,198,.2)}}
 /* library top */
-.libbar{display:flex;justify-content:flex-end;position:static;margin:0;padding:0 0 .5rem}
-#spec{min-height:44px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);padding:0 .4rem}
+.libbar{display:flex;justify-content:flex-end;gap:.5rem;position:static;margin:0;padding:.7rem 0 0}
+.libbar .order{flex:1;margin:0;gap:0;border:1.5px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.libbar .order button{min-height:41px;padding:.2rem .3rem;border:0;border-radius:0;background:none;font-size:.9rem}
+.libbar .order button[aria-pressed=true]{background:var(--brand)}
+.libbar .order button:focus-visible{outline-offset:-3px}
+#spec{flex:0 1 45%;min-width:0;min-height:44px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);padding:0 .4rem}
 .emerg{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:.1rem 0 .4rem}
 .emerg[hidden]{display:none}
 .emerg a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:.2rem .3rem;border-radius:10px;background:var(--urgent-bg);color:var(--urgent);font-weight:700;font-size:.85rem;line-height:1.2;text-decoration:none}
@@ -346,9 +350,27 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#3b4cb8}
 @media (prefers-color-scheme:dark){.brand .kit{color:#4a2c00}}
 @media print{.guidechip{display:none}}
 
-/* recent and saved on the home screen */
-.mine{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0}
-.mine a{display:inline-flex;align-items:center;min-height:44px;padding:.2rem .75rem;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:600;font-size:.9rem;text-decoration:none}
+/* home screen: recent topics (swiped sideways on a phone) and four calculators that are always in view */
+#mine:not(:empty){padding-bottom:.7rem;border-bottom:1px solid var(--line)}
+.homehead{display:flex;align-items:center;justify-content:space-between}
+.homehead h2{margin:0;font-size:.9rem}
+.homehead a,.homehead .link{display:inline-flex;align-items:center;min-height:44px;padding:0 .3rem 0 1rem;font-size:.85rem;font-weight:600;text-decoration:none}
+.hometop+.hometop{margin-top:.1rem}
+.recents{display:flex;gap:.4rem;margin:0 -1rem;padding:0 1rem;overflow-x:auto;scrollbar-width:none}
+.recents::-webkit-scrollbar{display:none}
+.recents a,.quicktools a{display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;font-size:.85rem;text-decoration:none}
+.recents a{flex:none;padding:0 .9rem;border-radius:99px;background:#e6ebee;background:color-mix(in srgb,var(--ink) 9%,var(--bg));white-space:nowrap}
+.recents a:focus-visible{outline-offset:-3px}
+.hometop{container-type:inline-size}
+.quicktools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}
+.quicktools a{justify-content:center;padding:.2rem .25rem;border-radius:10px;background:#dfecee;background:color-mix(in srgb,var(--brand) 14%,var(--bg));color:var(--brand);font-size:.82rem;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+@container (max-width:19rem){.quicktools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:700px){.recents{flex-wrap:wrap;margin:0;padding:0;overflow:visible}}
+
+/* recent searches, under the search box while it is in use */
+#searches{position:absolute;left:0;right:0;top:100%;max-height:60vh;overflow:auto;padding:.2rem 1rem .6rem;background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 8px 16px rgba(0,0,0,.15)}
+#searches[hidden]{display:none}
+#searches [data-search]{display:block;width:100%;min-height:44px;padding:.3rem 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;text-align:left}
 #settings .theme{margin:0 0 1rem}
 #settings .theme button{font-size:.85rem}
 
@@ -360,8 +382,6 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#3b4cb8}
 #emergencies h2{margin-top:0;font-size:1rem}
 #emergencies .emerg{margin-bottom:.8rem}
 #emergencies .emerg a{min-height:48px}
-.mine button{min-height:44px;padding:.2rem .75rem;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:600;font-size:.9rem}
-.sechead .link{min-height:32px;text-transform:none}
 .patient{border:2px dashed var(--line);border-radius:var(--r);padding:0 .8rem;margin:.6rem 0}
 .patient>summary{cursor:pointer;font-weight:700;min-height:44px;padding:.7rem 0}
 .patient select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
@@ -382,7 +402,6 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#3b4cb8}
 main:focus{outline:none}
 .tabs a{min-height:44px;display:inline-flex;align-items:center}
 .emergbtn,.gear{min-height:44px;min-width:44px}
-.sechead .link{min-height:44px}
 #settings h3{font-size:.95rem;margin:.8rem 0 .2rem}
 #settings{max-height:85vh;overflow:auto}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -401,3 +420,17 @@ main:focus{outline:none}
 #toolpop form button{width:100%;min-height:48px;margin-top:.6rem}
 .toolrow{scroll-margin-top:8rem}
 #toolpop .calc label{grid-template-columns:minmax(0,1fr) auto 6rem}
+
+/* topic list: one white card with thin dividers, headings as written */
+#count{margin:.5rem 0}
+#count:empty{margin:0}
+#results{gap:0;margin-top:.6rem;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden}
+#results:empty{display:none}
+#results .grp{margin:0}
+#results .grp h2{font-size:1rem}
+#results .grp button{padding:.3rem .8rem;color:var(--ink);font-weight:600;text-transform:none;letter-spacing:0}
+#results .grp button::before{color:var(--mute);font-size:.8rem}
+#results .grp .n{font-size:.8rem;color:var(--mute)}
+#results>li:last-child,#results>.grp:last-child button{border-bottom:0}
+#results .empty{padding:1rem .8rem}
+#results :focus-visible{outline-offset:-3px}
