@@ -27,6 +27,13 @@ REVIEWS['tuberculosis'] = checked('2026-12-30', 'every step against Adult STG se
 REVIEWS['tuberculosis-resistant'] = checked('2026-12-30', 'every step against Adult STG section 27.10, 21 December 2026', '');
 REVIEWS['inhaler-spacer-devices'] = checked('2026-12-30', 'every step against Adult STG appendix VI, 21 December 2026', 'The STG gives two ages for the face mask: 1 to 5 years (page AVI.1) and under 3 years (page AVI.2).');
 
+// The last emergency topics without a record, read on 30 December 2026.
+for (const id of ['atrial-fibrillation', 'svt-atrial-flutter', 'wide-complex-tachycardia', 'bradycardia-heart-block', 'pulmonary-embolism', 'acute-kidney-injury', 'snakebite', 'scorpion-spider-sting', 'pep-occupational']) REVIEWS[id] = checked('2026-12-30', 'every step and guided-flow treatment against the text of the cited Adult STG sections, 21 December 2026', '');
+for (const id of ['phc-human-bite', 'phc-stings']) REVIEWS[id] = checked('2026-12-30', 'every step against the text of the cited Primary Care STG section, 21 December 2026', '');
+REVIEWS['paed-necrotic-spider'] = checked('2026-12-30', 'every step against Paediatric STG section 18.2.5.2, July 2026', '');
+REVIEWS['atrial-fibrillation'].open = 'The STG gives no rivaroxaban dose for eGFR 15 to 29 in atrial fibrillation. It starts rivaroxaban after warfarin at INR 3 or less here, but at 2.5 or less for venous thrombo-embolism.';
+REVIEWS['pulmonary-embolism'].open = 'The STG starts rivaroxaban after warfarin at INR 2.5 or less here, but at 3 or less for atrial fibrillation.';
+
 // Clinician sign-offs. Only a named person may be recorded here, only when they have said which topic they reviewed.
 // 'topic-id': { by: 'Dr Name Surname', date: 'YYYY-MM-DD', edition: '<edition text of the guide on that date>' }
 export const SIGNOFFS = {};

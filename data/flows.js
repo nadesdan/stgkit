@@ -63,7 +63,7 @@ export const FLOWS = {
       },
       preexcitation: {
         type: 'outcome', urgent: true, title: 'Pre-excited AF: avoid AV-nodal blockers',
-        lead: 'Avoid AV-nodal blocking drugs and take specialist advice.',
+        lead: 'DC cardioversion. Avoid AV-nodal blocking drugs such as verapamil and digoxin.',
         blocks: [{ steps: [
           t('WPW with atrial fibrillation (broad, irregular, over 170 a minute or atypical): DC cardioversion, not medicines. Verapamil and digoxin may cause ventricular fibrillation.', 'wpw', true),
           t('Symptomatic WPW (delta waves on sinus-rhythm ECG): refer for radiofrequency ablation. Synchronised cardioversion if unstable.', 'main'),
@@ -73,7 +73,8 @@ export const FLOWS = {
         type: 'outcome', urgent: true, title: 'Regular broad-complex tachycardia',
         lead: 'Treat as ventricular tachycardia until proven otherwise. This is not AF.',
         blocks: [{ steps: [
-          t('Unstable: synchronised cardioversion. Stable: senior/cardiology advice before drugs.', 'main', true),
+          t('DC cardioversion 200 J (360 J if it fails) after midazolam 1–2.5 mg IV over 2–3 minutes. This is first line even if stable.', 'wpw', true),
+          t('Never give verapamil or adenosine IV: they may cause ventricular fibrillation. Refer after stabilisation.', 'wpw', true),
         ] }],
       },
       not_af_regular: {

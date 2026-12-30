@@ -241,7 +241,8 @@ export const HIV_TOPICS = [
     summary: 'Start PEP as soon as possible (within 72 hours): TLD for 4 weeks. Check hepatitis B status.',
     sections: {
       assessment: [
-        u('No PEP for intact skin, a negative source (unless possible seroconversion), or vomit, urine, faeces or saliva without visible blood.'),
+        u('No PEP for intact skin, a negative source (unless possible seroconversion), or vomit, urine, faeces or saliva without visible blood. An exposed worker who already has HIV needs assessment for ART, not PEP.'),
+        u('Give PEP for a needlestick or other percutaneous injury, a mucosal splash or contact with non-intact skin when the source is HIV positive or unknown.'),
         u('Higher risk: deep injury, hollow needle from a vessel, visible blood, source viral load above 100000 or advanced disease.'),
         s('Test the source for HIV, hepatitis B and C and syphilis; document for compensation.'),
       ],
@@ -249,7 +250,8 @@ export const HIV_TOPICS = [
         u('Start at once, without waiting for results: TDF 300 mg + 3TC 300 mg + DTG 50 mg daily for 4 weeks. Consider up to 72 hours (high risk, exceptionally up to 7 days).'),
         s('DTG not tolerated: TDF + FTC with atazanavir/ritonavir 300/100 mg daily or lopinavir/ritonavir 200/50 mg 2 tablets 12-hourly.'),
         s('eGFR 50 or less, or source failing a TDF regimen: zidovudine 300 mg 12-hourly + 3TC 150 mg 12-hourly plus the third drug.'),
-        u('Hepatitis B, source positive or unknown, worker unvaccinated: HBIG 500 units IM and vaccine (3 doses a month apart), different sites. Antibody 10 units/mL or more: nothing needed.'),
+        u('Hepatitis B, source positive or unknown: if the worker is unvaccinated, incompletely vaccinated, or vaccinated with antibody below 10 units/mL or unknown, give HBIG 500 units IM and vaccine (3 doses a month apart) at different sites. Do the same if the antibody result will take more than 7 days.'),
+        s('Hepatitis B, vaccinated with antibody 10 units/mL or more: no treatment. Source negative and worker unvaccinated: start routine vaccination (0, 1 and 6 months).'),
       ],
       escalation: [s('Health care worker hotline: 0800 212 506 or 021 406 6782. Neither protease inhibitor tolerated: consult.')],
       followup: [

@@ -51,7 +51,7 @@ export const TOPICS = [
         s('Check for haemodynamic instability first: if present, see Management for synchronised DC cardioversion.'),
         s('ECG: no distinct P waves, irregular fibrillatory waves, irregularly irregular ventricular response.'),
         s('Establish onset: acute (<48 hours) or non-acute/chronic (>48 hours).'),
-        s('Assess clinically for heart failure, mitral stenosis, thyrotoxicosis, hypertension, age and other conditions. Risk factors include diabetes, obesity, sleep apnoea, hyperthyroidism, alcohol and inactivity.'),
+        s('Assess clinically for heart failure, mitral stenosis, thyrotoxicosis, hypertension, age and other conditions. Risk factors include diabetes, obesity, sleep apnoea, hyperthyroidism and inactivity.'),
         s('Stroke risk: CHA₂DS₂-VASc (non-valvular AF). Bleeding risk: HAS-BLED, repeated at every visit.', 'anticoag'),
       ],
       management: [
@@ -60,7 +60,8 @@ export const TOPICS = [
         s('Acute onset (<48 h), stable: assess clinically and consider anticoagulation with warfarin by CHA₂DS₂-VASc score.'),
         s('CHA₂DS₂-VASc ≥2, non-valvular AF: DOAC (e.g. rivaroxaban 20 mg daily with food; 15 mg daily if eGFR 30–50 mL/min) or warfarin.', 'anticoag'),
         s('Rheumatic mitral valve disease, prosthetic valve, eGFR <15 or DOAC hypersensitivity: warfarin 5 mg daily; INR at 48 h then every 1–2 days until 2–3; aim time in range >65%.', 'anticoag'),
-        s('Rivaroxaban interactions: strong CYP3A4/P-gp inhibitors (e.g. ketoconazole) are contraindicated; phenytoin, carbamazepine and rifampicin lower levels. Use warfarin with INR monitoring instead.', 'anticoag'),
+        u('Rivaroxaban is contraindicated with protease inhibitors (e.g. ritonavir) and ketoconazole (bleeding), and rifampicin lowers its level (clotting): use warfarin with INR monitoring instead.', 'anticoag'),
+        s('Phenytoin or carbamazepine also lower rivaroxaban levels: refer to switch to a safer antiseizure medicine such as lamotrigine. If that is not possible, consider warfarin with INR monitoring.', 'anticoag'),
         s('Rate control: atenolol 50–100 mg daily (contraindicated in asthma and heart failure). In heart failure: carvedilol (see Chapter 3, Congestive cardiac failure).'),
         s('If rate control inadequate, add digoxin 0.125 mg daily; trough 0.6–1 nmol/L. Higher toxicity risk: elderly, renal dysfunction, hypokalaemia, low lean body mass.'),
         s('If beta-blockers are contraindicated (e.g. asthma): verapamil 40–120 mg 8-hourly. Avoid in heart failure due to LV dysfunction.'),
@@ -276,6 +277,7 @@ export const TOPICS = [
       ],
       management: [
         u('Rivaroxaban 15 mg orally twice daily with food for 3 weeks, then 20 mg once daily for 3 months. Creatinine clearance 15–50 mL/min with bleeding risk: reduce maintenance from 20 mg to 15 mg daily.'),
+        u('Rivaroxaban is contraindicated with protease inhibitors (e.g. ritonavir) and ketoconazole, and rifampicin lowers its level: use warfarin with INR monitoring instead. Phenytoin or carbamazepine: refer to switch to a safer antiseizure medicine such as lamotrigine, or consider warfarin.'),
         s('High risk needing longer therapy (e.g. recurrent VTE): same loading, then 20 mg daily for 6 months or longer by individual risk; consider 10 mg daily after 6 months unless risk of recurrence remains high.'),
         s('If rivaroxaban is contraindicated: start unfractionated heparin or LMWH together with warfarin 5 mg daily. Enoxaparin 1 mg/kg SC 12-hourly (or 1.5 mg/kg daily). Overlap at least 5 days and until INR 2–3 for 24 hours.'),
         s('Warfarin: INR at 48 hours, then every 1–2 days until 2–3; continue 3 months if the cause has resolved. First unprovoked DVT: discuss duration with a specialist.'),
@@ -499,7 +501,8 @@ export const TOPICS = [
         s('Monitor creatinine, potassium and urine output.'),
       ],
       management: [
-        u('Serum K⁺ >6.0: calcium gluconate 10% 10 mL IV over 10 minutes, dextrose 50% 100 mL with soluble insulin 10 units, and salbutamol 10–20 mg nebulised (see hyperkalaemia).'),
+        u('Serum K⁺ >6.0: calcium gluconate 10% 10 mL IV over 10 minutes, dextrose 50% 100 mL then soluble insulin 10 units over 5 minutes, and salbutamol 10–20 mg nebulised (see hyperkalaemia).'),
+        u('After insulin: check glucose hourly for up to 6 hours. Consider more calcium gluconate if ECG changes persist after 5 minutes or recur. These are short-term measures: dialyse, or if not feasible give sodium polystyrene sulfonate 15 g orally with lactulose 15 mL 6-hourly.'),
         s('Avoid nephrotoxins (NSAIDs, aminoglycosides) and check all medicines for dose adjustment. Radiocontrast: see the contrast agents section.'),
         s('Fluid overload with no immediate dialysis: a short trial of high-dose furosemide in consultation with a specialist.'),
         s('Close glycaemic control reduces the incidence and severity of AKI.'),
