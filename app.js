@@ -429,7 +429,7 @@ function mineHtml() {
   const mine = (ids) => ids.map(byId).filter((t) => t && guideOf(t) === guide);
   const chip = (href, label) => `<a href="${href}">${esc(label)}</a>`;
   const topic = (t) => chip(`#/topic/${t.id}`, SHORT[t.id] || t.title);
-  const row = (title, links) => (links.length ? `<h2 class="sechead">${title}</h2><p class="mine">${links.join('')}</p>` : '');
+  const row = (title, links) => (links.length ? `<div class="minerow"><h2>${title}</h2><p class="mine">${links.join('')}</p></div>` : '');
   const favs = getToolFavs();
   const use = getToolUse();
   const items = favs.length || Object.keys(use).length ? toolItems() : [];
@@ -437,16 +437,15 @@ function mineHtml() {
   const tools = items.filter((i) => favs.includes(i.key)).map(toolChip);
   const often = items.filter((i) => use[i.key] > 1 && !favs.includes(i.key)).sort((a, b) => use[b.key] - use[a.key]).slice(0, 4).map(toolChip);
   const searches = getSearches();
-  const searched = searches.length ? `<h2 class="sechead">Recent searches <button class="link" data-clear-searches>Clear</button></h2><p class="mine">${searches.map((q) => `<button data-search="${esc(q)}">${esc(q)}</button>`).join('')}</p>` : '';
-  return searched + row('Frequent tools', often) + row('Recent', mine(getRecents()).slice(0, 4).map(topic)) + row('Saved', [...mine(getMarks()).slice(0, 6).map(topic), ...tools.slice(0, 6)]);
+  const searched = searches.length ? [...searches.map((q) => `<button data-search="${esc(q)}">${esc(q)}</button>`), '<button class="clear" data-clear-searches aria-label="Clear recent searches">Clear</button>'] : [];
+  return row('Recent', mine(getRecents()).slice(0, 4).map(topic)) + row('Tools', often) + row('Searches', searched) + row('Saved', [...mine(getMarks()).slice(0, 6).map(topic), ...tools.slice(0, 6)]);
 }
 
 function viewLibrary({ savedOnly = false }) {
   const marks = getMarks();
   $app.innerHTML = `
-    ${savedOnly ? '<h1>Saved topics</h1>' : `<div class="libbar"><select id="spec" aria-label="Specialty"><option value="">All</option>${GUIDES[guide].specialties.filter((sp) => topicsIn(guide).some((t) => t.specialty === sp)).map((sp) => `<option${libState.specialty === sp ? ' selected' : ''}>${esc(sp)}</option>`).join('')}</select></div>
-    <div id="mine">${mineHtml()}</div>`}
-    ${savedOnly ? '' : `<div class="guides order" role="group" aria-label="List order">${[['az', 'A–Z'], ['book', 'Book order']].map(([k, label]) => `<button data-order="${k}" aria-pressed="${k === listOrder}">${label}</button>`).join('')}</div>`}
+    ${savedOnly ? '<h1>Saved topics</h1>' : `<div id="mine">${mineHtml()}</div>
+    <div class="libbar"><div class="guides order" role="group" aria-label="List order">${[['az', 'A–Z'], ['book', 'Book order']].map(([k, label]) => `<button data-order="${k}" aria-pressed="${k === listOrder}">${label}</button>`).join('')}</div><select id="spec" aria-label="Specialty"><option value="">All topics</option>${GUIDES[guide].specialties.filter((sp) => topicsIn(guide).some((t) => t.specialty === sp)).map((sp) => `<option${libState.specialty === sp ? ' selected' : ''}>${esc(sp)}</option>`).join('')}</select></div>`}
     <p class="muted" id="count" aria-live="polite"></p>
     <ul class="list" id="results"></ul>
     <div id="others"></div>

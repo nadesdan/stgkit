@@ -207,8 +207,10 @@ details.orig[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.6r
 }
 @media (max-width:639px) and (prefers-color-scheme:dark){.top nav a[aria-current=page] svg{background:rgba(79,179,198,.2)}}
 /* library top */
-.libbar{display:flex;justify-content:flex-end;position:static;margin:0;padding:0 0 .5rem}
-#spec{min-height:44px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);padding:0 .4rem}
+.libbar{display:flex;justify-content:flex-end;gap:.4rem;position:static;margin:0;padding:.5rem 0 0}
+.libbar .order{flex:1;margin:0}
+.libbar .order button{padding:.2rem .3rem;font-size:.9rem}
+#spec{flex:0 1 45%;min-width:0;min-height:44px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);padding:0 .4rem}
 .emerg{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:.1rem 0 .4rem}
 .emerg[hidden]{display:none}
 .emerg a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:.2rem .3rem;border-radius:10px;background:var(--urgent-bg);color:var(--urgent);font-weight:700;font-size:.85rem;line-height:1.2;text-decoration:none}
@@ -346,9 +348,16 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#3b4cb8}
 @media (prefers-color-scheme:dark){.brand .kit{color:#4a2c00}}
 @media print{.guidechip{display:none}}
 
-/* recent and saved on the home screen */
-.mine{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0}
-.mine a{display:inline-flex;align-items:center;min-height:44px;padding:.2rem .75rem;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:600;font-size:.9rem;text-decoration:none}
+/* recent, tools, searches and saved on the home screen: one line each, swiped sideways on a phone */
+.minerow{display:flex;align-items:center;gap:.3rem}
+.minerow h2{flex:none;width:4.6rem;margin:0;font-size:.8rem;color:var(--mute)}
+.mine{display:flex;flex:1;min-width:0;gap:.4rem;margin:0;padding:5px 1.5rem 5px 5px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 1.5rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 1.5rem),transparent)}
+.mine::-webkit-scrollbar{display:none}
+.mine a,.mine button{position:relative;flex:none;display:inline-flex;align-items:center;min-height:34px;padding:.1rem .65rem;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:600;font-size:.85rem;white-space:nowrap;text-decoration:none}
+/* the pill is 34px tall, the touch area 44px */
+.mine a::after,.mine button::after{content:'';position:absolute;inset:-6px 0}
+.mine .clear{border-color:transparent;background:none;color:var(--brand);text-decoration:underline}
+@media (min-width:700px){.mine{flex-wrap:wrap;overflow:visible;padding-right:5px;-webkit-mask-image:none;mask-image:none}}
 #settings .theme{margin:0 0 1rem}
 #settings .theme button{font-size:.85rem}
 
@@ -360,8 +369,6 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#3b4cb8}
 #emergencies h2{margin-top:0;font-size:1rem}
 #emergencies .emerg{margin-bottom:.8rem}
 #emergencies .emerg a{min-height:48px}
-.mine button{min-height:44px;padding:.2rem .75rem;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:600;font-size:.9rem}
-.sechead .link{min-height:32px;text-transform:none}
 .patient{border:2px dashed var(--line);border-radius:var(--r);padding:0 .8rem;margin:.6rem 0}
 .patient>summary{cursor:pointer;font-weight:700;min-height:44px;padding:.7rem 0}
 .patient select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
@@ -382,7 +389,6 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#3b4cb8}
 main:focus{outline:none}
 .tabs a{min-height:44px;display:inline-flex;align-items:center}
 .emergbtn,.gear{min-height:44px;min-width:44px}
-.sechead .link{min-height:44px}
 #settings h3{font-size:.95rem;margin:.8rem 0 .2rem}
 #settings{max-height:85vh;overflow:auto}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
