@@ -98,6 +98,7 @@ M! Over 10% or smoke: oxygen 15 L a minute; intubate early for soot, hoarseness 
 A Major: partial over 10%, full thickness over 3%, face, hands, feet, perineum, inhalation, circumferential, electrical, neonate, or serious other illness or injury.
 A Palm is 1%. Under 1 year: head and neck 18%, each leg 14%.
 M Under 10%: oral fluids.
+M Exactly 10%: the STG is unclear (IV over 10% on page 1.25, but IV at 10% in the example on page 1.26). Get senior advice.
 M! Over 10% (treat shock first): saline or Ringer's 4 mL x kg x % burn in 24 hours; half in the first 8 hours from the burn.
 M Add maintenance: 100 mL/kg for first 10 kg, 50 for next 10, 20 above; 120 mL/kg if 1 year or under.
 M! Aim for urine 1–2 mL/kg/hour. If low, raise the rate by 50% each hour until adequate, then go back to the calculated rate.

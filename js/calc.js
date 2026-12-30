@@ -26,7 +26,7 @@ export const calcs = {
       if (!ok(mlkg, kg) || mlkg <= 0 || kg <= 0) return null;
       return `${Math.round(mlkg * kg)} mL`;
     } },
-  burnsFluid: { group: 'Doses and fluids', source: 'STG 20.16: 4 mL × weight × % burn of sodium chloride 0.9% in 24 hours, half in the first 8 hours. For burns over 10% TBSA.', notes: ['Aim for urine output 0.5 mL/kg/hour and adjust to the response.', 'The STG does not say whether the first 8 hours start at the burn or on arrival.'], title: 'Burns fluid (adults)', fields: [['kg', 'Weight', 'kg'], ['tbsa', 'Burn', '% TBSA']],
+  burnsFluid: { group: 'Doses and fluids', source: 'STG 20.16: 4 mL × weight × % burn of sodium chloride 0.9% in 24 hours, half in the first 8 hours. For burns over 10% TBSA.', notes: ['Aim for urine output 0.5 mL/kg/hour and adjust to the response.', 'The adult STG does not say whether the first 8 hours start at the burn or on arrival, or how to count fluid already given. This is the full 24-hour plan: get senior advice if the patient arrives late or has had fluid.'], title: 'Burns fluid (adults)', fields: [['kg', 'Weight', 'kg'], ['tbsa', 'Burn', '% TBSA']],
     run: ({ kg, tbsa }) => {
       kg = num(kg); tbsa = num(tbsa);
       if (!ok(kg, tbsa) || kg <= 0 || tbsa <= 0 || tbsa > 100) return null;
