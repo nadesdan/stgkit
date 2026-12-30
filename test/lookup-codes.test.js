@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { topicsIn } from '../data/guides.js';
 import { SECTIONS } from '../data/sections.js';
 import { ICD } from '../data/icd.js';
-import { readCode, lookupCode } from '../js/lookup.js';
+import { readCode, lookupCode, coveredBy } from '../js/lookup.js';
 
 const GUIDES = ['adult', 'phc', 'paeds'];
 const find = (g, q) => lookupCode(q, { topics: topicsIn(g), codes: ICD[g], sections: g === 'adult' ? SECTIONS : [] });
@@ -50,4 +50,14 @@ test('every stored code is a whole ICD-10 code under a numbered section', () => 
   assert.equal(ICD.adult['7.2.1'][1], 'E87.5');
   assert.equal(ICD.adult['3.2.2'][1], 'I21.4 I21.9 I20.0');
   assert.equal(ICD.paeds['7.9'][1], 'E87.5');
+});
+
+test('a section that a topic covers is never listed as having no summary', () => {
+  const adult = topicsIn('adult');
+  const bare = SECTIONS.filter((s) => !coveredBy(adult, s).length);
+  const cited = new Set(adult.flatMap((t) => Object.values(t.sources).map((s) => (String(s.section || '').match(/^\d+(\.\d+)+/) || [])[0])));
+  assert.deepEqual(bare.filter((s) => cited.has(s.n)), []);
+  for (const n of ['8.6.2', '7.2.1', '20.16', '3.2', '16.1', '21.1.2.1']) assert.ok(!bare.some((s) => s.n === n), n);
+  // One that really has no topic stays in the list.
+  assert.ok(bare.some((s) => s.n === '20.21'));
 });

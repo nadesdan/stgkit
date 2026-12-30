@@ -5,7 +5,7 @@ import { FIGURES } from './data/figures.js';
 import { TOOL_TABLES } from './data/tool-tables.js';
 import { EDITION, REUSE, ERRATA } from './data/sources.js';
 import { search } from './js/search.js';
-import { lookup, vocabulary, readCode, lookupCode } from './js/lookup.js';
+import { lookup, vocabulary, readCode, lookupCode, coveredBy } from './js/lookup.js';
 import { walk, setAnswer, visibleBlocks } from './js/flow.js';
 import { TOOL_LINKS, KID_TOOL_LINKS, PHC_TOOL_LINKS } from './data/tool-links.js';
 import { kidCalcs, PAEDS_GROUP, DOSE_GROUP, PHC_GROUP, PAEDS_DOSE_GROUP, PHC_DOSE_GROUP, DOSE_LINKS } from './js/kid-calc.js';
@@ -490,6 +490,42 @@ function codeHit(g) {
 }
 const lookupIn = (g) => codeHit(g) || lookup(libState.q, { topics: topicsIn(g), meds: meds || [], tools: toolItems(), vocab: wordList(), first: isEmergency });
 
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+// Searches whose whole topic list has been asked for. Long lists start short so medicines and calculators stay in reach.
+const TOPICS_SHOWN = 8;
+const showAll = new Set();
+const allKey = () => `${guide}|${libState.specialty || ''}|${libState.q.trim().toLowerCase()}`;
+
+// Nothing found: say where it was looked for, and offer a way on.
+function emptyHtml(q) {
+  const words = [...new Set(q.trim().split(/\s+/))].filter((w) => w.length > 2);
+  const parts = words.length > 1 ? words.filter((w) => { const h = lookup(w, { topics: topicsIn(guide), meds: meds || [], tools: toolItems(), vocab: wordList() }); return h.topics.length || h.medicines.length || h.tools.length; }) : [];
+  return `<li class="muted empty"><p>Nothing found for “${esc(q.trim())}” in any guide.</p>
+    ${parts.length ? `<p>Try one word: ${parts.map((w) => `<button class="link" data-search="${esc(w)}">${esc(w)}</button>`).join(' ')}</p>` : '<p>Check the spelling, or try the generic medicine name, the condition, an ICD-10 code or a section number.</p>'}
+    <p>Or browse: <button class="link" data-search="">all topics</button> <a href="#/medicines">medicines</a> <a href="#/tools">calculators and tables</a></p></li>`;
+}
+
+// The topic list of a search, its heading, and one line naming the guide and what was found in it.
+function paintHits(hit, res, others, bare, row) {
+  const list = $app.querySelector('#results');
+  const meds = $app.querySelectorAll('#medicines .item').length;
+  const tools = $app.querySelectorAll('#tools .item').length;
+  const all = showAll.has(allKey()) || res.length <= TOPICS_SHOWN + 2;
+  const nothing = !res.length && !meds && !tools && !others.length && !bare.length;
+  const name = GUIDES[guide].name;
+  const why = !hit.code ? '' : hit.bare.length ? `No summary here. ${hit.code.code} is printed under section ${hit.bare.map((b) => `${b.n} ${b.t}`).join('; ')}.`
+    : hit.code.kind === 'icd' ? `${hit.code.code} is not printed in the ${name} guide.` : bare.length ? '' : `No topic covers section ${hit.code.code} of the ${name} guide.`;
+  list.innerHTML = (all ? res : res.slice(0, TOPICS_SHOWN)).map((t) => row(t, hit.at ? `${hit.at.get(t.id)} · ${t.specialty}` : t.specialty)).join('')
+    + (all ? '' : `<li class="more"><button class="link" data-all>Show all ${res.length} topics</button></li>`)
+    + (res.length ? '' : why ? `<li class="muted empty">${esc(why)}</li>` : nothing && !hit.maybe.length ? emptyHtml(libState.q) : '');
+  // With a medicine on top, the topics below it are the ones that mention it.
+  const head = $app.querySelector('#topichead');
+  head.hidden = !res.length;
+  head.textContent = hit.order[0] === 'medicines' && hit.medicines[0]?.level === 3 ? `Topics that mention ${hit.medicines[0].m.name.replace(/\s*\(.*?\)/g, '').toLowerCase()}` : 'Topics';
+  const parts = [meds && plural(meds, 'medicine'), res.length && plural(res.length, 'topic'), tools && plural(tools, 'calculator or table', 'calculators and tables')].filter(Boolean);
+  $app.querySelector('#count').innerHTML = `<strong>${esc(name)}</strong>: ${parts.join(', ') || (bare.length ? 'original pages only' : 'nothing found')}`;
+}
+
 function paintTools(tools) {
   $app.querySelector('#tools').innerHTML = tools.length ? `<h2 class="sechead">Calculators and tables</h2><ul class="list">${tools.slice(0, 5).map((i) => `<li class="item"><a href="#/tools${i.key.startsWith('r:') ? '/ref' : ''}?open=${i.key.slice(2)}">${esc(i.title)}</a></li>`).join('')}</ul>` : '';
 }
@@ -550,7 +586,8 @@ function viewLibrary({ savedOnly = false }) {
     ${savedOnly ? '<h1>Saved topics</h1>' : `<div id="mine">${homeTopHtml()}</div>
     <div class="libbar"><div class="guides order" role="group" aria-label="List order">${[['az', 'A–Z', 'A to Z'], ['book', 'Book', 'Book order']].map(([k, label, name]) => `<button data-order="${k}" aria-label="${name}" aria-pressed="${k === listOrder}">${label}</button>`).join('')}</div><select id="spec" aria-label="Specialty"><option value="">All topics</option>${GUIDES[guide].specialties.filter((sp) => topicsIn(guide).some((t) => t.specialty === sp)).map((sp) => `<option${libState.specialty === sp ? ' selected' : ''}>${esc(sp)}</option>`).join('')}</select></div>`}
     <p class="muted" id="spelling" role="status"></p>
-    <div id="found"><div id="topics"><p class="muted" id="count" aria-live="polite"></p>
+    <p id="count" aria-live="polite"></p>
+    <div id="found"><div id="topics"><h2 class="sechead" id="topichead" hidden></h2>
     <ul class="list" id="results"></ul></div><div id="medicines"></div><div id="tools"></div></div>
     <div id="others"></div>
     <div id="sections"></div>
@@ -599,6 +636,8 @@ function viewLibrary({ savedOnly = false }) {
     if (libState.q && !savedOnly) loadMeds();
     const wantEm = !savedOnly && libState.specialty === 'Emergency';
     const hit = !savedOnly && libState.q.trim() ? lookupIn(guide) : null;
+    // A section title that matches leads to the topic covering it, even when the topic itself uses other words.
+    if (hit && !hit.code && guide === 'adult') for (const x of searchSections(SECTIONS, hit.query)) for (const t of coveredBy(topicsIn('adult'), x)) if (!hit.topics.includes(t)) hit.topics.push(t);
     const found = hit ? hit.topics : search(savedOnly ? ALL_TOPICS : topicsIn(guide), '', { ids: savedOnly ? m : null });
     const res = wantEm ? found.filter(isEmergency) : libState.specialty && !savedOnly ? found.filter((t) => t.specialty === libState.specialty) : found;
     paintTools(hit ? hit.tools : []);
@@ -609,7 +648,7 @@ function viewLibrary({ savedOnly = false }) {
       : hit.maybe.length ? `${hit.maybeMedicine ? 'Not found. Similar names, which may be different medicines' : 'Did you mean'}: ${hit.maybe.map((q) => `<button class="link" data-search="${esc(q)}">${esc(q)}</button>`).join(' ')}` : '';
     $app.querySelector('#count').textContent = savedOnly
       ? (res.length ? '' : 'No saved topics yet. Tap the star on any topic or tool.')
-      : libState.q || libState.specialty ? `${res.length} topic${res.length === 1 ? '' : 's'}` : '';
+      : !hit && libState.specialty ? plural(res.length, 'topic') : '';
     const row = (t, tag) => `<li class="item${isEmergency(t) ? ' is-em' : ''}">
       <a href="#/topic/${t.id}"><span class="rt"><strong>${esc(SHORT[t.id] || t.title)}</strong>${isEmergency(t) ? '<span class="emtag" aria-label="Emergency">!</span>' : ''}${flowForTopic(t.id) ? '<svg class="flowic" viewBox="0 0 16 16" role="img" aria-label="Has a guided flow"><path d="M9 1 3 9h4l-1 6 7-9H9z"/></svg>' : ''}${tag ? `<span class="tag">${esc(tag)}</span>` : ''}</span></a>
       <button class="star" data-star="${t.id}" aria-pressed="${m.includes(t.id)}" aria-label="${m.includes(t.id) ? 'Remove bookmark' : 'Bookmark'} ${esc(t.title)}">${m.includes(t.id) ? '★' : '☆'}</button></li>`;
@@ -627,23 +666,28 @@ function viewLibrary({ savedOnly = false }) {
     } else if (browsing) {
       const groups = GUIDES[guide].specialties;
       list.innerHTML = groups.map((sp) => { const g = res.filter((t) => (sp === 'Emergency' ? isEmergency(t) : t.specialty === sp)); return g.length ? group(sp, g.map((t) => row(t, sp === 'Emergency' && t.specialty !== sp ? t.specialty : ''))) : ''; }).join('');
-    } else list.innerHTML = res.map((t) => row(t, hit?.at ? `${hit.at.get(t.id)} · ${t.specialty}` : t.specialty)).join('') || `<li class="muted empty">${esc(!hit?.code ? 'No topic matches. Try a symptom, abbreviation or drug name.'
-      : hit.bare.length ? `No summary here. ${hit.code.code} is printed under section ${hit.bare.map((b) => `${b.n} ${b.t}`).join('; ')}.`
-        : hit.code.kind === 'icd' ? `${hit.code.code} is not printed in the ${GUIDES[guide].name} guide.` : `No topic covers section ${hit.code.code} of the ${GUIDES[guide].name} guide.`)}</li>`;
-    const hits = !hit || libState.specialty || guide !== 'adult' ? [] : hit.code ? hit.sections : searchSections(SECTIONS, hit.query);
-    if (hits.length && !res.length) { list.innerHTML = ''; $app.querySelector('#count').textContent = ''; }
-    const others = !hit || libState.specialty || libState.q.trim().length < 3 ? [] : Object.keys(GUIDES).filter((g) => g !== guide).map((g) => [g, (hit.code ? (hit.code.kind === 'icd' ? codeHit(g).topics : []) : search(topicsIn(g), hit.query, hit.options)).slice(0, 4)]).filter(([, r]) => r.length);
-    // Say where the hits are instead of "no topic matches" when only another guide has them.
-    const empty = list.querySelector('.empty'); if (empty && others.length && !hit?.code) { empty.textContent = `Not in the ${GUIDES[guide].name} guide. Found in:`; $app.querySelector('#count').textContent = ''; }
-    $app.querySelector('#others').innerHTML = others.map(([g, r]) => `<h2 class="sechead">In ${GUIDES[g].name}</h2><ul class="list other" data-guide="${g}">${r.map((t) => `<li class="item"><a href="#/topic/${t.id}"><span class="rt"><strong>${esc(t.title)}</strong></span></a></li>`).join('')}</ul>`).join('');
-    $app.querySelector('#sections').innerHTML = hits.length ? `<h2 class="sechead">In the guideline, not summarised</h2><ul class="list">${hits.map((s) => `<li class="item"><a href="#/section/${s.n}"><span class="rt"><strong>${esc(s.t)}</strong><span class="tag">${s.n}</span></span></a></li>`).join('')}</ul>` : '';
+    } else if (!hit) list.innerHTML = res.map((t) => row(t, t.specialty)).join('');
+    const others = !hit || libState.specialty || libState.q.trim().length < 3 ? [] : Object.keys(GUIDES).filter((g) => g !== guide)
+      .map((g) => [g, hit.code ? (hit.code.kind === 'icd' ? codeHit(g).topics : []) : search(topicsIn(g), hit.query, hit.options)]).filter(([, r]) => r.length);
+    // Sections of the book that no topic covers. A covered one leads to its topic instead, above.
+    const bare = !hit || libState.specialty || guide !== 'adult' ? [] : (hit.code ? hit.sections : searchSections(SECTIONS, hit.query)).filter((x) => !coveredBy(topicsIn('adult'), x).length);
+    if (hit) paintHits(hit, res, others, bare, row);
+    $app.querySelector('#others').innerHTML = others.length ? `<h2 class="sechead">In other guides</h2>${others.map(([g, r]) => `<details class="otherguide" data-guide="${g}"${res.length || hit.medicines.length ? '' : ' open'}><summary>${GUIDES[g].name}<span class="n">${plural(r.length, 'topic')}</span></summary><ul class="list other">${r.slice(0, 12).map((t) => `<li class="item"><a href="#/topic/${t.id}"><span class="rt"><strong>${esc(t.title)}</strong></span></a></li>`).join('')}</ul>${r.length > 12 ? `<button class="link" data-to-guide="${g}">Search ${GUIDES[g].name} for all ${r.length}</button>` : ''}</details>`).join('')}` : '';
+    $app.querySelector('#sections').innerHTML = bare.length ? `<h2 class="sechead">Original guideline pages, no summary here</h2><ul class="list">${bare.map((s) => `<li class="item"><a href="#/section/${s.n}"><span class="rt"><strong>${esc(s.t)}</strong><span class="tag">Section ${s.n}</span></span></a></li>`).join('')}</ul>` : '';
   }
   paint();
   if (savedOnly) $app.append(savedTools());
   // A search is remembered once it has led somewhere.
   $app.addEventListener('click', remember);
   const spelling = $app.querySelector('#spelling');
-  spelling.onclick = (e) => { const b = e.target.closest('[data-search]'); if (b) { searchBox.value = b.dataset.search; searchBox.oninput(); } };
+  spelling.onclick = again;
+  list.addEventListener('click', again);
+  $app.querySelector('#others').addEventListener('click', (e) => { const b = e.target.closest('[data-to-guide]'); if (b) { setGuide(b.dataset.toGuide); route(); window.scrollTo(0, 0); } });
+  function again(e) {
+    if (e.target.closest('[data-all]')) { const from = list.querySelectorAll('.item').length; showAll.add(allKey()); paint(); list.querySelectorAll('.item a')[from]?.focus({ preventScroll: true }); return; }
+    const b = e.target.closest('[data-search]');
+    if (b) { searchBox.value = b.dataset.search; searchBox.oninput(); }
+  }
   void marks;
 }
 
@@ -653,9 +697,10 @@ const NO_PANEL = 'navpanes=0&pagemode=none';
 // ---- guideline section without a summary ----
 function viewSection(s) {
   const { file, page } = sectionFile(CHAPTERS, s);
+  const topics = coveredBy(topicsIn('adult'), s);
   $app.innerHTML = `<p class="muted crumb"><span><a href="#/">Library</a> › Guideline section ${s.n}</span></p>
     <h1>${esc(s.t)}</h1>
-    <p>This app has no summary of this section. Read the original guideline pages.</p>
+    ${topics.length ? `<p>Summarised in: ${topics.map((t) => `<a href="#/topic/${t.id}">${esc(t.title)}</a>`).join(', ')}.</p>` : '<p>This app has no summary of this section. Read the original guideline pages.</p>'}
     <p><a class="btn primary" href="${file}#page=${page}&${NO_PANEL}" target="_blank" rel="noopener">Open original pages</a></p>
     <p class="muted">Adult Hospital Level STG/EML, December 2026, section ${s.n}, page ${s.p}. The file is the whole chapter: if it opens at the start, go to page ${page}.</p>
     ${officialLinks()}`;
