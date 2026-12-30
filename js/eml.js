@@ -121,6 +121,14 @@ export function useLine(u) {
   return [u.form, u.conc && u.conc !== u.dose ? u.conc : '', showDose(u.dose), u.interval, u.duration, u.route].filter(Boolean).join(', ');
 }
 
+// What a dose line leaves out. The spreadsheet lists medicines one at a time, so a line is never a whole regimen.
+export const LISTING = 'EML listing, not a full regimen';
+export function missingFrom(u) {
+  const gaps = u.dose || u.conc ? [!u.interval && 'how often', !u.duration && 'how long', !u.route && 'route'].filter(Boolean) : [];
+  return gaps.length ? `Not stated here: ${gaps.join(', ')}.` : '';
+}
+export const isAntibiotic = (m) => m.aware.length > 0;
+
 // The same shape of use on several rows (one per indication) is shown once with its indications.
 export function groupUses(uses) {
   const g = new Map();
