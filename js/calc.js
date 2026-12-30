@@ -1,4 +1,6 @@
 // Pure bedside arithmetic. No drug doses are chosen here: the clinician enters the dose.
+import { outOfRange } from './problem.js';
+
 const num = (v) => (v === '' || v === null || v === undefined ? NaN : Number(v));
 const ok = (...v) => v.every((x) => Number.isFinite(x));
 const r1 = (x) => Math.round(x * 10) / 10;
@@ -85,7 +87,7 @@ export const calcs = {
       const v = ((140 - age) * kg * (s === 'f' ? 1.04 : 1.23)) / cr;
       return `${Math.round(v)} mL/min (actual body weight; adjust in obesity or oedema)`;
     } },
-  waterDeficit: { group: 'Kidney and electrolytes', source: 'STG 7.2.3. Total body water factor: 0.6 men, 0.5 women and elderly men, 0.45 elderly women. Rise above 140 only; recheck sodium often.', title: 'Water deficit (hypernatraemia)', fields: [['wt', 'Weight', 'kg'], ['factor', 'Body water factor', '0.6 / 0.5 / 0.45'], ['na', 'Sodium', 'mmol/L']],
+  waterDeficit: { group: 'Kidney and electrolytes', source: 'STG 7.2.3. Total body water factor: 0.6 men, 0.5 women and elderly men, 0.45 elderly women. Rise above 140 only; recheck sodium often.', title: 'Water deficit (hypernatraemia)', fields: [['wt', 'Weight', 'kg'], ['factor', 'Body water factor', '', [['0.6', 'Men'], ['0.5', 'Women, elderly men'], ['0.45', 'Elderly women']]], ['na', 'Sodium', 'mmol/L']],
     run: ({ wt, factor, na }) => {
       wt = num(wt); factor = num(factor); na = num(na);
       if (!ok(wt, factor, na) || wt <= 0 || ![0.6, 0.5, 0.45].includes(factor) || na <= 145) return null;
@@ -279,3 +281,37 @@ export const calcs = {
       const n = e + v + m; return `GCS ${n} (E${e} V${v} M${m}) · ${n >= 13 ? 'mild' : n >= 9 ? 'moderate' : 'severe: protect the airway'}`;
     } },
 };
+
+// Believable range for every typed number, to catch slips such as 700 for 70 or mg/dL for µmol/L.
+// Wide on purpose: a rare but real patient must still fit. These are input checks, not dose limits.
+const RANGE = {
+  kg: [20, 300], wt: [20, 300], ht: [120, 230], age: [13, 120], tbsa: [0, 100],
+  sbp: [30, 300], dbp: [10, 200], cr: [10, 5000], na: [90, 200], k: [1, 12], cl: [50, 160], hco3: [0, 60],
+  glu: [0.5, 150], urea: [0.1, 150], ca: [0.5, 6], alb: [5, 70], hb: [1, 14.7], egfr: [1, 200],
+};
+const RANGE_IN = {
+  weightDose: { dose: [0.0001, 1000], conc: [0.001, 1000] },
+  infusion: { mgh: [0.001, 20000], conc: [0.001, 1000] },
+  fluid: { mlkg: [0.1, 100] },
+  adrenaline: { dose: [0.01, 5] },
+  dobutamine: { dose: [0.5, 40] },
+  gtn: { dose: [1, 400] },
+  ivIron: { wt: [30, 300] },
+  enoxaparin: { wt: [30, 300] },
+  benzoEquiv: { mg: [0.1, 2000] },
+  gdmInsulin: { wt: [35, 250] },
+  mtxEctopic: { ht: [120, 220], wt: [30, 250] },
+  laMax: { wt: [30, 100] },
+  lipidRescue: { wt: [30, 200] },
+  dantrolene: { wt: [30, 200] },
+  morphineTitrate: { dose: [0.5, 500], extra: [0, 3000] },
+  cefazolin: { wt: [30, 300] },
+  nac: { wt: [30, 300] },
+  atropineOp: { total: [0.5, 1000] },
+};
+// The range becomes the fifth item of the field, and run() gives no answer outside it.
+for (const [key, calc] of Object.entries(calcs)) {
+  calc.fields = calc.fields.map(([name, label, unit, choices]) => (choices ? [name, label, unit, choices] : [name, label, unit, undefined, RANGE_IN[key]?.[name] ?? RANGE[name]]));
+  const { run } = calc;
+  calc.run = (values) => (outOfRange(calc.fields, values) ? null : run(values));
+}

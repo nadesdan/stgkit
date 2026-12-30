@@ -9,6 +9,9 @@ test('patient details are validated, expire and can be cleared', () => {
   assert.ok(setPatient({ age: '', kg: 70 }));
   assert.ok(setPatient({ age: 30, kg: 0 }));
   assert.ok(setPatient({ age: 30, kg: 70, cr: -1 }));
+  assert.ok(setPatient({ age: 30, kg: 7 }));
+  assert.ok(setPatient({ age: 30, kg: 700 }));
+  assert.ok(setPatient({ age: 30, kg: 70, cr: 0.9 }));
   assert.equal(setPatient({ age: 18, unit: 'months', kg: 11 }, 0), '');
   assert.equal(getPatient(EXPIRY_MS).years, 1.5);
   assert.equal(getPatient(EXPIRY_MS + 1), null);
@@ -37,6 +40,8 @@ test('a calculator says which input is missing or unusable', () => {
   const c = calcs.weightDose;
   assert.equal(explain(c.fields, { dose: '', kg: '', conc: '' }), 'Still needed: Dose per kg, Weight');
   assert.match(explain(c.fields, { dose: '5', kg: '-1', conc: '' }), /Weight cannot be below 0/);
-  assert.match(explain(c.fields, { dose: '0', kg: '10', conc: '' }), /outside what this calculator accepts/);
+  assert.equal(explain(c.fields, { dose: '5', kg: '700', conc: '' }), 'Weight 700 is outside this calculator’s range (20–300 kg). Check the number.');
+  assert.match(explain(c.fields, { dose: '', kg: '700', conc: '' }), /^Weight 700 is outside/);
+  assert.match(explain(calcs.map.fields, { sbp: '60', dbp: '120' }), /outside what this calculator accepts/);
   for (const calc of Object.values({ ...calcs, ...kidCalcs })) assert.ok(explain(calc.fields, {}).length);
 });

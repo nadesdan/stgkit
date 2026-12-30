@@ -149,3 +149,32 @@ test('surgical cefazolin dose from STG chapter 11', () => {
   assert.equal(calcs.cefazolin.run({ wt: 101, ht: '', preg: '1' }), 'Cefazolin 3 g IV');
   assert.equal(calcs.cefazolin.run({ wt: 80, ht: '', preg: '0' }), null);
 });
+
+test('every typed number has a range, and nothing is calculated outside it', () => {
+  for (const [k, c] of Object.entries(calcs)) {
+    // Mid-range numbers and first choices for every field, then one field at a time pushed out.
+    const base = Object.fromEntries(c.fields.map(([n, , , choices, range]) => [n, choices ? choices[0][0] : String((range[0] + range[1]) / 2)]));
+    for (const [n, , , choices, range] of c.fields) {
+      if (choices) continue;
+      assert.ok(range && range[0] < range[1], `${k}.${n}`);
+      assert.equal(c.run({ ...base, [n]: String(range[1] * 1.01) }), null, `${k}.${n} high`);
+      if (range[0] > 0) assert.equal(c.run({ ...base, [n]: String(range[0] * 0.99) }), null, `${k}.${n} low`);
+    }
+  }
+});
+
+test('typing slips give no answer', () => {
+  assert.equal(calcs.alteplase.run({ wt: '700' }), null);
+  assert.equal(calcs.weightDose.run({ dose: '5', kg: '700' }), null);
+  assert.equal(calcs.crcl.run({ age: '150', kg: '70', cr: '90', sex: 'm' }), null);
+  assert.equal(calcs.crcl.run({ age: '60', kg: '70', cr: '0.9', sex: 'm' }), null);
+  assert.equal(calcs.corrCa.run({ ca: '2.1', alb: '3.5' }), null);
+  assert.equal(calcs.anionGap.run({ na: '14', cl: '100', hco3: '10' }), null);
+});
+
+test('extreme but real patients still get an answer', () => {
+  assert.ok(calcs.crcl.run({ age: '100', kg: '28', cr: '1800', sex: 'f' }));
+  assert.ok(calcs.weightDose.run({ dose: '1', kg: '260' }));
+  assert.ok(calcs.osmolality.run({ na: '172', k: '8.5', glu: '95', urea: '70' }));
+  assert.ok(calcs.corrCa.run({ ca: '1.1', alb: '9' }));
+});
