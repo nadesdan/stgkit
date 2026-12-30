@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { splitDoses } from '../js/doses.js';
+import { splitDoses, doseLines, isStepLabel } from '../js/doses.js';
 import { TOPICS } from '../data/topics.js';
+import { PAEDS_TOPICS } from '../data/paeds.js';
+import { PHC_TOPICS } from '../data/phc.js';
 import { FLOWS } from '../data/flows.js';
 
 const flowSteps = Object.values(FLOWS).flatMap((f) => Object.values(f.nodes).flatMap((n) => (n.blocks || []).flatMap((b) => b.steps)));
@@ -44,4 +46,20 @@ test('a dose row keeps the whole of a spaced number, in every step', () => {
     // A row amount must never be the tail of a spaced number such as "1 200".
     if (/^\d{3}(?!\d)/.test(r.d)) assert.ok(!new RegExp(`(?<![:\\d])\\d{1,3} ${r.d.replace(/[.\/]/g, '\\$&')}`).test(t), t);
   }
+});
+
+test('shown lines keep every character of the step, spaces aside', () => {
+  const bare = (s) => s.replace(/\s+/g, '');
+  const all = [...steps, ...PAEDS_TOPICS.concat(PHC_TOPICS).flatMap((t) => Object.values(t.sections).flat().map((s) => s.t))];
+  const join = (rows) => bare(rows.map((r) => r.text || r.pre + r.n + r.d + r.m).join(''));
+  for (const t of all) { const lines = doseLines(t); if (lines) assert.equal(join(lines), join(splitDoses(t)), t); }
+});
+
+test('each medicine, step and following sentence starts its own line', () => {
+  const steps4 = doseLines('Step 1: beclometasone 200 mcg with each reliever. Step 2: 200 mcg 12-hourly. Step 3: 200 mcg 12-hourly plus formoterol 12 mcg 12-hourly.');
+  assert.deepEqual(steps4.map((l) => l.text || l.pre), ['Step 1:', 'Step 2: 200 mcg 12-hourly.', 'Step 3: 200 mcg 12-hourly plus']);
+  assert.ok(isStepLabel('Step 1:') && !isStepLabel('Severe:'));
+  assert.equal(doseLines('Rifampicin 10 mg/kg, pyrazinamide 25 mg/kg and levofloxacin by weight, daily.').at(-1).text, 'and levofloxacin by weight, daily.');
+  assert.equal(doseLines('Moxifloxacin 400 mg IV daily. Mechanical ventilation may be needed (refer).')[1].text, 'Mechanical ventilation may be needed (refer).');
+  assert.equal(doseLines('Stop smoking.'), null);
 });

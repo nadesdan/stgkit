@@ -10,7 +10,7 @@ import { TOOL_LINKS, KID_TOOL_LINKS, PHC_TOOL_LINKS } from './data/tool-links.js
 import { kidCalcs, PAEDS_GROUP, DOSE_GROUP, PHC_GROUP, PAEDS_DOSE_GROUP, PHC_DOSE_GROUP, DOSE_LINKS } from './js/kid-calc.js';
 import { parseHandover } from './js/handover.js';
 import { highlight, markTrailingJoin, headsOwnLine } from './js/highlight.js';
-import { splitDoses } from './js/doses.js';
+import { doseLines, isStepLabel } from './js/doses.js';
 import { initOffline } from './js/offline.js';
 import { initInstall, buildName } from './js/install.js';
 import { calcs, CALC_GROUPS } from './js/calc.js';
@@ -520,6 +520,17 @@ function viewRecent() {
     ${topics.length ? `<ul class="list" id="results">${topics.map((t) => `<li class="item"><a href="#/topic/${t.id}"><span class="rt"><strong>${esc(SHORT[t.id] || t.title)}</strong><span class="tag">${esc(t.specialty)}</span></span></a></li>`).join('')}</ul>` : '<p class="muted">No topics opened yet in this guide.</p>'}`;
 }
 
+// A heading near the bottom opens its topics behind the bottom menu, where taps hit the menu. Scroll them into view.
+function showGroup(head) {
+  let last = head;
+  while (last.nextElementSibling?.matches('.item')) last = last.nextElementSibling;
+  const nav = document.querySelector('.top nav');
+  const floor = getComputedStyle(nav).position === 'fixed' ? nav.getBoundingClientRect().top : window.innerHeight;
+  const room = head.getBoundingClientRect().top - document.querySelector('.top').getBoundingClientRect().bottom;
+  const by = Math.min(last.getBoundingClientRect().bottom - floor + 8, room);
+  if (by > 0) window.scrollBy({ top: by, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+}
+
 function viewLibrary({ savedOnly = false }) {
   const marks = getMarks();
   $app.innerHTML = `
@@ -548,7 +559,9 @@ function viewLibrary({ savedOnly = false }) {
       const key = head.dataset.group;
       if (!openGroups.delete(key)) openGroups.add(key);
       paint();
-      [...list.querySelectorAll('[data-group]')].find((h) => h.dataset.group === key)?.focus({ preventScroll: true });
+      const now = [...list.querySelectorAll('[data-group]')].find((h) => h.dataset.group === key);
+      now?.focus({ preventScroll: true });
+      if (now?.getAttribute('aria-expanded') === 'true') showGroup(now.closest('.grp'));
       return;
     }
     const b = e.target.closest('[data-star]'); if (!b) return;
@@ -628,17 +641,18 @@ function viewSection(s) {
 function figureHtml(id) {
   const f = FIGURES[id] || TOOL_TABLES[id]; if (!f) return '';
   if (f.kind === 'svg') return `<figure class="fig"><strong>${esc(f.title)}</strong>${f.svg}<figcaption>${esc(f.caption)}</figcaption></figure>`;
-  if (f.kind === 'table') return `<figure class="fig"><strong>${esc(f.title)}</strong><table><thead><tr>${f.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${f.rows.map((r, i) => `<tr>${r.map((c, j) => `<td>${j === r.length - 1 && f.pages?.[i] ? `<a href="${EXCERPTS[f.excerpt].file}#page=${f.pages[i]}&${NO_PANEL}" target="_blank" rel="noopener">${esc(c)} (PDF p. ${f.pages[i]})</a>` : hl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table><figcaption>${esc(f.caption)}</figcaption></figure>`;
+  if (f.kind === 'table') return `<figure class="fig"><strong>${esc(f.title)}</strong><div class="tablewrap"><table><thead><tr>${f.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${f.rows.map((r, i) => `<tr>${r.map((c, j) => `<td>${j === r.length - 1 && f.pages?.[i] ? `<a href="${EXCERPTS[f.excerpt].file}#page=${f.pages[i]}&${NO_PANEL}" target="_blank" rel="noopener">${esc(c)} (PDF p. ${f.pages[i]})</a>` : hl(c).replace(/(?<!<)\/(?=[A-Za-z]{4})/g, '/<wbr>')}</td>`).join('')}</tr>`).join('')}</tbody></table></div><figcaption>${esc(f.caption)}</figcaption></figure>`;
   return `<figure class="fig placeholder"><strong>${esc(f.title)}</strong><p class="muted">${esc(f.where)}</p><figcaption>${esc(f.caption)}</figcaption></figure>`;
 }
 
-// Steps that name a medicine and its amount start each medicine on its own line.
+// Steps that name a medicine and its amount start each medicine and each sentence on its own line.
 function stepText(st) {
-  const rows = splitDoses(st.t);
+  const rows = doseLines(st.t);
   if (!rows) return hl(st.t);
   // A name is capitalised where it opens a line, not where it continues one.
   const cap = (s, pre) => (!pre || headsOwnLine(pre) || /^(or|and|with|plus|then)$/i.test(pre) ? s[0].toUpperCase() + s.slice(1) : s);
-  return `<span class="doses">${rows.map((r) => `<span class="rx">${r.pre ? `<span class="when${headsOwnLine(r.pre) ? '' : ' inline'}">${markTrailingJoin(hl(r.pre))} </span>` : ''}<b>${esc(cap(r.n, r.pre))} <span class="amt">${esc(r.d)}</span></b> ${hl(r.m).replace(/\([^()]*\)/g, '<span class="aside">$&</span>')}</span>`).join('')}</span>`;
+  const ownLine = (pre) => headsOwnLine(pre) && !isStepLabel(pre);
+  return `<span class="doses">${rows.map((r) => r.text ? `<span class="rx">${hl(r.text)}</span>` : `<span class="rx">${r.pre ? `<span class="when${ownLine(r.pre) ? '' : ' inline'}">${markTrailingJoin(hl(r.pre))} </span>` : ''}<b>${esc(cap(r.n, r.pre))} <span class="amt">${esc(r.d)}</span></b> ${hl(r.m).replace(/\([^()]*\)/g, '<span class="aside">$&</span>')}</span>`).join('')}</span>`;
 }
 
 function stepsHtml(topic, steps) {
