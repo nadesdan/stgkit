@@ -344,6 +344,7 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#3b4cb8}
 /* medicines */
 .item small{display:block}
 .medline ul{margin:.2rem 0 .6rem;padding-left:1.1rem}
+.medline li{overflow-wrap:anywhere}
 .medline li{margin:.35rem 0}
 .medline p{margin:.5rem 0 .2rem}
 

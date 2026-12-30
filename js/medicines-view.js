@@ -1,5 +1,5 @@
 // Medicines pages: a searchable list and one page per medicine, from the EML spreadsheet.
-import { buildIndex, searchMeds, matchedDisorders, topicLinker, groupUses, useLine, PUBS, PUB_ORDER } from './eml.js';
+import { buildIndex, searchMeds, matchedDisorders, topicLinker, groupUses, useLine, missingFrom, isAntibiotic, LISTING, PUBS, PUB_ORDER } from './eml.js';
 
 export const EML_PAGE = 'https://www.health.gov.za/nhi-edp-stgs-eml/';
 let loaded = null;
@@ -62,14 +62,15 @@ function medicinePage({ app, esc, guide, slug, index, link }) {
         const t = link(i);
         const where = [i.chapterNo ? `chapter ${i.chapterNo}` : '', i.disNo ? `section ${i.disNo}` : ''].filter(Boolean).join(', ');
         const links = t.map((x) => `<a href="#/topic/${x.id}" data-guide="${p}">${esc(x.title)}</a>`).join(', ');
-        return `<li>${esc(i.disorder)}${i.icd ? ` <small class="muted">(ICD-10 ${esc(i.icd)})</small>` : ''}<small class="muted"> · sheet row ${i.row}${where ? `, ${where}` : ''}</small>${links ? `<br><small>STG topic: ${links}</small>` : ''}</li>`;
+        return `<li>${esc(i.disorder)}${i.icd ? ` <small class="muted">(ICD-10 ${esc(i.icd)})</small>` : ''}<small class="muted"> · sheet row ${i.row}${where ? `, ${where}` : ''}</small><br><small>${links ? `Full treatment: see ${links}` : p === 'tq' ? 'No guide for this level in the app' : 'No matching topic in this app: check the STG'}</small></li>`;
       }).join('');
-      return `<div class="refcard medline"><p><strong>${esc(head || 'Listed')}</strong></p>${who ? `<p class="muted">${esc(who)}</p>` : ''}<ul>${ind}</ul></div>`;
+      const gaps = missingFrom(g);
+      return `<div class="refcard medline"><p class="muted listing"><small>${LISTING}</small></p><p><strong>${esc(head || 'Listed')}</strong></p>${gaps ? `<p class="muted"><small>${esc(gaps)}</small></p>` : ''}${who ? `<p class="muted">${esc(who)}</p>` : ''}<ul>${ind}</ul></div>`;
     }).join('');
     return `<h2>${esc(PUBS[p].name)}</h2>${p === 'tq' ? '<p class="newer">Tertiary and quaternary medicines are in the EML only. This app has no guide for that level.</p>' : ''}${cards}`;
   };
   app.innerHTML = `<p><a href="#/medicines">← Medicines</a></p><h1>${esc(m.name)}</h1>
-    ${meta.length ? `<p class="muted">${esc(meta.join(' · '))}</p>` : ''}${short(index)}
+    ${meta.length ? `<p class="muted">${esc(meta.join(' · '))}</p>` : ''}${short(index)}${isAntibiotic(m) ? '<p class="banner">Antibiotics are listed one at a time. The full treatment may need other medicines with this one, and a set duration.</p>' : ''}
     ${order.map(section).join('')}
     <p class="muted">Source: EML spreadsheet ${esc(index.version)}, sheet "${esc(index.sheet)}", <a href="${EML_PAGE}" target="_blank" rel="noopener">${EML_PAGE.replace('https://', '')}</a>. Row numbers are the spreadsheet's.</p>`;
 }
