@@ -6,7 +6,7 @@ Severity: High (could change treatment), Medium (could confuse), Low.
 
 | # | Severity | Where | Source page | Current position | Proposed | Status |
 |---|---|---|---|---|---|---|
-| 1 | High | Paediatric burns fluids | Paediatric STG p. 1.26 | Text gives fluids above 10% burns; worked example calculates exactly 10% | Reviewer to set the threshold | Open: source ambiguous |
+| 1 | High | Paediatric burns fluids | Paediatric STG p. 1.26 | Text gives fluids above 10% burns; worked example calculates exactly 10% | Calculator shows no volumes at exactly 10% and quotes both pages. The primary care STG (p. 21.46) says oral at 10% or less. Reviewer to set the threshold | Open: source ambiguous |
 | 2 | Medium | Primary care child heart rates | PHC STG pp. 21.13 and 21.26 | Two different normal ranges | Reviewer to choose; keep both cited | Open: source conflict |
 | 3 | Low | Burn cooling time | Paediatric STG p. 1.22; PHC STG p. 21.43 | The books differ: no more than 20 minutes (children, hospital), 30 minutes (primary care). Each app guide follows its own book | Reviewer to note | Open: sources differ |
 | 4 | High | Primary care child anaphylaxis | PHC STG | No child maximum printed; app caps at the adult dose | Reviewer to confirm the cap (an app addition) | Open |
@@ -15,7 +15,7 @@ Severity: High (could change treatment), Medium (could confuse), Low.
 | 7 | High | PHC adult hypertension, spironolactone | PHC STG pp. 4.16, 4.21 | Precautions and potassium monitoring were not shown beside the prescription | Added as urgent steps and six-monthly check | Fixed 2026-12-13 |
 | 8 | Medium | PHC adult hypertension, mild with risk factors and starting step | PHC STG p. 4.17 | Not stated | Added | Fixed 2026-12-13 |
 | 9 | Medium | Adult DKA fluids | Adult STG pp. 8.15 | Sodium rule did not say 0.9% at 140 or below; deficit replacement time absent | Added | Fixed 2026-12-13 |
-| 10 | High | Adult DKA with potassium below 3.5 mmol/L | Adult STG pp. 8.15 to 8.17 | Source does not say whether to delay insulin. The guided flow now says so and advises senior help | Reviewer to set the rule | Open: source silent |
+| 10 | High | Adult DKA with potassium below 3.5 mmol/L | Adult STG pp. 8.15 to 8.17 | Source does not say whether to delay insulin. The summary line, urgent box, potassium table and guided flow all say so and advise senior help before insulin. Ampoule counts state the strength: the DKA page prints 1 ampoule = 20 mmol = 10 mL, and the 15% comes from the hypokalaemia section (7.2) | Reviewer to set the rule | Open: source silent |
 | 11 | Low | Adult DKA fluid deficit | Adult STG p. 8.15 | Source gives both 24 and 48 hours | Reviewer to note | Open: source conflict |
 | 12 | High | Adult chest pain, heart failure, status epilepticus | Adult STG sections 3.2.1, 3.4, 14.5.1 | Missing: streptokinase hypotension handling, spironolactone precautions, seizure supportive care, propofol titration and maximums | Added | Fixed 2026-12-13 |
 | 13 | Medium | Adult STG propofol in status epilepticus | p. 14.17 | Source states a maximum total dose of 4 mg/kg/hour over 48 hours as well as a maximum rate of 12 mg/kg/hour | Reviewer to confirm wording | Open: unclear source |
@@ -28,6 +28,7 @@ Severity: High (could change treatment), Medium (could confuse), Low.
 | 20 | High | TB tablets by weight, isoniazid-resistant TB, croup, pneumonia (all three guides) | Adult 16 v1.3 and 27 v1.2; PHC 17 v1.3 and 23 v1.2; Paediatric 10 v1.2 and 15 v1.2 (December 2026) | NDoH changed the doses and definitions | Updated to the new chapters | Reviewer to confirm. Checked by AI 2026-12-28 |
 | 21 | Medium | Nebulised adrenaline for stridor, child | Paediatric STG 1 (29 October 2026) and 15.5.2 (10 December 2026) | Anaphylaxis section says 1 mL in 1 mL saline; croup section now says 2 mL in 2 mL | Each app topic follows its own section | Open: source conflict |
 | 22 | Low | Peak flow limits, asthma at 6 to 11 years | Paediatric STG pp. 15.26 and 15.37 | Text says 20% or more and over 13%; the chart still says over 15% and over 10% | Both shown | Open: source conflict |
+| 23 | High | Burns fluids: late arrival and fluid already given | Paediatric STG p. 1.26; Adult STG p. 20.29; PHC STG p. 21.46 | Only the paediatric book counts the first 8 hours from the burn. None says how to take off fluid already given. The child calculator does the arithmetic and labels it as the app's own; the adult and clinic calculators show the full plan and say what the book leaves out | Reviewer to confirm the child arithmetic and set the adult start time | Open: source silent |
 
 ## Source checks by AI (not clinical review)
 

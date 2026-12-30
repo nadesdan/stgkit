@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { EML } from '../data/eml.js';
-import { buildIndex, searchMeds, topicLinker, groupUses, showDose, useLine, PUBS } from '../js/eml.js';
+import { buildIndex, searchMeds, topicLinker, groupUses, showDose, useLine, missingFrom, isAntibiotic, LISTING, PUBS } from '../js/eml.js';
 import { ALL_TOPICS, findTopic } from '../data/guides.js';
 
 const index = buildIndex(EML);
@@ -73,4 +73,15 @@ test('display helpers', () => {
 
 test('the offline cache lists the medicines data', () => {
   assert.ok(readFileSync(new URL('../sw.js', import.meta.url), 'utf8').includes('data/eml.js'));
+});
+
+test('a dose line says it is a listing and names what it leaves out', () => {
+  assert.match(LISTING, /not a full regimen/);
+  assert.equal(missingFrom({ dose: '1g', interval: 'Daily', route: 'IV', duration: '' }), 'Not stated here: how long.');
+  assert.equal(missingFrom({ dose: '1g', interval: '', route: '', duration: '5 days' }), 'Not stated here: how often, route.');
+  assert.equal(missingFrom({ dose: '1g', interval: 'Daily', route: 'IV', duration: '5 days' }), '');
+  const abx = index.meds.filter(isAntibiotic).flatMap((m) => groupUses(m.uses)).filter((u) => u.dose && !u.duration);
+  assert.ok(abx.length > 100);
+  assert.ok(abx.every((u) => /how long/.test(missingFrom(u))));
+  assert.ok(isAntibiotic(index.bySlug.get('ceftriaxone')) && !isAntibiotic(index.bySlug.get('albumin')));
 });
