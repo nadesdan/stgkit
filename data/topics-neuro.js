@@ -140,6 +140,7 @@ export const NEURO_TOPICS = [
         u('Falling consciousness or cranial nerve palsy: urgent imaging (hydrocephalus may need a shunt).', 'bacterial'),
       ],
       management: [
+        u('TB suspected: start treatment without waiting for bacteriological proof.'),
         u('TB: standard treatment for 9 months (2 intensive, 7 continuation).'),
         u('Under 18 (any HIV status), HIV negative, or HIV with CD4 above 200, any grade: dexamethasone 0.3–0.4 mg/kg/day for 2 weeks, 0.2 week 3, 0.1 week 4, then 4 mg a day tapering by 1 mg weekly; or prednisone 60 mg for 2 weeks then taper over 6 weeks.'),
         s('Adults with HIV and CD4 200 or less: do not use steroids routinely.'),

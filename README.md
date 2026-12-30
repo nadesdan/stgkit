@@ -29,7 +29,7 @@ npm run build:sw
 ```
 
 ## Always use the latest guidelines
-Run `node tools/fetch-guidelines.mjs` to download the newest consolidated PDFs and errata from the NDoH page into `guidelines/` (git-ignored). Then `node tools/build-citations.mjs` to refresh locations and `node tools/section.mjs <section> <pages>` to read a section. After a new edition, re-reconcile every topic and update `CONTENT_CHECK`.
+Run `node tools/fetch-guidelines.mjs` to download the newest consolidated PDFs and errata from the NDoH page into `guidelines/` (git-ignored). Then `node tools/build-citations.mjs` to refresh locations and `node tools/section.mjs <section> <pages>` to read a section. After a new edition, run `python -P tools/check-citations.py` (every cited page must carry its section heading), re-reconcile the changed text, record it in `GUIDELINE_CHANGES.md` and update `CONTENT_CHECK`.
 
 ## Content review workflow
 1. Reviewer reads each topic against the PDF section named in Original guideline and corrects wording and doses.

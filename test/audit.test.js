@@ -26,6 +26,6 @@ test('previously missing medicines are present', () => {
 });
 
 test('PE and chest pain excerpts include the treatment pages', () => {
-  for (const p of [110, 111, 112]) assert.ok(EXCERPTS['pulmonary-embolism'].pages.includes(p));
-  for (const p of [131, 132, 133]) assert.ok(EXCERPTS['chest-pain-acs'].pages.includes(p));
+  for (const p of [106, 107, 108]) assert.ok(EXCERPTS['pulmonary-embolism'].pages.includes(p));
+  for (const p of [127, 128, 129]) assert.ok(EXCERPTS['chest-pain-acs'].pages.includes(p));
 });

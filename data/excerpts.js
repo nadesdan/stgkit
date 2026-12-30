@@ -18,7 +18,7 @@ export const EXCERPTS = {
    889,
    890
   ],
-  "bytes": 218331
+  "bytes": 218334
  },
  "cv-risk-assessment-tools": {
   "file": "excerpts/cv-risk-assessment-tools.pdf",
@@ -187,7 +187,7 @@ export const EXCERPTS = {
    330,
    331
   ],
-  "bytes": 238545
+  "bytes": 238546
  },
  "hospital-acquired-pneumonia": {
   "file": "excerpts/hospital-acquired-pneumonia.pdf",
@@ -269,7 +269,7 @@ export const EXCERPTS = {
    355,
    356
   ],
-  "bytes": 334268
+  "bytes": 334265
  },
  "covid-19": {
   "file": "excerpts/covid-19.pdf",
@@ -648,7 +648,7 @@ export const EXCERPTS = {
    271,
    272
   ],
-  "bytes": 187945
+  "bytes": 187941
  },
  "hyponatraemia": {
   "file": "excerpts/hyponatraemia.pdf",
@@ -778,7 +778,7 @@ export const EXCERPTS = {
    826,
    827
   ],
-  "bytes": 455623
+  "bytes": 455619
  },
  "encephalitis-neuro-infections": {
   "file": "excerpts/encephalitis-neuro-infections.pdf",
@@ -967,7 +967,7 @@ export const EXCERPTS = {
    650,
    651
   ],
-  "bytes": 294855
+  "bytes": 294854
  },
  "anticoagulant-poisoning": {
   "file": "excerpts/anticoagulant-poisoning.pdf",
@@ -1696,7 +1696,7 @@ export const EXCERPTS = {
    705,
    706
   ],
-  "bytes": 199269
+  "bytes": 199270
  },
  "sjs-ten": {
   "file": "excerpts/sjs-ten.pdf",
@@ -1972,7 +1972,7 @@ export const EXCERPTS = {
    607,
    608
   ],
-  "bytes": 191394
+  "bytes": 191393
  },
  "contrast-media": {
   "file": "excerpts/contrast-media.pdf",
@@ -2120,7 +2120,7 @@ export const EXCERPTS = {
    336,
    341
   ],
-  "bytes": 170666
+  "bytes": 170668
  },
  "icu-shock": {
   "file": "excerpts/icu-shock.pdf",
@@ -2259,7 +2259,7 @@ export const EXCERPTS = {
    836,
    837
   ],
-  "bytes": 368744
+  "bytes": 368745
  },
  "community-acquired-pneumonia": {
   "file": "excerpts/community-acquired-pneumonia.pdf",

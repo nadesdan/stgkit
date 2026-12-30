@@ -1,4 +1,4 @@
-// Source register, taken from https://www.health.gov.za/nhi-edp-stgs-eml/ (Hospital Level - Adults tab), read 2026-12-09.
+// Source register, taken from https://www.health.gov.za/nhi-edp-stgs-eml/ (Hospital Level - Adults tab), read 2026-12-30.
 // Chapter-level links and errata are real. Section and page numbers are NOT yet recorded: they need the PDF text.
 const W = 'https://www.health.gov.za/wp-content/uploads/';
 export const SOURCE_PAGE = 'https://www.health.gov.za/nhi-edp-stgs-eml/';
@@ -6,14 +6,20 @@ export const SOURCE_PAGE = 'https://www.health.gov.za/nhi-edp-stgs-eml/';
 export const EDITION = {
   id: 'ahl',
   title: 'Hospital Level Adult Standard Treatment Guidelines and Essential Medicines List',
-  edition: '2024 Edition, updated 3 September 2026',
-  updated: '2026-09-03',
+  edition: '2025-2029 review cycle, updated 21 December 2026',
+  updated: '2026-12-21',
   publisher: 'National Department of Health, South Africa',
-  url: W + '2026/09/Hospital-Level-Adult-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2024-Edition-Updated-3-September-2026.pdf',
+  url: W + '2026/12/Hospital-Level-Adult-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf',
   page: SOURCE_PAGE,
   // Kept for the edition-level record. Per-topic errata are in ERRATA below.
   updates: [],
 };
+
+// Books the app was built from before, kept so the text can be compared. What changed: GUIDELINE_CHANGES.md.
+export const PREVIOUS_EDITIONS = [
+  { guide: 'adult', edition: '2024 Edition, updated 3 September 2026', replaced: '2026-12-30', url: W + '2026/09/Hospital-Level-Adult-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2024-Edition-Updated-3-September-2026.pdf' },
+  { guide: 'phc', edition: '2024 Edition, updated 3 September 2026', replaced: '2026-12-30', url: W + '2026/09/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2024-Edition-Updated-3-September-2026.pdf' },
+];
 
 // Latest chapter files listed by NDoH (later review versions can post-date the consolidated edition).
 export const CHAPTERS = {

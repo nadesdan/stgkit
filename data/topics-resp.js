@@ -48,7 +48,7 @@ export const RESP_TOPICS = [
         s('All groups: salbutamol 200 mcg 6-hourly as needed, with a large-volume spacer if technique is poor.'),
         s('Group B: add formoterol 12 mcg 12-hourly.'),
         s('Group E with eosinophils below 0.1 × 10⁹/L: add formoterol. With 0.1 or more: add salmeterol/fluticasone 50/250 mcg 12-hourly. Do not measure eosinophils while on oral steroids.'),
-        s('On protease inhibitors: replace the combination with beclomethasone 400 mcg plus formoterol 12 mcg 12-hourly.'),
+        s('On protease inhibitors: replace the combination with beclometasone 400 mcg plus formoterol 12 mcg 12-hourly.'),
         s('Still poorly controlled: theophylline slow release 200 mg at night with specialist advice, stopped if no benefit after 12 months. Oral steroids are not recommended for stable disease.'),
       ],
       escalation: [
@@ -146,6 +146,10 @@ export const RESP_TOPICS = [
         s('Continuation phase: the same number of RH 150/75 tablets (2, 3, 4 or 5). RH 300/150 instead: 1 tablet at 25 to under 30 kg, 2 at 40 to under 65 kg; not for the other bands.'),
         s('Age 12 to under 15 with non-severe TB: may qualify for 4 months in total (2 RHZE, 2 RH). If unsure, treat for 6 months.'),
         s('At high risk of neuropathy (HIV, diabetes, alcohol): pyridoxine 25 mg daily while on isoniazid.'),
+        u('On dolutegravir: give it twice daily (12-hourly) with rifampicin, and until 2 weeks after rifampicin stops.'),
+        s('eGFR below 30: ethambutol 15–25 mg/kg and pyrazinamide 20–30 mg/kg three times a week. Rifampicin and isoniazid need no change. The STG gives an example: RHZE Monday, Wednesday and Friday, RH on the other days.'),
+        u('Jaundice, or nausea, malaise or right upper abdominal pain: check ALT and bilirubin. If jaundiced, or ALT cannot be done within 24 hours, withhold TB treatment while awaiting results. Consult an expert.'),
+        u('Change in vision: stop ethambutol at once and refer to ophthalmology urgently.'),
         s('Pleural TB is treated the same way. Large effusion with breathlessness: drain no more than 1 L at a time. TB empyema needs an intercostal drain.', 'pleural'),
       ],
       escalation: [
@@ -166,11 +170,10 @@ export const RESP_TOPICS = [
     abbreviations: ['MDR', 'RR-TB', 'XDR', 'INH'], aliases: ['MDR TB', 'isoniazid monoresistance', 'rifampicin resistance'],
     symptoms: ['persisting cough', 'failing TB treatment'],
     keywords: ['levofloxacin', 'bedaquiline', 'linezolid'],
-    summary: 'Never treat without laboratory confirmation. Rifampicin-resistant TB follows the national drug-resistant TB guideline.',
+    summary: 'Confirm resistance with a laboratory test. Watch the QTcF. Rifampicin-resistant TB follows the national drug-resistant TB guideline.',
     sections: {
       assessment: [
-        s('Never treat for drug-resistant TB without molecular or culture confirmation.', 'rr'),
-        s('Rifampicin resistance on Xpert Ultra is enough to start RR treatment while a line probe assay confirms.', 'rr'),
+        s('Rifampicin resistance on Xpert Ultra is enough to start RR treatment while a second specimen goes for drug-resistance (reflex) testing.', 'rr'),
         s('Pre-XDR: rifampicin plus a fluoroquinolone. XDR: those plus bedaquiline or linezolid.', 'rr'),
       ],
       management: [
@@ -179,10 +182,15 @@ export const RESP_TOPICS = [
         s('RR and pre-XDR TB, not pregnant, 15 or older, lung or non-severe extrapulmonary: BPaL-L for 24 weeks. Bedaquiline 400 mg daily for 2 weeks then 100 mg daily; pretomanid 200 mg daily; linezolid 600 mg daily (30–35 kg 300 mg); levofloxacin 750 mg (30–45 kg) or 1000 mg (46 kg and over), stopped if fluoroquinolone resistant.', 'rr'),
         s('Not eligible for BPaL-L: TB meningitis, bone or disseminated TB, resistance to these medicines, pregnancy, under 15. Follow the latest national drug-resistant TB guideline.', 'rr'),
         s('Linezolid: check blood counts and nerves. Interrupt if Hb below 8 in the first 8 weeks; stop if platelets below 50 or neutrophils below 0.75.', 'rr'),
+        u('QTcF 450 ms or more with symptoms (fainting, chest pain, palpitations, dizziness): admit and withhold all medicines that may prolong QT until the cause is assessed.', 'rr'),
+        s('QTcF 450 to under 470 ms, no symptoms: continue monthly checks. Stop other QT-prolonging medicines where possible.', 'rr'),
+        s('QTcF 470 to under 500 ms, no symptoms: repeat the ECG at rest the same day. If unchanged, repeat weekly until stable; check TSH, check and correct electrolytes, and stop other QT-prolonging medicines where possible.', 'rr'),
+        u('QTcF 500 ms or more, no symptoms: repeat the ECG at rest the same day. If still 500 or more, withhold all QT-prolonging medicines and all TB medicines, check TSH, correct electrolytes and discuss with an expert.', 'rr'),
+        u('Jaundice, or ALT cannot be done within 24 hours: stop treatment while awaiting results. Stop BPaL-L if ALT is over 5 times the upper limit, or over 3 times with symptoms.', 'rr'),
       ],
       escalation: [
         u('XDR-TB: discuss with the National Clinical Advisory Committee (NCAC@witshealth.co.za) and refer to a TB hospital.', 'rr'),
-        s('Exposure to drug-resistant TB: consult a specialist about prevention.', 'rr'),
+        s('Resistant to both isoniazid and a fluoroquinolone: discuss with an expert.'),
       ],
       followup: [s('Airborne infection control, and screen close contacts.', 'rr')],
     },

@@ -633,7 +633,7 @@ function viewSection(s) {
     <h1>${esc(s.t)}</h1>
     <p>This app has no summary of this section. Read the original guideline pages.</p>
     <p><a class="btn primary" href="${file}#page=${page}&${NO_PANEL}" target="_blank" rel="noopener">Open original pages</a></p>
-    <p class="muted">Adult Hospital Level STG/EML 2024, section ${s.n}, page ${s.p}. The file is the whole chapter: if it opens at the start, go to page ${page}.</p>
+    <p class="muted">Adult Hospital Level STG/EML, December 2026, section ${s.n}, page ${s.p}. The file is the whole chapter: if it opens at the start, go to page ${page}.</p>
     ${officialLinks()}`;
 }
 

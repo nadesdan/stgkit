@@ -192,5 +192,5 @@ export const PHC_DOSES = [
   {"topic": "phc-sore-throat", "label": "Amoxicillin", "lo": 50, "unit": "mg", "how": "by mouth, daily, 10 days", "topicTitle": "Tonsillitis and pharyngitis", "ch": 19, "chapter": "Ear, nose and throat conditions", "sec": "19.6", "page": "19.9"},
   {"topic": "phc-acute-pain", "label": "Paracetamol", "lo": 15, "unit": "mg", "how": "by mouth, 6 hourly", "topicTitle": "Acute pain", "ch": 20, "chapter": "Pain", "sec": "20.2", "page": "20.4"},
   {"topic": "phc-acute-pain", "label": "From 12 months, severe: oral morphine", "lo": 0.2, "unit": "mg", "how": "4–6 hourly", "hi": 0.4, "topicTitle": "Acute pain", "ch": 20, "chapter": "Pain", "sec": "20.2", "page": "20.4"},
-  {"topic": "phc-tb-preventive-child", "label": "Isoniazid", "lo": 10, "unit": "mg", "how": "by mouth, daily, 6 months", "max": 300, "topicTitle": "TB preventive therapy, child", "ch": 23, "chapter": "Tuberculosis", "sec": "23.3.1", "page": "23.42"},
+  {"topic": "phc-tb-preventive-child", "label": "Isoniazid", "lo": 10, "unit": "mg", "how": "by mouth, daily, 6 months", "max": 300, "topicTitle": "TB preventive therapy, child", "ch": 23, "chapter": "Tuberculosis", "sec": "23.3.1", "page": "23.41"},
 ];

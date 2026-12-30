@@ -93,7 +93,7 @@ export const OBS_TOPICS = [
     sections: {
       assessment: [u('Confirm rupture by sterile speculum; gestation, fetal weight and wellbeing. Chorioamnionitis: deliver.')],
       management: [
-        u('Under 34 weeks: saline 200 mL, then nifedipine 20 mg; 10 mg after 30 minutes, then 4-hourly up to 48 hours. Under 32 weeks if nifedipine not usable: indomethacin 50 mg then 25 mg 4-hourly.'),
+        u('Under 34 weeks: saline 200 mL, then nifedipine 20 mg; 10 mg after 30 minutes, then 4-hourly up to 48 hours. Under 32 weeks if nifedipine not usable: indometacin (indomethacin) 50 mg then 25 mg 4-hourly.'),
         u('26–34 weeks: betamethasone 12 mg IM, 2 doses 24 hours apart (or dexamethasone 8 mg, 3 doses 8-hourly).'),
         u('Ampicillin 1 g 6-hourly 48 hours then amoxicillin 500 mg 8-hourly 5 days, plus azithromycin 1 g once. Severe allergy: clindamycin 600 mg IV then 450 mg oral 8-hourly.'),
         u('Fetal distress or awaiting caesarean: salbutamol 250 mcg slow IV (stop if pulse over 120; not with heart disease).', 'distress'),

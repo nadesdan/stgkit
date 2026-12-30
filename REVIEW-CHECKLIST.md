@@ -1,6 +1,6 @@
 # Clinician review checklist: Adult Hospital Care
 
-Source: Hospital Level Adult STGs and EML, 2024 Edition, updated 3 September 2026. Sections are cited on each topic page (Original guideline).
+Source: Hospital Level Adult STGs and EML, 2025-2029 review cycle, updated 21 December 2026. Sections are cited on each topic page (Original guideline).
 
 ## A. Whole-topic review (all 21 topics)
 For each topic: read the topic page and guided flow against the cited STG section; confirm doses, thresholds and routes; record name and date (add `review:{by,date}` to the topic in `data/topics.js`).
