@@ -71,7 +71,7 @@ const MAP = {
   'epilepsy': {"main":"14.6.1","definition":"14.6"},
   'headache': {"main":"14.7.1","cluster":"14.7.2","tension":"14.7.4","overuse":"14.7.5"},
   'intracranial-pressure': {"main":"14.14.1","trauma":"14.14.2","iih":"14.7.6"},
-  'tb-cryptococcal-meningitis': {"main":"14.8.1.1","crypto":"14.8.1.2.2","bacterial":"14.8.1"},
+  'tb-cryptococcal-meningitis': {"main":"27.9","crypto":"14.8.1.2.2","bacterial":"14.8.1"},
   'encephalitis-neuro-infections': {"main":"14.8.2","abscess":"14.8.4","syphilis":"14.8.3","head":"14.8.5"},
   'neurocysticercosis': {"main":"14.8.6"},
   'movement-disorders': {"main":"14.9.1.1","secondary":"14.9.2","tremor":"14.9.3","chorea":"14.9.4"},
@@ -198,8 +198,8 @@ const MAP = {
   'bronchiectasis': { main: '16.3' },
   'lung-abscess-empyema': { main: '16.5', empyema: '16.8' },
   'aspiration-pneumonia': { main: '16.7' },
-  'tuberculosis': { main: '16.9', pleural: '16.10' },
-  'tuberculosis-resistant': { main: '16.11.1', rr: '16.11' },
+  'tuberculosis': { main: '27.1.1', pleural: '27.3' },
+  'tuberculosis-resistant': { main: '27.10.1', rr: '27.10.2' },
   'community-acquired-pneumonia': { main: '16.6' },
   'anaphylaxis': { main: '20.7' },
   'sepsis': { main: '20.12' },
@@ -238,20 +238,25 @@ for (const [topic, keys] of Object.entries(MAP)) {
   for (const [k, n] of Object.entries(keys)) {
     const s = idx.find((x) => x.n === n);
     if (!s) throw new Error(`section ${n} not found for ${topic}`);
-    out[topic][k] = { n: s.n, title: s.title, page: s.page, pdfPage: s.pdfPage, chapterUpdated: s.chapterUpdated };
+    out[topic][k] = { n: s.n, title: s.title.replace(/ \([^)]*$/, ''), page: s.page, pdfPage: s.pdfPage, chapterUpdated: s.chapterUpdated };
   }
 }
-// The general poisoning approach has no numbered heading of its own.
-out['poisoning-approach'].main = { n: '19', title: 'POISONING: GENERAL APPROACH', page: '19.11', pdfPage: 621, chapterUpdated: '27 March 2025' };
-out['opioid-withdrawal'].main = { n: '15.8.2', title: 'OPIATE WITHDRAWAL', page: '15.34', pdfPage: 544, chapterUpdated: '2 April 2024' };
-out['surgical-prophylaxis'].main = { n: '11', title: 'SURGICAL ANTIBIOTIC PROPHYLAXIS', page: '11.1', pdfPage: 406, chapterUpdated: 'not printed in the guideline' };
-out['otitis-media'].main = { n: '17.4', title: 'OTITIS MEDIA, ACUTE', page: '17.3', pdfPage: 588, chapterUpdated: '16 September 2024' };
+// Headings the index cannot read: no number, or a number on its own line. The check fails if a new edition moves them.
+const pages = readFileSync('guidelines/ahl.txt', 'utf8').split('\f');
+const byHand = (n, title, pdfPage, words) => {
+  if (!words.test(pages[pdfPage - 1].replace(/\s+/g, ' '))) throw new Error(`${title}: not on PDF page ${pdfPage}`);
+  return { n, title, page: man.printedAt[pdfPage - 1], pdfPage, chapterUpdated: man.updatedAt[pdfPage - 1] || 'not printed in the guideline' };
+};
+out['poisoning-approach'].main = byHand('19', 'POISONING: GENERAL APPROACH', 621, /CHAPTER 19 POISONING/);
+out['opioid-withdrawal'].main = byHand('15.8.2', 'OPIATE WITHDRAWAL', 539, /15\.8\.2 OPIATE/);
+out['surgical-prophylaxis'].main = byHand('11', 'SURGICAL ANTIBIOTIC PROPHYLAXIS', 401, /SURGICAL ANTIBIOTIC PROPHYLAXIS/);
+out['otitis-media'].main = byHand('17.4', 'OTITIS MEDIA, ACUTE', 588, /OTITIS MEDIA, ACUTE/);
 // Statements the guideline makes under another section.
 for (const id of ['atrial-fibrillation', 'svt-atrial-flutter']) {
   const s = idx.find((x) => x.n === '3.3.2');
   out[id][id === 'atrial-fibrillation' ? 'wpw' : 'wide'] = { n: s.n, title: s.title, page: s.page, pdfPage: s.pdfPage, chapterUpdated: s.chapterUpdated };
 }
-out['paracetamol-overdose'].self = { n: '19', title: 'POISONING: GENERAL APPROACH', page: '19.15', pdfPage: 625, chapterUpdated: '27 March 2025' };
+out['paracetamol-overdose'].self = byHand('19', 'POISONING: GENERAL APPROACH', 625, /CHAPTER 19 POISONING/);
 // Newer chapter files that replace parts of the consolidated edition.
 const { applyNewer } = await import('./newer-chapters.mjs');
 applyNewer(out);

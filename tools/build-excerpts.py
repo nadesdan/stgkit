@@ -1,12 +1,12 @@
 """Cuts each topic's cited STG pages into excerpts/<topic>.pdf and writes excerpts/index.json.
 Run: node tools/build-excerpts.mjs && python tools/build-excerpts.py
-Source PDF: guidelines/ahl.pdf (NDoH Hospital Level Adult STG 2024). Reuse: see the copyright page of that PDF."""
+Source PDF: guidelines/ahl.pdf (NDoH Hospital Level Adult STG). Reuse: see the copyright page of that PDF."""
 import json, os, pymupdf
 
 src = {None: pymupdf.open('guidelines/ahl.pdf')}
-for name in ('ch5', 'ch16', 'ch27'):
-    src[name] = pymupdf.open(f'guidelines/updates/{name}.pdf')
 ranges = json.load(open('guidelines/excerpt-ranges.json'))
+for name in {r['file'] for t in ranges.values() for r in t.values() if r.get('file')}:
+    src[name] = pymupdf.open(f'guidelines/updates/{name}.pdf')
 os.makedirs('excerpts', exist_ok=True)
 index = {}
 for topic, srcs in ranges.items():

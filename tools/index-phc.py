@@ -1,12 +1,13 @@
 """Indexes the Primary Healthcare STG sections: guidelines/phc/index.json.
-Chapters 13, 17 and 23 come from newer chapter files (guidelines/phc/chNN.pdf).
+The 21 December 2026 book holds every chapter. A chapter published after it goes in NEWER, as {17: 'ch17.pdf'}.
 Run: python -P tools/index-phc.py"""
 import json
 import re
 
 import pymupdf
 
-NEWER = {13: 'ch13.pdf', 17: 'ch17.pdf', 23: 'ch23.pdf'}
+NEWER = {}
+LAST_CHAPTER_PAGE = 760
 HEAD = re.compile(r'^\s*(\d{1,2}(?:\.\d{1,2}){1,3})\s*[:.]?\s+([A-Z][A-Z0-9 ,\'’()/&\-–:+<>≥≤]{2,90}?)\s*$')
 NUM = re.compile(r'^\s*(\d{1,2}(?:\.\d{1,2}){1,3})\s*$')
 # page header "4.7" followed by a sub-heading is not a section heading
@@ -38,7 +39,7 @@ def sections(doc, name, first, last, only=None):
 
 
 main = pymupdf.open('guidelines/phc/phc.pdf')
-index = sections(main, 'phc.pdf', 48, 706)
+index = sections(main, 'phc.pdf', 44, LAST_CHAPTER_PAGE)
 # printed page numbers: the "chapter.page" footer of each page
 for s in index:
     ch = s['n'].split('.')[0]
@@ -51,10 +52,10 @@ for ch, name in NEWER.items():
     index += sections(d, name, 0, len(d), only=ch)
 
 index.sort(key=lambda s: [int(x) for x in s['n'].split('.')])
-# 7.3 Contraception, barrier methods sits on pdf page 248; the heading found first (pdf 235) is the unnumbered introduction table
+# 7.3 Contraception, barrier methods sits on pdf page 242; the heading found first (pdf 229) is the unnumbered introduction table
 for s in index:
     if s['n'] == '7.3':
-        s.update({'title': 'CONTRACEPTION, BARRIER METHODS', 'pdfPage': 248, 'page': '7.16'})
+        s.update({'title': 'CONTRACEPTION, BARRIER METHODS', 'pdfPage': 242, 'page': '7.16'})
 json.dump(index, open('guidelines/phc/index.json', 'w', encoding='utf-8'), indent=1)
 by = {}
 for s in index:

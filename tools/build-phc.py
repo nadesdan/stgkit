@@ -23,12 +23,8 @@ import sys
 import pymupdf
 
 BASE = 'https://www.health.gov.za/wp-content/uploads/'
-CONSOLIDATED = BASE + '2026/09/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2024-Edition-Updated-3-September-2026.pdf'
-NEWER = {
-    13: ('13 October 2026', BASE + '2026/10/Primary-Healthcare-Chapter-13-Immunisation-with-supporting-NEMLC-Report-13-October-2026.pdf'),
-    17: ('Version 1.3, 10 December 2026', BASE + '2026/12/Primary-Healthcare-Chapter-17-Respiratory-Conditions-with-supporting-NEMLC-Report-and-Reviews-2025-9-Review-Version-1.3-10-December-2026.pdf'),
-    23: ('Version 1.2, 10 December 2026', BASE + '2026/12/Primary-Healthcare-Chapter-23-Tuberculosis-with-supporting-NEMLC-Report-and-Reviews-2025-9-Review-Version-1.2-10-December-2026.pdf'),
-}
+CONSOLIDATED = BASE + '2026/12/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2025-2029-Review-Cycle-Updated-21-December-2026.pdf'
+NEWER = {}  # chapters published after the consolidated book: {17: ('version', url)}
 CHAPTERS = ['', 'Dental and oral conditions', 'Gastro-intestinal conditions', 'Nutrition and anaemia', 'Cardiovascular conditions',
             'Skin conditions', 'Obstetrics and gynaecology', 'Family planning', 'Kidney and urological disorders', 'Endocrine conditions',
             'Infections and related conditions', 'HIV and AIDS', 'Sexually transmitted infections', 'Immunisation',
@@ -38,7 +34,7 @@ CHAPTERS = ['', 'Dental and oral conditions', 'Gastro-intestinal conditions', 'N
 SECTIONS = {'A': 'assessment', 'M': 'management', 'E': 'escalation', 'F': 'followup'}
 MAX_PAGES = 12
 GUIDE = sys.argv[1] if len(sys.argv) > 1 else 'phc'
-EXPORT, UPDATED = 'PHC', 'Updated 3 September 2026'
+EXPORT, UPDATED = 'PHC', 'Updated 21 December 2026'
 
 if GUIDE == 'paeds':
     EXPORT, UPDATED = 'PAEDS', 'Updated July 2026'
