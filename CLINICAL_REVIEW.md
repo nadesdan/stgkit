@@ -6,7 +6,7 @@ Severity: High (could change treatment), Medium (could confuse), Low.
 
 | # | Severity | Where | Source page | Current position | Proposed | Status |
 |---|---|---|---|---|---|---|
-| 1 | High | Paediatric burns fluids | Paediatric STG p. 1.26 | Text gives fluids above 10% burns; worked example calculates exactly 10% | Reviewer to set the threshold | Open: source ambiguous |
+| 1 | High | Paediatric burns fluids | Paediatric STG p. 1.26 | Text gives fluids above 10% burns; worked example calculates exactly 10% | Calculator shows no volumes at exactly 10% and quotes both pages. The primary care STG (p. 21.46) says oral at 10% or less. Reviewer to set the threshold | Open: source ambiguous |
 | 2 | Medium | Primary care child heart rates | PHC STG pp. 21.13 and 21.26 | Two different normal ranges | Reviewer to choose; keep both cited | Open: source conflict |
 | 3 | Low | Burn cooling time | Paediatric STG p. 1.22; PHC STG p. 21.43 | The books differ: no more than 20 minutes (children, hospital), 30 minutes (primary care). Each app guide follows its own book | Reviewer to note | Open: sources differ |
 | 4 | High | Primary care child anaphylaxis | PHC STG | No child maximum printed; app caps at the adult dose | Reviewer to confirm the cap (an app addition) | Open |
@@ -28,6 +28,7 @@ Severity: High (could change treatment), Medium (could confuse), Low.
 | 20 | High | TB tablets by weight, isoniazid-resistant TB, croup, pneumonia (all three guides) | Adult 16 v1.3 and 27 v1.2; PHC 17 v1.3 and 23 v1.2; Paediatric 10 v1.2 and 15 v1.2 (December 2026) | NDoH changed the doses and definitions | Updated to the new chapters | Reviewer to confirm. Checked by AI 2026-12-28 |
 | 21 | Medium | Nebulised adrenaline for stridor, child | Paediatric STG 1 (29 October 2026) and 15.5.2 (10 December 2026) | Anaphylaxis section says 1 mL in 1 mL saline; croup section now says 2 mL in 2 mL | Each app topic follows its own section | Open: source conflict |
 | 22 | Low | Peak flow limits, asthma at 6 to 11 years | Paediatric STG pp. 15.26 and 15.37 | Text says 20% or more and over 13%; the chart still says over 15% and over 10% | Both shown | Open: source conflict |
+| 23 | High | Burns fluids: late arrival and fluid already given | Paediatric STG p. 1.26; Adult STG p. 20.29; PHC STG p. 21.46 | Only the paediatric book counts the first 8 hours from the burn. None says how to take off fluid already given. The child calculator does the arithmetic and labels it as the app's own; the adult and clinic calculators show the full plan and say what the book leaves out | Reviewer to confirm the child arithmetic and set the adult start time | Open: source silent |
 
 ## Source checks by AI (not clinical review)
 

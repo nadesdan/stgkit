@@ -111,19 +111,35 @@ export const kidCalcs = {
       return lo === score ? `${weeks(score)} weeks` : `Between ${weeks(lo)} and ${weeks(lo + 5)} weeks`;
     } },
   kidBurns: { group: PAEDS_GROUP, title: 'Child burns fluids', source: 'Paediatric STG 1.2.1, pages 1.25 to 1.27. Time counts from the burn, after any shock is treated.',
-    notes: ['Volumes are estimates. Aim for urine 1–2 mL/kg/hour; if low, raise the rate by 50% each hour until adequate.', 'Stop resuscitation fluids if urine is above 1–2 mL/kg/hour or base excess is better than minus 4 (page 1.27).'],
-    fields: [WEIGHT, AGE, ['pct', 'Burn area', '% of body']],
-    run: ({ kg, age, pct }) => {
-      kg = num(kg); age = num(age); pct = num(pct);
-      if (!kidWeight(kg) || !pos(age, pct) || pct > 100) return null;
+    notes: ['Volumes are estimates. Aim for urine 1–2 mL/kg/hour; if low, raise the rate by 50% each hour until adequate.', 'Stop resuscitation fluids if urine is above 1–2 mL/kg/hour or base excess is better than minus 4 (page 1.27).',
+      'Taking off fluid already given, and spreading the rest over the hours left, is this app’s arithmetic. The STG does not describe it. Do not count shock boluses.'],
+    fields: [WEIGHT, AGE, ['pct', 'Burn area', '% of body'], ['hours', 'Time since the burn (optional)', 'hours'], ['given', 'Burn fluid already given, not shock boluses (optional)', 'mL']],
+    run: ({ kg, age, pct, hours, given }) => {
+      kg = num(kg); age = num(age); pct = num(pct); hours = num(hours); given = num(given);
+      if (!kidWeight(kg) || !pos(age, pct) || pct > 100 || hours < 0 || given < 0) return null;
       if (pct < 10) return 'Under 10%: oral fluids';
-      const burn = 4 * kg * pct;
+      if (pct === 10) return 'Exactly 10%: the STG is unclear, so no volumes are shown.\nPage 1.25 gives oral fluids under 10% and IV fluid over 10%. The worked example on page 1.26 gives IV fluid at 10%. The primary care STG (page 21.46) gives oral fluids at 10% or less.\nMeasure the burn again and get senior advice.';
+      const half = (4 * kg * pct) / 2;
       const keep = maintenance(kg, age);
-      return [pct === 10 ? 'At 10%: page 1.25 starts IV above 10%, but the worked example uses 10%' : '',
-        `First 8 hours: sodium chloride 0.9% or Ringer's ${ml(burn / 2)} mL + dextrose saline ${ml(keep / 3)} mL (${ml((burn / 2 + keep / 3) / 8)} mL/hour in all)`,
-        `Next 16 hours: ${ml(burn / 2)} mL + ${ml((keep * 2) / 3)} mL (${ml((burn / 2 + (keep * 2) / 3) / 16)} mL/hour in all)`,
-        `Second 24 hours: sodium chloride 0.9% ${ml(1.5 * kg * pct)} mL + maintenance ${ml(keep)} mL`,
-        `Urine target ${ml(kg)}–${ml(2 * kg)} mL/hour`].filter(Boolean).join('\n');
+      const second = `Second 24 hours: sodium chloride 0.9% ${ml(1.5 * kg * pct)} mL + maintenance ${ml(keep)} mL`;
+      const urine = `Urine target ${ml(kg)}–${ml(2 * kg)} mL/hour`;
+      const next = `Next 16 hours: ${ml(half)} mL + ${ml((keep * 2) / 3)} mL (${ml((half + (keep * 2) / 3) / 16)} mL/hour in all)`;
+      if (!Number.isFinite(hours)) {
+        return [Number.isFinite(given) ? 'Fluid already given is not taken off: enter the time since the burn.' : '',
+          `First 8 hours: sodium chloride 0.9% or Ringer's ${ml(half)} mL + dextrose saline ${ml(keep / 3)} mL (${ml((half + keep / 3) / 8)} mL/hour in all)`,
+          next, second, urine].filter(Boolean).join('\n');
+      }
+      if (hours >= 24) return `More than 24 hours since the burn: the first-day plan no longer applies.\n${second}\n${urine}`;
+      const had = Number.isFinite(given) ? given : 0;
+      const gave = Number.isFinite(given) ? `${ml(had)} mL already given` : 'none entered as already given';
+      if (hours >= 8) return `The first 8 hours have passed. ${ml(half)} mL of burn fluid was due by then; ${gave}.\nThe STG gives no catch-up plan: get senior advice on any shortfall.\nPlan for hours 8 to 24: ${ml(half)} mL + dextrose saline ${ml((keep * 2) / 3)} mL (${ml((half + (keep * 2) / 3) / 16)} mL/hour in all)\n${second}\n${urine}`;
+      const left = half - had;
+      if (left <= 0) return `${ml(had)} mL already given; ${ml(half)} mL was planned for the first 8 hours. No burn fluid rate shown: check urine output and get senior advice.\nMaintenance: dextrose saline ${ml(keep / 24)} mL/hour\n${next}\n${second}\n${urine}`;
+      const time = 8 - hours;
+      if (time < 2) return `Less than 2 hours remain of the first 8. ${ml(left)} mL of burn fluid is still due (${ml(half)} mL planned, ${gave}). No rate shown, because it would be very fast: get senior advice.\nMaintenance: dextrose saline ${ml(keep / 24)} mL/hour\n${next}\n${second}\n${urine}`;
+      return [`Until 8 hours after the burn (${r1(time)} hours left): sodium chloride 0.9% or Ringer's ${ml(left)} mL, ${ml(left / time)} mL/hour (${ml(half)} mL due, ${gave})`,
+        `Plus maintenance: dextrose saline ${ml(keep / 24)} mL/hour`,
+        next, second, urine].join('\n');
     } },
   kidMaintenance: { group: PAEDS_GROUP, title: 'Child maintenance fluids', source: 'Paediatric STG page 1.26 (printed with the burns fluids).',
     notes: ['Up to 1 year: 120 mL/kg a day. Older: 100 mL/kg for the first 10 kg, 50 for the next 10, 20 above that.'],
@@ -190,7 +206,7 @@ export const kidCalcs = {
         `Still fitting after 2 doses and 20 minutes: phenobarbital ${ml(20 * kg)} mg crushed, by nasogastric tube`].filter(Boolean).join('\n');
     } },
   phcBurns: { group: PHC_GROUP, title: 'Child burns drip rate (clinic)', source: 'Primary care STG 21.3.2, Table 21.10, pages 21.46 and 21.47.',
-    notes: ['Fluid: sodium chloride 0.9% with 100 mL of dextrose 50% added to each litre.', 'For burns over 10% while waiting for transfer.'],
+    notes: ['Fluid: sodium chloride 0.9% with 100 mL of dextrose 50% added to each litre.', 'For burns over 10% while waiting for transfer.', 'The primary care STG does not say when the first 8 hours start or how to count fluid already given. This is the printed table only.'],
     fields: [WEIGHT, ['pct', 'Burn area', '% of body']],
     run: ({ kg, pct }) => {
       kg = num(kg); pct = num(pct);

@@ -54,12 +54,48 @@ test('emergency numbers, caps and peak flow', () => {
   assert.equal(kidCalcs.kidEmergency.run({ kg: 200 }), null);
 });
 
-test('burns fluids match the worked example on page 1.26', () => {
-  const out = kidCalcs.kidBurns.run({ kg: 24, age: 6, pct: 10 });
-  assert.match(out, /480 mL \+ dextrose saline 527 mL/);
-  assert.match(out, /480 mL \+ 1053 mL/);
+const burns = (v) => kidCalcs.kidBurns.run({ kg: 24, age: 6, ...v });
+
+test('burns fluids follow the method of the worked example on page 1.26', () => {
+  // By hand, 24 kg and 20%: 4 x 24 x 20 = 1920 mL, half is 960. Maintenance 1000 + 500 + 80 = 1580 mL.
+  const out = burns({ pct: 20 });
+  assert.match(out, /960 mL \+ dextrose saline 527 mL \(186 mL\/hour/);
+  assert.match(out, /960 mL \+ 1053 mL \(126 mL\/hour/);
   assert.equal(kidCalcs.kidMaintenance.run({ kg: 24, age: 6 }), '1580 mL in 24 hours (66 mL/hour)');
   assert.match(kidCalcs.kidMaintenance.run({ kg: 8, age: 1 }), /^960 mL/);
+});
+
+test('burns at exactly 10%: the conflict is shown and no volume is given', () => {
+  const at = burns({ pct: 10 });
+  assert.match(at, /unclear/);
+  assert.match(at, /1\.25.*1\.26/s);
+  assert.doesNotMatch(at, /\d\s?mL/);
+  assert.doesNotMatch(burns({ pct: 10, hours: 3, given: 100 }), /\d\s?mL/);
+  assert.equal(burns({ pct: 9.9 }), 'Under 10%: oral fluids');
+  assert.match(burns({ pct: 10.1 }), /^First 8 hours/);
+});
+
+test('burns: hours since the burn and fluid already given', () => {
+  // 960 mL due by 8 hours; 3 hours gone and 260 mL given leaves 700 mL over 5 hours = 140 mL/hour.
+  assert.match(burns({ pct: 20, hours: 3, given: 260 }), /5 hours left\).* 700 mL, 140 mL\/hour \(960 mL due, 260 mL already given\)\nPlus maintenance: dextrose saline 66 mL\/hour/);
+  assert.match(burns({ pct: 20, hours: 4 }), /960 mL, 240 mL\/hour \(960 mL due, none entered/);
+  assert.match(burns({ pct: 20, hours: 0 }), /960 mL, 120 mL\/hour/);
+  assert.match(burns({ pct: 20, given: 260 }), /^Fluid already given is not taken off/);
+  assert.match(burns({ pct: 20, hours: 3, given: 960 }), /No burn fluid rate shown/);
+});
+
+test('burns: no catch-up rate late in, or after, the first 8 hours', () => {
+  for (const hours of [6.5, 7.9]) assert.match(burns({ pct: 20, hours }), /No rate shown/);
+  for (const hours of [8, 12, 23.9]) {
+    const out = burns({ pct: 20, hours, given: 100 });
+    assert.match(out, /no catch-up plan: get senior advice/);
+    assert.doesNotMatch(out, /First 8 hours:/);
+  }
+  assert.match(burns({ pct: 20, hours: 24 }), /first-day plan no longer applies/);
+});
+
+test('burns: bad input gives no answer', () => {
+  for (const v of [{ pct: 0 }, { pct: -5 }, { pct: 101 }, { pct: 20, hours: -1 }, { pct: 20, given: -1 }, { pct: 20, kg: 0 }, { pct: 20, kg: 81 }, { pct: '' }]) assert.equal(burns(v), null, JSON.stringify(v));
 });
 
 test('primary care child calculators', () => {
