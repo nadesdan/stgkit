@@ -269,7 +269,7 @@ export const EXCERPTS = {
    355,
    356
   ],
-  "bytes": 334265
+  "bytes": 334268
  },
  "covid-19": {
   "file": "excerpts/covid-19.pdf",
@@ -497,7 +497,7 @@ export const EXCERPTS = {
    328,
    329
   ],
-  "bytes": 354288
+  "bytes": 354285
  },
  "hypothyroidism": {
   "file": "excerpts/hypothyroidism.pdf",
@@ -648,7 +648,7 @@ export const EXCERPTS = {
    271,
    272
   ],
-  "bytes": 187941
+  "bytes": 187945
  },
  "hyponatraemia": {
   "file": "excerpts/hyponatraemia.pdf",
@@ -778,7 +778,7 @@ export const EXCERPTS = {
    826,
    827
   ],
-  "bytes": 455619
+  "bytes": 455623
  },
  "encephalitis-neuro-infections": {
   "file": "excerpts/encephalitis-neuro-infections.pdf",
@@ -945,7 +945,7 @@ export const EXCERPTS = {
    664,
    665
   ],
-  "bytes": 1510585
+  "bytes": 1510584
  },
  "toxic-alcohols": {
   "file": "excerpts/toxic-alcohols.pdf",
@@ -967,7 +967,7 @@ export const EXCERPTS = {
    650,
    651
   ],
-  "bytes": 294854
+  "bytes": 294855
  },
  "anticoagulant-poisoning": {
   "file": "excerpts/anticoagulant-poisoning.pdf",
@@ -1972,7 +1972,7 @@ export const EXCERPTS = {
    607,
    608
   ],
-  "bytes": 191393
+  "bytes": 191394
  },
  "contrast-media": {
   "file": "excerpts/contrast-media.pdf",
