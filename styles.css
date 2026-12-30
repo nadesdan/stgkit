@@ -341,6 +341,11 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#3b4cb8}
 .calc-out{white-space:pre-line}
 .kidtag{display:inline-block;margin:.2rem 0;padding:.1rem .5rem;border:2px solid currentColor;border-radius:6px;font-weight:700;font-size:.85rem}
 
+/* review state: one quiet line, details on tap */
+.review{font-size:.85rem}
+.review summary{cursor:pointer;padding:.7rem 0}
+.review p{margin:.2rem 0 .6rem}
+
 /* medicines */
 .item small{display:block}
 .medline ul{margin:.2rem 0 .6rem;padding-left:1.1rem}
