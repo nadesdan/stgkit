@@ -31,6 +31,8 @@ npm run build:sw
 ## Always use the latest guidelines
 Run `node tools/fetch-guidelines.mjs` to download the newest consolidated PDFs and errata from the NDoH page into `guidelines/` (git-ignored). Then `node tools/build-citations.mjs` to refresh locations and `node tools/section.mjs <section> <pages>` to read a section. After a new edition, run `python -P tools/check-citations.py` (every cited page must carry its section heading), re-reconcile the changed text, record it in `GUIDELINE_CHANGES.md` and update `CONTENT_CHECK`.
 
+Run `npm run check:updates` to see whether NDoH has published anything since the last check: new books, chapters, annexures, errata or medicines lists, and files replaced under the same address. It lists the topics that cite each one. It never changes content. A chapter that replaces text the app uses also needs an entry in `SOURCE_UPDATES` (`data/reviews.js`), so those topics ask for review again. When everything on the report has been dealt with, record the page with `npm run check:updates -- --accept`.
+
 ## Content review workflow
 1. Reviewer reads each topic against the PDF section named in Original guideline and corrects wording and doses.
 2. Reviewer records name and date in a review log (add `review:{by,date}` to the topic). See `REVIEW-CHECKLIST.md`.

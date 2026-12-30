@@ -11,6 +11,7 @@
     "check:links": "node tools/check-links.mjs",
     "check:links:strict": "node tools/check-links.mjs --strict",
     "check:links:online": "node tools/check-links.mjs --online",
+    "check:updates": "node tools/check-updates.mjs",
     "build:sw": "node tools/build-sw.mjs"
   }
 }
