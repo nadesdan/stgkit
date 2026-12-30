@@ -51,3 +51,30 @@ export function splitDoses(text) {
   });
   return rows.map(({ pre, n, d, m }) => ({ pre, n, d, m }));
 }
+
+// Labels short enough to share a line with what follows, so "Step 1: beclometasone" and "Step 2: 200 mcg" look alike.
+export const isStepLabel = (words) => /^(?:step|day|stage|week) \d+(?:\s?[–-]\s?\d+)?:$/i.test(words);
+// A second medicine given with the first but without its own amount, such as "and levofloxacin by weight".
+const JOINED_DRUG = new RegExp(`^(?:and|or|plus)\\s+(?:${DRUGS.join('|')})(?![A-Za-z])`, 'i');
+
+function sentences(s) {
+  const open = s.replace(/\([^()]*\)/g, (x) => '#'.repeat(x.length));
+  const out = [];
+  let from = 0;
+  for (const m of open.matchAll(/(?<!\b[A-Z]|\be\.g|\bi\.e)\.\s+(?=[A-Z])/g)) { out.push(s.slice(from, m.index + 1)); from = m.index + m[0].length; }
+  out.push(s.slice(from));
+  return out.filter(Boolean);
+}
+
+/** The lines a step is shown on: every medicine, and every sentence around it, starts its own. Dose rows are { pre, n, d, m }, the rest { text }. */
+export function doseLines(text) {
+  const rows = splitDoses(text);
+  return rows && rows.flatMap((r) => {
+    const lead = sentences(r.pre);
+    const pre = lead.pop() || '';
+    const joined = JOINED_DRUG.test(r.m);
+    const tail = sentences(r.m);
+    const m = joined ? '' : tail.shift() || '';
+    return [...lead.map((t) => ({ text: t })), { ...r, pre, m }, ...tail.map((t) => ({ text: t }))];
+  });
+}

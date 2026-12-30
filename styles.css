@@ -4,7 +4,8 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;font:1rem/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);padding-bottom:env(safe-area-inset-bottom)}
 a{color:var(--brand)}
 button,input,select{font:inherit}
-button{cursor:pointer}
+/* iOS paints button text blue unless a colour is set */
+button{cursor:pointer;color:inherit}
 :focus-visible{outline:3px solid #f2a900;outline-offset:2px}
 .top{position:sticky;top:0;z-index:5;background:var(--brand);color:var(--brand-ink);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .75rem;padding:.6rem 1rem}
 .brand{color:#fff;font-weight:700;text-decoration:none}
@@ -39,7 +40,7 @@ h2{font-size:1.1rem;margin:1.2rem 0 .5rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.55rem 1rem;border-radius:10px;border:1.5px solid var(--brand);background:var(--surface);color:var(--brand);font-weight:600;text-decoration:none}
 .btn.primary{background:var(--brand);color:#fff}
 .acc{margin:.5rem 0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
-.acc>button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;padding:.9rem 1rem;border:0;background:none;font-weight:700;min-height:52px}
+.acc>button{color:var(--brand);width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;padding:.9rem 1rem;border:0;background:none;font-weight:700;min-height:52px}
 .acc>button::after{content:"+";font-size:1.3rem;color:var(--mute)}
 .acc>button[aria-expanded=true]::after{content:"–"}
 .acc .body{padding:0 1rem 1rem}
@@ -51,7 +52,9 @@ h2{font-size:1.1rem;margin:1.2rem 0 .5rem}
 .fig svg{width:100%;height:auto;display:block;border-radius:8px}
 .fig table,.orig table{width:100%;border-collapse:collapse;font-size:.92rem}
 .fig{overflow-x:auto}
-.fig th,.fig td{overflow-wrap:anywhere}
+/* columns are never narrower than their longest word; a table that is still too wide scrolls sideways */
+.fig th,.fig td{overflow-wrap:break-word}
+.tablewrap{overflow-x:auto}
 .fig th,.fig td,.orig th,.orig td{border-bottom:1px solid var(--line);padding:.4rem .3rem;text-align:left;vertical-align:top}
 .fig figcaption{font-size:.8rem;color:var(--mute);margin-top:.4rem}
 .fig.placeholder{border-style:dashed;background:var(--bg)}
@@ -243,7 +246,8 @@ details.orig[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.6r
 .caution img{display:block;width:100%;height:auto;background:#fff;border-radius:6px;margin:.3rem 0}
 
 .doses{display:inline}
-.rx{display:block;margin:0 0 .5rem}
+.rx{display:block;margin:0 0 .3rem}
+.rx+.rx>.when:not(.inline){margin-top:.7rem}
 .rx:last-child{display:inline}
 .when{display:block}
 .when.inline{display:inline}
