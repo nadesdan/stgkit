@@ -186,7 +186,7 @@ export const RESP_TOPICS = [
         s('QTcF 450 to under 470 ms, no symptoms: continue monthly checks. Stop other QT-prolonging medicines where possible.', 'rr'),
         s('QTcF 470 to under 500 ms, no symptoms: repeat the ECG at rest the same day. If unchanged, repeat weekly until stable; check TSH, check and correct electrolytes, and stop other QT-prolonging medicines where possible.', 'rr'),
         u('QTcF 500 ms or more, no symptoms: repeat the ECG at rest the same day. If still 500 or more, withhold all QT-prolonging medicines and all TB medicines, check TSH, correct electrolytes and discuss with an expert.', 'rr'),
-        u('Jaundice, or ALT cannot be done within 24 hours: stop treatment while awaiting results. Stop BPaL-L if ALT is over 5 times the upper limit, or over 3 times with symptoms.', 'rr'),
+        u('Possible liver injury (nausea, vomiting, right upper abdominal pain, jaundice): check ALT. If jaundiced, or ALT cannot be done within 24 hours, stop treatment while awaiting results. Stop BPaL-L and all other liver-toxic medicines if ALT is over 5 times the upper limit, or over 3 times with symptoms.', 'rr'),
       ],
       escalation: [
         u('XDR-TB: discuss with the National Clinical Advisory Committee (NCAC@witshealth.co.za) and refer to a TB hospital.', 'rr'),
