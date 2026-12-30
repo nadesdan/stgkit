@@ -12,7 +12,8 @@ export function setPatient({ age, unit = 'years', kg, sex = '', cr = '' }, now =
   const years = num(age) / PER_YEAR[unit];
   if (!within(years, 0, 120)) return 'Enter an age from 0 to 120 years.';
   if (!within(num(kg), 0.3, 300)) return 'Enter a weight from 0.3 to 300 kg.';
-  if (cr !== '' && !within(num(cr), 1, 5000)) return 'Enter creatinine from 1 to 5000 µmol/L, or leave it empty.';
+  if (years >= CHILD_UNDER_YEARS && num(kg) < 20) return 'Enter a weight from 20 to 300 kg for age 13 or older.';
+  if (cr !== '' && !within(num(cr), 10, 5000)) return 'Enter creatinine from 10 to 5000 µmol/L, or leave it empty.';
   current = { years, ageText: `${num(age)} ${unit}`, kg: num(kg), sex: ['m', 'f'].includes(sex) ? sex : '', cr: cr === '' ? null : num(cr), used: now };
   return '';
 }
