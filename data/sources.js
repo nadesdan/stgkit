@@ -18,7 +18,7 @@ export const EDITION = {
 // Latest chapter files listed by NDoH (later review versions can post-date the consolidated edition).
 export const CHAPTERS = {
   5: { title: 'Gynaecology', version: 'Version 1.0, 30 November 2026', url: W + '2026/11/Adult-Hospital-Chapter-5-Gynaecology-with-supporting-NEMLC-Report-2025-9-Version-1.0-30-November-2026.pdf' },
-  27: { title: 'Tuberculosis', version: '2025-9 Review Version 1.1, 29 September 2026', url: W + '2026/10/Adult-Hospital-Chapter-27-Tuberculosis-with-supporting-NEMLC-Report-and-Reviews-2025-9-Review-Version-1.1-29-September-2026.pdf' },
+  27: { title: 'Tuberculosis', version: '2025-9 Review Version 1.2, 10 December 2026', url: W + '2026/12/Adult-Hospital-Chapter-27-Tuberculosis-with-support-NEMLC-Report-and-Reviews-2025-9-Review-Version-1.2-10-December-2026.pdf' },
   2: { title: 'Blood and Blood-Forming Organs', version: 'Version 1.0, 30 July 2026', url: W + '2026/09/Adult-Hospital-Chapter-2-Blood-and-Blood-Forming-Organs-with-supporting-NEMLC-Report-and-Review-2025-9-Review-Version-1.0-30-July-2026.pdf' },
   1: { title: 'Alimentary Tract', version: 'Version 1.1, 21 July 2025', url: W + '2025/07/Adult-Hospital-Chapter-1-Alimentary-Tract-with-supporting-NEMLC-report-and-review-2020-4-Version-1.1-21-July-2025.pdf' },
   3: { title: 'Cardiovascular System', version: '2025-9 Review Version 1.0, 14 August 2026', url: W + '2026/08/Adult-Hospital-Chapter-3-Cardiovascular-System-with-supporting-NEMLC-Report-2025-9-Review-Version-1.0-14-August-2026.pdf' },
@@ -27,7 +27,7 @@ export const CHAPTERS = {
   8: { title: 'Endocrine Disorders', version: '21 July 2025', url: W + '2026/07/Adult-Hospital-Chapter-8-Endocrine-Disorders-with-supporting-NEMLC-report-21-July-2025.pdf' },
   9: { title: 'Systemic and Healthcare-Associated Infections', version: 'Version 1.2, 20 January 2025', url: W + '2025/02/Adult-Hospital-Chapter-9-Systemic-and-Healthcare-Associated-Infections-with-supporting-NEMLC-report-2020-4-review-Version-1.2-20-January-2025.pdf' },
   14: { title: 'Neurological Disorders', version: 'Version 3.0, 22 November 2025', url: W + '2025/12/Adult-Hospital-Chapter-14-Neurological-Disorders-with-supporting-NEMLC-report-2020-4-review-Version-3.0-22-November-2025.pdf' },
-  16: { title: 'Respiratory Disorders', version: '2025-9 Review Version 1.2, 29 September 2026', url: W + '2026/10/Adult-Hospital-Chapter-16-Respiratory-Disorders-with-supporting-NEMLC-Report-and-Reviews-2025-9-Review-Version-1.2-29-September-2026.pdf' },
+  16: { title: 'Respiratory Disorders', version: '2025-9 Review Version 1.3, 10 December 2026', url: W + '2026/12/Adult-Hospital-Chapter-16-Respiratory-Disorders-with-supporting-NEMLC-Report-and-Reviews-2025-9-Review-Version-1.3-10-December-2026.pdf' },
   19: { title: 'Poisoning', version: 'Version 2.0, 27 March 2025', url: W + '2025/04/Adult-Hospital-Chapter-19-Poisoning-with-supporting-NEMLC-report-2020-4-Version-2.0-27-March-2025.pdf' },
   20: { title: 'Emergencies and Injuries', version: 'Version 1.0, 28 June 2024', url: W + '2024/07/Adult-Hospital-Ch-20_Emerg-and-Injuries-and-supporting-NEMLC-report-and-reviews_2020-4_Version-1.0_28-June-2024.pdf' },
 };

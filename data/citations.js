@@ -182,7 +182,7 @@ export const CITATIONS = {
       "title": "ASTHMA, ACUTE",
       "page": "16.1",
       "pdfPage": 1,
-      "chapterUpdated": "29 September 2026",
+      "chapterUpdated": "10 December 2026",
       "file": "ch16"
     },
     "emerg": {
@@ -903,9 +903,9 @@ export const CITATIONS = {
     "main": {
       "n": "27.9",
       "title": "TUBERCULOSIS, MENINGITIS",
-      "page": "27.20",
-      "pdfPage": 20,
-      "chapterUpdated": "29 September 2026",
+      "page": "27.21",
+      "pdfPage": 21,
+      "chapterUpdated": "10 December 2026",
       "file": "ch27"
     },
     "crypto": {
@@ -3212,7 +3212,7 @@ export const CITATIONS = {
       "title": "CHRONIC OBSTRUCTIVE PULMONARY DISEASE",
       "page": "16.18",
       "pdfPage": 18,
-      "chapterUpdated": "29 September 2026",
+      "chapterUpdated": "10 December 2026",
       "file": "ch16"
     }
   },
@@ -3222,7 +3222,7 @@ export const CITATIONS = {
       "title": "ASTHMA, CHRONIC",
       "page": "16.8",
       "pdfPage": 8,
-      "chapterUpdated": "29 September 2026",
+      "chapterUpdated": "10 December 2026",
       "file": "ch16"
     }
   },
@@ -3232,7 +3232,7 @@ export const CITATIONS = {
       "title": "CHRONIC OBSTRUCTIVE PULMONARY DISEASE",
       "page": "16.18",
       "pdfPage": 18,
-      "chapterUpdated": "29 September 2026",
+      "chapterUpdated": "10 December 2026",
       "file": "ch16"
     }
   },
@@ -3242,7 +3242,7 @@ export const CITATIONS = {
       "title": "BRONCHIECTASIS",
       "page": "16.16",
       "pdfPage": 16,
-      "chapterUpdated": "29 September 2026",
+      "chapterUpdated": "10 December 2026",
       "file": "ch16"
     }
   },
@@ -3252,7 +3252,7 @@ export const CITATIONS = {
       "title": "LUNG ABSCESS",
       "page": "16.22",
       "pdfPage": 22,
-      "chapterUpdated": "29 September 2026",
+      "chapterUpdated": "10 December 2026",
       "file": "ch16"
     },
     "empyema": {
@@ -3260,7 +3260,7 @@ export const CITATIONS = {
       "title": "EMPYEMA",
       "page": "16.27",
       "pdfPage": 27,
-      "chapterUpdated": "29 September 2026",
+      "chapterUpdated": "10 December 2026",
       "file": "ch16"
     }
   },
@@ -3270,7 +3270,7 @@ export const CITATIONS = {
       "title": "PNEUMONIA, ASPIRATION",
       "page": "16.26",
       "pdfPage": 26,
-      "chapterUpdated": "29 September 2026",
+      "chapterUpdated": "10 December 2026",
       "file": "ch16"
     }
   },
@@ -3280,15 +3280,15 @@ export const CITATIONS = {
       "title": "TUBERCULOSIS, PULMONARY",
       "page": "27.2",
       "pdfPage": 2,
-      "chapterUpdated": "29 September 2026",
+      "chapterUpdated": "10 December 2026",
       "file": "ch27"
     },
     "pleural": {
       "n": "27.3",
       "title": "TUBERCULOSIS, PLEURAL",
-      "page": "27.13",
-      "pdfPage": 13,
-      "chapterUpdated": "29 September 2026",
+      "page": "27.14",
+      "pdfPage": 14,
+      "chapterUpdated": "10 December 2026",
       "file": "ch27"
     }
   },
@@ -3298,7 +3298,7 @@ export const CITATIONS = {
       "title": "ISONIAZID MONORESISTANT TB",
       "page": "27.24",
       "pdfPage": 24,
-      "chapterUpdated": "29 September 2026",
+      "chapterUpdated": "10 December 2026",
       "file": "ch27"
     },
     "rr": {
@@ -3306,7 +3306,7 @@ export const CITATIONS = {
       "title": "RIFAMPICIN RESISTANT, PRE-XDR AND XDR TB",
       "page": "27.25",
       "pdfPage": 25,
-      "chapterUpdated": "29 September 2026",
+      "chapterUpdated": "10 December 2026",
       "file": "ch27"
     }
   },
@@ -3316,7 +3316,7 @@ export const CITATIONS = {
       "title": "PNEUMONIA, COMMUNITY ACQUIRED",
       "page": "16.23",
       "pdfPage": 23,
-      "chapterUpdated": "29 September 2026",
+      "chapterUpdated": "10 December 2026",
       "file": "ch16"
     }
   },

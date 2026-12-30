@@ -2,9 +2,9 @@
 ~ lower respiratory infection; chest infection | cough; fast breathing; indrawing
 > Classify severity; antibiotics for all pneumonia.
 x phc-pneumonia-child community-acquired-pneumonia
-A Fast breathing: over 60 under 2 months, over 50 at 2–12 months, over 40 at 1–5 years.
+A Fast breathing: 60 or more under 2 months, 50 at 2–12 months, 40 at 1–5 years, 25 at 5–12 years.
 A! Severe: under 2 months with danger sign, indrawing or rate over 60; indrawing if HIV, immunocompromised or malnourished.
-M! Oxygen 1–2 L a minute until saturation 92% or more in air.
+M! Oxygen 1–2 L a minute if saturation under 90% or moderate to severe distress, aim 90–94%.
 M Non-severe: amoxicillin 45 mg/kg 12 hourly for 5 days.
 M! Severe: amoxicillin/clavulanate IV 25 mg/kg (amoxicillin) 8 hourly; then oral 45 mg/kg 12 hourly, 10 days total.
 M Poor response: piperacillin/tazobactam 100 mg/kg 8 hourly plus amikacin 15 mg/kg daily.
@@ -17,7 +17,7 @@ E Not better 48–72 hours on second line, or ICU if saturation not held or tiri
 = paed-pneumonia-special | Viral, anaerobic, hospital-acquired and recurrent pneumonia | Respiratory | 15.1.1.1
 ~ nosocomial; aspiration | pneumonia not typical
 > Match cover to the setting.
-M Viral: supportive; oxygen if saturation under 92%; no routine antivirals.
+M Viral: supportive; oxygen if saturation under 90% or moderate to severe distress, aim 90–94%; no routine antivirals.
 M@15.1.1.2 Anaerobic: amoxicillin/clavulanate 25 mg/kg 8 hourly for at least 7 days.
 M@15.1.1.4 Hospital-acquired (after 48–72 hours): piperacillin/tazobactam 100 mg/kg 8 hourly plus amikacin 15 mg/kg daily.
 A@15.1.1.5 Recurrent: exclude HIV, TB, foreign body and structural disease.
@@ -27,7 +27,7 @@ E@15.1.1.5 Underlying chronic disease or deterioration.
 ~ PJP; PCP; CMV pneumonitis | hypoxia with few chest signs
 > Treat as severe bacterial pneumonia; add co-trimoxazole in young infants.
 x pneumocystis paed-pneumonia
-M! Treat for very severe bacterial pneumonia; restrict fluids; oxygen if under 92%.
+M! Treat for very severe bacterial pneumonia; restrict fluids; oxygen if saturation under 90% or moderate to severe distress, aim 90–94%.
 M! Age 2–6 months: add co-trimoxazole 5 mg/kg trimethoprim 6 hourly for 21 days, then prophylaxis.
 M PJP still hypoxic on oxygen: prednisone 1–2 mg/kg daily 7 days, taper over 7.
 M Fungal: amphotericin B 0.6–1 mg/kg daily (pre-hydrate) or fluconazole 10 mg/kg daily, 14 days or more.
@@ -41,7 +41,7 @@ E No response; CMV under 6 months for hearing follow-up.
 x phc-bronchiolitis
 A Severe: cyanosis or saturation under 90%, cannot feed, drowsy or convulsing, very severe indrawing.
 M Admit moderate, severe, or with risk factors (under 3 months, preterm, heart or lung disease).
-M Oxygen 1–2 L a minute only if saturation under 92%; clear nose; avoid over-hydration.
+M Oxygen 1–2 L a minute if saturation under 90% or moderate to severe distress, aim 90–94%; clear nose; avoid over-hydration.
 M Antibiotic only for bacterial co-infection: amoxicillin 45 mg/kg 12 hourly for 5 days.
 E Discuss severe cases with a paediatrician.
 
@@ -76,7 +76,7 @@ M! Cannot swallow: hydrocortisone 4 mg/kg (max 100 mg) 6 hourly.
 M! Severe or poor response: salbutamol 2.5 mg (under 6) or 5 mg with ipratropium 0.25 mg, every 20 minutes for 2 hours.
 M! Oxygen to keep saturation 94% or more.
 M! Life-threatening: salbutamol 5 mg with ipratropium 0.5 mg every 15 minutes; hydrocortisone.
-M! Still poor: magnesium sulfate 50 mg/kg over 20 minutes (consult paediatrician).
+M! Still poor: magnesium sulfate 50 mg/kg (max 2 g) over 20 minutes (consult paediatrician).
 M ICU only: salbutamol infusion, or aminophylline 5 mg/kg then 1 mg/kg/hour.
 M IV fluids no more than 50 mL/kg a day; no antibiotics or sedation.
 E! High care for severe and life-threatening.
@@ -119,7 +119,7 @@ E! All; ideally intubate before transfer.
 x phc-croup
 A! Grade 1 inspiratory stridor; 2 adds expiratory; 3 active expiration; 4 cyanosis, apathy, retraction.
 M! Prednisone 2 mg/kg once (max 20, 30 or 40 mg by age) or dexamethasone 0.5 mg/kg.
-M! Grade 2 up: adrenaline 1 mL in 1 mL saline nebulised every 15–30 minutes.
+M! Grade 2 up: adrenaline 1:1000 2 mL in 2 mL saline nebulised every 15–30 minutes until expiratory stridor stops.
 M! Grade 3 not better in 1 hour, or grade 4: intubate.
 A No steroids if measles or herpes; suspected herpes: aciclovir 10–15 mg/kg 8 hourly.
 E Intubate before referral where indicated; uncertain diagnosis.

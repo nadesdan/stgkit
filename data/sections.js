@@ -128,7 +128,7 @@ export const CHAPTERS = {
  "27": {
   "file": "excerpts/chapter-27.pdf",
   "from": 1,
-  "to": 29
+  "to": 30
  }
 };
 export const SECTIONS = [
@@ -699,14 +699,14 @@ export const SECTIONS = [
  {"n": "27.1", "t": "Drug-susceptible tuberculosis", "p": "27.1", "pdf": 1},
  {"n": "27.1.1", "t": "Tuberculosis, pulmonary", "p": "27.2", "pdf": 2},
  {"n": "27.2", "t": "Tuberculosis, extrapulmonary", "p": "27.11", "pdf": 11},
- {"n": "27.3", "t": "Tuberculosis, pleural", "p": "27.13", "pdf": 13},
+ {"n": "27.3", "t": "Tuberculosis, pleural", "p": "27.14", "pdf": 14},
  {"n": "27.4", "t": "Tuberculosis, empyema", "p": "27.15", "pdf": 15},
  {"n": "27.5", "t": "Tuberculosis, lymphadenitis", "p": "27.16", "pdf": 16},
- {"n": "27.6", "t": "Tuberculosis, abdominal", "p": "27.16", "pdf": 16},
+ {"n": "27.6", "t": "Tuberculosis, abdominal", "p": "27.17", "pdf": 17},
  {"n": "27.7", "t": "Tuberculosis, pericarditis", "p": "27.18", "pdf": 18},
- {"n": "27.8", "t": "Tuberculosis, osteoarticular", "p": "27.19", "pdf": 19},
- {"n": "27.9", "t": "Tuberculosis, meningitis", "p": "27.20", "pdf": 20},
- {"n": "27.10", "t": "Drug-resistant TB", "p": "27.22", "pdf": 22},
+ {"n": "27.8", "t": "Tuberculosis, osteoarticular", "p": "27.20", "pdf": 20},
+ {"n": "27.9", "t": "Tuberculosis, meningitis", "p": "27.21", "pdf": 21},
+ {"n": "27.10", "t": "Drug-resistant TB", "p": "27.23", "pdf": 23},
  {"n": "27.10.1", "t": "Isoniazid monoresistant TB", "p": "27.24", "pdf": 24},
  {"n": "27.10.2", "t": "Rifampicin resistant, pre-XDR and XDR TB", "p": "27.25", "pdf": 25},
 ];

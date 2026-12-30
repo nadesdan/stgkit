@@ -19,4 +19,7 @@ for (const id of ["paed-chart-survey", "paed-chart-arrest", "paed-chart-post-arr
 
 for (const id of ["phc-sam", "phc-acs-nstemi", "phc-heart-failure-child", "phc-severe-drug-rash", "phc-miscarriage", "phc-aph", "phc-pre-eclampsia", "phc-preterm", "phc-ectopic", "phc-aki", "phc-diabetic-hypo", "phc-malaria", "phc-vhf", "phc-septic-arthritis", "phc-stroke", "phc-febrile-seizure", "phc-aggression", "phc-suicide", "phc-croup", "phc-pneumonia-child", "phc-newborn-eye", "phc-eye-injury", "phc-red-eye", "phc-bradycardia", "phc-tachydysrhythmia", "phc-choking-child", "phc-delirium", "phc-pulmonary-oedema", "phc-animal-bite", "phc-snakebite", "phc-burns", "phc-burns-referral", "phc-sexual-assault", "phc-trauma"]) REVIEWS[id] = checked('2026-12-13', 'main treatment steps and doses against the text of the cited primary care STG sections; drawn charts and figures were not read, and not every line of long sections', '');
 
+// Changed lines only, against the chapters NDoH published in December 2026.
+for (const id of ['paed-croup', 'phc-croup', 'phc-pneumonia-child', 'paed-asthma-acute']) REVIEWS[id] = { ...REVIEWS[id], sourceChecked: { ...REVIEWS[id].sourceChecked, date: '2026-12-28', scope: `${REVIEWS[id].sourceChecked.scope}; on 28 December 2026 the changed doses and oxygen targets against the December 2026 chapter` } };
+
 export const reviewFor = (id) => REVIEWS[id] || DRAFT;

@@ -208,6 +208,7 @@ F Improved: repeat 2–4 hourly as needed; prednisone daily 5 days (max 40 mg).
 x paed-asthma-under6 paed-asthma-6to11
 A Under 6: recurrent wheeze, no other cause, and response to treatment. Peak flow cannot diagnose.
 A 6–11: reversible FEV1 over 12%, peak flow improving over 15%, or variability over 10%.
+A@15.4.2 The chapter text now says 20% or more, and over 13%; the chart has not been updated.
 M Under 6: step 1 salbutamol as needed; step 2 beclometasone 100 mcg daily; step 3 12 hourly; step 4 refer.
 M 6–11: budesonide/formoterol 80/4.5 mcg as needed (steps 1–2), plus daily (step 3), 12 hourly (step 4).
 F Score 1 each: day symptoms over twice a week, night waking, reliever over twice a week, limited activity.

@@ -25,6 +25,9 @@ Severity: High (could change treatment), Medium (could confuse), Low.
 | 17 | Medium | Intravenous diazepam speed | PHC STG sections 21.2.11 and 15.5.2 | Not above 5 mg/minute in one, not faster than 2 mg/minute in the other | Both shown; reviewer to choose | Open: source conflict |
 | 18 | High | Remaining 62 paediatric and 34 primary care emergency summaries | Cited STG sections | Further omissions: cautions, dose maximums, monitoring and contraindication lines (73 lines added) | Added | Fixed 2026-12-13 |
 | 19 | Medium | Lipid emulsion for local anaesthetic toxicity | Paediatric STG 22.1.4 | Infusion printed as 15 mg/kg/hour and maximum 12 mg/kg; likely mL/kg. The app says to check the units | Reviewer to confirm; report to guideline authors | Open: likely source error |
+| 20 | High | TB tablets by weight, isoniazid-resistant TB, croup, pneumonia (all three guides) | Adult 16 v1.3 and 27 v1.2; PHC 17 v1.3 and 23 v1.2; Paediatric 10 v1.2 and 15 v1.2 (December 2026) | NDoH changed the doses and definitions | Updated to the new chapters | Reviewer to confirm. Checked by AI 2026-12-28 |
+| 21 | Medium | Nebulised adrenaline for stridor, child | Paediatric STG 1 (29 October 2026) and 15.5.2 (10 December 2026) | Anaphylaxis section says 1 mL in 1 mL saline; croup section now says 2 mL in 2 mL | Each app topic follows its own section | Open: source conflict |
+| 22 | Low | Peak flow limits, asthma at 6 to 11 years | Paediatric STG pp. 15.26 and 15.37 | Text says 20% or more and over 13%; the chart still says over 15% and over 10% | Both shown | Open: source conflict |
 
 ## Source checks by AI (not clinical review)
 

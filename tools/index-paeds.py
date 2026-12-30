@@ -36,6 +36,8 @@ def pages(name):
         ch = last = int(m[1]) if m else last
         label = next((x for x in lines[:8] if re.fullmatch(rf'{ch}\.\d+', x)), None) or next(
             (x for x in lines[-4:] if re.fullmatch(rf'{ch}\.\d+', x)), None)
+        if not label:  # the label can share a line with the "Last Updated" footer
+            label = next((m[1] for x in lines[:8] + lines[-4:] if (m := re.search(rf'last updated.*\s({ch}\.\d+)$', x, re.I))), None)
         yield ch, i, label, lines
 
 
@@ -56,7 +58,7 @@ for name, only in sources:
                 continue
             nxt = lines[k + 1 + (0 if m[2] else 1)] if k + 2 < len(lines) else ''
             if upper_title(nxt) and not HEAD.match(nxt) and not re.match(r'[A-Z]\d\d', nxt) and nxt not in (
-                    'DESCRIPTION', 'DIAGNOSTIC CRITERIA', 'GENERAL AND SUPPORTIVE MEASURES', 'MEDICINE TREATMENT') and title.endswith(('/', ',', 'AND', 'OF', 'IN', '-', '–', 'WITH', 'THE')):
+                    'DESCRIPTION', 'DIAGNOSTIC CRITERIA', 'GENERAL AND SUPPORTIVE MEASURES', 'MEDICINE TREATMENT') and title.endswith(('/', ',', 'AND', 'OF', 'IN', '-', '–', 'WITH', 'THE', 'ISONIAZID', 'PREVENTIVE', 'DRUG-RESISTANT')):
                 title += ' ' + nxt
             seen.add(m[1])
             index.append({'n': m[1], 'title': title.rstrip(' /,'), 'file': name, 'pdfPage': pdf_page, 'page': label})
@@ -91,8 +93,8 @@ ANNEXES = [
      BASE + '08/Paediatric-STGs-and-EML-2025-2029-Cycle-Updated-July-2026.pdf'),
     ('26.2', 'Annexure 2: asthma monitoring', 'annex/annex2.pdf', [1, 2, 3], 'A2.1', 'Version 1.1, 29 September 2026',
      BASE + '10/Paediatric-Hospital-Annexure-2-Asthma-Monitoring-2025-9-Review-Version-1.1-29-September-2026.pdf'),
-    ('26.3', 'Annexure 3: devices for respiratory conditions', 'annex/annex3.pdf', [1, 2, 3, 4], 'A3.1', 'Version 1.1, 29 September 2026',
-     BASE + '10/Paediatric-Hospital-Annexure-3-Devices-for-Respiratory-Conditions-2025-9-Review-Version-1.1-29-September-2026.pdf'),
+    ('26.3', 'Annexure 3: devices for respiratory conditions', 'annex/annex3.pdf', [1, 2, 3, 4], 'A3.1', 'Version 1.2, 10 December 2026',
+     BASE + '12/Paediatric-Hospital-Annexure-3-Devices-for-Respiratory-Conditions-2025-9-Review-Version-1.2-10-December-2026-1.pdf'),
 ]
 for n, title, name, pages_, label, version, url in ANNEXES:
     index.append({'n': n, 'title': title, 'file': name, 'pdfPage': pages_[0], 'page': label, 'pages': pages_, 'label': title,

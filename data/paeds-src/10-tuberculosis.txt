@@ -4,11 +4,13 @@
 x phc-tb-newborn
 A! Unwell TB-exposed neonate: refer or investigate urgently.
 M Rifampicin, isoniazid, pyrazinamide plus ethionamide (preferred) or ethambutol 2 months; then rifampicin, isoniazid 4 months.
-M mg/kg daily: rifampicin 15, isoniazid 10, pyrazinamide 35, ethambutol 20, ethionamide 17.5–22.5.
+M Daily RHZ 75/50/150 tablets for 2 months, then the same number of RH 75/50 for 4 months. 3 to under 6 kg: half if under 3 months old, 1 if older. 6 to under 10 kg: 1 if under 6 months old, 2 if older.
+M Ethionamide 250 mg in 8 mL, daily: 2 mL at 3 to under 5 kg, 4 mL at 5 to under 8 kg, 6 mL at 8 to under 10 kg.
+M Or ethambutol 400 mg in 8 mL, daily: 3 to under 6 kg, 1 mL if under 3 months old, 2 mL if older; 6 to under 10 kg, 3 mL if under 6 months old, 4 mL if older.
 M Pyridoxine 6.25 mg daily if under 6 kg and breastfed, malnourished or HIV.
 M Dolutegravir with rifampicin: give 12 hourly until 2 weeks after.
 M Disease excluded: preventive therapy; repeat BCG after treatment if started before 6 weeks.
-A Under 2 kg: get expert advice. Do not separate from mother.
+A Under 3 kg: get expert advice. Do not separate from mother.
 E No response or drug-resistant source.
 
 = paed-tb | Tuberculosis in children | Tuberculosis | 10.1.2
@@ -17,7 +19,10 @@ E No response or drug-resistant source.
 x phc-tb-child tuberculosis
 A Compatible chest X-ray and/or exposure or positive skin test; negative NAAT does not exclude.
 A Sputum, gastric or nasopharyngeal aspirate, stool for NAAT and culture; test HIV.
-M mg/kg daily: isoniazid 10, rifampicin 15, pyrazinamide 35, ethambutol 20.
+M Daily RHZ 75/50/150 tablets for 2 months, then the same number of RH 75/50. 3 to under 6 kg: half if under 3 months old, 1 if older. 6 to under 10 kg: 1 if under 6 months old, 2 if older. 10 to under 15 kg: 3. 15 to under 25 kg: 4.
+M With the RHZ, ethambutol 400 mg in 8 mL, daily: 3 to under 6 kg, 1 mL if under 3 months old, 2 mL if older; 6 to under 10 kg, 3 mL if under 6 months old, 4 mL if older; 10 to under 15 kg 6 mL; 15 to under 25 kg 8 mL or 1 tablet.
+M From 25 kg, RHZE 150/75/400/275 then RH 150/75: 2 tablets at 25 to under 30 kg, 3 at 30 to under 40 kg, 4 at 40 to under 65 kg, 5 from 65 kg.
+A Under 3 kg: get expert advice.
 M Non-severe pulmonary, cervical node or simple effusion: 2 months intensive, 2 continuation.
 M Severe or most extrapulmonary: 6 months. Bone and joint: 12 months.
 A Short course excluded: under 3 months, previous TB, cavities, smear positive, severe malnutrition, danger signs.

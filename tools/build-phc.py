@@ -26,8 +26,8 @@ BASE = 'https://www.health.gov.za/wp-content/uploads/'
 CONSOLIDATED = BASE + '2026/09/Primary-Healthcare-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2024-Edition-Updated-3-September-2026.pdf'
 NEWER = {
     13: ('13 October 2026', BASE + '2026/10/Primary-Healthcare-Chapter-13-Immunisation-with-supporting-NEMLC-Report-13-October-2026.pdf'),
-    17: ('Version 1.2, 29 September 2026', BASE + '2026/10/Primary-Healthcare-Chapter-17-Respiratory-Conditions-with-supporting-NEMLC-Report-and-Reviews-2025-9-Review-Version-1.2-29-September-2026.pdf'),
-    23: ('Version 1.1, 29 September 2026', BASE + '2026/10/Primary-Healthcare-Chapter-23-Tuberculosis-with-supporting-NEMLC-Report-and-Reviews-2025-9-Review-Version-1.1-29-September-2026.pdf'),
+    17: ('Version 1.3, 10 December 2026', BASE + '2026/12/Primary-Healthcare-Chapter-17-Respiratory-Conditions-with-supporting-NEMLC-Report-and-Reviews-2025-9-Review-Version-1.3-10-December-2026.pdf'),
+    23: ('Version 1.2, 10 December 2026', BASE + '2026/12/Primary-Healthcare-Chapter-23-Tuberculosis-with-supporting-NEMLC-Report-and-Reviews-2025-9-Review-Version-1.2-10-December-2026.pdf'),
 }
 CHAPTERS = ['', 'Dental and oral conditions', 'Gastro-intestinal conditions', 'Nutrition and anaemia', 'Cardiovascular conditions',
             'Skin conditions', 'Obstetrics and gynaecology', 'Family planning', 'Kidney and urological disorders', 'Endocrine conditions',
@@ -47,9 +47,9 @@ if GUIDE == 'paeds':
     NEWER = {
         1: ('29 October 2026', BASE + '2026/11/Paediatric-Hospital-Chapter-1-Emergencies-and-Trauma-with-supporting-NEMLC-Report-2025-9-Review-29-October-2026.pdf'),
         8: ('July 2026', BASE + '2026/08/Paediatric-Hospital-Chapter-8-Infectious-Diseases-with-supporting-NEMLC-Report-2025-9-Review-July-2026.pdf'),
-        10: ('Version 1.1, 29 September 2026', BASE + '2026/10/Paediatric-Hospital-Chapter-10-Tuberculosis-with-supporting-NEMLC-Report-and-Reviews-2025-9-Review-Version-1.1-29-September-2026.pdf'),
+        10: ('Version 1.2, December 2026', BASE + '2026/12/Paediatric-Hospital-Chapter-10-Tuberculosis-with-supporting-NEMLC-Report-and-Reviews-2025-9-Review-Version-1.2-December-2026.pdf'),
         14: ('July 2026, updated', BASE + '2026/09/Paediatric-Hospital-Chapter-14-Child-and-Adolescent-Psychiatry-with-supporting-NEMLC-report-2025-9-Review-July-2026_Updated.pdf'),
-        15: ('Version 1.1, 29 September 2026', BASE + '2026/10/Paediatric-Hospital-Chapter-15-Respiratory-System-with-supporting-NEMLC-Report-2025-9-Review-Version-1.1-29-September-2026.pdf'),
+        15: ('Version 1.2, 10 December 2026', BASE + '2026/12/Paediatric-Hospital-Chapter-15-Respiratory-System-with-supporting-NEMLC-Report-and-Reviews-2025-9-Review-Version-1.2-10-December-2026-1.pdf'),
     }
     CHAPTERS = ['', 'Emergencies and trauma', 'Alimentary tract', 'Blood and blood-forming organs', 'Cardiovascular system', 'Dermatology',
                 'Nephrology and urology', 'Endocrine system', 'Infectious diseases', 'HIV and AIDS', 'Tuberculosis', 'Surgical prophylaxis',

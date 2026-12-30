@@ -76,8 +76,8 @@ E Refer poor response, or protease inhibitor with a need for inhaled steroid.
 ~ laryngotracheobronchitis; epiglottitis | barking cough; stridor
 > Grade the stridor; prednisone; nebulised adrenaline from grade 2; refer.
 A! Grade 1 inspiratory stridor; 2 also expiratory; 3 active expiration; 4 cyanosis or apathy.
-M! Prednisone 1 to 2 mg/kg once (not with measles or herpes).
-M! Grade 2 or more: nebulised adrenaline 1:1000 diluted 1:1 with saline (1 mL plus 1 mL; 2 mL plus 2 mL in transit), repeat every 15 to 30 minutes.
+M! Prednisone 2 mg/kg once, max 20 mg under 2 years, 30 mg 2–5, 40 mg 6–12 (not with measles or herpes).
+M! Grade 2 or more: nebulised adrenaline 1:1000 2 mL plus 2 mL saline, repeat every 15 to 30 minutes until expiratory stridor stops.
 M! Grade 4: intubate if possible.
 M! Epiglottitis suspected (drooling, very ill, sits forward): ceftriaxone 80 mg/kg IM and refer.
 M Oxygen to 93 to 95% during transfer.
@@ -95,10 +95,10 @@ E Severe complications.
 = phc-pneumonia-child | Pneumonia, child | Respiratory | 17.3.4.1 | em
 ~ chest infection in a child | cough; fast breathing; fever
 > Count breaths; amoxicillin if not severe; oxygen, ceftriaxone and refer if severe.
-A! Fast breathing: 60 or more under 2 months, 50 at 2–12 months, 40 at 1–5 years.
+A! Fast breathing: 60 or more under 2 months, 50 at 2–12 months, 40 at 1–5 years, 25 at 5–12 years.
 A! Severe: chest indrawing, flaring or grunting. Any under 2 months with fast breathing is severe.
 M Not severe: amoxicillin 45 mg/kg 12 hourly for 5 days; severe penicillin allergy azithromycin 10 mg/kg daily for 3 days.
-M! Severe: oxygen 1–2 L a minute and ceftriaxone 80 mg/kg IM once before transfer.
+M! Severe: oxygen 1–2 L a minute if saturation under 90%, aim 90–94%; ceftriaxone 80 mg/kg IM once before transfer.
 E! Urgent: severe pneumonia, saturation below 90%, cannot drink, or under 2 months.
 E Poor response, or cough over 3 weeks.
 
@@ -111,7 +111,7 @@ A! Severe (2 or more): confusion, systolic below 90, diastolic below 60, rate 30
 M Uncomplicated: amoxicillin 1 g 8 hourly for 5 days.
 M Comorbidity or over 65, mild: amoxicillin/clavulanic acid 875/125 mg 12 hourly for 5 days.
 M Severe penicillin allergy: moxifloxacin 400 mg daily for 5 days.
-M! Severe: oxygen to 92%, ceftriaxone 1 g IV or IM before referral.
+M! Severe: oxygen if saturation under 94%, aim 94–96%; ceftriaxone 1 g IV or IM before referral.
 E! Urgent: all severe pneumonia.
 E Refer confusion, cyanosis, deterioration, no response in 48 hours, or poor social circumstances.
 F Over 50: follow-up X-ray ideally.

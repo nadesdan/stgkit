@@ -81,11 +81,11 @@ PAGES = {
     '16': {'16.1': 1, '16.2': 8, '16.3': 16, '16.4': 18, '16.5': 22, '16.6': 23, '16.7': 26, '16.8': 27},
 }
 TB = [('27.1', 'Drug-susceptible tuberculosis', 1), ('27.1.1', 'Tuberculosis, pulmonary', 2), ('27.2', 'Tuberculosis, extrapulmonary', 11),
-      ('27.3', 'Tuberculosis, pleural', 13), ('27.4', 'Tuberculosis, empyema', 15), ('27.5', 'Tuberculosis, lymphadenitis', 16),
-      ('27.6', 'Tuberculosis, abdominal', 16), ('27.7', 'Tuberculosis, pericarditis', 18), ('27.8', 'Tuberculosis, osteoarticular', 19),
-      ('27.9', 'Tuberculosis, meningitis', 20), ('27.10', 'Drug-resistant TB', 22), ('27.10.1', 'Isoniazid monoresistant TB', 24),
+      ('27.3', 'Tuberculosis, pleural', 14), ('27.4', 'Tuberculosis, empyema', 15), ('27.5', 'Tuberculosis, lymphadenitis', 16),
+      ('27.6', 'Tuberculosis, abdominal', 17), ('27.7', 'Tuberculosis, pericarditis', 18), ('27.8', 'Tuberculosis, osteoarticular', 20),
+      ('27.9', 'Tuberculosis, meningitis', 21), ('27.10', 'Drug-resistant TB', 23), ('27.10.1', 'Isoniazid monoresistant TB', 24),
       ('27.10.2', 'Rifampicin resistant, pre-XDR and XDR TB', 25)]
-LAST = {'5': 22, '16': 28, '27': 29}
+LAST = {'5': 22, '16': 28, '27': 30}
 titles = {s['n']: s['t'] for s in sections}
 titles['16.2'] = 'Asthma, chronic'
 newer = [{'n': n, 't': titles[n], 'p': f"{c}.{p}", 'pdf': p} for c, pages in PAGES.items() for n, p in pages.items()]
