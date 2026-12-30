@@ -710,7 +710,7 @@ export const TOPICS = [
     sections: {
       assessment: [
         u('Toxic dose: ingestion above 200 mg/kg or 10 g, whichever is less. Liver toxicity appears from 20–24 hours and peaks at 72–96 hours.'),
-        s('High-risk patients (lower toxic threshold): chronic alcoholism, liver disease, enzyme-inducing medicines (carbamazepine, phenytoin, phenobarbitone, efavirenz, rifampicin), malnutrition, AIDS, recent illness or dehydration.'),
+        s('High-risk patients (lower toxic threshold): chronic alcoholism, liver disease, enzyme-inducing medicines (carbamazepine, phenytoin, phenobarbital, efavirenz, rifampicin), malnutrition, AIDS, recent illness or dehydration.'),
         s('Under 8 hours: serum paracetamol level and ALT no earlier than 4 hours after ingestion; plot on the nomogram.'),
         s('Over 8 hours: send level, ALT and INR. Unknown time: manage as over 8 hours; the nomogram does not apply.'),
         s('Repeated supratherapeutic ingestion: >200 mg/kg or 10 g (whichever is less) in 24 hours, >300 mg/kg or 12 g (whichever is less) in 48 hours, or >60 mg/kg/day for over 48 hours with liver injury symptoms.'),

@@ -63,7 +63,7 @@ export const ENT_TOPICS = [
     sections: {
       assessment: [u('Vertigo with brainstem or cerebellar signs: image for stroke or mass.', 'vertigo')],
       management: [
-        s('Rhinitis: fluticasone 100 mcg each nostril daily (on protease inhibitor: beclomethasone 12-hourly); add cetirizine 10 mg; oxymetazoline at most 5 days.'),
+        s('Rhinitis: fluticasone 100 mcg each nostril daily (on protease inhibitor: beclometasone 12-hourly); add cetirizine 10 mg; oxymetazoline at most 5 days.'),
         s('Positional vertigo: Epley manoeuvre.', 'vertigo'),
         s('Symptoms: promethazine 10–20 mg 8-hourly; stop as soon as settled.', 'vertigo'),
       ],

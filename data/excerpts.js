@@ -3,94 +3,100 @@ export const EXCERPTS = {
  "peak-flow-asthma-monitoring": {
   "file": "excerpts/peak-flow-asthma-monitoring.pdf",
   "pages": [
-   849,
-   850,
-   851
+   883,
+   884,
+   885
   ],
-  "bytes": 363992
+  "bytes": 508371
  },
  "inhaler-spacer-devices": {
   "file": "excerpts/inhaler-spacer-devices.pdf",
   "pages": [
-   852,
-   853,
-   854,
-   855
+   886,
+   887,
+   888,
+   889,
+   890
   ],
-  "bytes": 149199
+  "bytes": 218334
  },
  "cv-risk-assessment-tools": {
   "file": "excerpts/cv-risk-assessment-tools.pdf",
   "pages": [
-   856,
-   857,
-   858,
-   859,
-   860
+   891,
+   892,
+   893,
+   894,
+   895
   ],
-  "bytes": 525001
+  "bytes": 525059
  },
  "statin-ics-comparative-doses": {
   "file": "excerpts/statin-ics-comparative-doses.pdf",
   "pages": [
-   861,
-   862
+   896,
+   897
   ],
-  "bytes": 217131
+  "bytes": 217086
  },
  "inhalation-anaesthesia-fluids": {
   "file": "excerpts/inhalation-anaesthesia-fluids.pdf",
   "pages": [
-   414,
-   421,
-   422
+   409,
+   410,
+   417
   ],
-  "bytes": 171047
+  "bytes": 172608
  },
  "implant-not-found": {
   "file": "excerpts/implant-not-found.pdf",
   "pages": [
-   21,
-   22
+   214,
+   215
   ],
-  "bytes": 113117
+  "bytes": 205815
  },
  "icu-patient-safety": {
   "file": "excerpts/icu-patient-safety.pdf",
   "pages": [
-   751
+   752,
+   753
   ],
-  "bytes": 245316
+  "bytes": 256856
  },
  "hbv-hcc-caregivers": {
   "file": "excerpts/hbv-hcc-caregivers.pdf",
   "pages": [
-   773,
-   774
+   774,
+   775
   ],
   "bytes": 148869
  },
  "atrial-fibrillation": {
   "file": "excerpts/atrial-fibrillation.pdf",
   "pages": [
+   133,
+   134,
+   135,
+   136,
    137,
    138,
    139,
-   140,
    141,
    142,
    143,
-   145,
-   146,
-   147,
-   148,
-   149
+   144,
+   145
   ],
-  "bytes": 336596
+  "bytes": 314621
  },
  "chest-pain-acs": {
   "file": "excerpts/chest-pain-acs.pdf",
   "pages": [
+   121,
+   122,
+   123,
+   124,
    125,
    126,
    127,
@@ -99,40 +105,40 @@ export const EXCERPTS = {
    130,
    131,
    132,
-   133,
-   134,
-   135,
-   136,
    670
   ],
-  "bytes": 367874
+  "bytes": 371678
  },
  "acute-heart-failure": {
   "file": "excerpts/acute-heart-failure.pdf",
   "pages": [
+   146,
+   147,
+   148,
+   149,
    150,
-   151,
-   152,
-   153,
-   154,
    678,
    679,
    680
   ],
-  "bytes": 289676
+  "bytes": 293825
  },
  "hypertensive-emergency": {
   "file": "excerpts/hypertensive-emergency.pdf",
   "pages": [
-   165,
-   166,
-   167
+   161,
+   162,
+   163
   ],
-  "bytes": 220740
+  "bytes": 222277
  },
  "pulmonary-embolism": {
   "file": "excerpts/pulmonary-embolism.pdf",
   "pages": [
+   100,
+   101,
+   102,
+   103,
    104,
    105,
    106,
@@ -148,10 +154,6 @@ export const EXCERPTS = {
    116,
    117,
    118,
-   119,
-   120,
-   121,
-   122,
    682,
    683,
    684,
@@ -160,128 +162,133 @@ export const EXCERPTS = {
    687,
    688
   ],
-  "bytes": 718199
+  "bytes": 491163
  },
  "acute-wheeze": {
   "file": "excerpts/acute-wheeze.pdf",
   "pages": [
+   553,
+   554,
+   555,
+   556,
+   557,
+   558,
+   559,
+   560,
    670,
-   671,
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8
+   671
   ],
-  "bytes": 749977
+  "bytes": 503317
  },
  "line-infection": {
   "file": "excerpts/line-infection.pdf",
   "pages": [
-   334,
-   335,
-   336
+   329,
+   330,
+   331
   ],
-  "bytes": 207037
+  "bytes": 238546
  },
  "hospital-acquired-pneumonia": {
   "file": "excerpts/hospital-acquired-pneumonia.pdf",
   "pages": [
-   337,
-   338
+   332,
+   333
   ],
-  "bytes": 174142
+  "bytes": 195504
  },
  "wound-catheter-infection": {
   "file": "excerpts/wound-catheter-infection.pdf",
   "pages": [
-   336,
-   337,
-   338,
-   339
+   331,
+   332,
+   333,
+   334
   ],
-  "bytes": 213009
+  "bytes": 246042
  },
  "malaria-severe": {
   "file": "excerpts/malaria-severe.pdf",
   "pages": [
-   347,
-   348
+   342,
+   343
   ],
-  "bytes": 154960
+  "bytes": 162803
  },
  "tetanus": {
   "file": "excerpts/tetanus.pdf",
   "pages": [
-   349,
-   350,
-   351
+   344,
+   345,
+   346
   ],
-  "bytes": 171566
+  "bytes": 176894
  },
  "tick-bite-fever": {
   "file": "excerpts/tick-bite-fever.pdf",
   "pages": [
-   351
+   346
   ],
-  "bytes": 129428
+  "bytes": 144210
  },
  "typhoid": {
   "file": "excerpts/typhoid.pdf",
   "pages": [
-   351,
-   352
+   346,
+   347
   ],
-  "bytes": 158437
+  "bytes": 167189
  },
  "viral-haemorrhagic-fever": {
   "file": "excerpts/viral-haemorrhagic-fever.pdf",
   "pages": [
-   345,
-   346
+   340,
+   341
   ],
-  "bytes": 155642
+  "bytes": 163529
  },
  "schistosomiasis": {
   "file": "excerpts/schistosomiasis.pdf",
   "pages": [
-   348,
-   349
+   343,
+   344
   ],
-  "bytes": 140977
+  "bytes": 149577
  },
  "varicella-zoster": {
   "file": "excerpts/varicella-zoster.pdf",
   "pages": [
+   347,
+   348,
+   349,
+   350,
+   351,
    352,
    353,
    354,
    355,
+   356
+  ],
+  "bytes": 334265
+ },
+ "covid-19": {
+  "file": "excerpts/covid-19.pdf",
+  "pages": [
+   337,
+   338,
+   339,
+   340
+  ],
+  "bytes": 229075
+ },
+ "art-regimens": {
+  "file": "excerpts/art-regimens.pdf",
+  "pages": [
    356,
    357,
    358,
    359,
    360,
-   361
-  ],
-  "bytes": 434238
- },
- "covid-19": {
-  "file": "excerpts/covid-19.pdf",
-  "pages": [
-   342,
-   343,
-   344,
-   345
-  ],
-  "bytes": 176703
- },
- "art-regimens": {
-  "file": "excerpts/art-regimens.pdf",
-  "pages": [
    361,
    362,
    363,
@@ -296,18 +303,18 @@ export const EXCERPTS = {
    372,
    373,
    374,
-   375,
-   376,
-   377,
-   378,
-   379,
-   380
+   375
   ],
-  "bytes": 847560
+  "bytes": 852886
  },
  "art-monitoring": {
   "file": "excerpts/art-monitoring.pdf",
   "pages": [
+   356,
+   357,
+   358,
+   359,
+   360,
    361,
    362,
    363,
@@ -322,18 +329,18 @@ export const EXCERPTS = {
    372,
    373,
    374,
-   375,
-   376,
-   377,
-   378,
-   379,
-   380
+   375
   ],
-  "bytes": 847560
+  "bytes": 852886
  },
  "art-side-effects": {
   "file": "excerpts/art-side-effects.pdf",
   "pages": [
+   356,
+   357,
+   358,
+   359,
+   360,
    361,
    362,
    363,
@@ -348,83 +355,83 @@ export const EXCERPTS = {
    372,
    373,
    374,
-   375,
-   376,
-   377,
-   378,
-   379,
-   380
+   375
   ],
-  "bytes": 847560
+  "bytes": 852886
  },
  "iris": {
   "file": "excerpts/iris.pdf",
   "pages": [
-   378,
-   379,
-   380
+   373,
+   374,
+   375
   ],
-  "bytes": 354230
+  "bytes": 355851
  },
  "hiv-prophylaxis": {
   "file": "excerpts/hiv-prophylaxis.pdf",
   "pages": [
-   380,
-   381
+   375,
+   376
   ],
-  "bytes": 288743
+  "bytes": 290365
  },
  "cryptococcosis": {
   "file": "excerpts/cryptococcosis.pdf",
   "pages": [
-   383,
-   384,
-   385,
-   386,
-   387
+   378,
+   379,
+   380,
+   381,
+   382
   ],
-  "bytes": 444529
+  "bytes": 446253
  },
  "pneumocystis": {
   "file": "excerpts/pneumocystis.pdf",
   "pages": [
-   389,
-   390,
-   391
+   384,
+   385,
+   386
   ],
-  "bytes": 254294
+  "bytes": 255897
  },
  "toxoplasmosis": {
   "file": "excerpts/toxoplasmosis.pdf",
   "pages": [
-   391,
-   392
+   386,
+   387
   ],
-  "bytes": 203949
+  "bytes": 205805
  },
  "hiv-opportunistic-other": {
   "file": "excerpts/hiv-opportunistic-other.pdf",
   "pages": [
-   381,
+   376,
+   377,
+   378,
    382,
    383,
-   387,
-   388,
-   389
+   384
   ],
-  "bytes": 403342
+  "bytes": 403665
  },
  "kaposi-hiv-kidney": {
   "file": "excerpts/kaposi-hiv-kidney.pdf",
   "pages": [
-   392,
-   393
+   387,
+   388
   ],
-  "bytes": 219900
+  "bytes": 221799
  },
  "pep-occupational": {
   "file": "excerpts/pep-occupational.pdf",
   "pages": [
+   388,
+   389,
+   390,
+   391,
+   392,
    393,
    394,
    395,
@@ -440,292 +447,292 @@ export const EXCERPTS = {
    405,
    406,
    407,
-   408,
-   409,
-   410,
-   411,
-   412,
-   413
+   408
   ],
-  "bytes": 704332
+  "bytes": 707991
  },
  "sexual-assault": {
   "file": "excerpts/sexual-assault.pdf",
   "pages": [
-   397,
-   398
+   392,
+   393
   ],
-  "bytes": 248945
+  "bytes": 250537
  },
  "adrenal-insufficiency": {
   "file": "excerpts/adrenal-insufficiency.pdf",
   "pages": [
-   293,
-   294,
-   295
+   288,
+   289,
+   290
   ],
-  "bytes": 211568
+  "bytes": 212909
  },
  "thyroid-crisis": {
   "file": "excerpts/thyroid-crisis.pdf",
   "pages": [
-   327,
-   328,
-   329,
-   330,
-   331,
-   332,
-   333,
-   334
-  ],
-  "bytes": 414019
- },
- "hyperthyroidism": {
-  "file": "excerpts/hyperthyroidism.pdf",
-  "pages": [
+   322,
+   323,
    324,
    325,
    326,
    327,
    328,
-   329,
-   330,
-   331,
-   332,
-   333,
-   334
+   329
   ],
-  "bytes": 467371
+  "bytes": 300949
+ },
+ "hyperthyroidism": {
+  "file": "excerpts/hyperthyroidism.pdf",
+  "pages": [
+   319,
+   320,
+   321,
+   322,
+   323,
+   324,
+   325,
+   326,
+   327,
+   328,
+   329
+  ],
+  "bytes": 354288
  },
  "hypothyroidism": {
   "file": "excerpts/hypothyroidism.pdf",
   "pages": [
-   316
+   311
   ],
-  "bytes": 155725
+  "bytes": 157248
  },
  "diabetes-type2": {
   "file": "excerpts/diabetes-type2.pdf",
   "pages": [
+   292,
+   293,
+   294,
+   295,
+   296,
    297,
    298,
-   299,
-   300,
-   301,
-   302,
-   303,
-   304
+   299
   ],
-  "bytes": 316271
+  "bytes": 320341
  },
  "diabetes-type1": {
   "file": "excerpts/diabetes-type1.pdf",
   "pages": [
-   303,
-   304
+   298,
+   299
   ],
-  "bytes": 160377
+  "bytes": 161921
  },
  "diabetic-foot-neuropathy": {
   "file": "excerpts/diabetic-foot-neuropathy.pdf",
   "pages": [
-   309,
-   310,
-   311
+   304,
+   305,
+   306
   ],
-  "bytes": 167984
+  "bytes": 169470
  },
  "dyslipidaemia": {
   "file": "excerpts/dyslipidaemia.pdf",
   "pages": [
-   311,
-   312,
-   313,
-   314
+   306,
+   307,
+   308,
+   309
   ],
-  "bytes": 224831
+  "bytes": 226229
  },
  "hypercalcaemia": {
   "file": "excerpts/hypercalcaemia.pdf",
   "pages": [
-   314,
-   315
+   309,
+   310
   ],
-  "bytes": 183916
+  "bytes": 185408
  },
  "hypocalcaemia": {
   "file": "excerpts/hypocalcaemia.pdf",
   "pages": [
-   315,
-   316
+   310,
+   311
   ],
-  "bytes": 179296
+  "bytes": 180805
  },
  "osteoporosis": {
   "file": "excerpts/osteoporosis.pdf",
   "pages": [
-   316,
-   317,
-   318
+   311,
+   312,
+   313
   ],
-  "bytes": 218068
+  "bytes": 219440
  },
  "pituitary-disorders": {
   "file": "excerpts/pituitary-disorders.pdf",
   "pages": [
-   293,
-   319,
-   320,
-   321,
-   322
+   288,
+   314,
+   315,
+   316,
+   317
   ],
-  "bytes": 266156
+  "bytes": 267635
  },
  "adrenal-tumours": {
   "file": "excerpts/adrenal-tumours.pdf",
   "pages": [
-   296,
-   297,
-   322,
-   323,
-   324
+   291,
+   292,
+   317,
+   318,
+   319
   ],
-  "bytes": 293496
+  "bytes": 295008
  },
  "ckd": {
   "file": "excerpts/ckd.pdf",
   "pages": [
+   257,
+   258,
+   259,
+   260,
+   261,
    262,
    263,
    264,
-   265,
-   266,
-   267,
-   268,
-   269,
-   270
+   265
   ],
   "bytes": 265135
  },
  "ckd-complications": {
   "file": "excerpts/ckd-complications.pdf",
   "pages": [
+   257,
+   258,
+   259,
+   260,
+   261,
    262,
    263,
    264,
-   265,
-   266,
-   267,
-   268,
-   269,
-   270
+   265
   ],
   "bytes": 265135
  },
  "glomerular-nephrotic": {
   "file": "excerpts/glomerular-nephrotic.pdf",
   "pages": [
-   270,
-   271,
-   272
+   265,
+   266,
+   267
   ],
   "bytes": 156529
  },
  "hypokalaemia": {
   "file": "excerpts/hypokalaemia.pdf",
   "pages": [
-   274,
-   275,
-   276
+   269,
+   270,
+   271
   ],
   "bytes": 196809
  },
  "hypernatraemia": {
   "file": "excerpts/hypernatraemia.pdf",
   "pages": [
-   276,
-   277
+   271,
+   272
   ],
-  "bytes": 187945
+  "bytes": 187941
  },
  "hyponatraemia": {
   "file": "excerpts/hyponatraemia.pdf",
   "pages": [
-   277,
-   278,
-   279
+   272,
+   273,
+   274
   ],
   "bytes": 350666
  },
  "cystitis-recurrent-uti": {
   "file": "excerpts/cystitis-recurrent-uti.pdf",
   "pages": [
-   281,
-   282,
-   283,
-   284
+   276,
+   277,
+   278,
+   279
   ],
   "bytes": 189841
  },
  "haematuria": {
   "file": "excerpts/haematuria.pdf",
   "pages": [
-   279,
-   280,
-   281
+   274,
+   275,
+   276
   ],
   "bytes": 241557
  },
  "prostate-bladder": {
   "file": "excerpts/prostate-bladder.pdf",
   "pages": [
-   284,
-   285,
-   286,
-   287
+   279,
+   280,
+   281,
+   282
   ],
   "bytes": 168638
  },
  "renal-calculi": {
   "file": "excerpts/renal-calculi.pdf",
   "pages": [
+   282,
+   283,
+   284,
+   285,
+   286,
    287,
-   288,
-   289,
-   290,
-   291,
-   292,
-   293
+   288
   ],
-  "bytes": 345325
+  "bytes": 346654
  },
  "tia": {
   "file": "excerpts/tia.pdf",
   "pages": [
-   457,
-   458
+   452,
+   453
   ],
-  "bytes": 252823
+  "bytes": 241518
  },
  "subarachnoid-haemorrhage": {
   "file": "excerpts/subarachnoid-haemorrhage.pdf",
   "pages": [
-   458,
-   459
+   453,
+   454
   ],
-  "bytes": 202223
+  "bytes": 190972
  },
  "dementia-wernicke": {
   "file": "excerpts/dementia-wernicke.pdf",
   "pages": [
-   459,
-   460
+   454,
+   455
   ],
-  "bytes": 198419
+  "bytes": 187168
  },
  "epilepsy": {
   "file": "excerpts/epilepsy.pdf",
   "pages": [
+   466,
+   467,
+   468,
+   469,
+   470,
    471,
    472,
    473,
@@ -735,80 +742,80 @@ export const EXCERPTS = {
    477,
    478,
    479,
-   480,
-   481,
-   482,
-   483,
-   484,
-   485
+   480
   ],
-  "bytes": 390625
+  "bytes": 379784
  },
  "headache": {
   "file": "excerpts/headache.pdf",
   "pages": [
-   485,
-   486,
-   487,
-   488
+   480,
+   481,
+   482,
+   483
   ],
-  "bytes": 274918
+  "bytes": 263375
  },
  "intracranial-pressure": {
   "file": "excerpts/intracranial-pressure.pdf",
   "pages": [
-   488,
-   489,
-   501,
-   502
+   483,
+   484,
+   496,
+   497
   ],
-  "bytes": 254795
+  "bytes": 243471
  },
  "tb-cryptococcal-meningitis": {
   "file": "excerpts/tb-cryptococcal-meningitis.pdf",
   "pages": [
-   489,
-   490,
-   491,
-   492,
-   493,
-   21,
-   22,
-   23
+   484,
+   485,
+   486,
+   487,
+   488,
+   825,
+   826,
+   827
   ],
-  "bytes": 842100
+  "bytes": 455619
  },
  "encephalitis-neuro-infections": {
   "file": "excerpts/encephalitis-neuro-infections.pdf",
   "pages": [
-   493,
-   494,
-   495,
-   496
+   488,
+   489,
+   490,
+   491
   ],
-  "bytes": 334640
+  "bytes": 323546
  },
  "neurocysticercosis": {
   "file": "excerpts/neurocysticercosis.pdf",
   "pages": [
-   496,
-   497
+   491,
+   492
   ],
-  "bytes": 282850
+  "bytes": 271760
  },
  "movement-disorders": {
   "file": "excerpts/movement-disorders.pdf",
   "pages": [
-   497,
-   498,
-   499,
-   500
+   492,
+   493,
+   494,
+   495
   ],
-  "bytes": 281093
+  "bytes": 270053
  },
  "weakness-cord-myasthenia": {
   "file": "excerpts/weakness-cord-myasthenia.pdf",
   "pages": [
+   495,
+   496,
+   497,
+   498,
+   499,
    500,
    501,
    502,
@@ -816,14 +823,9 @@ export const EXCERPTS = {
    504,
    505,
    506,
-   507,
-   508,
-   509,
-   510,
-   511,
-   512
+   507
   ],
-  "bytes": 361956
+  "bytes": 353410
  },
  "snakebite": {
   "file": "excerpts/snakebite.pdf",
@@ -835,7 +837,7 @@ export const EXCERPTS = {
    616,
    617
   ],
-  "bytes": 190472
+  "bytes": 191908
  },
  "scorpion-spider-sting": {
   "file": "excerpts/scorpion-spider-sting.pdf",
@@ -853,7 +855,7 @@ export const EXCERPTS = {
    625,
    626
   ],
-  "bytes": 283812
+  "bytes": 285197
  },
  "poisoning-approach": {
   "file": "excerpts/poisoning-approach.pdf",
@@ -865,7 +867,7 @@ export const EXCERPTS = {
    625,
    626
   ],
-  "bytes": 183423
+  "bytes": 184898
  },
  "salicylate-iron-poisoning": {
   "file": "excerpts/salicylate-iron-poisoning.pdf",
@@ -876,7 +878,7 @@ export const EXCERPTS = {
    633,
    634
   ],
-  "bytes": 226777
+  "bytes": 228230
  },
  "opioid-sedative-poisoning": {
   "file": "excerpts/opioid-sedative-poisoning.pdf",
@@ -891,7 +893,7 @@ export const EXCERPTS = {
    636,
    643
   ],
-  "bytes": 1177679
+  "bytes": 1182815
  },
  "tca-lithium-theophylline": {
   "file": "excerpts/tca-lithium-theophylline.pdf",
@@ -904,7 +906,7 @@ export const EXCERPTS = {
    636,
    637
   ],
-  "bytes": 254132
+  "bytes": 255527
  },
  "cardiac-drug-inh-poisoning": {
   "file": "excerpts/cardiac-drug-inh-poisoning.pdf",
@@ -913,7 +915,7 @@ export const EXCERPTS = {
    638,
    639
   ],
-  "bytes": 165388
+  "bytes": 166871
  },
  "stimulant-poisoning": {
   "file": "excerpts/stimulant-poisoning.pdf",
@@ -922,7 +924,7 @@ export const EXCERPTS = {
    641,
    642
   ],
-  "bytes": 148458
+  "bytes": 149944
  },
  "household-chemical-poisoning": {
   "file": "excerpts/household-chemical-poisoning.pdf",
@@ -943,7 +945,7 @@ export const EXCERPTS = {
    664,
    665
   ],
-  "bytes": 1508350
+  "bytes": 1510585
  },
  "toxic-alcohols": {
   "file": "excerpts/toxic-alcohols.pdf",
@@ -953,7 +955,7 @@ export const EXCERPTS = {
    645,
    646
   ],
-  "bytes": 278878
+  "bytes": 281227
  },
  "organophosphate-pesticide": {
   "file": "excerpts/organophosphate-pesticide.pdf",
@@ -965,7 +967,7 @@ export const EXCERPTS = {
    650,
    651
   ],
-  "bytes": 292492
+  "bytes": 294854
  },
  "anticoagulant-poisoning": {
   "file": "excerpts/anticoagulant-poisoning.pdf",
@@ -974,83 +976,87 @@ export const EXCERPTS = {
    652,
    653
   ],
-  "bytes": 215295
+  "bytes": 216739
  },
  "febrile-neutropenia": {
   "file": "excerpts/febrile-neutropenia.pdf",
   "pages": [
-   92,
-   93
+   88,
+   89
   ],
-  "bytes": 192481
+  "bytes": 199474
  },
  "anaemia-iron": {
   "file": "excerpts/anaemia-iron.pdf",
   "pages": [
+   78,
+   79,
+   80,
+   81,
    82,
    83,
    84,
    85,
    86,
    87,
-   88,
-   89,
-   90,
-   91,
-   92
+   88
   ],
-  "bytes": 323042
+  "bytes": 321062
  },
  "anaemia-other": {
   "file": "excerpts/anaemia-other.pdf",
   "pages": [
+   81,
+   82,
+   83,
+   84,
    85,
    86,
-   87,
-   88,
    89,
-   90,
-   93,
-   94
+   90
   ],
-  "bytes": 225150
+  "bytes": 230361
  },
  "sickle-cell": {
   "file": "excerpts/sickle-cell.pdf",
   "pages": [
-   90,
-   91,
-   92
+   86,
+   87,
+   88
   ],
-  "bytes": 154321
+  "bytes": 158462
  },
  "haemophilia": {
   "file": "excerpts/haemophilia.pdf",
   "pages": [
+   90,
+   91,
+   92,
+   93,
    94,
    95,
    96,
-   97,
-   98,
-   99,
-   100,
-   101
+   97
   ],
-  "bytes": 300841
+  "bytes": 300310
  },
  "thrombocytopenia-dic": {
   "file": "excerpts/thrombocytopenia-dic.pdf",
   "pages": [
-   101,
-   102,
-   103,
-   104
+   97,
+   98,
+   99,
+   100
   ],
-  "bytes": 259250
+  "bytes": 251294
  },
  "vte-prophylaxis": {
   "file": "excerpts/vte-prophylaxis.pdf",
   "pages": [
+   100,
+   101,
+   102,
+   103,
    104,
    105,
    106,
@@ -1065,17 +1071,17 @@ export const EXCERPTS = {
    115,
    116,
    117,
-   118,
-   119,
-   120,
-   121,
-   122
+   118
   ],
-  "bytes": 575651
+  "bytes": 406389
  },
  "vte-treatment": {
   "file": "excerpts/vte-treatment.pdf",
   "pages": [
+   100,
+   101,
+   102,
+   103,
    104,
    105,
    106,
@@ -1090,55 +1096,51 @@ export const EXCERPTS = {
    115,
    116,
    117,
-   118,
-   119,
-   120,
-   121,
-   122
+   118
   ],
-  "bytes": 575651
+  "bytes": 406389
  },
  "vte-pregnancy": {
   "file": "excerpts/vte-pregnancy.pdf",
   "pages": [
+   109,
+   110,
+   111,
+   112,
    113,
    114,
    115,
    116,
    117,
-   118,
-   119,
-   120,
-   121,
-   122
+   118
   ],
-  "bytes": 519433
+  "bytes": 353007
  },
  "icu-sepsis": {
   "file": "excerpts/icu-sepsis.pdf",
   "pages": [
-   744,
    745,
    746,
    747,
    748,
    749,
    750,
-   751
+   751,
+   752
   ],
-  "bytes": 366291
+  "bytes": 351757
  },
  "icu-antibiotics": {
   "file": "excerpts/icu-antibiotics.pdf",
   "pages": [
-   746,
    747,
    748,
    749,
    750,
-   751
+   751,
+   752
   ],
-  "bytes": 321529
+  "bytes": 323820
  },
  "icu-aki-krt": {
   "file": "excerpts/icu-aki-krt.pdf",
@@ -1148,7 +1150,7 @@ export const EXCERPTS = {
    717,
    718
   ],
-  "bytes": 262633
+  "bytes": 260073
  },
  "icu-transfusion": {
   "file": "excerpts/icu-transfusion.pdf",
@@ -1160,7 +1162,7 @@ export const EXCERPTS = {
    723,
    724
   ],
-  "bytes": 222243
+  "bytes": 226036
  },
  "massive-transfusion": {
   "file": "excerpts/massive-transfusion.pdf",
@@ -1169,7 +1171,7 @@ export const EXCERPTS = {
    725,
    726
   ],
-  "bytes": 245006
+  "bytes": 244707
  },
  "icu-analgesia-sedation": {
   "file": "excerpts/icu-analgesia-sedation.pdf",
@@ -1179,19 +1181,20 @@ export const EXCERPTS = {
    728,
    729,
    730,
-   731
+   731,
+   732
   ],
-  "bytes": 362791
+  "bytes": 399850
  },
  "icu-delirium": {
   "file": "excerpts/icu-delirium.pdf",
   "pages": [
-   731,
    732,
    733,
-   734
+   734,
+   735
   ],
-  "bytes": 260155
+  "bytes": 261842
  },
  "icu-daily-care": {
   "file": "excerpts/icu-daily-care.pdf",
@@ -1200,38 +1203,36 @@ export const EXCERPTS = {
    713,
    718,
    719,
-   734,
    735,
    736,
-   742,
-   743
+   737,
+   743,
+   744
   ],
-  "bytes": 278419
+  "bytes": 280492
  },
  "icu-endocrine": {
   "file": "excerpts/icu-endocrine.pdf",
   "pages": [
-   738,
    739,
    740,
    741,
-   742
+   742,
+   743
   ],
-  "bytes": 274667
+  "bytes": 279539
  },
  "abdominal-compartment": {
   "file": "excerpts/abdominal-compartment.pdf",
   "pages": [
-   737,
-   738
+   738,
+   739
   ],
-  "bytes": 180026
+  "bytes": 182775
  },
  "icu-end-of-life": {
   "file": "excerpts/icu-end-of-life.pdf",
   "pages": [
-   751,
-   752,
    753,
    754,
    755,
@@ -1248,147 +1249,153 @@ export const EXCERPTS = {
    766,
    767,
    768,
-   769
+   769,
+   770
   ],
-  "bytes": 495380
+  "bytes": 435757
  },
  "acute-pancreatitis": {
   "file": "excerpts/acute-pancreatitis.pdf",
   "pages": [
-   59,
-   60,
-   61
+   55,
+   56,
+   57
   ],
-  "bytes": 201122
+  "bytes": 202847
  },
  "acute-liver-failure": {
   "file": "excerpts/acute-liver-failure.pdf",
   "pages": [
-   62,
-   63,
-   64,
-   65
+   58,
+   59,
+   60,
+   61
   ],
-  "bytes": 251370
+  "bytes": 253041
  },
  "cirrhosis-ascites": {
   "file": "excerpts/cirrhosis-ascites.pdf",
   "pages": [
-   65,
-   66,
-   67,
-   77,
-   78,
-   79,
-   80,
-   81,
-   82
-  ],
-  "bytes": 430057
- },
- "hepatitis-b": {
-  "file": "excerpts/hepatitis-b.pdf",
-  "pages": [
-   67,
-   68,
-   69,
-   70,
-   71
-  ],
-  "bytes": 212914
- },
- "liver-biliary-sepsis": {
-  "file": "excerpts/liver-biliary-sepsis.pdf",
-  "pages": [
-   71,
-   72,
-   73,
-   77,
-   78,
-   79,
-   80,
-   81,
-   82
-  ],
-  "bytes": 375334
- },
- "infective-diarrhoea": {
-  "file": "excerpts/infective-diarrhoea.pdf",
-  "pages": [
+   61,
+   62,
+   63,
    73,
    74,
    75,
    76,
-   77
+   77,
+   78
   ],
-  "bytes": 227870
+  "bytes": 309882
+ },
+ "hepatitis-b": {
+  "file": "excerpts/hepatitis-b.pdf",
+  "pages": [
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "bytes": 214384
+ },
+ "liver-biliary-sepsis": {
+  "file": "excerpts/liver-biliary-sepsis.pdf",
+  "pages": [
+   67,
+   68,
+   69,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78
+  ],
+  "bytes": 255210
+ },
+ "infective-diarrhoea": {
+  "file": "excerpts/infective-diarrhoea.pdf",
+  "pages": [
+   69,
+   70,
+   71,
+   72,
+   73
+  ],
+  "bytes": 229340
  },
  "c-difficile": {
   "file": "excerpts/c-difficile.pdf",
   "pages": [
-   75,
-   76
+   71,
+   72
   ],
-  "bytes": 164295
+  "bytes": 165819
  },
  "dyspepsia-ulcer": {
   "file": "excerpts/dyspepsia-ulcer.pdf",
   "pages": [
-   56,
+   52,
+   53,
+   54,
    57,
-   58,
-   61,
-   62
+   58
   ],
-  "bytes": 211458
+  "bytes": 213183
  },
  "bowel-other": {
   "file": "excerpts/bowel-other.pdf",
   "pages": [
-   55,
-   56,
-   58,
-   59
+   51,
+   52,
+   54,
+   55
   ],
-  "bytes": 173926
+  "bytes": 175450
  },
  "acute-agitation": {
   "file": "excerpts/acute-agitation.pdf",
   "pages": [
+   507,
+   508,
+   509,
+   510,
+   511,
    512,
-   513,
-   514,
-   515,
-   516,
-   517,
-   518
+   513
   ],
-  "bytes": 252683
+  "bytes": 256816
  },
  "alcohol-withdrawal": {
   "file": "excerpts/alcohol-withdrawal.pdf",
   "pages": [
-   541,
-   542,
-   543,
-   544,
-   545,
-   546
+   536,
+   537,
+   538,
+   539,
+   540,
+   541
   ],
-  "bytes": 314090
+  "bytes": 318331
  },
  "opioid-withdrawal": {
   "file": "excerpts/opioid-withdrawal.pdf",
   "pages": [
-   544,
-   545,
-   546
+   539,
+   540,
+   541
   ],
-  "bytes": 268224
+  "bytes": 269882
  },
  "substance-withdrawal": {
   "file": "excerpts/substance-withdrawal.pdf",
   "pages": [
+   535,
+   536,
+   537,
+   538,
+   539,
    540,
    541,
    542,
@@ -1402,259 +1409,259 @@ export const EXCERPTS = {
    550,
    551,
    552,
-   553,
-   554,
-   555,
-   556,
-   557,
-   558
+   553
   ],
-  "bytes": 450539
+  "bytes": 473732
  },
  "anxiety-trauma-insomnia": {
   "file": "excerpts/anxiety-trauma-insomnia.pdf",
+  "pages": [
+   513,
+   514,
+   515,
+   516,
+   517,
+   518,
+   527,
+   528,
+   534,
+   535
+  ],
+  "bytes": 861112
+ },
+ "depression": {
+  "file": "excerpts/depression.pdf",
   "pages": [
    518,
    519,
    520,
    521,
-   522,
-   523,
-   532,
-   533,
-   539,
-   540
+   535
   ],
-  "bytes": 857055
- },
- "depression": {
-  "file": "excerpts/depression.pdf",
-  "pages": [
-   523,
-   524,
-   525,
-   526,
-   540
-  ],
-  "bytes": 263848
+  "bytes": 267888
  },
  "bipolar": {
   "file": "excerpts/bipolar.pdf",
   "pages": [
+   521,
+   522,
+   523,
+   524,
+   525,
    526,
-   527,
-   528,
-   529,
-   530,
-   531,
-   532
+   527
   ],
-  "bytes": 848352
+  "bytes": 852402
  },
  "psychosis": {
   "file": "excerpts/psychosis.pdf",
   "pages": [
+   528,
+   529,
+   530,
+   531,
+   532,
    533,
-   534,
-   535,
-   536,
-   537,
-   538,
-   539
+   534
   ],
-  "bytes": 297775
+  "bytes": 301838
  },
  "preeclampsia": {
   "file": "excerpts/preeclampsia.pdf",
   "pages": [
-   232,
-   233,
-   234,
-   235,
-   236,
-   237
-  ],
-  "bytes": 271494
- },
- "eclampsia": {
-  "file": "excerpts/eclampsia.pdf",
-  "pages": [
-   235,
-   236
-  ],
-  "bytes": 207317
- },
- "postpartum-haemorrhage": {
-  "file": "excerpts/postpartum-haemorrhage.pdf",
-  "pages": [
-   253,
-   254
-  ],
-  "bytes": 161259
- },
- "postpartum-fever": {
-  "file": "excerpts/postpartum-fever.pdf",
-  "pages": [
-   253
-  ],
-  "bytes": 139219
- },
- "preterm-labour": {
-  "file": "excerpts/preterm-labour.pdf",
-  "pages": [
-   246,
-   247,
-   248,
-   249
-  ],
-  "bytes": 397511
- },
- "labour-induction": {
-  "file": "excerpts/labour-induction.pdf",
-  "pages": [
-   249,
-   250,
-   251,
-   252,
-   253
-  ],
-  "bytes": 299955
- },
- "gestational-diabetes": {
-  "file": "excerpts/gestational-diabetes.pdf",
-  "pages": [
-   226,
    227,
    228,
-   229
-  ],
-  "bytes": 223752
- },
- "heart-disease-pregnancy": {
-  "file": "excerpts/heart-disease-pregnancy.pdf",
-  "pages": [
    229,
    230,
    231,
    232
   ],
-  "bytes": 230878
+  "bytes": 275523
+ },
+ "eclampsia": {
+  "file": "excerpts/eclampsia.pdf",
+  "pages": [
+   230,
+   231
+  ],
+  "bytes": 208762
+ },
+ "postpartum-haemorrhage": {
+  "file": "excerpts/postpartum-haemorrhage.pdf",
+  "pages": [
+   248,
+   249
+  ],
+  "bytes": 162763
+ },
+ "postpartum-fever": {
+  "file": "excerpts/postpartum-fever.pdf",
+  "pages": [
+   248
+  ],
+  "bytes": 140730
+ },
+ "preterm-labour": {
+  "file": "excerpts/preterm-labour.pdf",
+  "pages": [
+   241,
+   242,
+   243,
+   244
+  ],
+  "bytes": 403234
+ },
+ "labour-induction": {
+  "file": "excerpts/labour-induction.pdf",
+  "pages": [
+   244,
+   245,
+   246,
+   247,
+   248
+  ],
+  "bytes": 304199
+ },
+ "gestational-diabetes": {
+  "file": "excerpts/gestational-diabetes.pdf",
+  "pages": [
+   221,
+   222,
+   223,
+   224
+  ],
+  "bytes": 225177
+ },
+ "heart-disease-pregnancy": {
+  "file": "excerpts/heart-disease-pregnancy.pdf",
+  "pages": [
+   224,
+   225,
+   226,
+   227
+  ],
+  "bytes": 232302
  },
  "pregnancy-infections": {
   "file": "excerpts/pregnancy-infections.pdf",
   "pages": [
+   232,
+   233,
+   234,
+   236,
    237,
    238,
    239,
-   241,
-   242,
-   243,
-   244,
-   245,
+   240,
+   250,
+   251,
+   252,
+   253,
+   254,
    255,
    256,
-   257,
-   258,
-   259,
-   260,
-   261,
-   262
+   257
   ],
-  "bytes": 598277
+  "bytes": 603667
  },
  "antenatal-problems": {
   "file": "excerpts/antenatal-problems.pdf",
   "pages": [
-   225,
-   226,
-   239,
+   220,
+   221,
+   234,
+   235,
+   236,
    240,
    241,
-   245,
-   246,
-   254,
-   255
+   249,
+   250
   ],
-  "bytes": 292319
+  "bytes": 293912
  },
  "ectopic-pregnancy": {
   "file": "excerpts/ectopic-pregnancy.pdf",
   "pages": [
-   19,
-   20,
-   21
+   212,
+   213,
+   214
   ],
-  "bytes": 155393
+  "bytes": 320317
  },
  "miscarriage": {
   "file": "excerpts/miscarriage.pdf",
   "pages": [
-   8,
-   9,
-   10,
-   11,
-   12
+   201,
+   202,
+   203,
+   204,
+   205
   ],
-  "bytes": 147755
+  "bytes": 228168
  },
  "termination-of-pregnancy": {
   "file": "excerpts/termination-of-pregnancy.pdf",
   "pages": [
-   12,
-   13,
-   14,
-   15,
-   16
+   205,
+   206,
+   207,
+   208,
+   209
   ],
-  "bytes": 145443
+  "bytes": 254859
  },
  "pelvic-inflammatory-disease": {
   "file": "excerpts/pelvic-inflammatory-disease.pdf",
   "pages": [
-   3,
-   4,
-   5,
-   6
+   196,
+   197,
+   198,
+   199
   ],
-  "bytes": 150572
+  "bytes": 179931
  },
  "abnormal-uterine-bleeding": {
   "file": "excerpts/abnormal-uterine-bleeding.pdf",
   "pages": [
-   2,
-   3,
-   21,
-   22
+   195,
+   196,
+   214,
+   215,
+   216,
+   217,
+   218,
+   219,
+   220
   ],
-  "bytes": 124487
+  "bytes": 267996
  },
  "sexual-assault-care": {
   "file": "excerpts/sexual-assault-care.pdf",
   "pages": [
-   16,
-   17
+   209,
+   210
   ],
-  "bytes": 104907
+  "bytes": 218473
  },
  "menstrual-fertility": {
   "file": "excerpts/menstrual-fertility.pdf",
   "pages": [
-   1,
-   2,
-   6,
-   7,
-   8
+   194,
+   195,
+   199,
+   200,
+   201
   ],
-  "bytes": 131580
+  "bytes": 190711
  },
  "menopause-incontinence": {
   "file": "excerpts/menopause-incontinence.pdf",
   "pages": [
-   17,
-   18,
-   19
+   210,
+   211,
+   212
   ],
-  "bytes": 115313
+  "bytes": 227483
  },
  "tumour-lysis": {
   "file": "excerpts/tumour-lysis.pdf",
@@ -1679,7 +1686,7 @@ export const EXCERPTS = {
    701,
    702
   ],
-  "bytes": 192593
+  "bytes": 192594
  },
  "cancer-treatment-toxicity": {
   "file": "excerpts/cancer-treatment-toxicity.pdf",
@@ -1694,188 +1701,188 @@ export const EXCERPTS = {
  "sjs-ten": {
   "file": "excerpts/sjs-ten.pdf",
   "pages": [
+   182,
+   183,
+   184,
+   185
+  ],
+  "bytes": 146907
+ },
+ "skin-abscess-impetigo": {
+  "file": "excerpts/skin-abscess-impetigo.pdf",
+  "pages": [
+   177,
+   178,
+   179
+  ],
+  "bytes": 201860
+ },
+ "eczema": {
+  "file": "excerpts/eczema.pdf",
+  "pages": [
+   179,
+   180,
+   181,
+   182
+  ],
+  "bytes": 254061
+ },
+ "leg-ulcers": {
+  "file": "excerpts/leg-ulcers.pdf",
+  "pages": [
+   185,
+   186
+  ],
+  "bytes": 194831
+ },
+ "urticaria-psoriasis": {
+  "file": "excerpts/urticaria-psoriasis.pdf",
+  "pages": [
    186,
    187,
    188,
    189
   ],
-  "bytes": 145499
- },
- "skin-abscess-impetigo": {
-  "file": "excerpts/skin-abscess-impetigo.pdf",
-  "pages": [
-   181,
-   182,
-   183
-  ],
-  "bytes": 200241
- },
- "eczema": {
-  "file": "excerpts/eczema.pdf",
-  "pages": [
-   183,
-   184,
-   185,
-   186
-  ],
-  "bytes": 252440
- },
- "leg-ulcers": {
-  "file": "excerpts/leg-ulcers.pdf",
-  "pages": [
-   189,
-   190
-  ],
-  "bytes": 193177
- },
- "urticaria-psoriasis": {
-  "file": "excerpts/urticaria-psoriasis.pdf",
-  "pages": [
-   190,
-   191,
-   192,
-   193
-  ],
-  "bytes": 198631
+  "bytes": 200284
  },
  "fungal-warts-acne": {
   "file": "excerpts/fungal-warts-acne.pdf",
   "pages": [
-   179,
-   180,
-   193,
-   194,
-   195
+   175,
+   176,
+   189,
+   190,
+   191
   ],
-  "bytes": 211574
+  "bytes": 213186
  },
  "local-anaesthetic-toxicity": {
   "file": "excerpts/local-anaesthetic-toxicity.pdf",
   "pages": [
-   422,
-   423,
-   427,
-   428
+   417,
+   418,
+   423
   ],
-  "bytes": 197527
+  "bytes": 194222
  },
  "anaesthetic-crises": {
   "file": "excerpts/anaesthetic-crises.pdf",
   "pages": [
-   422,
-   423,
-   424
+   417,
+   418,
+   419
   ],
-  "bytes": 221668
+  "bytes": 223271
  },
  "induction-relaxants": {
   "file": "excerpts/induction-relaxants.pdf",
   "pages": [
-   413,
-   414,
-   415,
-   416,
-   417,
-   425
+   408,
+   409,
+   410,
+   411,
+   412,
+   420,
+   421
   ],
-  "bytes": 308438
+  "bytes": 316810
  },
  "perioperative-pain": {
   "file": "excerpts/perioperative-pain.pdf",
   "pages": [
-   417,
-   418,
-   419,
-   420,
-   421
+   412,
+   413,
+   414,
+   415,
+   416,
+   417
   ],
-  "bytes": 278478
+  "bytes": 287577
  },
  "ponv": {
   "file": "excerpts/ponv.pdf",
   "pages": [
-   424,
-   425
+   419,
+   420
   ],
-  "bytes": 215707
+  "bytes": 216953
  },
  "neuraxial-anticoagulants": {
   "file": "excerpts/neuraxial-anticoagulants.pdf",
   "pages": [
-   425,
-   426,
-   427
+   421,
+   422,
+   423
   ],
-  "bytes": 271544
+  "bytes": 222499
  },
  "nutrition-support": {
   "file": "excerpts/nutrition-support.pdf",
   "pages": [
+   424,
+   425,
+   426,
+   427,
    428,
-   429,
-   430,
-   431,
-   432,
-   433,
-   434
+   429
   ],
-  "bytes": 402441
+  "bytes": 271377
  },
  "septic-arthritis": {
   "file": "excerpts/septic-arthritis.pdf",
   "pages": [
-   437,
-   438
+   432,
+   433
   ],
-  "bytes": 164566
+  "bytes": 167005
  },
  "gout": {
   "file": "excerpts/gout.pdf",
   "pages": [
-   440,
-   441,
-   442,
-   443
+   435,
+   436,
+   437,
+   438
   ],
-  "bytes": 175977
+  "bytes": 178660
  },
  "rheumatoid-arthritis": {
   "file": "excerpts/rheumatoid-arthritis.pdf",
   "pages": [
-   434,
-   435,
-   436,
-   437
+   429,
+   430,
+   431,
+   432
   ],
-  "bytes": 212184
+  "bytes": 240313
  },
  "osteoarthritis-spondylo": {
   "file": "excerpts/osteoarthritis-spondylo.pdf",
   "pages": [
+   433,
+   434,
+   435,
    438,
-   439,
-   440,
-   443,
-   444
+   439
   ],
-  "bytes": 180270
+  "bytes": 182642
  },
  "lupus": {
   "file": "excerpts/lupus.pdf",
   "pages": [
+   439,
+   440,
+   441,
+   442,
+   443,
    444,
    445,
    446,
    447,
    448,
-   449,
-   450,
-   451,
-   452,
-   453,
-   454
+   449
   ],
-  "bytes": 508321
+  "bytes": 358566
  },
  "epiglottitis-quinsy": {
   "file": "excerpts/epiglottitis-quinsy.pdf",
@@ -1884,18 +1891,17 @@ export const EXCERPTS = {
    591,
    592
   ],
-  "bytes": 172014
+  "bytes": 173538
  },
  "complicated-sinusitis-mastoiditis": {
   "file": "excerpts/complicated-sinusitis-mastoiditis.pdf",
   "pages": [
    587,
    588,
-   589,
    590,
    591
   ],
-  "bytes": 179974
+  "bytes": 176249
  },
  "otitis-media": {
   "file": "excerpts/otitis-media.pdf",
@@ -1904,7 +1910,7 @@ export const EXCERPTS = {
    589,
    590
   ],
-  "bytes": 170085
+  "bytes": 171609
  },
  "rhinitis-vertigo": {
   "file": "excerpts/rhinitis-vertigo.pdf",
@@ -1916,7 +1922,7 @@ export const EXCERPTS = {
    594,
    595
   ],
-  "bytes": 255309
+  "bytes": 256761
  },
  "acute-glaucoma": {
   "file": "excerpts/acute-glaucoma.pdf",
@@ -1926,7 +1932,7 @@ export const EXCERPTS = {
    600,
    601
   ],
-  "bytes": 218896
+  "bytes": 219755
  },
  "keratitis-endophthalmitis": {
   "file": "excerpts/keratitis-endophthalmitis.pdf",
@@ -1936,7 +1942,7 @@ export const EXCERPTS = {
    602,
    603
   ],
-  "bytes": 178399
+  "bytes": 179277
  },
  "zoster-ophthalmicus": {
   "file": "excerpts/zoster-ophthalmicus.pdf",
@@ -1944,7 +1950,7 @@ export const EXCERPTS = {
    601,
    602
   ],
-  "bytes": 205614
+  "bytes": 207091
  },
  "uveitis-cmv-retinitis": {
   "file": "excerpts/uveitis-cmv-retinitis.pdf",
@@ -1955,7 +1961,7 @@ export const EXCERPTS = {
    606,
    607
   ],
-  "bytes": 228882
+  "bytes": 230271
  },
  "conjunctivitis-dry-eye": {
   "file": "excerpts/conjunctivitis-dry-eye.pdf",
@@ -1966,7 +1972,7 @@ export const EXCERPTS = {
    607,
    608
   ],
-  "bytes": 189950
+  "bytes": 191393
  },
  "contrast-media": {
   "file": "excerpts/contrast-media.pdf",
@@ -1976,116 +1982,254 @@ export const EXCERPTS = {
    710,
    711
   ],
-  "bytes": 303441
+  "bytes": 304969
  },
  "palliative-breathlessness": {
   "file": "excerpts/palliative-breathlessness.pdf",
   "pages": [
-   779,
    780,
-   782,
+   781,
    783,
    784,
    785,
    786,
-   787
+   787,
+   788
   ],
-  "bytes": 400832
+  "bytes": 402398
  },
  "palliative-agitation": {
   "file": "excerpts/palliative-agitation.pdf",
   "pages": [
-   774,
    775,
    776,
    777,
-   780,
-   781
+   778,
+   781,
+   782
   ],
   "bytes": 186959
  },
  "palliative-gi": {
   "file": "excerpts/palliative-gi.pdf",
   "pages": [
-   769,
    770,
    771,
    772,
-   773
+   773,
+   774
   ],
   "bytes": 180091
  },
  "palliative-mood-wounds": {
   "file": "excerpts/palliative-mood-wounds.pdf",
   "pages": [
-   777,
    778,
-   781,
-   782
+   779,
+   782,
+   783
   ],
   "bytes": 173549
  },
  "cancer-pain": {
   "file": "excerpts/cancer-pain.pdf",
   "pages": [
-   787,
+   788,
+   789,
+   790,
+   791,
+   792,
+   793
+  ],
+  "bytes": 234992
+ },
+ "chronic-pain": {
+  "file": "excerpts/chronic-pain.pdf",
+  "pages": [
    788,
    789,
    790,
    791,
    792
   ],
-  "bytes": 233472
- },
- "chronic-pain": {
-  "file": "excerpts/chronic-pain.pdf",
-  "pages": [
-   787,
-   788,
-   789,
-   790,
-   791
-  ],
-  "bytes": 228093
+  "bytes": 229613
  },
  "neuropathic-pain": {
   "file": "excerpts/neuropathic-pain.pdf",
   "pages": [
-   792,
    793,
    794,
-   795
+   795,
+   796
   ],
-  "bytes": 266652
+  "bytes": 269583
  },
  "acute-medical-pain": {
   "file": "excerpts/acute-medical-pain.pdf",
   "pages": [
-   795,
    796,
    797,
-   798
+   798,
+   799
   ],
-  "bytes": 276710
+  "bytes": 278419
  },
  "persistent-discharge": {
   "file": "excerpts/persistent-discharge.pdf",
   "pages": [
-   798,
    799,
-   800
+   800,
+   801
   ],
-  "bytes": 187237
+  "bytes": 188758
  },
  "persistent-ulcer-bubo": {
   "file": "excerpts/persistent-ulcer-bubo.pdf",
   "pages": [
-   800,
    801,
    802,
    803,
    804,
-   805,
+   805
+  ],
+  "bytes": 304766
+ },
+ "surgical-prophylaxis": {
+  "file": "excerpts/surgical-prophylaxis.pdf",
+  "pages": [
+   401,
+   402,
+   403,
+   404,
+   405
+  ],
+  "bytes": 231019
+ },
+ "adult-vaccination": {
+  "file": "excerpts/adult-vaccination.pdf",
+  "pages": [
+   334,
+   335
+  ],
+  "bytes": 167281
+ },
+ "brucellosis-hydatid": {
+  "file": "excerpts/brucellosis-hydatid.pdf",
+  "pages": [
+   335,
+   336,
+   341
+  ],
+  "bytes": 170668
+ },
+ "icu-shock": {
+  "file": "excerpts/icu-shock.pdf",
+  "pages": [
+   713,
+   714,
+   715
+  ],
+  "bytes": 173914
+ },
+ "kidney-replacement-selection": {
+  "file": "excerpts/kidney-replacement-selection.pdf",
+  "pages": [
+   268,
+   269
+  ],
+  "bytes": 151954
+ },
+ "androgen-bone": {
+  "file": "excerpts/androgen-bone.pdf",
+  "pages": [
+   290,
+   291,
+   313,
+   314
+  ],
+  "bytes": 223249
+ },
+ "mers": {
+  "file": "excerpts/mers.pdf",
+  "pages": [
+   336,
+   337
+  ],
+  "bytes": 107500
+ },
+ "copd-exacerbation": {
+  "file": "excerpts/copd-exacerbation.pdf",
+  "pages": [
+   570,
+   571,
+   572,
+   573,
+   574
+  ],
+  "bytes": 270508
+ },
+ "asthma-chronic": {
+  "file": "excerpts/asthma-chronic.pdf",
+  "pages": [
+   560,
+   561,
+   562,
+   563,
+   564,
+   565,
+   566,
+   567,
+   568
+  ],
+  "bytes": 449294
+ },
+ "copd-chronic": {
+  "file": "excerpts/copd-chronic.pdf",
+  "pages": [
+   570,
+   571,
+   572,
+   573,
+   574
+  ],
+  "bytes": 270508
+ },
+ "bronchiectasis": {
+  "file": "excerpts/bronchiectasis.pdf",
+  "pages": [
+   568,
+   569,
+   570
+  ],
+  "bytes": 209689
+ },
+ "lung-abscess-empyema": {
+  "file": "excerpts/lung-abscess-empyema.pdf",
+  "pages": [
+   574,
+   575,
+   579,
+   580,
+   581,
+   582,
+   583,
+   584,
+   585,
+   586
+  ],
+  "bytes": 350453
+ },
+ "aspiration-pneumonia": {
+  "file": "excerpts/aspiration-pneumonia.pdf",
+  "pages": [
+   578,
+   579
+  ],
+  "bytes": 149544
+ },
+ "tuberculosis": {
+  "file": "excerpts/tuberculosis.pdf",
+  "pages": [
    806,
    807,
    808,
@@ -2096,190 +2240,36 @@ export const EXCERPTS = {
    813,
    814,
    815,
-   816,
-   817,
    818,
-   819,
-   820,
-   821
+   819
   ],
-  "bytes": 605718
- },
- "surgical-prophylaxis": {
-  "file": "excerpts/surgical-prophylaxis.pdf",
-  "pages": [
-   406,
-   407,
-   408,
-   409,
-   410
-  ],
-  "bytes": 231019
- },
- "adult-vaccination": {
-  "file": "excerpts/adult-vaccination.pdf",
-  "pages": [
-   339,
-   340
-  ],
-  "bytes": 158479
- },
- "brucellosis-hydatid": {
-  "file": "excerpts/brucellosis-hydatid.pdf",
-  "pages": [
-   340,
-   341,
-   346
-  ],
-  "bytes": 162261
- },
- "icu-shock": {
-  "file": "excerpts/icu-shock.pdf",
-  "pages": [
-   713,
-   714,
-   715
-  ],
-  "bytes": 221656
- },
- "kidney-replacement-selection": {
-  "file": "excerpts/kidney-replacement-selection.pdf",
-  "pages": [
-   273,
-   274
-  ],
-  "bytes": 151954
- },
- "androgen-bone": {
-  "file": "excerpts/androgen-bone.pdf",
-  "pages": [
-   295,
-   296,
-   318,
-   319
-  ],
-  "bytes": 222046
- },
- "mers": {
-  "file": "excerpts/mers.pdf",
-  "pages": [
-   341,
-   342
-  ],
-  "bytes": 101146
- },
- "copd-exacerbation": {
-  "file": "excerpts/copd-exacerbation.pdf",
-  "pages": [
-   18,
-   19,
-   20,
-   21,
-   22
-  ],
-  "bytes": 314427
- },
- "asthma-chronic": {
-  "file": "excerpts/asthma-chronic.pdf",
-  "pages": [
-   8,
-   9,
-   10,
-   11,
-   12,
-   13,
-   14,
-   15,
-   16
-  ],
-  "bytes": 612172
- },
- "copd-chronic": {
-  "file": "excerpts/copd-chronic.pdf",
-  "pages": [
-   18,
-   19,
-   20,
-   21,
-   22
-  ],
-  "bytes": 314427
- },
- "bronchiectasis": {
-  "file": "excerpts/bronchiectasis.pdf",
-  "pages": [
-   16,
-   17,
-   18
-  ],
-  "bytes": 163382
- },
- "lung-abscess-empyema": {
-  "file": "excerpts/lung-abscess-empyema.pdf",
-  "pages": [
-   22,
-   23,
-   27,
-   28
-  ],
-  "bytes": 162856
- },
- "aspiration-pneumonia": {
-  "file": "excerpts/aspiration-pneumonia.pdf",
-  "pages": [
-   26,
-   27
-  ],
-  "bytes": 140841
- },
- "tuberculosis": {
-  "file": "excerpts/tuberculosis.pdf",
-  "pages": [
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12,
-   13,
-   14,
-   15,
-   16,
-   17,
-   18,
-   19,
-   20,
-   21
-  ],
-  "bytes": 1275525
+  "bytes": 877108
  },
  "tuberculosis-resistant": {
   "file": "excerpts/tuberculosis-resistant.pdf",
   "pages": [
-   24,
-   25,
-   26,
-   27,
-   28,
-   29,
-   30
+   828,
+   829,
+   830,
+   831,
+   832,
+   833,
+   834,
+   835,
+   836,
+   837
   ],
-  "bytes": 388493
+  "bytes": 368745
  },
  "community-acquired-pneumonia": {
   "file": "excerpts/community-acquired-pneumonia.pdf",
   "pages": [
-   23,
-   24,
-   25,
-   26
+   575,
+   576,
+   577,
+   578
   ],
-  "bytes": 153775
+  "bytes": 211537
  },
  "anaphylaxis": {
   "file": "excerpts/anaphylaxis.pdf",
@@ -2289,7 +2279,7 @@ export const EXCERPTS = {
    674,
    675
   ],
-  "bytes": 250988
+  "bytes": 254460
  },
  "sepsis": {
   "file": "excerpts/sepsis.pdf",
@@ -2302,7 +2292,7 @@ export const EXCERPTS = {
    687,
    688
   ],
-  "bytes": 271660
+  "bytes": 275664
  },
  "cardiac-arrest": {
   "file": "excerpts/cardiac-arrest.pdf",
@@ -2314,7 +2304,7 @@ export const EXCERPTS = {
    667,
    668
   ],
-  "bytes": 1411335
+  "bytes": 1413199
  },
  "post-cardiac-arrest": {
   "file": "excerpts/post-cardiac-arrest.pdf",
@@ -2323,7 +2313,7 @@ export const EXCERPTS = {
    669,
    670
   ],
-  "bytes": 285683
+  "bytes": 287695
  },
  "angioedema": {
   "file": "excerpts/angioedema.pdf",
@@ -2331,7 +2321,7 @@ export const EXCERPTS = {
    671,
    672
   ],
-  "bytes": 175016
+  "bytes": 179093
  },
  "delirium": {
   "file": "excerpts/delirium.pdf",
@@ -2340,7 +2330,7 @@ export const EXCERPTS = {
    676,
    677
   ],
-  "bytes": 204655
+  "bytes": 208694
  },
  "rapid-sequence-intubation": {
   "file": "excerpts/rapid-sequence-intubation.pdf",
@@ -2349,7 +2339,7 @@ export const EXCERPTS = {
    681,
    682
   ],
-  "bytes": 198416
+  "bytes": 202507
  },
  "shock-hypovolaemic": {
   "file": "excerpts/shock-hypovolaemic.pdf",
@@ -2359,7 +2349,7 @@ export const EXCERPTS = {
    684,
    685
   ],
-  "bytes": 205689
+  "bytes": 209736
  },
  "shock-cardiogenic-neurogenic": {
   "file": "excerpts/shock-cardiogenic-neurogenic.pdf",
@@ -2369,7 +2359,7 @@ export const EXCERPTS = {
    687,
    688
   ],
-  "bytes": 255805
+  "bytes": 259868
  },
  "burns": {
   "file": "excerpts/burns.pdf",
@@ -2380,73 +2370,73 @@ export const EXCERPTS = {
    691,
    692
   ],
-  "bytes": 314446
+  "bytes": 316160
  },
  "bacterial-meningitis": {
   "file": "excerpts/bacterial-meningitis.pdf",
   "pages": [
-   489,
-   490,
-   491,
-   492,
-   493
+   484,
+   485,
+   486,
+   487,
+   488
   ],
-  "bytes": 321480
+  "bytes": 310641
  },
  "diabetic-ketoacidosis": {
   "file": "excerpts/diabetic-ketoacidosis.pdf",
   "pages": [
-   306,
-   307,
-   308,
-   309
+   301,
+   302,
+   303,
+   304
   ],
-  "bytes": 222628
+  "bytes": 223972
  },
  "hypoglycaemia": {
   "file": "excerpts/hypoglycaemia.pdf",
   "pages": [
-   304,
-   305,
-   306
+   299,
+   300,
+   301
   ],
-  "bytes": 147660
+  "bytes": 149154
  },
  "hyperkalaemia": {
   "file": "excerpts/hyperkalaemia.pdf",
   "pages": [
-   272,
-   273,
-   274
+   267,
+   268,
+   269
   ],
   "bytes": 157566
  },
  "acute-kidney-injury": {
   "file": "excerpts/acute-kidney-injury.pdf",
   "pages": [
-   272,
-   273,
+   267,
+   268,
    688
   ],
-  "bytes": 251379
+  "bytes": 252658
  },
  "pyelonephritis": {
   "file": "excerpts/pyelonephritis.pdf",
   "pages": [
-   281,
-   282,
-   283
+   276,
+   277,
+   278
   ],
   "bytes": 184844
  },
  "upper-gi-bleed": {
   "file": "excerpts/upper-gi-bleed.pdf",
   "pages": [
+   57,
+   58,
    61,
    62,
-   65,
-   66,
-   67,
+   63,
    682,
    683,
    684,
@@ -2455,41 +2445,41 @@ export const EXCERPTS = {
    687,
    688
   ],
-  "bytes": 379291
+  "bytes": 383442
  },
  "status-epilepticus": {
   "file": "excerpts/status-epilepticus.pdf",
   "pages": [
+   458,
+   459,
+   460,
+   461,
+   462,
    463,
    464,
    465,
    466,
-   467,
-   468,
-   469,
-   470,
-   471,
    688
   ],
-  "bytes": 362726
+  "bytes": 351674
  },
  "stroke": {
   "file": "excerpts/stroke.pdf",
   "pages": [
-   454,
-   455,
-   456,
-   457
+   449,
+   450,
+   451,
+   452
   ],
-  "bytes": 306432
+  "bytes": 295123
  },
  "cellulitis": {
   "file": "excerpts/cellulitis.pdf",
   "pages": [
-   180,
-   181
+   176,
+   177
   ],
-  "bytes": 195976
+  "bytes": 197648
  },
  "paracetamol-overdose": {
   "file": "excerpts/paracetamol-overdose.pdf",
@@ -2500,53 +2490,42 @@ export const EXCERPTS = {
    628,
    629
   ],
-  "bytes": 1082689
+  "bytes": 1087179
  },
  "svt-atrial-flutter": {
   "file": "excerpts/svt-atrial-flutter.pdf",
   "pages": [
+   139,
+   140,
+   141,
+   142,
    143,
    144,
-   145,
-   146,
-   147,
-   148,
-   149
+   145
   ],
-  "bytes": 272935
+  "bytes": 250756
  },
  "wide-complex-tachycardia": {
   "file": "excerpts/wide-complex-tachycardia.pdf",
   "pages": [
-   145,
-   146,
-   147,
-   148,
-   149
+   141,
+   142,
+   143,
+   144,
+   145
   ],
-  "bytes": 232001
+  "bytes": 233520
  },
  "bradycardia-heart-block": {
   "file": "excerpts/bradycardia-heart-block.pdf",
   "pages": [
-   149,
-   150
+   145,
+   146
   ],
-  "bytes": 209944
+  "bytes": 211412
  },
  "infective-endocarditis": {
   "file": "excerpts/infective-endocarditis.pdf",
-  "pages": [
-   154,
-   155,
-   156,
-   157,
-   158
-  ],
-  "bytes": 261867
- },
- "chronic-heart-failure": {
-  "file": "excerpts/chronic-heart-failure.pdf",
   "pages": [
    150,
    151,
@@ -2554,11 +2533,26 @@ export const EXCERPTS = {
    153,
    154
   ],
-  "bytes": 233660
+  "bytes": 263661
+ },
+ "chronic-heart-failure": {
+  "file": "excerpts/chronic-heart-failure.pdf",
+  "pages": [
+   146,
+   147,
+   148,
+   149,
+   150
+  ],
+  "bytes": 235226
  },
  "rheumatic-heart-disease": {
   "file": "excerpts/rheumatic-heart-disease.pdf",
   "pages": [
+   163,
+   164,
+   165,
+   166,
    167,
    168,
    169,
@@ -2567,48 +2561,44 @@ export const EXCERPTS = {
    172,
    173,
    174,
-   175,
-   176,
-   177,
-   178,
-   179
+   175
   ],
-  "bytes": 496672
+  "bytes": 501344
  },
  "hypertension": {
   "file": "excerpts/hypertension.pdf",
   "pages": [
+   154,
+   155,
+   156,
+   157,
    158,
    159,
    160,
    161,
    162,
-   163,
-   164,
-   165,
-   166,
-   167
+   163
   ],
-  "bytes": 666610
+  "bytes": 668676
  },
  "stable-angina": {
   "file": "excerpts/stable-angina.pdf",
   "pages": [
-   134,
-   135,
-   136
+   130,
+   131,
+   132
   ],
-  "bytes": 219268
+  "bytes": 220763
  },
  "cardiovascular-risk": {
   "file": "excerpts/cardiovascular-risk.pdf",
   "pages": [
-   122,
-   123,
-   124,
-   125,
-   136
+   118,
+   119,
+   120,
+   121,
+   132
   ],
-  "bytes": 267268
+  "bytes": 271192
  }
 };

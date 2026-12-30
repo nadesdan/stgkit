@@ -84,7 +84,7 @@ export const BLOOD_TOPICS = [
         u('IV fluids, oxygen to maintain saturation, adequate analgesia.'),
         u('Enoxaparin 40 mg daily (20 mg if eGFR below 30) or heparin 5000 units 12-hourly.'),
         s('Transfuse only for severe anaemia, with specialist advice.'),
-        s('Long term: folic acid 5 mg; pneumococcal and Haemophilus vaccines; hydroxyurea for severe disease (specialist).'),
+        s('Long term: folic acid 5 mg; pneumococcal and Haemophilus vaccines; hydroxycarbamide (hydroxyurea) for severe disease (specialist).'),
       ],
       escalation: [u('Manage crises with a specialist.')],
       followup: [s('Refer all to a specialised centre.')],

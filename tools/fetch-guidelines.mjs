@@ -57,12 +57,18 @@ text.forEach((p, i) => {
   const lines = p.split('\n');
   const printed = printedAt[i], upd = updatedAt[i];
   for (const l of lines) {
-    const m = l.match(/^\s*(\d{1,2}(?:\.\d+)+)\s+([A-Z][A-Za-z0-9 ,'()\/&\-–:]{2,80}?)\s*$/);
+    const m = l.match(/^\s*(\d{1,2}(?:\.\d+)+)\s+([A-Z][A-Za-z0-9 ,'’()\/&\-–:]{2,80}?)\s*$/);
     if (m && m[2] === m[2].toUpperCase()) sections.push({ n: m[1], title: m[2].replace(/\s+/g, ' '), pdfPage: i + 1, page: printed, chapterUpdated: upd });
   }
 });
-// Appendices V, VI, VII and VIII are not numbered sections; give them keys A5 to A8 (page labels from their footers)
-for (const [n, title, pdfPage, page] of [['A5', 'ASTHMA MONITORING', 849, 'AV.1'], ['A6', 'DEVICES FOR RESPIRATORY CONDITIONS', 852, 'AVI.1'], ['A7', 'CARDIOVASCULAR RISK ASSESSMENT', 856, 'AVII.1'], ['A8', 'COMPARATIVE DOSE TABLES', 861, 'AVIII.1']]) sections.push({ n, title, pdfPage, page, chapterUpdated: '14 August 2026' });
+// Appendices V, VI, VII and VIII are not numbered sections; give them keys A5 to A8. They move between editions, so find them by heading.
+const appendix = (roman) => text.findIndex((p, i) => i > 700 && new RegExp(`^\\s*APPENDIX ${roman}\\s`).test(p)) + 1;
+for (const [n, title, roman] of [['A5', 'ASTHMA MONITORING', 'V'], ['A6', 'DEVICES FOR RESPIRATORY CONDITIONS', 'VI'], ['A7', 'CARDIOVASCULAR RISK ASSESSMENT', 'VII'], ['A8', 'COMPARATIVE DOSE TABLES', 'VIII'], ['A9', 'END OF APPENDICES', '']]) {
+  const pdfPage = roman ? appendix(roman) : text.findIndex((p, i) => i > 700 && /GUIDELINES FOR THE MOTIVATION OF A NEW/.test(p)) + 1;
+  if (!pdfPage) throw new Error(`Appendix ${roman} not found`);
+  const upd = text[pdfPage - 1].match(/(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* (20\d\d)/);
+  sections.push({ n, title, pdfPage, page: roman && `A${roman}.1`, chapterUpdated: upd ? upd[0] : 'not printed in the guideline' });
+}
 writeFileSync(resolve(out, 'index.json'), JSON.stringify(sections, null, 1));
-writeFileSync(manifestPath, JSON.stringify({ fetchedAt: new Date().toISOString(), source: PAGE, url: consolidated, errata, pdfPages: text.length, sections: sections.length }, null, 1));
+writeFileSync(manifestPath, JSON.stringify({ fetchedAt: new Date().toISOString(), source: PAGE, url: consolidated, errata, pdfPages: text.length, sections: sections.length, lastChapterPage: appendix('I') - 1, printedAt, updatedAt }, null, 1));
 console.log(`OK ${consolidated}\npages ${text.length}, sections ${sections.length}, errata links ${errata.length}`);
