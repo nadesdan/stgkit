@@ -7,7 +7,7 @@ M! Recovery position, nothing in the mouth, nil by mouth, oxygen to 95%, check g
 M! IV: lorazepam 0.1 mg/kg (max 4 mg), or midazolam or diazepam 0.25 mg/kg (max 10 mg).
 M! No IV: buccal midazolam 0.5 mg/kg (not under 6 months), IM midazolam 0.1 mg/kg, IM or buccal lorazepam 0.1 mg/kg (max 4 mg), or rectal diazepam 0.5 mg/kg (max 10 mg).
 M! Repeat the benzodiazepine once after 5 minutes.
-M! Second line: phenytoin 20 mg/kg over 20 minutes with ECG, or phenobarbital 20 mg/kg (max 600 mg).
+M! Second line: phenytoin 20 mg/kg over 20 minutes with ECG, or phenobarbital 20 mg/kg over 5 minutes (max 600 mg).
 M Then the other agent, or phenobarbital 10 mg/kg (each phenobarbital dose max 600 mg).
 M! Poisoning: no phenytoin.
 M No IV access second line: IM phenobarbital 20 mg/kg or levetiracetam 60 mg/kg by tube.

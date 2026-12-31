@@ -4,6 +4,10 @@ import { outOfRange } from './problem.js';
 const num = (v) => (v === '' || v === null || v === undefined ? NaN : Number(v));
 const ok = (...v) => v.every((x) => Number.isFinite(x));
 const r1 = (x) => Math.round(x * 10) / 10;
+// Doses and rates under 1 keep 2 figures, so a real dose never shows as 0.
+const fine = (x) => (x >= 1 ? r1(x) : Number(x.toPrecision(2)));
+// Shown under the answer when the dose typed is outside the range the STG prints.
+const outside = (x, lo, hi, text) => (x < lo || x > hi ? `\nCheck: outside the STG range, ${text}` : '');
 
 export const CALC_GROUPS = ['Doses and fluids', 'Circulation and neuro', 'Kidney and electrolytes', 'Neurology', 'Poisoning', 'Blood', 'Critical care', 'Mental health', 'Obstetrics', 'Anaesthesia'];
 export const calcs = {
@@ -12,13 +16,13 @@ export const calcs = {
       dose = num(dose); kg = num(kg); conc = num(conc);
       if (!ok(dose, kg) || dose <= 0 || kg <= 0) return null;
       const mg = dose * kg;
-      return ok(conc) && conc > 0 ? `${r1(mg)} mg = ${r1(mg / conc)} mL` : `${r1(mg)} mg`;
+      return ok(conc) && conc > 0 ? `${fine(mg)} mg = ${fine(mg / conc)} mL` : `${fine(mg)} mg`;
     } },
   infusion: { group: 'Doses and fluids', source: 'Arithmetic: dose per hour ÷ concentration.', title: 'Infusion rate', fields: [['mgh', 'Dose wanted', 'mg per hour'], ['conc', 'Concentration', 'mg/mL']],
     run: ({ mgh, conc }) => {
       mgh = num(mgh); conc = num(conc);
       if (!ok(mgh, conc) || mgh <= 0 || conc <= 0) return null;
-      return `${r1(mgh / conc)} mL/hour`;
+      return `${fine(mgh / conc)} mL/hour`;
     } },
   fluid: { group: 'Doses and fluids', source: 'Arithmetic: volume per kg × weight.', title: 'Fluid volume', fields: [['mlkg', 'Volume per kg', 'mL/kg'], ['kg', 'Weight', 'kg']],
     run: ({ mlkg, kg }) => {
@@ -38,19 +42,19 @@ export const calcs = {
     run: ({ kg, dose }) => {
       kg = num(kg); dose = num(dose);
       if (!ok(kg, dose) || kg <= 0 || dose <= 0) return null;
-      return `${r1(dose * kg * 6)} mL/hour`;
+      return `${fine(dose * kg * 6)} mL/hour${outside(dose, 0.01, 1, '0.01–1 mcg/kg/min (23.3.1, page 23.4)')}${dose < 0.05 && dose >= 0.01 ? '\nThe emergencies chapter starts at 0.05 mcg/kg/min (20.7, page 20.12)' : ''}`;
     } },
   dobutamine: { group: 'Doses and fluids', source: 'Arithmetic for the STG dilution (20.12.3): dobutamine 250 mg made up to 50 mL (5 mg/mL).', notes: ['In the STG rate table the row labelled 2 mcg/kg/min matches 2.5 mcg/kg/min. This calculator uses the dose you type.'], title: 'Dobutamine infusion rate', fields: [['kg', 'Weight', 'kg'], ['dose', 'Dose wanted', 'mcg/kg/min']],
     run: ({ kg, dose }) => {
       kg = num(kg); dose = num(dose);
       if (!ok(kg, dose) || kg <= 0 || dose <= 0) return null;
-      return `${r1((dose * kg * 60) / 5000)} mL/hour`;
+      return `${fine((dose * kg * 60) / 5000)} mL/hour${outside(dose, 5, 20, '5–20 mcg/kg/min (20.10, page 20.18)')}${dose > 10 && dose <= 20 ? '\nIn cardiogenic shock the STG range is 5–10 mcg/kg/min (20.12.3, page 20.25)' : ''}`;
     } },
   gtn: { group: 'Doses and fluids', source: 'Arithmetic: dose per minute × 60 ÷ concentration. Dilutions as in STG 20.10.', title: 'Glyceryl trinitrate infusion rate', fields: [['dose', 'Dose wanted', 'mcg/min'], ['conc', 'Concentration', '', [['100', '100 mcg/mL'], ['200', '200 mcg/mL'], ['400', '400 mcg/mL']]]],
     run: ({ dose, conc }) => {
       dose = num(dose); conc = num(conc);
       if (!ok(dose, conc) || dose <= 0 || conc <= 0) return null;
-      return `${r1((dose * 60) / conc)} mL/hour`;
+      return `${fine((dose * 60) / conc)} mL/hour${outside(dose, 5, 200, '5–200 mcg/min (3.2.2, page 3.11)')}`;
     } },
   tbDose: { group: 'Doses and fluids', source: 'STG 27.1.1, Table 27.3 (10 December 2026): drug-sensitive TB, 12 years and older, by body weight. Adjust as weight changes.', notes: ['Continue RH for 7 months, not 4, in TB meningitis and bone or joint TB.', 'Check the latest national TB guideline.'], title: 'TB tablets by weight', fields: [['kg', 'Current weight', 'kg']],
     run: ({ kg }) => {
@@ -124,7 +128,7 @@ export const calcs = {
       wt = num(wt); hb = num(hb);
       if (!ok(wt, hb) || wt < 30 || wt > 300 || hb <= 0 || hb >= 14.8) return null;
       const mg = Math.round(0.66 * wt * (100 - hb * 100 / 14.8));
-      return `About ${mg} mg total (iron sucrose 200 mg doses: ${Math.ceil(mg / 200)})`;
+      return `About ${mg} mg total (iron sucrose 200 mg doses: ${Math.ceil(mg / 200)})${mg > 600 ? '\nThe STG says 600 mg to start, in three divided doses, is usually adequate (page 2.3)' : ''}`;
     } },
   enoxaparin: { group: 'Blood', source: 'STG 2.8.2: treatment 1.5 mg/kg daily or 1 mg/kg 12-hourly; eGFR below 30: 1 mg/kg daily. Morbid obesity: ask a specialist.', title: 'Enoxaparin treatment dose', fields: [['wt', 'Weight', 'kg'], ['renal', 'eGFR below 30', '', [['0', 'No'], ['1', 'Yes']]]],
     run: ({ wt, renal }) => {
@@ -162,17 +166,21 @@ export const calcs = {
       mg = num(mg);
       if (!eq || !ok(mg) || mg <= 0 || mg > 2000) return null;
       const [hi, lo] = [5 * mg / eq[0], 5 * mg / (eq[1] || eq[0])];
-      const step = hi > 50 ? 10 : hi >= 30 ? 5 : hi >= 20 ? 2.5 : 1.25;
-      return `Diazepam about ${lo === hi ? r1(hi) : r1(lo) + '–' + r1(hi)} mg a day. First reductions: ${step} mg a day every 1–2 weeks.`;
+      const step = (x) => (x > 50 ? 10 : x >= 30 ? 5 : x >= 20 ? 2.5 : 1.25);
+      const steps = step(lo) === step(hi) ? step(hi) : `${step(lo)}–${step(hi)}`;
+      return `Diazepam about ${lo === hi ? r1(hi) : r1(lo) + '–' + r1(hi)} mg a day. First reductions: ${steps} mg a day every 1–2 weeks.`;
     } },
   gdmInsulin: { group: 'Obstetrics', source: 'STG 6.2: starting doses; adjust daily to glucose profiles. Metformin is continued with the 0.1 units/kg regimen.', title: 'Starting insulin in pregnancy', fields: [['wt', 'Weight', 'kg'], ['plan', 'Regimen', '', [['1', 'Meals + bedtime'], ['2', 'Twice-daily biphasic']]]],
     run: ({ wt, plan }) => {
       wt = num(wt); plan = num(plan);
       if (!ok(wt, plan) || wt < 35 || wt > 250 || ![1, 2].includes(plan)) return null;
       const r = Math.round;
-      if (plan === 2) { const t = 0.5 * wt; return `Total ${r(t)} units a day: ${r(t * 2 / 3)} before breakfast, ${r(t / 3)} before supper`; }
+      if (plan === 2) { const t = 0.5 * wt; const am = r(r(t) * 2 / 3); return `Total ${r(t)} units a day: ${am} before breakfast, ${r(t) - am} before supper`; }
       const t = 0.1 * wt;
-      return `Total ${r1(t)} units a day: intermediate ${r1(t / 3)} at bedtime; short-acting ${r1(t * 2 / 9)} before each meal`;
+      // Whole units that add up to the total. The STG splits two thirds equally over the meals; a unit left over goes to the earliest.
+      const night = r(r(t) / 3), day = r(t) - night;
+      const meals = [0, 1, 2].map((i) => Math.floor(day / 3) + (i < day % 3 ? 1 : 0));
+      return `Total ${r(t)} units a day: intermediate ${night} at bedtime; short-acting ${meals[0] === meals[2] ? `${meals[0]} before each meal` : `${meals.join(' + ')} before breakfast, lunch and supper`}\nRounded to whole units by this app. Exact: ${r1(t)} a day, ${r1(t / 3)} at bedtime, ${r1(t * 2 / 9)} before each meal`;
     } },
   mtxEctopic: { group: 'Obstetrics', source: 'STG 5.13: 50 mg/m², surface area = √(height × weight ÷ 3600). Check the eligibility criteria first.', title: 'Methotrexate for ectopic pregnancy', fields: [['ht', 'Height', 'cm'], ['wt', 'Weight', 'kg']],
     run: ({ ht, wt }) => {
@@ -215,7 +223,8 @@ export const calcs = {
     run: ({ egfr, dm, rf }) => {
       egfr = num(egfr); dm = num(dm); rf = num(rf);
       if (!ok(egfr, dm, rf) || egfr < 1 || egfr > 200) return null;
-      const row = egfr > 60 ? 0 : egfr >= 40 ? 1 : egfr >= 20 ? 2 : 3;
+      // The printed rows share 60, 40 and 20. On the line, the higher-risk row is used.
+      const row = egfr > 60 ? 0 : egfr > 40 ? 1 : egfr > 20 ? 2 : 3;
       const t = [[['7.5', '7.5', '7.5', '15', '15'], ['7.5', '15', '15', '15', '15'], ['7.5', '15', '15', '15', '25'], ['15', '15', '25', '25', '25']],
         [['7.5', '15', '15', '15', '25'], ['15', '15', '15', '25', '25'], ['15', '25', '25', '25', '25'], ['15', '25', '25', '25', '55']]];
       const risk = t[dm]?.[row][rf];

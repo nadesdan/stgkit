@@ -164,7 +164,7 @@ E Complications or no response.
 ~ enteric fever; non-typhoid salmonella | prolonged fever; abdominal pain
 > Ceftriaxone; check stools afterwards.
 x phc-ibs-typhoid typhoid
-M Typhoid: ceftriaxone 100 mg/kg daily for 10 days (14 if severe).
+M Typhoid: ceftriaxone 100 mg/kg daily (maximum 2 g a dose) for 10 days (14 if severe).
 M Step down: ciprofloxacin 15 mg/kg 12 hourly for 7–10 days.
 F Three stool samples after treatment.
 M@8.24 Non-typhoid gastroenteritis: no antibiotic unless under 3 months or severely immunocompromised.

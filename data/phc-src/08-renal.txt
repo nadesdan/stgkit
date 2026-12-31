@@ -31,7 +31,7 @@ A Culture if complicated, recurrent or upper; test urine in any child with unexp
 M Simple cystitis: gentamicin 160 mg IM once (not with kidney disease or pregnancy); else fosfomycin 3 g once.
 M Complicated cystitis (including men): ciprofloxacin 500 mg 12 hourly for 7 days.
 M Pregnancy: fosfomycin 3 g once, or nitrofurantoin 100 mg 6 hourly for 5 days.
-M Child up to 35 kg: amoxicillin/clavulanate 45 mg/kg 12 hourly for 7 days.
+M Child up to 35 kg: amoxicillin/clavulanate 45 mg/kg amoxicillin 12 hourly for 7 days (maximum 1.5 g a dose).
 M Pyelonephritis, well woman of reproductive age: ciprofloxacin 500 mg 12 hourly for 7–10 days.
 M! Awaiting transfer: ceftriaxone 1 g (child 80 mg/kg).
 E! Pyelonephritis in men, pregnancy, older women, diabetes or sepsis; infant 3 months or younger.
