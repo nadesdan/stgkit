@@ -5,7 +5,7 @@ import { FIGURES } from './data/figures.js';
 import { TOOL_TABLES } from './data/tool-tables.js';
 import { EDITION, REUSE, ERRATA } from './data/sources.js';
 import { search } from './js/search.js';
-import { lookup, vocabulary } from './js/lookup.js';
+import { lookup, vocabulary, readCode, lookupCode } from './js/lookup.js';
 import { walk, setAnswer, visibleBlocks } from './js/flow.js';
 import { TOOL_LINKS, KID_TOOL_LINKS, PHC_TOOL_LINKS } from './data/tool-links.js';
 import { kidCalcs, PAEDS_GROUP, DOSE_GROUP, PHC_GROUP, PAEDS_DOSE_GROUP, PHC_DOSE_GROUP, DOSE_LINKS } from './js/kid-calc.js';
@@ -472,15 +472,23 @@ function remember(e) {
   if (q.length > 1 && e.target.closest('#found a, #others a')) putSearches([q, ...getSearches().filter((x) => x !== q)].slice(0, 5));
 }
 
-// The medicines list is large, so it is fetched when a search starts. Until then topics and calculators still show.
-let meds = null; let medsAsked = false; let vocab = null;
+// The medicines and ICD-10 lists are large, so they are fetched when a search starts. Until then topics and calculators still show.
+let meds = null; let icd = null; let medsAsked = false; let vocab = null;
 function loadMeds() {
   if (medsAsked) return;
   medsAsked = true;
-  import('./data/eml.js').then(({ EML }) => { meds = buildIndex(EML).meds; vocab = null; if (libState.q && repaint) repaint(); }).catch(() => { medsAsked = false; });
+  Promise.all([import('./data/eml.js'), import('./data/icd.js')]).then(([{ EML }, { ICD }]) => { meds = buildIndex(EML).meds; icd = ICD; vocab = null; if (libState.q && repaint) repaint(); }).catch(() => { medsAsked = false; });
 }
 const wordList = () => (vocab ||= vocabulary(ALL_TOPICS, meds || [], Object.entries(allCalcs).map(([k, c]) => ({ key: `c:${k}`, title: c.title }))));
-const lookupIn = (g) => lookup(libState.q, { topics: topicsIn(g), meds: meds || [], tools: toolItems(), vocab: wordList(), first: isEmergency });
+const codeIn = (g) => lookupCode(libState.q, { topics: topicsIn(g), codes: icd?.[g], sections: g === 'adult' ? SECTIONS : [] });
+// A section number, or an ICD-10 code that at least one book prints. Letters and digits no book prints, such as B12, are searched as words.
+function codeHit(g) {
+  const read = readCode(libState.q);
+  if (!read || (read.kind === 'icd' && icd && !Object.keys(GUIDES).some(codeIn))) return null;
+  const found = codeIn(g);
+  return { code: read, corrected: null, maybe: [], medicines: [], tools: [], order: ['topics', 'medicines', 'tools'], topics: (found?.topics || []).map((x) => x.t), at: new Map((found?.topics || []).map((x) => [x.t.id, x.at])), sections: found?.sections || [], bare: found?.bare || [] };
+}
+const lookupIn = (g) => codeHit(g) || lookup(libState.q, { topics: topicsIn(g), meds: meds || [], tools: toolItems(), vocab: wordList(), first: isEmergency });
 
 function paintTools(tools) {
   $app.querySelector('#tools').innerHTML = tools.length ? `<h2 class="sechead">Calculators and tables</h2><ul class="list">${tools.slice(0, 5).map((i) => `<li class="item"><a href="#/tools${i.key.startsWith('r:') ? '/ref' : ''}?open=${i.key.slice(2)}">${esc(i.title)}</a></li>`).join('')}</ul>` : '';
@@ -619,12 +627,14 @@ function viewLibrary({ savedOnly = false }) {
     } else if (browsing) {
       const groups = GUIDES[guide].specialties;
       list.innerHTML = groups.map((sp) => { const g = res.filter((t) => (sp === 'Emergency' ? isEmergency(t) : t.specialty === sp)); return g.length ? group(sp, g.map((t) => row(t, sp === 'Emergency' && t.specialty !== sp ? t.specialty : ''))) : ''; }).join('');
-    } else list.innerHTML = res.map((t) => row(t, t.specialty)).join('') || '<li class="muted empty">No topic matches. Try a symptom, abbreviation or drug name.</li>';
-    const hits = !hit || libState.specialty || guide !== 'adult' ? [] : searchSections(SECTIONS, hit.query);
+    } else list.innerHTML = res.map((t) => row(t, hit?.at ? `${hit.at.get(t.id)} · ${t.specialty}` : t.specialty)).join('') || `<li class="muted empty">${esc(!hit?.code ? 'No topic matches. Try a symptom, abbreviation or drug name.'
+      : hit.bare.length ? `No summary here. ${hit.code.code} is printed under section ${hit.bare.map((b) => `${b.n} ${b.t}`).join('; ')}.`
+        : hit.code.kind === 'icd' ? `${hit.code.code} is not printed in the ${GUIDES[guide].name} guide.` : `No topic covers section ${hit.code.code} of the ${GUIDES[guide].name} guide.`)}</li>`;
+    const hits = !hit || libState.specialty || guide !== 'adult' ? [] : hit.code ? hit.sections : searchSections(SECTIONS, hit.query);
     if (hits.length && !res.length) { list.innerHTML = ''; $app.querySelector('#count').textContent = ''; }
-    const others = !hit || libState.specialty || libState.q.trim().length < 3 ? [] : Object.keys(GUIDES).filter((g) => g !== guide).map((g) => [g, search(topicsIn(g), hit.query, hit.options).slice(0, 4)]).filter(([, r]) => r.length);
+    const others = !hit || libState.specialty || libState.q.trim().length < 3 ? [] : Object.keys(GUIDES).filter((g) => g !== guide).map((g) => [g, (hit.code ? (hit.code.kind === 'icd' ? codeHit(g).topics : []) : search(topicsIn(g), hit.query, hit.options)).slice(0, 4)]).filter(([, r]) => r.length);
     // Say where the hits are instead of "no topic matches" when only another guide has them.
-    const empty = list.querySelector('.empty'); if (empty && others.length) { empty.textContent = `Not in the ${GUIDES[guide].name} guide. Found in:`; $app.querySelector('#count').textContent = ''; }
+    const empty = list.querySelector('.empty'); if (empty && others.length && !hit?.code) { empty.textContent = `Not in the ${GUIDES[guide].name} guide. Found in:`; $app.querySelector('#count').textContent = ''; }
     $app.querySelector('#others').innerHTML = others.map(([g, r]) => `<h2 class="sechead">In ${GUIDES[g].name}</h2><ul class="list other" data-guide="${g}">${r.map((t) => `<li class="item"><a href="#/topic/${t.id}"><span class="rt"><strong>${esc(t.title)}</strong></span></a></li>`).join('')}</ul>`).join('');
     $app.querySelector('#sections').innerHTML = hits.length ? `<h2 class="sechead">In the guideline, not summarised</h2><ul class="list">${hits.map((s) => `<li class="item"><a href="#/section/${s.n}"><span class="rt"><strong>${esc(s.t)}</strong><span class="tag">${s.n}</span></span></a></li>`).join('')}</ul>` : '';
   }

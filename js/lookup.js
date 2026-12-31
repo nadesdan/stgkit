@@ -127,3 +127,76 @@ export function lookup(query, { topics, meds = [], tools = [], vocab, first }) {
         : medicines[0]?.level === 2 && top < 2 ? ['medicines', 'topics', 'tools'] : ['topics', 'tools', 'medicines'];
   return { ...fix, topics: found.map((x) => x.t), medicines, tools: calcs.map((x) => x.i), order, options };
 }
+
+// ---- codes and section numbers ----
+const sectionOf = (s) => (String(s?.section || '').match(/^\d+(?:\.\d+)+/) || [])[0];
+// Each topic's sections: the main one first, then any others it cites.
+const cites = new WeakMap();
+function sectionsOf(t) {
+  if (!cites.has(t)) cites.set(t, [...new Set([sectionOf(t.sources?.main), ...Object.values(t.sources || {}).map(sectionOf)].filter(Boolean))]);
+  return cites.get(t);
+}
+const within = (n, parent) => n === parent || n.startsWith(`${parent}.`);
+const byNumber = (a, b) => { const x = a.split('.').map(Number); const y = b.split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] ?? -1) !== (y[i] ?? -1)) return (x[i] ?? -1) - (y[i] ?? -1); return 0; };
+
+// "8.6.2" or "section 8.6.2" is a section number; "E87.5" or "e875" is an ICD-10 code. Anything else is words.
+export function readCode(query) {
+  const q = String(query).trim();
+  const section = q.match(/^(?:section|sect?\.?|§)?\s*(\d{1,2}(?:\.\d{1,2})+)\.?$/i);
+  if (section) return { kind: 'section', code: section[1] };
+  const icd = q.match(/^([a-z])(\d\d)\.?(\d)?$/i);
+  return icd ? { kind: 'icd', code: `${icd[1].toUpperCase()}${icd[2]}${icd[3] ? `.${icd[3]}` : ''}` } : null;
+}
+
+// Topics for a section number: the section itself or its parts, main sections before passing citations.
+// A number deeper than any topic's own falls back to the topic for the section around it.
+export function topicsForSection(topics, n) {
+  const hits = topics.map((t) => {
+    const all = sectionsOf(t); const main = sectionOf(t.sources?.main);
+    const at = all.filter((s) => within(s, n)).sort(byNumber)[0];
+    return at ? { t, at, order: main === n ? 0 : main && within(main, n) ? 1 : all.includes(n) ? 2 : 3 } : null;
+  }).filter(Boolean);
+  if (hits.length) return hits.sort((a, b) => a.order - b.order || byNumber(a.at, b.at) || a.t.title.localeCompare(b.t.title));
+  const around = topics.map((t) => ({ t, at: sectionOf(t.sources?.main) })).filter((x) => x.at && x.at.split('.').length > 1 && within(n, x.at));
+  const deepest = Math.max(0, ...around.map((x) => x.at.length));
+  return around.filter((x) => x.at.length === deepest);
+}
+
+// Sections printed with this code. A three-character code also finds its subdivisions, and the reverse.
+export function sectionsForCode(codes, code) {
+  const fits = (c) => c === code || c.startsWith(`${code}.`) || code.startsWith(`${c}.`);
+  return Object.keys(codes).filter((n) => codes[n][1].split(' ').some(fits));
+}
+
+// A topic can cover a section under another one's number: the child hyperkalaemia topic cites 6.4, and the book also has 7.9.
+// So a topic named like the section counts too.
+function topicsForCodedSection(topics, codes, n) {
+  const named = rankTopics(topics, codes[n][0], { fuzzy: false }).filter((x) => x.rank >= 5).map(({ t }) => ({ t, at: n, order: 0 }));
+  const cited = topicsForSection(topics, n);
+  return [...named, ...cited.filter((x) => !named.some((y) => y.t === x.t))];
+}
+
+export function topicsForCode(topics, codes, code) {
+  const found = new Map();
+  for (const n of sectionsForCode(codes, code)) {
+    for (const { t, at, order = 1 } of topicsForCodedSection(topics, codes, n)) {
+      const old = found.get(t);
+      if (!old || order < old.order) found.set(t, { t, at: n, order, near: at !== n });
+    }
+  }
+  return [...found.values()].sort((a, b) => a.order - b.order || byNumber(a.at, b.at) || a.t.title.localeCompare(b.t.title));
+}
+
+// null when the query is not a code, or is letters and digits that no section carries, such as B12.
+export function lookupCode(query, { topics, codes = {}, sections = [] }) {
+  const read = readCode(query);
+  if (!read) return null;
+  if (read.kind === 'section') {
+    return { ...read, topics: topicsForSection(topics, read.code), sections: sections.filter((s) => within(s.n, read.code)) };
+  }
+  const at = sectionsForCode(codes, read.code);
+  if (!at.length) return null;
+  // Sections that carry the code but have no topic, so the reader still learns where the book puts it.
+  const bare = at.filter((n) => !topicsForCodedSection(topics, codes, n).length).map((n) => ({ n, t: codes[n][0] }));
+  return { ...read, topics: topicsForCode(topics, codes, read.code), sections: sections.filter((s) => at.includes(s.n)), bare };
+}
