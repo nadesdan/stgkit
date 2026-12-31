@@ -4,6 +4,7 @@
 A Fever is 38 or more; test for malaria if exposed in the past 12 weeks.
 M Fluids; paracetamol only for distress; no aspirin in children; no sponging.
 M! Under 2 months with serious infection signs: ceftriaxone 80 mg/kg IM and refer.
+M! Ceftriaxone in a jaundiced or premature newborn: sources conflict. Get neonatal specialist advice first; see Sick or small newborn.
 E! Under 2 months with fever or danger signs; meningism, confusion, jaundice, convulsion, not feeding.
 E Fever over 2 days without a cause, or recurring.
 

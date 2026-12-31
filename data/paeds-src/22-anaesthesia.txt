@@ -45,4 +45,4 @@ M! Opioid apnoea: naloxone 0.01 mg/kg.
 M! Malignant hyperthermia: stop trigger; dantrolene 2.5 mg/kg, then 1 mg/kg (max total 10 mg/kg).
 M! Local anaesthetic toxicity: lipid emulsion 20% 1.5 mL/kg, repeat after 5 minutes; no lignocaine.
 M Naloxone for apnoea: every 2 minutes up to 4 times, at most 0.4 mg; observe until the opioid wears off.
-M! Lipid emulsion: also start an infusion and keep to the maximum dose. The guideline prints both in mg; check the units before use.
+M! Lipid infusion and maximum dose: no figures are shown here, because the STG prints both in mg, a likely error for mL. Get anaesthetic or intensive care advice now.

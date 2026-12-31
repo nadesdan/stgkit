@@ -63,6 +63,7 @@ M! Some dehydration: ORS 80 mL/kg over 4 hours.
 M No dehydration: ORS 10 mL/kg after each stool; keep feeding.
 M Zinc 10 mg daily for 14 days.
 M! Neonate with severe dehydration, or severe malnutrition with shock: ceftriaxone 100 mg/kg.
+M! Ceftriaxone in a jaundiced or premature newborn: sources conflict. Get neonatal specialist advice first; see Sick or small newborn.
 E! All severe dehydration, danger signs, malnutrition or surgical abdomen.
 
 = phc-diarrhoea-persistent | Persistent diarrhoea, child | Gut | 2.9.2
@@ -104,6 +105,7 @@ x infective-diarrhoea
 M Adults: ciprofloxacin 500 mg 12 hourly for 3 days.
 M Child 12 months or more: ciprofloxacin 15 mg/kg 12 hourly for 3 days.
 M! Under 12 months: ceftriaxone 100 mg/kg once and refer.
+M! Ceftriaxone in a jaundiced or premature newborn: sources conflict. Get neonatal specialist advice first; see Sick or small newborn.
 M@2.10 No response in 3 days: manage as amoebic dysentery or refer.
 E Severe illness, abdominal signs, malnutrition or dehydration in a child.
 
