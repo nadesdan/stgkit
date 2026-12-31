@@ -89,7 +89,10 @@ details.orig{padding:.2rem 1rem}
 details.orig>summary{cursor:pointer;font-weight:600;color:var(--brand);padding:.6rem 0}
 details.orig[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.6rem}
 
-.flowbar{display:flex;justify-content:flex-end;margin:.2rem 0}
+.flowbar{display:flex;justify-content:flex-end;gap:.5rem;margin:.2rem 0}
+.flownote{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;margin:.6rem 0}
+.trail~.card{scroll-margin-top:7.5rem}
+.card h2:focus{outline:none}
 
 .draft-bar{display:flex;gap:.6rem;align-items:center}
 .net{background:#b3261e;color:#fff;border-radius:99px;padding:0 .6rem;font-weight:700}
