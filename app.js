@@ -5,6 +5,7 @@ import { FIGURES } from './data/figures.js';
 import { TOOL_TABLES } from './data/tool-tables.js';
 import { EDITION, REUSE, ERRATA } from './data/sources.js';
 import { search } from './js/search.js';
+import { lookup, vocabulary } from './js/lookup.js';
 import { walk, setAnswer, visibleBlocks } from './js/flow.js';
 import { TOOL_LINKS, KID_TOOL_LINKS, PHC_TOOL_LINKS } from './data/tool-links.js';
 import { kidCalcs, PAEDS_GROUP, DOSE_GROUP, PHC_GROUP, PAEDS_DOSE_GROUP, PHC_DOSE_GROUP, DOSE_LINKS } from './js/kid-calc.js';
@@ -24,7 +25,7 @@ import { setPatient, getPatient, clearPatient, touchPatient, fillFor } from './j
 import { explain } from './js/problem.js';
 import { reviewState, STATES } from './js/review.js';
 import { viewHospital, localBox } from './js/hospital-view.js';
-import { buildIndex, searchMeds } from './js/eml.js';
+import { buildIndex, PUBS } from './js/eml.js';
 import { CAUTIONS } from './data/cautions.js';
 import { SECTIONS, CHAPTERS } from './data/sections.js';
 import { searchSections, sectionFile } from './js/sections.js';
@@ -169,7 +170,7 @@ searchBox.oninput = () => {
 };
 searchBox.onkeydown = (e) => {
   if (e.key !== 'Enter' || !searchBox.value.trim()) return;
-  const first = $app.querySelector('#results .item a');
+  const first = $app.querySelector('#found .item a');
   if (first) { searchBox.blur(); location.hash = first.getAttribute('href'); }
 };
 // Recent searches, under the search box while it is in use and empty.
@@ -180,6 +181,7 @@ function showSearches() {
   searchesBox.innerHTML = list.length ? `<div class="homehead"><h2>Recent searches</h2><button class="link" data-clear-searches>Clear</button></div>${list.map((q) => `<button data-search="${esc(q)}">${esc(q)}</button>`).join('')}` : '';
 }
 searchBox.addEventListener('focus', showSearches);
+searchBox.addEventListener('focus', () => loadMeds());
 searchBox.addEventListener('click', showSearches);
 document.querySelector('.top').addEventListener('focusout', (e) => { if (e.relatedTarget !== searchBox && !searchesBox.contains(e.relatedTarget)) searchesBox.hidden = true; });
 document.querySelector('.top').addEventListener('keydown', (e) => { if (e.key === 'Escape' && !searchesBox.hidden) { searchBox.focus(); searchesBox.hidden = true; } });
@@ -467,26 +469,29 @@ const getSearches = () => { try { return JSON.parse(localStorage.getItem(SEARCH_
 const putSearches = (list) => { try { localStorage.setItem(SEARCH_KEY, JSON.stringify(list)); } catch { /* private mode */ } };
 function remember(e) {
   const q = libState.q.trim();
-  if (q.length > 1 && e.target.closest('#results a, #others a, #extras a')) putSearches([q, ...getSearches().filter((x) => x !== q)].slice(0, 5));
+  if (q.length > 1 && e.target.closest('#found a, #others a')) putSearches([q, ...getSearches().filter((x) => x !== q)].slice(0, 5));
 }
 
-// Calculators, tables and medicines that match the words typed.
-let meds = null;
-async function paintExtras() {
-  const box = document.getElementById('extras');
-  const q = libState.q.trim().toLowerCase();
-  if (!box) return;
-  if (q.length < 3) { box.innerHTML = ''; return; }
-  const words = q.split(/\s+/);
-  const tools = toolItems().filter((i) => words.every((w) => i.title.toLowerCase().includes(w))).slice(0, 5);
-  const list = (title, rows) => (rows.length ? `<h2 class="sechead">${title}</h2><ul class="list">${rows.join('')}</ul>` : '');
-  const toolHtml = list('Calculators and tables', tools.map((i) => `<li class="item"><a href="#/tools${i.key.startsWith('r:') ? '/ref' : ''}?open=${i.key.slice(2)}">${esc(i.title)}</a></li>`));
-  box.innerHTML = toolHtml;
-  meds ||= import('./data/eml.js').then(({ EML }) => buildIndex(EML)).catch(() => { meds = null; return null; });
-  const index = await meds;
-  if (!index || libState.q.trim().toLowerCase() !== q) return;
-  const found = searchMeds(index, q, guide).filter((m) => m.name.toLowerCase().includes(words[0])).slice(0, 5);
-  box.innerHTML = toolHtml + list('Medicines', found.map((m) => `<li class="item"><a href="#/medicines/${m.slug}">${esc(m.name)}</a></li>`));
+// The medicines list is large, so it is fetched when a search starts. Until then topics and calculators still show.
+let meds = null; let medsAsked = false; let vocab = null;
+function loadMeds() {
+  if (medsAsked) return;
+  medsAsked = true;
+  import('./data/eml.js').then(({ EML }) => { meds = buildIndex(EML).meds; vocab = null; if (libState.q && repaint) repaint(); }).catch(() => { medsAsked = false; });
+}
+const wordList = () => (vocab ||= vocabulary(ALL_TOPICS, meds || [], Object.entries(allCalcs).map(([k, c]) => ({ key: `c:${k}`, title: c.title }))));
+const lookupIn = (g) => lookup(libState.q, { topics: topicsIn(g), meds: meds || [], tools: toolItems(), vocab: wordList(), first: isEmergency });
+
+function paintTools(tools) {
+  $app.querySelector('#tools').innerHTML = tools.length ? `<h2 class="sechead">Calculators and tables</h2><ul class="list">${tools.slice(0, 5).map((i) => `<li class="item"><a href="#/tools${i.key.startsWith('r:') ? '/ref' : ''}?open=${i.key.slice(2)}">${esc(i.title)}</a></li>`).join('')}</ul>` : '';
+}
+// Medicines of the guide in use; one named in full is shown even when only another level of care lists it.
+function paintMedicines(found) {
+  const rows = found.filter((x) => x.m.pubs.includes(guide) || x.level === 3).slice(0, 5);
+  $app.querySelector('#medicines').innerHTML = rows.length ? `<h2 class="sechead">Medicines</h2><ul class="list">${rows.map(({ m, via }) => {
+    const note = [via && `also called ${via}`, !m.pubs.includes(guide) && `listed for ${m.pubs.map((p) => PUBS[p].name.toLowerCase()).join(', ')} only`].filter(Boolean).join('; ');
+    return `<li class="item"><a href="#/medicines/${m.slug}"><span class="rt"><strong>${esc(m.name)}</strong></span>${note ? `<small class="muted">${esc(note)}</small>` : ''}</a></li>`;
+  }).join('')}</ul>` : '';
 }
 
 // Topics opened lately, of the guide in use only, so a tap never lands in another guide.
@@ -536,11 +541,11 @@ function viewLibrary({ savedOnly = false }) {
   $app.innerHTML = `
     ${savedOnly ? '<h1>Saved topics</h1>' : `<div id="mine">${homeTopHtml()}</div>
     <div class="libbar"><div class="guides order" role="group" aria-label="List order">${[['az', 'A–Z', 'A to Z'], ['book', 'Book', 'Book order']].map(([k, label, name]) => `<button data-order="${k}" aria-label="${name}" aria-pressed="${k === listOrder}">${label}</button>`).join('')}</div><select id="spec" aria-label="Specialty"><option value="">All topics</option>${GUIDES[guide].specialties.filter((sp) => topicsIn(guide).some((t) => t.specialty === sp)).map((sp) => `<option${libState.specialty === sp ? ' selected' : ''}>${esc(sp)}</option>`).join('')}</select></div>`}
-    <p class="muted" id="count" aria-live="polite"></p>
-    <ul class="list" id="results"></ul>
+    <p class="muted" id="spelling" role="status"></p>
+    <div id="found"><div id="topics"><p class="muted" id="count" aria-live="polite"></p>
+    <ul class="list" id="results"></ul></div><div id="medicines"></div><div id="tools"></div></div>
     <div id="others"></div>
     <div id="sections"></div>
-    <div id="extras"></div>
     ${savedOnly ? '' : `<p class="muted basis">${esc(GUIDES[guide].name)}. ${esc(GUIDES[guide].basis)}</p>`}
     ${(() => { const e = editionStatus(GUIDES[guide].edition.updated); return e.stale && !savedOnly ? `<p class="edition stale">${esc(e.text)}</p>` : ''; })()}`;
   $app.querySelectorAll('[data-order]').forEach((b) => (b.onclick = () => {
@@ -583,10 +588,17 @@ function viewLibrary({ savedOnly = false }) {
     const m = getMarks();
     const mine = $app.querySelector('#mine');
     if (mine) mine.hidden = Boolean(libState.q || libState.specialty);
-    paintExtras();
+    if (libState.q && !savedOnly) loadMeds();
     const wantEm = !savedOnly && libState.specialty === 'Emergency';
-    const found = search(savedOnly ? ALL_TOPICS : topicsIn(guide), savedOnly ? '' : libState.q, { specialty: savedOnly || wantEm ? null : libState.specialty, ids: savedOnly ? m : null });
-    const res = wantEm ? found.filter(isEmergency) : found;
+    const hit = !savedOnly && libState.q.trim() ? lookupIn(guide) : null;
+    const found = hit ? hit.topics : search(savedOnly ? ALL_TOPICS : topicsIn(guide), '', { ids: savedOnly ? m : null });
+    const res = wantEm ? found.filter(isEmergency) : libState.specialty && !savedOnly ? found.filter((t) => t.specialty === libState.specialty) : found;
+    paintTools(hit ? hit.tools : []);
+    paintMedicines(hit ? hit.medicines : []);
+    // The kind that answers the query best comes first.
+    for (const k of hit ? hit.order : ['topics', 'medicines', 'tools']) $app.querySelector('#found').append($app.querySelector(`#${k}`));
+    $app.querySelector('#spelling').innerHTML = !hit ? '' : hit.corrected ? `Showing results for <strong>${esc(hit.corrected)}</strong>.`
+      : hit.maybe.length ? `${hit.maybeMedicine ? 'Not found. Similar names, which may be different medicines' : 'Did you mean'}: ${hit.maybe.map((q) => `<button class="link" data-search="${esc(q)}">${esc(q)}</button>`).join(' ')}` : '';
     $app.querySelector('#count').textContent = savedOnly
       ? (res.length ? '' : 'No saved topics yet. Tap the star on any topic or tool.')
       : libState.q || libState.specialty ? `${res.length} topic${res.length === 1 ? '' : 's'}` : '';
@@ -608,9 +620,9 @@ function viewLibrary({ savedOnly = false }) {
       const groups = GUIDES[guide].specialties;
       list.innerHTML = groups.map((sp) => { const g = res.filter((t) => (sp === 'Emergency' ? isEmergency(t) : t.specialty === sp)); return g.length ? group(sp, g.map((t) => row(t, sp === 'Emergency' && t.specialty !== sp ? t.specialty : ''))) : ''; }).join('');
     } else list.innerHTML = res.map((t) => row(t, t.specialty)).join('') || '<li class="muted empty">No topic matches. Try a symptom, abbreviation or drug name.</li>';
-    const hits = savedOnly || libState.specialty || guide !== 'adult' ? [] : searchSections(SECTIONS, libState.q);
+    const hits = !hit || libState.specialty || guide !== 'adult' ? [] : searchSections(SECTIONS, hit.query);
     if (hits.length && !res.length) { list.innerHTML = ''; $app.querySelector('#count').textContent = ''; }
-    const others = savedOnly || libState.specialty || libState.q.trim().length < 3 ? [] : Object.keys(GUIDES).filter((g) => g !== guide).map((g) => [g, search(topicsIn(g), libState.q, {}).slice(0, 4)]).filter(([, r]) => r.length);
+    const others = !hit || libState.specialty || libState.q.trim().length < 3 ? [] : Object.keys(GUIDES).filter((g) => g !== guide).map((g) => [g, search(topicsIn(g), hit.query, hit.options).slice(0, 4)]).filter(([, r]) => r.length);
     // Say where the hits are instead of "no topic matches" when only another guide has them.
     const empty = list.querySelector('.empty'); if (empty && others.length) { empty.textContent = `Not in the ${GUIDES[guide].name} guide. Found in:`; $app.querySelector('#count').textContent = ''; }
     $app.querySelector('#others').innerHTML = others.map(([g, r]) => `<h2 class="sechead">In ${GUIDES[g].name}</h2><ul class="list other" data-guide="${g}">${r.map((t) => `<li class="item"><a href="#/topic/${t.id}"><span class="rt"><strong>${esc(t.title)}</strong></span></a></li>`).join('')}</ul>`).join('');
@@ -620,6 +632,8 @@ function viewLibrary({ savedOnly = false }) {
   if (savedOnly) $app.append(savedTools());
   // A search is remembered once it has led somewhere.
   $app.addEventListener('click', remember);
+  const spelling = $app.querySelector('#spelling');
+  spelling.onclick = (e) => { const b = e.target.closest('[data-search]'); if (b) { searchBox.value = b.dataset.search; searchBox.oninput(); } };
   void marks;
 }
 
