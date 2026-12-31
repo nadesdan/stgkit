@@ -4,7 +4,7 @@ const s = (t, src) => ({ t, ...(src && { src }) });
 const topic = (id, title, rest) => ({ id, title, specialty: 'Eye', chapter: 'Eye disorders', sources: Object.fromEntries(['main', ...(rest.extra || [])].map((k) => [k, { section: title }])), ...rest });
 
 export const EYE_TOPICS = [
-  topic('acute-glaucoma', 'Acute angle-closure glaucoma', {
+  topic('acute-glaucoma', 'Acute angle-closure and open-angle glaucoma', {
     extra: ['open'],
     abbreviations: ['IOP'], aliases: ['raised eye pressure', 'open-angle glaucoma'],
     symptoms: ['painful red eye', 'haloes', 'vision loss', 'vomiting with headache'],

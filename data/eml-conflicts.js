@@ -12,3 +12,25 @@ export const EML_CONFLICTS = {
   // a neonatal specialist and a pharmacist still have to settle it (CLINICAL_REVIEW.md row 27).
   1477: { name: 'Ceftriaxone', was: '80 mg/kg/dose Stat', about: 'Sick or small newborn, infection suspected', stg: 'The STG says two things on this page. Treatment line: “If infection is suspected and jaundice has been excluded”, ceftriaxone, IM, 80 mg/kg/dose as a single dose. Caution box: give ceftriaxone “even if jaundiced”. Not in the STG: for a jaundiced or premature newborn, get neonatal specialist advice before giving it.', at: 'Primary care STG 6.6.3, page 6.31' },
 };
+
+// Rows filed under the wrong medicine: the spreadsheet's name cell looks copied down over the rows below it, while the
+// dose, interval and condition still belong to another medicine. The page leaves them out of the medicine's conditions
+// and lists them under "Source details". `was` must match the spreadsheet, as above. Vaccine rows that could be Hib
+// or meningococcal (603, 604, 613, 614, 622, 623, 626, 627) stay, because the STG does give the Hib vaccine there.
+const HIB = 'Haemophilus influenzae, type B (Hib) booster vaccine';
+const COTRI = 'Trimethoprim/sulfamethoxazole (cotrimoxazole)';
+const wrong = (name, at, meant, rows) => Object.entries(rows).map(([row, was]) => [row, { name, was, meant, at: `Paediatric hospital STG ${at}` }]);
+export const EML_MISNAMED = Object.fromEntries([
+  ...wrong(HIB, '3.2.2, page 3.7', 'packed red cells', { 602: '15 mL/kg' }),
+  ...wrong(HIB, '3.2.2, page 3.7', 'phenoxymethylpenicillin', { 605: '125 mg 12 hourly', 606: '125 mg 12 hourly', 607: '250 mg 12 hourly', 608: '250 mg 12 hourly' }),
+  ...wrong(HIB, '3.2, page 3.5', 'folic acid', { 609: '2.5 mg daily (under 6 months) Daily', 610: '5 mg daily (>5kg or 6 months to 5 years) Daily' }),
+  ...wrong(HIB, '3.2, page 3.5', 'pneumococcal polysaccharide vaccine', { 611: 'a month after Pneumococcus conjugate vaccine (PCV-13)', 621: '0.5 mL 8 weeks after Pneumococcus conjugate vaccine (PCV-13)' }),
+  ...wrong(HIB, '3.2, page 3.5', 'influenza vaccine', { 612: '0.5 mL annually' }),
+  ...wrong(HIB, '3.2, page 3.5', 'phenoxymethylpenicillin', { 615: '125 mg 12 hourly', 616: '125 mg 12 hourly', 618: '250 mg 12 hourly', 619: '250 mg 12 hourly' }),
+  ...wrong(HIB, '3.2, page 3.5', 'pneumococcal conjugate vaccine', { 617: '3-dose series', 620: '2-dose series (8 weeks apart)' }),
+  ...wrong(HIB, '3.2, page 3.4', 'prednisone', { 624: '2 mg/kg/day Daily', 625: '2 mg/kg/day Daily' }),
+  ...wrong(COTRI, '2.2.5, page 2.21', 'azithromycin', { 353: '10mg/kg Daily', 354: '10mg/kg Daily' }),
+  ...wrong(COTRI, '2.2.5, page 2.21', 'metronidazole', { 361: '7.5mg/kg/dose 8 hourly', 362: '7.5mg/kg/dose 8 hourly' }),
+  ...wrong(COTRI, '2.2.5, page 2.21', 'cefotaxime', { 363: '50mg/kg/dose 6 hourly' }),
+  ...wrong(COTRI, '2.2.5, page 2.21', 'ceftriaxone', { 364: '100mg/kg/dose Daily' }),
+]);

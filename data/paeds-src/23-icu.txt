@@ -83,7 +83,7 @@ M! Fill the circulation before a vasopressor. Phenylephrine is not for septic sh
 A Peripheral line to start; move to central line.
 A Hydrocortisone benefit in septic shock is unclear.
 
-= paed-icu-vte | Thromboprophylaxis in ICU | Intensive care | 23.9.1
+= paed-icu-vte | Clot prevention and treatment in ICU | Intensive care | 23.9.1
 ~ enoxaparin; heparin; warfarin | swollen limb; central line clot
 > Prophylaxis in organ failure with central line.
 x vte-treatment paed-vte
