@@ -30,7 +30,7 @@ import { CAUTIONS } from './data/cautions.js';
 import { SECTIONS, CHAPTERS } from './data/sections.js';
 import { searchSections, sectionFile } from './js/sections.js';
 import { viewMedicines, EML_PAGE } from './js/medicines-view.js';
-import { bookOrder } from './js/toc.js';
+import { bookOrder, byLetter } from './js/toc.js';
 initOffline();
 const applySize = (v) => { document.documentElement.style.fontSize = v + '%'; };
 applySize(getSize());
@@ -131,7 +131,7 @@ window.addEventListener('hashchange', (ev) => {
   // Also drops the mark of a tool that was open when this page was left.
   if (seen === undefined || history.state.tool) history.replaceState({ place: placeKey }, '');
   const back = seen === undefined ? null : places.get(seen);
-  if (back && !location.hash.startsWith('#/topic/')) { setGuide(back.guide); libState = { q: back.q, specialty: back.specialty }; }
+  if (back && !location.hash.startsWith('#/topic/')) { setGuide(back.guide); libState = { q: back.q }; }
   route();
   announce();
   if (document.activeElement !== searchBox) $app.focus({ preventScroll: true });
@@ -147,18 +147,26 @@ const places = new Map((() => { try { return JSON.parse(sessionStorage.getItem(P
 let placeKey = history.state?.place ?? Math.max(-1, ...places.keys()) + 1;
 const reopened = history.state ? places.get(placeKey) : null;
 function keepPlace() {
-  places.set(placeKey, { y: window.scrollY, guide, q: libState.q, specialty: libState.specialty });
+  places.set(placeKey, { y: window.scrollY, guide, q: libState.q });
   try { sessionStorage.setItem(PLACES_KEY, JSON.stringify([...places].slice(-50))); } catch { /* private mode */ }
 }
 window.addEventListener('pagehide', keepPlace);
 history.replaceState({ place: placeKey }, '');
 
 // ---- library ----
-// Headings the user has opened in the topic list. All start closed; kept while the app is open.
-const openGroups = new Set();
-let libState = { q: '', specialty: null };
-// Order of the topic list: 'az' (grouped by specialty) or 'book' (guideline chapters and sections).
-let listOrder = (() => { try { return localStorage.getItem('ahc.order') === 'book' ? 'book' : 'az'; } catch { return 'az'; } })();
+// Headings the user has opened in the topic list. All start closed; kept for this tab, so a reload keeps them.
+const OPEN_KEY = 'ahc.open.v1';
+const openGroups = new Set((() => { try { return JSON.parse(sessionStorage.getItem(OPEN_KEY) || '[]'); } catch { return []; } })());
+let libState = { q: '' };
+// Ways to browse the topic list. The old 'ahc.order' called specialties 'az', so the choice has a new key.
+const ORDERS = [['specialty', 'Specialty', 'By specialty'], ['az', 'A–Z', 'A to Z'], ['book', 'Book', 'Book order']];
+let listOrder = (() => {
+  try {
+    const kept = localStorage.getItem('ahc.browse');
+    if (ORDERS.some(([k]) => k === kept)) return kept;
+    return localStorage.getItem('ahc.order') === 'book' ? 'book' : 'specialty';
+  } catch { return 'specialty'; }
+})();
 // The guide in use: sets the colour band, the topic list and the edition named on every page.
 let guide = (() => { try { return GUIDES[localStorage.getItem('ahc.guide')] ? localStorage.getItem('ahc.guide') : 'adult'; } catch { return 'adult'; } })();
 const guideSelect = document.getElementById('guide-now');
@@ -207,7 +215,6 @@ searchesBox.onclick = (e) => {
   searchBox.blur();
 };
 function setGuide(g) {
-  if (g !== guide) libState = { q: libState.q, specialty: null };
   guide = g;
   try { localStorage.setItem('ahc.guide', g); } catch { /* private mode */ }
   document.body.dataset.guide = g;
@@ -506,7 +513,7 @@ const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 // Searches whose whole topic list has been asked for. Long lists start short so medicines and calculators stay in reach.
 const TOPICS_SHOWN = 8;
 const showAll = new Set();
-const allKey = () => `${guide}|${libState.specialty || ''}|${libState.q.trim().toLowerCase()}`;
+const allKey = () => `${guide}|${libState.q.trim().toLowerCase()}`;
 
 // Nothing found: say where it was looked for, and offer a way on.
 function emptyHtml(q) {
@@ -596,7 +603,7 @@ function viewLibrary({ savedOnly = false }) {
   const marks = getMarks();
   $app.innerHTML = `
     ${savedOnly ? '<h1>Saved topics</h1>' : `<div id="mine">${homeTopHtml()}</div>
-    <div class="libbar"><div class="guides order" role="group" aria-label="List order">${[['az', 'A–Z', 'A to Z'], ['book', 'Book', 'Book order']].map(([k, label, name]) => `<button data-order="${k}" aria-label="${name}" aria-pressed="${k === listOrder}">${label}</button>`).join('')}</div><select id="spec" aria-label="Specialty"><option value="">All topics</option>${GUIDES[guide].specialties.filter((sp) => topicsIn(guide).some((t) => t.specialty === sp)).map((sp) => `<option${libState.specialty === sp ? ' selected' : ''}>${esc(sp)}</option>`).join('')}</select></div>`}
+    <div class="libbar"><div class="guides order" role="group" aria-label="List order">${ORDERS.map(([k, label, name]) => `<button data-order="${k}" aria-label="${name}" aria-pressed="${k === listOrder}">${label}</button>`).join('')}</div></div>`}
     <p class="muted" id="spelling" role="status"></p>
     <p id="count" aria-live="polite"></p>
     <div id="found"><div id="topics"><h2 class="sechead" id="topichead" hidden></h2>
@@ -607,12 +614,10 @@ function viewLibrary({ savedOnly = false }) {
     ${(() => { const e = editionStatus(GUIDES[guide].edition.updated); return e.stale && !savedOnly ? `<p class="edition stale">${esc(e.text)}</p>` : ''; })()}`;
   $app.querySelectorAll('[data-order]').forEach((b) => (b.onclick = () => {
     listOrder = b.dataset.order;
-    try { localStorage.setItem('ahc.order', listOrder); } catch { /* private mode */ }
+    try { localStorage.setItem('ahc.browse', listOrder); } catch { /* private mode */ }
     $app.querySelectorAll('[data-order]').forEach((o) => o.setAttribute('aria-pressed', o === b));
     paint();
   }));
-  const spec = $app.querySelector('#spec');
-  if (spec) spec.onchange = () => { libState.specialty = spec.value || null; paint(); };
   if (!savedOnly) { searchBox.value = libState.q; repaint = paint; }
   const list = $app.querySelector('#results');
   list.onclick = (e) => {
@@ -620,6 +625,7 @@ function viewLibrary({ savedOnly = false }) {
     if (head) {
       const key = head.dataset.group;
       if (!openGroups.delete(key)) openGroups.add(key);
+      try { sessionStorage.setItem(OPEN_KEY, JSON.stringify([...openGroups])); } catch { /* private mode */ }
       paint();
       const now = [...list.querySelectorAll('[data-group]')].find((h) => h.dataset.group === key);
       now?.focus({ preventScroll: true });
@@ -644,14 +650,12 @@ function viewLibrary({ savedOnly = false }) {
   function paint() {
     const m = getMarks();
     const mine = $app.querySelector('#mine');
-    if (mine) mine.hidden = Boolean(libState.q || libState.specialty);
+    if (mine) mine.hidden = Boolean(libState.q);
     if (libState.q && !savedOnly) loadMeds();
-    const wantEm = !savedOnly && libState.specialty === 'Emergency';
     const hit = !savedOnly && libState.q.trim() ? lookupIn(guide) : null;
     // A section title that matches leads to the topic covering it, even when the topic itself uses other words.
     if (hit && !hit.code && guide === 'adult') for (const x of searchSections(SECTIONS, hit.query)) for (const t of coveredBy(topicsIn('adult'), x)) if (!hit.topics.includes(t)) hit.topics.push(t);
-    const found = hit ? hit.topics : search(savedOnly ? ALL_TOPICS : topicsIn(guide), '', { ids: savedOnly ? m : null });
-    const res = wantEm ? found.filter(isEmergency) : libState.specialty && !savedOnly ? found.filter((t) => t.specialty === libState.specialty) : found;
+    const res = hit ? hit.topics : search(savedOnly ? ALL_TOPICS : topicsIn(guide), '', { ids: savedOnly ? m : null });
     paintTools(hit ? hit.tools : []);
     paintMedicines(hit ? hit.medicines : []);
     // The kind that answers the query best comes first.
@@ -659,30 +663,30 @@ function viewLibrary({ savedOnly = false }) {
     $app.querySelector('#spelling').innerHTML = !hit ? '' : hit.corrected ? `Showing results for <strong>${esc(hit.corrected)}</strong>.`
       : hit.maybe.length ? `${hit.maybeMedicine ? 'Not found. Similar names, which may be different medicines' : 'Did you mean'}: ${hit.maybe.map((q) => `<button class="link" data-search="${esc(q)}">${esc(q)}</button>`).join(' ')}` : '';
     $app.querySelector('#count').textContent = savedOnly
-      ? (res.length ? '' : 'No saved topics yet. Tap the star on any topic or tool.')
-      : !hit && libState.specialty ? plural(res.length, 'topic') : '';
-    const row = (t, tag) => `<li class="item${isEmergency(t) ? ' is-em' : ''}">
+      ? (res.length ? '' : 'No saved topics yet. Tap the star on any topic or tool.') : '';
+    const row = (t, tag) => `<li class="item${isEmergency(t) ? ' is-em' : ''}"${savedOnly ? ` data-guide="${guideOf(t)}"` : ''}>
       <a href="#/topic/${t.id}"><span class="rt"><strong>${esc(SHORT[t.id] || t.title)}</strong>${isEmergency(t) ? '<span class="emtag" aria-label="Emergency">!</span>' : ''}${flowForTopic(t.id) ? '<svg class="flowic" viewBox="0 0 16 16" role="img" aria-label="Has a guided flow"><path d="M9 1 3 9h4l-1 6 7-9H9z"/></svg>' : ''}${tag ? `<span class="tag">${esc(tag)}</span>` : ''}</span></a>
       <button class="star" data-star="${t.id}" aria-pressed="${m.includes(t.id)}" aria-label="${m.includes(t.id) ? 'Remove bookmark' : 'Bookmark'} ${esc(t.title)}">${m.includes(t.id) ? '★' : '☆'}</button></li>`;
-    const browsing = !libState.q && !savedOnly && !libState.specialty;
+    const browsing = !libState.q && !savedOnly;
     // Search results stay ranked by match; the order switch applies to the browsable list.
     const order = $app.querySelector('.order'); if (order) order.hidden = Boolean(libState.q);
-    // A picked specialty is already a short list, so its headings start open.
     const group = (title, rows) => {
       const key = `${guide}|${listOrder}|${title}`;
-      const open = openGroups.has(key) !== Boolean(libState.specialty);
+      const open = openGroups.has(key);
       return `<li class="grp"><h2><button data-group="${esc(key)}" aria-expanded="${open}">${esc(title)}<span class="n">${rows.length}</span></button></h2></li>${open ? rows.join('') : ''}`;
     };
-    if (!libState.q && !savedOnly && listOrder === 'book') {
+    if (browsing && listOrder === 'book') {
       list.innerHTML = bookOrder(res).map((c) => group(c.title, c.topics.map((x) => row(x.topic, x.number)))).join('');
+    } else if (browsing && listOrder === 'az') {
+      list.innerHTML = byLetter(res, (t) => SHORT[t.id] || t.title).map((g) => group(g.letter, g.topics.map((t) => row(t, t.specialty)))).join('');
     } else if (browsing) {
       const groups = GUIDES[guide].specialties;
       list.innerHTML = groups.map((sp) => { const g = res.filter((t) => (sp === 'Emergency' ? isEmergency(t) : t.specialty === sp)); return g.length ? group(sp, g.map((t) => row(t, sp === 'Emergency' && t.specialty !== sp ? t.specialty : ''))) : ''; }).join('');
-    } else if (!hit) list.innerHTML = res.map((t) => row(t, t.specialty)).join('');
-    const others = !hit || libState.specialty || libState.q.trim().length < 3 ? [] : Object.keys(GUIDES).filter((g) => g !== guide)
+    } else if (!hit) list.innerHTML = res.map((t) => row(t, `${GUIDES[guideOf(t)].name} · ${t.specialty}`)).join('');
+    const others = !hit || libState.q.trim().length < 3 ? [] : Object.keys(GUIDES).filter((g) => g !== guide)
       .map((g) => [g, hit.code ? (hit.code.kind === 'icd' ? codeHit(g).topics : []) : search(topicsIn(g), hit.query, hit.options)]).filter(([, r]) => r.length);
     // Sections of the book that no topic covers. A covered one leads to its topic instead, above.
-    const bare = !hit || libState.specialty || guide !== 'adult' ? [] : (hit.code ? hit.sections : searchSections(SECTIONS, hit.query)).filter((x) => !coveredBy(topicsIn('adult'), x).length);
+    const bare = !hit || guide !== 'adult' ? [] : (hit.code ? hit.sections : searchSections(SECTIONS, hit.query)).filter((x) => !coveredBy(topicsIn('adult'), x).length);
     if (hit) paintHits(hit, res, others, bare, row);
     $app.querySelector('#others').innerHTML = others.length ? `<h2 class="sechead">In other guides</h2>${others.map(([g, r]) => `<details class="otherguide" data-guide="${g}"${res.length || hit.medicines.length ? '' : ' open'}><summary>${GUIDES[g].name}<span class="n">${plural(r.length, 'topic')}</span></summary><ul class="list other">${r.slice(0, 12).map((t) => `<li class="item"><a href="#/topic/${t.id}"><span class="rt"><strong>${esc(t.title)}</strong></span></a></li>`).join('')}</ul>${r.length > 12 ? `<button class="link" data-to-guide="${g}">Search ${GUIDES[g].name} for all ${r.length}</button>` : ''}</details>`).join('')}` : '';
     $app.querySelector('#sections').innerHTML = bare.length ? `<h2 class="sechead">Original guideline pages, no summary here</h2><ul class="list">${bare.map((s) => `<li class="item"><a href="#/section/${s.n}"><span class="rt"><strong>${esc(s.t)}</strong><span class="tag">Section ${s.n}</span></span></a></li>`).join('')}</ul>` : '';
@@ -1110,7 +1114,7 @@ function viewAbout() {
 }
 
 // A reloaded page comes back with its search, guide and scroll position.
-if (reopened && !location.hash.startsWith('#/topic/')) { setGuide(reopened.guide); libState = { q: reopened.q, specialty: reopened.specialty }; }
+if (reopened && !location.hash.startsWith('#/topic/')) { setGuide(reopened.guide); libState = { q: reopened.q }; }
 route();
 announce();
 if (reopened?.q) settle = reopened.y;
