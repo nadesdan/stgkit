@@ -1,5 +1,6 @@
 // One search over topics, medicines, and calculators: corrects spelling, then ranks. Pure functions, no DOM.
 import { norm, toks, rankTopics } from './search.js';
+import { productsNamed } from './brands.js';
 import { MEDICINE_NAMES, BRAND_NAMES, TOOL_NAMES, otherNames } from '../data/synonyms.js';
 
 // Letters changed, added, dropped or swapped with a neighbour. Stops counting past max.
@@ -112,24 +113,29 @@ export function rankTools(items, query) {
 
 // Everything that answers a query in one guide, with the order to show the kinds in.
 export function lookup(query, { topics, meds = [], tools = [], vocab, first }) {
-  const fix = correct(query, vocab);
-  const medicines = rankMedicines(meds, fix.query);
+  const typed = correct(query, vocab);
+  // An exact product, such as "Allergex Non Drowsy", is searched by what it contains, not by its brand.
+  const literal = productsNamed(query);
+  const products = literal.length ? literal : productsNamed(typed.query);
+  const fix = literal.length ? { query: norm(query), corrected: null, maybe: [], maybeMedicine: false } : typed;
+  const inside = [...new Set(products.flatMap((p) => p.contains))];
+  const medicines = products.length ? meds.filter((m) => inside.includes(m.name)).map((m) => ({ m, level: 3, via: null })) : rankMedicines(meds, fix.query);
   const exact = medicines.filter((x) => x.level === 3);
   // Topics are also searched by the medicine's listed name, so "frusemide" finds what "furosemide" finds.
-  const also = exact.flatMap(({ m }) => [m.name.replace(/\(.*?\)/g, ' '), ...namesOf(m).other.map((o) => o.shown)]);
+  const also = products.length ? inside.map((n) => n.replace(/\(.*?\)/g, ' ')) : exact.flatMap(({ m }) => [m.name.replace(/\(.*?\)/g, ' '), ...namesOf(m).other.map((o) => o.shown)]);
   // "panado overdose" is also searched as "paracetamol overdose".
-  if (!exact.length) for (const m of meds) for (const o of namesOf(m).other) {
+  if (!exact.length && !products.length) for (const m of meds) for (const o of namesOf(m).other) {
     if (` ${fix.query} `.includes(` ${o.n} `)) also.push(` ${fix.query} `.replace(` ${o.n} `, ` ${m.name.replace(/\(.*?\)/g, ' ')} `));
   }
   const options = { fuzzy: false, also, first };
   const found = rankTopics(topics, fix.query, options);
   const calcs = rankTools(tools, fix.query);
   const top = found[0]?.rank ?? -1;
-  const order = top >= 6 ? ['topics', 'medicines', 'tools']
+  const order = products.length ? ['medicines', 'topics', 'tools'] : top >= 6 ? ['topics', 'medicines', 'tools']
     : exact.length ? ['medicines', 'topics', 'tools']
       : calcs[0]?.level === 3 && top < 5 ? ['tools', 'topics', 'medicines']
         : medicines[0]?.level === 2 && top < 2 ? ['medicines', 'topics', 'tools'] : ['topics', 'tools', 'medicines'];
-  return { ...fix, topics: found.map((x) => x.t), medicines, tools: calcs.map((x) => x.i), order, options };
+  return { ...fix, products, topics: found.map((x) => x.t), medicines, tools: calcs.map((x) => x.i), order, options };
 }
 
 // ---- codes and section numbers ----

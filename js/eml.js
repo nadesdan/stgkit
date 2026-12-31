@@ -2,7 +2,8 @@
 // Pure functions: no DOM. The spreadsheet is a guide to which medicines are approved in the
 // public sector, not guidance on how to use them; the STG topic named on each row is the guide to use.
 
-import { otherNames } from '../data/synonyms.js';
+import { MEDICINE_NAMES, otherNames } from '../data/synonyms.js';
+import { productsNamed } from './brands.js';
 
 export const PUBS = {
   phc: { name: 'Primary care', short: 'Primary care' },
@@ -73,15 +74,18 @@ function use(eml, r) {
 }
 
 // Words must all appear, in any order, in the name, another name or brand, class, ATC code, indication or ICD-10 code.
+// An exact product is found by what it contains.
 export function searchMeds(index, query, pub) {
+  const inside = productsNamed(query).flatMap((p) => p.contains);
+  if (inside.length) return index.meds.filter((m) => (!pub || m.pubs.includes(pub)) && inside.includes(m.name));
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   return index.meds.filter((m) => (!pub || m.pubs.includes(pub)) && words.every((w) => m.hay.includes(w)));
 }
 
-// The other name or brand that was typed, for showing why a medicine came up.
+// The other name that was typed, for showing why a medicine came up.
 export function typedName(m, query) {
   const q = query.trim().toLowerCase();
-  return q.length < 3 || m.name.toLowerCase().includes(q) ? null : m.others.find((o) => o.toLowerCase().startsWith(q)) || null;
+  return q.length < 3 || m.name.toLowerCase().includes(q) ? null : (MEDICINE_NAMES[m.name] || []).find((o) => o.toLowerCase().startsWith(q)) || null;
 }
 
 // Indications that matched the words, for showing why a medicine came up.

@@ -1,5 +1,6 @@
 // Medicines pages: a searchable list and one page per medicine, from the EML spreadsheet.
 import { buildIndex, searchMeds, typedName, matchedDisorders, topicLinker, groupUses, useLine, missingFrom, isAntibiotic, LISTING, PUBS, PUB_ORDER } from './eml.js';
+import { brandTyped, brandNote, productsNamed, productNote } from './brands.js';
 
 export const EML_PAGE = 'https://www.health.gov.za/nhi-edp-stgs-eml/';
 let loaded = null;
@@ -30,14 +31,16 @@ function listPage({ app, esc, index }) {
   app.innerHTML = `<h1>Medicines</h1>${notice(index)}
     <div class="libbar"><input class="search" type="search" id="mq" placeholder="Medicine, brand, class, or condition" aria-label="Search medicines" autocomplete="off" value="${esc(state.q)}"></div>
     <div class="chips" role="group" aria-label="Level of care">${PUB_ORDER.map((p) => chip(p, PUBS[p].short)).join('')}${chip('', 'All levels')}</div>
-    <p class="muted" id="mcount" aria-live="polite"></p><ul class="list" id="mres"></ul>`;
+    <p class="muted" id="mcount" aria-live="polite"></p><p class="muted" id="mproduct" role="status"></p><ul class="list" id="mres"></ul>`;
   const paint = () => {
     const found = searchMeds(index, state.q.trim(), state.pub);
     app.querySelector('#mcount').textContent = `${found.length} medicine${found.length === 1 ? '' : 's'}${state.pub ? ` in ${PUBS[state.pub].name.toLowerCase()}` : ''}`;
+    app.querySelector('#mproduct').innerHTML = productsNamed(state.q).map((p) => esc(productNote(p, (n) => index.meds.some((m) => m.name === n)))).join('<br>');
     app.querySelector('#mres').innerHTML = found.map((m) => {
       const why = state.q.trim() ? matchedDisorders(m, state.q, state.pub) : [];
       const via = typedName(m, state.q);
-      const sub = [via && `also called ${via}`, m.classes[0], ...why].filter(Boolean).join(' · ');
+      const brand = via || productsNamed(state.q).length ? null : brandTyped(m.name, state.q);
+      const sub = [brand && brandNote(m.name, brand), via && `also called ${via}`, m.classes[0], ...why].filter(Boolean).join(' · ');
       return `<li class="item"><a href="#/medicines/${m.slug}"><span class="rt"><strong>${esc(m.name)}</strong>${m.aware.length && m.aware[0] !== 'Access' ? `<span class="tag">${esc(m.aware[0])}</span>` : ''}</span>${sub ? `<small class="muted">${esc(sub)}</small>` : ''}</a></li>`;
     }).join('');
   };

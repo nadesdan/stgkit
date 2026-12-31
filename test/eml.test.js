@@ -90,7 +90,8 @@ test('the Medicines page finds a medicine by brand or older name', () => {
   for (const [q, name] of [['Panado', 'Paracetamol'], ['panad', 'Paracetamol'], ['Lasix', 'Furosemide'], ['frusemide', 'Furosemide'], ['Allergex', 'Chlorphenamine']]) {
     const found = searchMeds(index, q);
     assert.deepEqual(found.map((m) => m.name), [name], q);
-    assert.ok(typedName(found[0], q).toLowerCase().startsWith(q.toLowerCase()));
   }
+  assert.equal(typedName(index.bySlug.get('furosemide'), 'frusemide'), 'frusemide');
+  assert.equal(typedName(index.bySlug.get('furosemide'), 'Lasix'), null, 'a brand is not another name');
   assert.equal(typedName(index.bySlug.get('paracetamol'), 'paracetamol'), null);
 });
