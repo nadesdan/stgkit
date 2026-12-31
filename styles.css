@@ -345,7 +345,6 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#3b4cb8}
 }
 
 /* Calculator results can run over several lines; child tools carry a label. */
-.calc-out{white-space:pre-line}
 .kidtag{display:inline-block;margin:.2rem 0;padding:.1rem .5rem;border:2px solid currentColor;border-radius:6px;font-weight:700;font-size:.85rem}
 
 /* review state: one quiet line, details on tap */
@@ -463,6 +462,17 @@ main:focus{outline:none}
 /* long medicine names wrap instead of widening the page */
 .list{grid-template-columns:minmax(0,1fr)}
 .item,.item>a{min-width:0;overflow-wrap:anywhere}
+
+/* one layout for every calculator: inputs, result, cautions, source */
+.calc-h{font-size:.9rem;margin:.8rem 0 .2rem}
+.calc-h .muted{font-weight:400}
+.calc-out{white-space:normal;margin-top:.2rem}
+.calc-out>span{display:block}
+.calc-out>span+span{margin-top:.35rem}
+.calc-out .caution{border-left:4px solid currentColor;padding-left:.5rem;font-size:.95rem}
+.calc-out .source{font-weight:400;font-size:.85rem}
+.calc-out.empty{background:none;border:1px dashed var(--line);color:var(--mute);font-weight:600;font-size:.95rem}
+.calc-notes{margin-top:.2rem}
 
 /* Tools page */
 .toolgroup{border-top:1px solid var(--line)}

@@ -8,6 +8,7 @@ import { search } from './js/search.js';
 import { lookup, vocabulary, readCode, lookupCode, coveredBy } from './js/lookup.js';
 import { walk, setAnswer, visibleBlocks, unsureAnswers } from './js/flow.js';
 import { toolWords, findTools } from './js/tool-search.js';
+import { splitResult } from './js/calc-result.js';
 import { newCase, openCase, addStep, goToStep, touchCase, caseLapsed, leaveTopic, step } from './js/flow-case.js';
 import { TOOL_LINKS, KID_TOOL_LINKS, PHC_TOOL_LINKS } from './data/tool-links.js';
 import { kidCalcs, PAEDS_GROUP, DOSE_GROUP, PHC_GROUP, PAEDS_DOSE_GROUP, PHC_DOSE_GROUP, DOSE_LINKS } from './js/kid-calc.js';
@@ -1018,7 +1019,7 @@ const getToolFavs = () => { try { return JSON.parse(localStorage.getItem(TOOL_KE
 function toolItems() {
   const calcCard = (k, c) => `<details class="refcard" name="tool"><summary>${esc(SHORT[k] || c.title)} <span class="who">${CHILD_GROUPS.includes(c.group) ? 'Child' : 'Adult'}</span></summary><form class="calc" data-calc="${k}" autocomplete="off">
     ${[PAEDS_GROUP, DOSE_GROUP, PHC_GROUP, PAEDS_DOSE_GROUP, PHC_DOSE_GROUP].includes(c.group) ? '<p class="kidtag">Children only</p>' : ''}${c.fields.map(calcField).join('')}
-    <output class="calc-out" aria-live="polite">Enter values</output>${c.notes ? `<ul class="calc-notes">${c.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}<p class="muted src">Basis: ${esc(c.source)}${c.link ? ` <a href="${c.link[0]}" target="_blank" rel="noopener">${esc(c.link[1])}</a>` : ''}</p></form></details>`;
+    <h3 class="calc-h">Result <span class="muted">a calculation, not a treatment decision</span></h3><output class="calc-out empty" aria-live="polite">Enter values</output>${c.notes ? `<h3 class="calc-h">Before you use it</h3><ul class="calc-notes">${c.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}<h3 class="calc-h">Formula and source</h3><p class="muted src">${esc(c.source)}${c.link ? ` <a href="${c.link[0]}" target="_blank" rel="noopener">${esc(c.link[1])}</a>` : ''}</p></form></details>`;
   return [
     ...CALC_GROUPS_FOR[guide].flatMap((g) => Object.entries(allCalcs).filter(([, c]) => c.group === g).map(([k, c]) => ({ key: `c:${k}`, group: g, title: c.title, short: SHORT[k], words: [c.source, ...c.fields.flatMap(([, label, , choices]) => [label, ...(choices || []).map(([, t]) => t)])].join(' '), html: calcCard(k, c) }))),
     // Paediatric tables only in paediatrics; primary care also lists the adult ones, under a warning.
@@ -1055,12 +1056,18 @@ const CHILD_GROUPS = [PAEDS_GROUP, DOSE_GROUP, PHC_GROUP, PAEDS_DOSE_GROUP, PHC_
 function showResult(form) {
   const calc = allCalcs[form.dataset.calc];
   const values = Object.fromEntries(new FormData(form));
-  form.querySelector('output').textContent = calc.run(values) ?? explain(calc.fields, values);
+  const answer = calc.run(values);
+  const out = form.querySelector('output');
+  out.classList.toggle('empty', answer === null);
+  if (answer === null) { out.textContent = explain(calc.fields, values); return; }
+  out.innerHTML = splitResult(answer).map(({ line, kind }) => `<span class="${kind}">${kind === 'caution' ? '<b aria-hidden="true">⚠ </b>' : ''}${esc(line)}</span>`).join('\n');
 }
 
 function resetCalc(form) {
   form.reset();
-  form.querySelector('output').textContent = 'Enter values';
+  const out = form.querySelector('output');
+  out.classList.add('empty');
+  out.textContent = 'Enter values';
   fillPatient(form);
 }
 
