@@ -78,7 +78,7 @@ export const TOX_TOPICS = [
         u('Activated charcoal 50 g in 100 mL water, best within 1 hour, only if awake and cooperative or intubated. Repeat 4-hourly for carbamazepine, dapsone, phenobarbital, quinine, theophylline.'),
         u('No charcoal for alcohols, hydrocarbons, iron, lithium, metals, acids or alkalis.'),
         s('Lavage only by experienced staff, within 60 minutes, airway protected; never for corrosives or paraffin.'),
-        s('Whole bowel irrigation (iron, lithium, slow release, body packers): PEG solution 1500–2000 mL an hour by NGT until clear.'),
+        s('Whole bowel irrigation (iron, lithium, slow release, body packers), only if awake and cooperative or intubated: PEG solution 1500–2000 mL an hour by NGT until clear.'),
         s('Urine or serum alkalinisation only with specialist advice. Dialysis: salicylate, lithium, alcohols, theophylline.'),
         s('Remove clothes and wash skin; irrigate eyes 15–20 minutes. No phenytoin with cardiotoxic poisons.'),
       ],

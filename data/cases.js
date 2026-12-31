@@ -23,7 +23,7 @@ export const CASES = [
   { id: 'af-preexcited', flow: 'af', title: 'Case E: young patient, broad irregular rhythm', story: 'Fictional 24-year-old, irregular broad-complex tachycardia with delta waves on prior ECG, stable.', answers: { stability: 'no', ecg: 'preexcited' }, expect: 'preexcitation' },
   { id: 'af-no-ecg', flow: 'af', title: 'Case F: clinic, irregular pulse, ECG machine down', story: 'Fictional 63-year-old, irregular pulse, no ECG available yet.', answers: { stability: 'no', ecg: 'unknown' }, expect: 'no_ecg' },
   // Fictional cases for the other guided flows
-  { id: 'cp-stemi', flow: 'cp', title: 'Chest pain: ST elevation', story: 'Fictional 55-year-old, crushing chest pain 1 hour, ST elevation in V1–V4, BP stable.', answers: { haemo: 'no', ecg: 'stemi' }, expect: 'cp_stemi' },
+  { id: 'cp-stemi', flow: 'cp', title: 'Chest pain: ST elevation', story: 'Fictional 55-year-old, crushing chest pain 1 hour, ST elevation in V1–V4, BP stable, no contraindication to thrombolysis.', answers: { haemo: 'no', ecg: 'stemi', time: 'early', contra: 'no' }, expect: 'cp_stemi' },
   { id: 'cp-noecg', flow: 'cp', title: 'Chest pain: no ECG available', story: 'Fictional 48-year-old at a clinic, chest pain, ECG machine unavailable.', answers: { haemo: 'no', ecg: 'unknown' }, expect: 'cp_getecg' },
   { id: 'wheeze-lt', flow: 'wheeze', title: 'Wheeze: silent chest', story: 'Fictional 30-year-old, exhausted, barely audible breath sounds.', answers: { lt: 'yes' }, expect: 'w_lt' },
   { id: 'wheeze-pef-boundary', flow: 'wheeze', title: 'Wheeze: PEFR 59%', story: 'Fictional 22-year-old, PEFR 59% of best, speaking in words, no life-threatening features.', answers: { lt: 'no', pef: 59 }, expect: 'w_sev' },

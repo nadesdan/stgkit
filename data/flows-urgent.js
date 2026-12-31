@@ -118,7 +118,7 @@ const list = [
   }),
 
   F('se', 'status-epilepticus', 'Status epilepticus: guided flow', 'seiz', {
-    seiz: C('Seizure duration', 'Seizure lasting 5 minutes or more, or repeated seizures without recovery between?', [['yes', 'Yes', 'glu'], ['no', 'No', 'e_self'], ['unsure', 'Unsure', 'glu']]),
+    seiz: C('Seizure duration', 'Seizure lasting 5 minutes or more, or repeated seizures without recovery between?', [['yes', 'Yes', 'glu'], ['found', 'Seizing now, start not seen', 'glu'], ['no', 'No', 'e_self'], ['unsure', 'Unsure if this is a seizure', 'e_notsure']]),
     glu: N('Glucose', 'Capillary glucose (mmol/L). The adult STG gives no number for low. The primary care STG gives two: below 3 (p. 21.22), and below 4 with symptoms in diabetes (p. 9.3). Below 4 is used here.', 'mmol/L', 0, 60, [{ lt: 4, bucket: 'low', next: 'resp_low' }], { bucket: 'ok', next: 'resp' }, { bucket: 'unknown', next: 'resp' }, [
       u('IV access: lorazepam 4 mg IV (not faster than 2 mg/minute), or midazolam 10 mg IV, or diazepam 10 mg IV over at least 5 minutes, or clonazepam 1 mg IV.'),
       u('No IV access: midazolam 10 mg IM or buccal. No midazolam: clonazepam 1 mg IM, or diazepam rectal 0.2–0.5 mg/kg (maximum 20 mg).'),
@@ -130,6 +130,10 @@ const list = [
     e_self: O(false, 'Not status epilepticus', 'Watch closely and find the cause.',
       s('Lateral position, nothing in the mouth, oxygen, vital signs every 15 minutes. Check glucose and electrolytes, and look for the cause.'),
       u('If it lasts 5 minutes, or recurs without recovery, treat as status epilepticus.')),
+    e_notsure: O(true, 'Not clear whether this is a seizure', 'No benzodiazepine until a senior has looked.',
+      au('Check airway, breathing and consciousness, check glucose, and start timing. Get senior help now.'),
+      s('Status can go on with little movement. It is confirmed on EEG and treated the same way.'),
+      u('Clear seizure lasting 5 minutes, or repeated without recovery: treat as status epilepticus.'), au('Once it is clear, answer again.')),
     e_stopped: se(false, 'Seizure stopped', 'Find and treat the cause.',
       u('Watch for respiratory depression after the benzodiazepine; assist breathing if needed.'),
       s('Look for the cause: infection, stroke or trauma, eclampsia, poisoning, alcohol or benzodiazepine withdrawal, electrolytes, missed medicine. Take levels if on treatment.'),
