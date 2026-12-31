@@ -1,11 +1,13 @@
 // Medicines pages: a searchable list and one page per medicine, from the EML spreadsheet.
-import { buildIndex, searchMeds, typedName, matchedDisorders, topicLinker, byTopic, isAntibiotic, conflictOf, PUBS, PUB_ORDER } from './eml.js';
+import { buildIndex, searchMeds, suggest, typedName, matchedDisorders, topicLinker, byTopic, isAntibiotic, conflictOf, PUBS, PUB_ORDER } from './eml.js';
+import { brandTyped, brandNote, productsNamed, productNote } from './brands.js';
 import { stepText } from './topic-view.js';
 import { markOf } from '../data/step-marks.js';
 
 export const EML_PAGE = 'https://www.health.gov.za/nhi-edp-stgs-eml/';
 let loaded = null;
-const state = { q: '', pub: undefined };
+const state = { q: '', pub: undefined, aware: null };
+const AWARE = ['Access', 'Watch', 'Reserve'];
 // What was open on a medicine page, so coming back from a topic finds it as it was.
 const seen = { slug: null, pub: null, q: '' };
 
@@ -25,29 +27,47 @@ export async function viewMedicines({ app, esc, guide, slug, topics }) {
   try { data = await load(topics); } catch { app.innerHTML = '<p class="banner urgent">Medicines could not be loaded. Check the connection and try again.</p>'; loaded = null; return; }
   if (slug) return medicinePage({ app, esc, guide, slug, topics, ...data });
   if (state.pub === undefined) state.pub = PUB_FOR_GUIDE[guide] || null;
-  return listPage({ app, esc, ...data });
+  return listPage({ app, esc, topics, ...data });
 }
 
-function listPage({ app, esc, index }) {
+function listPage({ app, esc, topics, index }) {
   const chip = (p, label) => `<button class="chip" data-pub="${p || ''}" aria-pressed="${(state.pub || null) === (p || null)}">${esc(label)}</button>`;
   app.innerHTML = `<h1>Medicines</h1>${notice(index)}
     <div class="libbar"><input class="search" type="search" id="mq" placeholder="Medicine, brand, class, or condition" aria-label="Search medicines" autocomplete="off" value="${esc(state.q)}"></div>
     <div class="chips" role="group" aria-label="Level of care">${PUB_ORDER.map((p) => chip(p, PUBS[p].short)).join('')}${chip('', 'All levels')}</div>
-    <p class="muted" id="mcount" aria-live="polite"></p><ul class="list" id="mres"></ul>`;
+    <div class="chips" role="group" aria-label="Antibiotic group (AWaRe)">${AWARE.map((a) => `<button class="chip" data-aware="${a}" aria-pressed="${state.aware === a}">${a} antibiotics</button>`).join('')}</div>
+    <p class="muted" id="mcount" aria-live="polite"></p><p class="muted" id="mproduct" role="status"></p><div id="mnone"></div><ul class="list" id="mres"></ul>`;
+  // With nothing found: the other levels first, then names spelt like it.
+  const none = (n) => {
+    const box = app.querySelector('#mnone'); const q = state.q.trim();
+    if (n || !q || productsNamed(q).length) { box.innerHTML = ''; return; }
+    const wider = searchMeds(index, q).length;
+    const names = wider ? [] : suggest(index, q, topics);
+    box.innerHTML = wider ? `<p>${wider} found at other levels or in other groups. <button class="btn" data-wider>Show all</button></p>`
+      : names.length ? `<p>Did you mean:</p><div class="chips">${names.map((x) => `<button class="chip" data-try="${esc(x)}">${esc(x)}</button>`).join('')}</div>`
+        : '<p>Check the spelling, or try the generic name or the condition.</p>';
+    box.querySelector('[data-wider]')?.addEventListener('click', () => { state.pub = null; state.aware = null; redraw(); });
+    box.querySelectorAll('[data-try]').forEach((b) => b.addEventListener('click', () => { state.q = b.dataset.try; redraw(); app.querySelector('#mq').focus(); }));
+  };
+  const redraw = () => listPage({ app, esc, topics, index });
   const paint = () => {
-    const found = searchMeds(index, state.q.trim(), state.pub);
-    app.querySelector('#mcount').textContent = `${found.length} medicine${found.length === 1 ? '' : 's'}${state.pub ? ` in ${PUBS[state.pub].name.toLowerCase()}` : ''}`;
+    const found = searchMeds(index, state.q.trim(), state.pub, state.aware);
+    app.querySelector('#mcount').textContent = `${found.length} medicine${found.length === 1 ? '' : 's'}${state.pub ? ` in ${PUBS[state.pub].name.toLowerCase()}` : ''}${state.aware ? `, ${state.aware} antibiotics` : ''}`;
+    none(found.length);
+    app.querySelector('#mproduct').innerHTML = productsNamed(state.q).map((p) => esc(productNote(p, (n) => index.meds.some((m) => m.name === n)))).join('<br>');
     app.querySelector('#mres').innerHTML = found.map((m) => {
       const why = state.q.trim() ? matchedDisorders(m, state.q, state.pub) : [];
       const via = typedName(m, state.q);
-      const sub = [via && `also called ${via}`, m.classes[0], ...why].filter(Boolean).join(' · ');
+      const brand = via || productsNamed(state.q).length ? null : brandTyped(m.name, state.q);
+      const sub = [brand && brandNote(m.name, brand), via && `also called ${via}`, m.classes[0], ...why].filter(Boolean).join(' · ');
       return `<li class="item"><a href="#/medicines/${m.slug}"><span class="rt"><strong>${esc(m.name)}</strong>${m.aware.length && m.aware[0] !== 'Access' ? `<span class="tag">${esc(m.aware[0])}</span>` : ''}</span>${sub ? `<small class="muted">${esc(sub)}</small>` : ''}</a></li>`;
     }).join('');
   };
   const input = app.querySelector('#mq');
   input.oninput = () => { state.q = input.value; paint(); };
   input.onkeydown = (e) => { if (e.key === 'Enter') { const a = app.querySelector('#mres .item a'); if (a) location.hash = a.getAttribute('href'); } };
-  app.querySelectorAll('[data-pub]').forEach((b) => (b.onclick = () => { state.pub = b.dataset.pub || null; listPage({ app, esc, index }); }));
+  app.querySelectorAll('[data-pub]').forEach((b) => (b.onclick = () => { state.pub = b.dataset.pub || null; redraw(); app.querySelector(`[data-pub="${state.pub || ''}"]`).focus(); }));
+  app.querySelectorAll('[data-aware]').forEach((b) => (b.onclick = () => { state.aware = state.aware === b.dataset.aware ? null : b.dataset.aware; redraw(); app.querySelector(`[data-aware="${b.dataset.aware}"]`).focus(); }));
   paint();
 }
 

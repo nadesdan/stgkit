@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { EML } from '../data/eml.js';
-import { buildIndex, searchMeds, typedName, topicLinker, byTopic, stepsNaming, isAntibiotic, conflictOf, PUBS } from '../js/eml.js';
+import { buildIndex, searchMeds, suggest, typedName, topicLinker, byTopic, stepsNaming, isAntibiotic, conflictOf, PUBS } from '../js/eml.js';
+import { CLASS_NAMES } from '../data/synonyms.js';
 import { EML_CONFLICTS } from '../data/eml-conflicts.js';
 import { EML_LINKS, EML_LINK_FIXES, STEP_NAMES } from '../data/eml-links.js';
 import { viewMedicines } from '../js/medicines-view.js';
@@ -113,15 +114,6 @@ test('the offline cache lists the medicines data', () => {
   assert.ok(readFileSync(new URL('../sw.js', import.meta.url), 'utf8').includes('data/eml.js'));
 });
 
-test('the Medicines page finds a medicine by brand or older name', () => {
-  for (const [q, name] of [['Panado', 'Paracetamol'], ['panad', 'Paracetamol'], ['Lasix', 'Furosemide'], ['frusemide', 'Furosemide'], ['Allergex', 'Chlorphenamine']]) {
-    const found = searchMeds(index, q);
-    assert.deepEqual(found.map((m) => m.name), [name], q);
-    assert.ok(typedName(found[0], q).toLowerCase().startsWith(q.toLowerCase()));
-  }
-  assert.equal(typedName(index.bySlug.get('paracetamol'), 'paracetamol'), null);
-});
-
 test('every row that differs from the STG is still the row that was checked', () => {
   assert.deepEqual(Object.keys(EML_CONFLICTS).map(Number).sort((a, b) => a - b), [974, 1477, 3207, 3630, 4505, 4507]);
   for (const [row, c] of Object.entries(EML_CONFLICTS)) {
@@ -226,7 +218,40 @@ test('the Medicines page finds a medicine by brand or older name', () => {
   for (const [q, name] of [['Panado', 'Paracetamol'], ['panad', 'Paracetamol'], ['Lasix', 'Furosemide'], ['frusemide', 'Furosemide'], ['Allergex', 'Chlorphenamine']]) {
     const found = searchMeds(index, q);
     assert.deepEqual(found.map((m) => m.name), [name], q);
-    assert.ok(typedName(found[0], q).toLowerCase().startsWith(q.toLowerCase()));
   }
+  assert.equal(typedName(index.bySlug.get('furosemide'), 'frusemide'), 'frusemide');
+  assert.equal(typedName(index.bySlug.get('furosemide'), 'Lasix'), null, 'a brand is not another name');
   assert.equal(typedName(index.bySlug.get('paracetamol'), 'paracetamol'), null);
+});
+
+test('the medicines search puts the medicine typed first, then its class', () => {
+  const names = (q, pub, aware) => searchMeds(index, q, pub, aware).map((m) => m.name);
+  for (const [q, first] of [['insulin', 'Insulin'], ['amoxicillin', 'Amoxicillin'], ['morphine', 'Morphine'], ['calcium', 'Calcium'], ['adrenaline', 'Adrenaline (epinephrine)']]) assert.equal(names(q)[0], first, q);
+  assert.deepEqual(names('statins'), ['Atorvastatin', 'Rosuvastatin', 'Simvastatin', ...names('statins').slice(3)]);
+  assert.ok(!names('statins').includes('Nystatin') && !names('diuretics').includes('Desmopressin'));
+  assert.ok(names('nystatin').includes('Nystatin') && names('mycin').length > 5, 'part of a name still works');
+  for (const [a, b] of [['ACE-inhibitor', 'acei'], ['ppi', 'PPIs'], ['anti-epileptic', 'anticonvulsants'], ['cephalosporin', 'cephalosporins']]) {
+    assert.ok(names(a).length > 1, a); assert.deepEqual(names(a).slice(0, 2), names(b).slice(0, 2), `${a} ${b}`);
+  }
+});
+
+test('the AWaRe filter and words list only that group', () => {
+  for (const group of ['Access', 'Watch', 'Reserve']) {
+    const found = searchMeds(index, '', null, group);
+    assert.ok(found.length && found.every((m) => m.aware.includes(group)), group);
+    assert.ok(found.length <= searchMeds(index, group.toLowerCase()).length, group);
+  }
+  assert.ok(searchMeds(index, 'pneumonia', 'adult', 'Watch').every((m) => m.aware.includes('Watch') && m.pubs.includes('adult')));
+});
+
+test('a misspelt medicine is offered, never swapped', () => {
+  for (const [q, to] of [['ceftriaxne', 'ceftriaxone'], ['amoxicilin', 'amoxicillin'], ['asprin', 'aspirin'], ['digoxn', 'digoxin']]) {
+    assert.equal(searchMeds(index, q).length, 0, q);
+    assert.deepEqual(suggest(index, q, ALL_TOPICS), [to]);
+  }
+  assert.deepEqual(suggest(index, 'zzzzzz', ALL_TOPICS), []);
+});
+
+test('every usual class name leads to a class in the spreadsheet', () => {
+  for (const [word, name] of Object.entries(CLASS_NAMES)) assert.ok(searchMeds(index, word).length && (/ antibiotic$/.test(name) || index.meds.some((m) => [...m.classes, ...m.subclasses].some((c) => c.includes(name)))), word);
 });
