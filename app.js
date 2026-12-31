@@ -771,6 +771,7 @@ function fromHtml(topic, st) {
 }
 function flowSource(topic, steps) {
   const used = [...new Set(steps.filter((st) => !st.from).map((st) => topic.sources[st.src || 'main']))];
+  if (!used.length) return ''; // every step names its own source
   return `<p class="muted flowsrc">Source: ${used.map(cite).join('; ')}. <a href="#/topic/${topic.id}/guideline">Open the page</a></p>`;
 }
 
