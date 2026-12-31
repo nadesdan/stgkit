@@ -7,6 +7,7 @@ import { EDITION, REUSE, ERRATA } from './data/sources.js';
 import { search } from './js/search.js';
 import { lookup, vocabulary, readCode, lookupCode, coveredBy } from './js/lookup.js';
 import { walk, setAnswer, visibleBlocks, unsureAnswers } from './js/flow.js';
+import { toolWords, findTools } from './js/tool-search.js';
 import { newCase, openCase, addStep, goToStep, touchCase, caseLapsed, leaveTopic, step } from './js/flow-case.js';
 import { TOOL_LINKS, KID_TOOL_LINKS, PHC_TOOL_LINKS } from './data/tool-links.js';
 import { kidCalcs, PAEDS_GROUP, DOSE_GROUP, PHC_GROUP, PAEDS_DOSE_GROUP, PHC_DOSE_GROUP, DOSE_LINKS } from './js/kid-calc.js';
@@ -1003,22 +1004,25 @@ function calcField([f, label, unit, choices]) {
 const TOOL_KEY = 'ahc.toolFavs';
 const USE_KEY = 'ahc.toolUse.v1';
 const getToolUse = () => { try { return JSON.parse(localStorage.getItem(USE_KEY) || '{}'); } catch { return {}; } };
+const RECENT_TOOLS_KEY = 'ahc.toolRecent.v1'; // names of tools only, never what was typed
+const getToolRecent = () => { try { return JSON.parse(localStorage.getItem(RECENT_TOOLS_KEY) || '[]'); } catch { return []; } };
 const countUse = (key) => {
   const use = getToolUse();
   use[key] = (use[key] || 0) + 1;
-  try { localStorage.setItem(USE_KEY, JSON.stringify(use)); } catch { /* private mode */ }
+  const recent = [key, ...getToolRecent().filter((k) => k !== key)].slice(0, 12);
+  try { localStorage.setItem(USE_KEY, JSON.stringify(use)); localStorage.setItem(RECENT_TOOLS_KEY, JSON.stringify(recent)); } catch { /* private mode */ }
 };
 const getToolFavs = () => { try { return JSON.parse(localStorage.getItem(TOOL_KEY) || '[]'); } catch { return []; } };
 
 // Every calculator and own-work reference table, in the order Tools lists them.
 function toolItems() {
-  const calcCard = (k, c) => `<details class="refcard" name="tool"><summary>${esc(SHORT[k] || c.title)}</summary><form class="calc" data-calc="${k}" autocomplete="off">
+  const calcCard = (k, c) => `<details class="refcard" name="tool"><summary>${esc(SHORT[k] || c.title)} <span class="who">${CHILD_GROUPS.includes(c.group) ? 'Child' : 'Adult'}</span></summary><form class="calc" data-calc="${k}" autocomplete="off">
     ${[PAEDS_GROUP, DOSE_GROUP, PHC_GROUP, PAEDS_DOSE_GROUP, PHC_DOSE_GROUP].includes(c.group) ? '<p class="kidtag">Children only</p>' : ''}${c.fields.map(calcField).join('')}
     <output class="calc-out" aria-live="polite">Enter values</output>${c.notes ? `<ul class="calc-notes">${c.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}<p class="muted src">Basis: ${esc(c.source)}${c.link ? ` <a href="${c.link[0]}" target="_blank" rel="noopener">${esc(c.link[1])}</a>` : ''}</p></form></details>`;
   return [
-    ...CALC_GROUPS_FOR[guide].flatMap((g) => Object.entries(allCalcs).filter(([, c]) => c.group === g).map(([k, c]) => ({ key: `c:${k}`, group: g, title: c.title, html: calcCard(k, c) }))),
+    ...CALC_GROUPS_FOR[guide].flatMap((g) => Object.entries(allCalcs).filter(([, c]) => c.group === g).map(([k, c]) => ({ key: `c:${k}`, group: g, title: c.title, short: SHORT[k], words: [c.source, ...c.fields.flatMap(([, label, , choices]) => [label, ...(choices || []).map(([, t]) => t)])].join(' '), html: calcCard(k, c) }))),
     // Paediatric tables only in paediatrics; primary care also lists the adult ones, under a warning.
-    ...Object.entries({ ...TOOL_TABLES, ...FIGURES }).filter(([, f]) => (guide === 'paeds' ? f.guide === 'paeds' : !f.guide || f.guide === guide) && f.kind !== 'placeholder' && f.permission === 'own-work').map(([id, f]) => ({ key: `r:${id}`, group: 'Reference tables', title: f.title, html: `<details class="refcard" name="tool"><summary>${esc(SHORT[id] || f.title)}</summary>${figureHtml(id)}</details>` })),
+    ...Object.entries({ ...TOOL_TABLES, ...FIGURES }).filter(([, f]) => (guide === 'paeds' ? f.guide === 'paeds' : !f.guide || f.guide === guide) && f.kind !== 'placeholder' && f.permission === 'own-work').map(([id, f]) => ({ key: `r:${id}`, group: 'Reference tables', title: f.title, short: SHORT[id], html: `<details class="refcard" name="tool"><summary>${esc(SHORT[id] || f.title)}</summary>${figureHtml(id)}</details>` })),
   ];
 }
 
@@ -1195,26 +1199,59 @@ function savedTools() {
   return section;
 }
 
+const openToolGroups = new Set(); // groups left open, until the app is closed
 function viewTools(tab, openKey) {
   const refs = tab === 'ref';
   const favs = new Set(getToolFavs());
   const items = toolItems().filter((i) => i.key.startsWith(refs ? 'r:' : 'c:'));
   const groups = [...new Set(items.map((i) => i.group))];
+  const topicLinks = { ...TOOL_LINKS, ...KID_TOOL_LINKS, ...PHC_TOOL_LINKS, ...DOSE_LINKS };
+  const index = items.map((i) => ({ key: i.key, words: toolWords(i, (refs ? [] : topicLinks[i.key.slice(2)] || []).map((id) => byId(id)?.title)) }));
+  const recent = getToolRecent().map((k) => items.find((i) => i.key === k)).filter(Boolean).slice(0, 4);
+  const what = refs ? 'table' : 'calculator';
   $app.innerHTML = `<h1>Tools</h1>
-  ${guide === 'phc' ? '<p class="newer">Items named Child are primary care guidance. All other calculators and tables here are adult hospital ones: do not use them for children.</p>' : ''}${guide === 'paeds' ? '<p class="newer">Children only. Adult calculators are not shown in this guide.</p>' : ''}<nav class="tabs" aria-label="Tool type"><a href="#/tools" ${!refs ? 'aria-current="page"' : ''}>Calculators</a><a href="#/tools/ref" ${refs ? 'aria-current="page"' : ''}>Reference</a></nav>
-  ${refs ? '' : '<p class="muted">Calculators work from the guideline figures named under each one. Check every result before prescribing. Not yet checked by a clinician.</p>'}
-  <section id="favs"><h2>Favourites</h2><div></div></section>
-  ${groups.map((g) => `<section data-group="${esc(g)}"><h2>${esc(g)}</h2><div></div></section>`).join('')}`;
-  // Rows are moved, not redrawn, so typed calculator values survive starring.
+  ${guide === 'phc' ? '<p class="newer">Items marked Child are primary care guidance. All other calculators and tables here are adult hospital ones: do not use them for children.</p>' : ''}${guide === 'paeds' ? '<p class="newer">Children only. Adult calculators are not shown in this guide.</p>' : ''}<nav class="tabs" aria-label="Tool type"><a href="#/tools" ${!refs ? 'aria-current="page"' : ''}>Calculators</a><a href="#/tools/ref" ${refs ? 'aria-current="page"' : ''}>Reference</a></nav>
+  <input class="search" id="toolq" type="search" placeholder="Find a ${what}" aria-label="Find a ${what}" autocomplete="off"><p class="muted" id="toolcount" role="status"></p>
+  ${recent.length ? `<section id="recenttools"><h2>Recently used</h2><div class="quicktools">${recent.map((i) => `<a href="#/tools${refs ? '/ref' : ''}?open=${i.key.slice(2)}">${esc(i.short || i.title)}</a>`).join('')}</div></section>` : ''}
+  <section id="favs"><h2>Favourites</h2><div class="rows"></div></section>
+  ${groups.map((g) => `<details class="toolgroup" data-group="${esc(g)}" ${groups.length === 1 || openToolGroups.has(g) ? 'open' : ''}><summary><h2>${esc(g)}</h2> <span class="muted"></span></summary><div class="rows"></div></details>`).join('')}
+  ${refs ? '' : '<p class="muted">Calculators work from the guideline figures named under each one. Check every result before prescribing. Not yet checked by a clinician.</p>'}`;
+  const boxes = [$app.querySelector('#favs'), ...$app.querySelectorAll('.toolgroup')];
+  const q = $app.querySelector('#toolq');
+  // Rows are moved, not redrawn, so typed calculator values survive starring and searching.
   const place = () => {
-    rows.forEach((r) => $app.querySelector(favs.has(r.key) ? '#favs div' : `[data-group="${CSS.escape(r.group)}"] div`).append(r.el));
-    $app.querySelectorAll('section').forEach((s) => (s.hidden = !s.lastElementChild.children.length));
+    rows.forEach((r) => $app.querySelector(favs.has(r.key) ? '#favs .rows' : `[data-group="${CSS.escape(r.group)}"] .rows`).append(r.el));
+    show();
   };
-  const rows = items.map((i) => ({ ...i, el: toolRow(i, favs, () => place()) }));
+  const show = () => {
+    const found = findTools(index, q.value);
+    rows.forEach((r) => (r.el.hidden = Boolean(found && !found.has(r.key))));
+    boxes.forEach((b) => {
+      const n = b.querySelectorAll('.toolrow:not([hidden])').length;
+      b.hidden = !n;
+      if (b.id === 'favs') return;
+      b.querySelector('summary span').textContent = n;
+      b.open = found ? true : groups.length === 1 || openToolGroups.has(b.dataset.group);
+    });
+    const last = $app.querySelector('#recenttools');
+    if (last) last.hidden = Boolean(found);
+    $app.querySelector('#toolcount').textContent = !found ? '' : found.size ? `${found.size} found` : `No ${what} found in this guide. Try another word, or the other guides at the top.`;
+  };
+  $app.querySelectorAll('.toolgroup > summary').forEach((s) => s.addEventListener('click', () => {
+    const { open, dataset } = s.parentElement;
+    if (!q.value.trim()) openToolGroups[open ? 'delete' : 'add'](dataset.group);
+  }));
+  const rows = items.map((i) => ({ ...i, el: toolRow(i, favs, place) }));
   place();
-  if (!refs) $app.querySelector('h1').after(patientBox());
+  q.oninput = show;
+  if (!refs) $app.querySelector('nav.tabs').after(patientBox());
   const card = rows.find((r) => r.key === `c:${openKey}` || r.key === `r:${openKey}`)?.el;
-  if (card) { card.querySelector('details').open = true; requestAnimationFrame(() => card.scrollIntoView({ block: 'start' })); }
+  if (card) {
+    const group = card.closest('.toolgroup');
+    if (group) { openToolGroups.add(group.dataset.group); group.open = true; }
+    card.querySelector('details').open = true;
+    requestAnimationFrame(() => card.scrollIntoView({ block: 'start' }));
+  }
 }
 
 function viewAbout() {

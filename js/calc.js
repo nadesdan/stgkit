@@ -9,7 +9,7 @@ const fine = (x) => (x >= 1 ? r1(x) : Number(x.toPrecision(2)));
 // Shown under the answer when the dose typed is outside the range the STG prints.
 const outside = (x, lo, hi, text) => (x < lo || x > hi ? `\nCheck: outside the STG range, ${text}` : '');
 
-export const CALC_GROUPS = ['Doses and fluids', 'Circulation and neuro', 'Kidney and electrolytes', 'Neurology', 'Poisoning', 'Blood', 'Critical care', 'Mental health', 'Obstetrics', 'Anaesthesia'];
+export const CALC_GROUPS = ['Doses and fluids', 'Heart and circulation', 'Kidney and electrolytes', 'Infections', 'Blood', 'Neurology', 'Poisoning', 'Anaesthesia and pain', 'Critical care', 'Obstetrics', 'Mental health'];
 export const calcs = {
   weightDose: { group: 'Doses and fluids', source: 'Arithmetic: dose per kg × weight.', title: 'Weight-based dose', fields: [['dose', 'Dose per kg', 'mg/kg'], ['kg', 'Weight', 'kg'], ['conc', 'Concentration (optional)', 'mg/mL']],
     run: ({ dose, kg, conc }) => {
@@ -38,25 +38,25 @@ export const calcs = {
       const total = 4 * kg * tbsa;
       return `${Math.round(total)} mL in 24 hours: ${Math.round(total / 16)} mL/hour for 8 hours, then ${Math.round(total / 32)} mL/hour for 16 hours`;
     } },
-  adrenaline: { group: 'Doses and fluids', source: 'Arithmetic for the STG dilution (chapter 20): adrenaline 10 mg in 1 L sodium chloride 0.9% (10 mcg/mL).', title: 'Adrenaline infusion rate', fields: [['kg', 'Weight', 'kg'], ['dose', 'Dose wanted', 'mcg/kg/min']],
+  adrenaline: { group: 'Heart and circulation', source: 'Arithmetic for the STG dilution (chapter 20): adrenaline 10 mg in 1 L sodium chloride 0.9% (10 mcg/mL).', title: 'Adrenaline infusion rate', fields: [['kg', 'Weight', 'kg'], ['dose', 'Dose wanted', 'mcg/kg/min']],
     run: ({ kg, dose }) => {
       kg = num(kg); dose = num(dose);
       if (!ok(kg, dose) || kg <= 0 || dose <= 0) return null;
       return `${fine(dose * kg * 6)} mL/hour${outside(dose, 0.01, 1, '0.01–1 mcg/kg/min (23.3.1, page 23.4)')}${dose < 0.05 && dose >= 0.01 ? '\nThe emergencies chapter starts at 0.05 mcg/kg/min (20.7, page 20.12)' : ''}`;
     } },
-  dobutamine: { group: 'Doses and fluids', source: 'Arithmetic for the STG dilution (20.12.3): dobutamine 250 mg made up to 50 mL (5 mg/mL).', notes: ['In the STG rate table the row labelled 2 mcg/kg/min matches 2.5 mcg/kg/min. This calculator uses the dose you type.'], title: 'Dobutamine infusion rate', fields: [['kg', 'Weight', 'kg'], ['dose', 'Dose wanted', 'mcg/kg/min']],
+  dobutamine: { group: 'Heart and circulation', source: 'Arithmetic for the STG dilution (20.12.3): dobutamine 250 mg made up to 50 mL (5 mg/mL).', notes: ['In the STG rate table the row labelled 2 mcg/kg/min matches 2.5 mcg/kg/min. This calculator uses the dose you type.'], title: 'Dobutamine infusion rate', fields: [['kg', 'Weight', 'kg'], ['dose', 'Dose wanted', 'mcg/kg/min']],
     run: ({ kg, dose }) => {
       kg = num(kg); dose = num(dose);
       if (!ok(kg, dose) || kg <= 0 || dose <= 0) return null;
       return `${fine((dose * kg * 60) / 5000)} mL/hour${outside(dose, 5, 20, '5–20 mcg/kg/min (20.10, page 20.18)')}${dose > 10 && dose <= 20 ? '\nIn cardiogenic shock the STG range is 5–10 mcg/kg/min (20.12.3, page 20.25)' : ''}`;
     } },
-  gtn: { group: 'Doses and fluids', source: 'Arithmetic: dose per minute × 60 ÷ concentration. Dilutions as in STG 20.10.', title: 'Glyceryl trinitrate infusion rate', fields: [['dose', 'Dose wanted', 'mcg/min'], ['conc', 'Concentration', '', [['100', '100 mcg/mL'], ['200', '200 mcg/mL'], ['400', '400 mcg/mL']]]],
+  gtn: { group: 'Heart and circulation', source: 'Arithmetic: dose per minute × 60 ÷ concentration. Dilutions as in STG 20.10.', title: 'Glyceryl trinitrate infusion rate', fields: [['dose', 'Dose wanted', 'mcg/min'], ['conc', 'Concentration', '', [['100', '100 mcg/mL'], ['200', '200 mcg/mL'], ['400', '400 mcg/mL']]]],
     run: ({ dose, conc }) => {
       dose = num(dose); conc = num(conc);
       if (!ok(dose, conc) || dose <= 0 || conc <= 0) return null;
       return `${fine((dose * 60) / conc)} mL/hour${outside(dose, 5, 200, '5–200 mcg/min (3.2.2, page 3.11)')}`;
     } },
-  tbDose: { group: 'Doses and fluids', source: 'STG 27.1.1, Table 27.3 (10 December 2026): drug-sensitive TB, 12 years and older, by body weight. Adjust as weight changes.', notes: ['Continue RH for 7 months, not 4, in TB meningitis and bone or joint TB.', 'Check the latest national TB guideline.'], title: 'TB tablets by weight', fields: [['kg', 'Current weight', 'kg']],
+  tbDose: { group: 'Infections', source: 'STG 27.1.1, Table 27.3 (10 December 2026): drug-sensitive TB, 12 years and older, by body weight. Adjust as weight changes.', notes: ['Continue RH for 7 months, not 4, in TB meningitis and bone or joint TB.', 'Check the latest national TB guideline.'], title: 'TB tablets by weight', fields: [['kg', 'Current weight', 'kg']],
     run: ({ kg }) => {
       kg = num(kg);
       if (!ok(kg) || kg <= 0) return null;
@@ -64,20 +64,20 @@ export const calcs = {
       const [n, alt] = kg < 30 ? [2, ' (or 1 tablet RH 300/150)'] : kg < 40 ? [3, ''] : kg < 65 ? [4, ' (or 2 tablets RH 300/150)'] : [5, ''];
       return `2 months: ${n} tablets RHZE daily. Then 4 months: ${n} tablets RH 150/75${alt} daily`;
     } },
-  flucytosine: { group: 'Doses and fluids', source: 'STG 10.2.4.2, Table 10.9: flucytosine by weight (cryptococcal meningitis).', notes: ['Adjust the dose in kidney impairment.'], title: 'Flucytosine dose by weight', fields: [['kg', 'Weight', 'kg']],
+  flucytosine: { group: 'Infections', source: 'STG 10.2.4.2, Table 10.9: flucytosine by weight (cryptococcal meningitis).', notes: ['Adjust the dose in kidney impairment.'], title: 'Flucytosine dose by weight', fields: [['kg', 'Weight', 'kg']],
     run: ({ kg }) => {
       kg = num(kg);
       if (!ok(kg) || kg <= 0) return null;
       if (kg < 30 || kg >= 80) return 'Outside the STG table (30–79 kg): use 25 mg/kg 6-hourly and get advice';
       return `${750 + 250 * (Math.floor(kg / 10) - 3)} mg 6-hourly`;
     } },
-  pcp: { group: 'Doses and fluids', source: 'STG 10.2.9: cotrimoxazole for Pneumocystis pneumonia, 21 days.', notes: ['Monitor FBC and potassium. Prednisone if hypoxic.'], title: 'Pneumocystis cotrimoxazole dose', fields: [['kg', 'Weight', 'kg']],
+  pcp: { group: 'Infections', source: 'STG 10.2.9: cotrimoxazole for Pneumocystis pneumonia, 21 days.', notes: ['Monitor FBC and potassium. Prednisone if hypoxic.'], title: 'Pneumocystis cotrimoxazole dose', fields: [['kg', 'Weight', 'kg']],
     run: ({ kg }) => {
       kg = num(kg);
       if (!ok(kg) || kg <= 0) return null;
       return kg < 60 ? 'Oral: 3 tablets of 80/400 mg 6-hourly. IV: 240/1200 mg 6-hourly' : 'Oral: 4 tablets of 80/400 mg 6-hourly. IV: 320/1600 mg 6-hourly';
     } },
-  map: { group: 'Circulation and neuro', source: 'Standard bedside estimate, (SBP + 2 × DBP) ÷ 3. Not from the STG.', title: 'Mean arterial pressure', fields: [['sbp', 'Systolic', 'mmHg'], ['dbp', 'Diastolic', 'mmHg']],
+  map: { group: 'Heart and circulation', source: 'Standard bedside estimate, (SBP + 2 × DBP) ÷ 3. Not from the STG.', title: 'Mean arterial pressure', fields: [['sbp', 'Systolic', 'mmHg'], ['dbp', 'Diastolic', 'mmHg']],
     run: ({ sbp, dbp }) => {
       sbp = num(sbp); dbp = num(dbp);
       if (!ok(sbp, dbp) || sbp <= 0 || dbp <= 0 || dbp > sbp) return null;
@@ -189,7 +189,7 @@ export const calcs = {
       const bsa = Math.sqrt(ht * wt / 3600);
       return `Surface area ${bsa.toFixed(2)} m²: methotrexate ${Math.round(50 * bsa)} mg IM`;
     } },
-  laMax: { group: 'Anaesthesia', source: 'STG 12.9: lidocaine 3 mg/kg, lidocaine with adrenaline 7 mg/kg, bupivacaine 2 mg/kg. Sick or elderly patients need less.', title: 'Local anaesthetic maximum', fields: [
+  laMax: { group: 'Anaesthesia and pain', source: 'STG 12.9: lidocaine 3 mg/kg, lidocaine with adrenaline 7 mg/kg, bupivacaine 2 mg/kg. Sick or elderly patients need less.', title: 'Local anaesthetic maximum', fields: [
     ['drug', 'Solution', '', [['0', 'Lidocaine 1%'], ['1', 'Lidocaine 2%'], ['2', 'Lidocaine 2% with adrenaline'], ['3', 'Bupivacaine 0.5%']]], ['wt', 'Weight', 'kg']],
     run: ({ drug, wt }) => {
       const d = [[3, 10], [3, 20], [7, 20], [2, 5]][num(drug)];
@@ -198,19 +198,19 @@ export const calcs = {
       const mg = d[0] * wt;
       return `Maximum ${r1(mg)} mg = ${r1(mg / d[1])} mL`;
     } },
-  lipidRescue: { group: 'Anaesthesia', source: 'STG 12.6.2: lipid emulsion 20% for local anaesthetic toxicity.', title: 'Lipid emulsion rescue', fields: [['wt', 'Weight', 'kg']],
+  lipidRescue: { group: 'Anaesthesia and pain', source: 'STG 12.6.2: lipid emulsion 20% for local anaesthetic toxicity.', title: 'Lipid emulsion rescue', fields: [['wt', 'Weight', 'kg']],
     run: ({ wt }) => {
       wt = num(wt);
       if (!ok(wt) || wt < 30 || wt > 200) return null;
       return `Bolus ${r1(1.5 * wt)} mL over 1 minute, then ${r1(0.25 * wt)} mL/min (${r1(0.5 * wt)} mL/min if BP stays low). Limit about ${r1(10 * wt)} mL in 30 minutes.`;
     } },
-  dantrolene: { group: 'Anaesthesia', source: 'STG 12.6.1: 2.5 mg/kg, repeated to effect. 20 mg vials assumed (the STG example: 175 mg = 9 vials).', title: 'Dantrolene (malignant hyperthermia)', fields: [['wt', 'Weight', 'kg']],
+  dantrolene: { group: 'Anaesthesia and pain', source: 'STG 12.6.1: 2.5 mg/kg, repeated to effect. 20 mg vials assumed (the STG example: 175 mg = 9 vials).', title: 'Dantrolene (malignant hyperthermia)', fields: [['wt', 'Weight', 'kg']],
     run: ({ wt }) => {
       wt = num(wt);
       if (!ok(wt) || wt < 30 || wt > 200) return null;
       return `${r1(2.5 * wt)} mg IV = ${Math.ceil(2.5 * wt / 20)} vials, repeat to effect`;
     } },
-  apfel: { group: 'Anaesthesia', source: 'STG 12.6.5.1, post-operative nausea and vomiting risk table.', title: 'PONV risk (Apfel)', fields: [
+  apfel: { group: 'Anaesthesia and pain', source: 'STG 12.6.5.1, post-operative nausea and vomiting risk table.', title: 'PONV risk (Apfel)', fields: [
     ['female', 'Female', '', [['0', 'No'], ['1', 'Yes']]], ['smoke', 'Non-smoker', '', [['0', 'No'], ['1', 'Yes']]], ['history', 'Previous PONV or motion sickness', '', [['0', 'No'], ['1', 'Yes']]], ['opioid', 'Post-op opioids', '', [['0', 'No'], ['1', 'Yes']]]],
     run: (v) => {
       const x = ['female', 'smoke', 'history', 'opioid'].map((k) => num(v[k]));
@@ -231,14 +231,14 @@ export const calcs = {
       if (!risk) return null;
       return `Kidney injury risk about ${risk}%; dialysis risk about ${{ '7.5': '0.04', 15: '0.12', 25: '1.1', 55: '13' }[risk]}%`;
     } },
-  morphineTitrate: { group: 'Doses and fluids', source: 'STG 25.1.2: add the day\u2019s breakthrough total divided by 6 to each 4-hourly dose. For cancer and serious-illness pain; check sedation and breathing first.', title: 'Oral morphine titration', fields: [['dose', 'Current 4-hourly dose', 'mg'], ['extra', 'Breakthrough total in 24 hours', 'mg']],
+  morphineTitrate: { group: 'Anaesthesia and pain', source: 'STG 25.1.2: add the day\u2019s breakthrough total divided by 6 to each 4-hourly dose. For cancer and serious-illness pain; check sedation and breathing first.', title: 'Oral morphine titration', fields: [['dose', 'Current 4-hourly dose', 'mg'], ['extra', 'Breakthrough total in 24 hours', 'mg']],
     run: ({ dose, extra }) => {
       dose = num(dose); extra = num(extra);
       if (!ok(dose, extra) || dose <= 0 || dose > 500 || extra < 0 || extra > 3000) return null;
       const next = dose + extra / 6;
       return `New dose ${r1(next)} mg 4-hourly; breakthrough dose ${r1(next)} mg; slow-release equivalent ${r1(next * 3)} mg 12-hourly`;
     } },
-  cefazolin: { group: 'Doses and fluids', source: 'STG chapter 11, surgical antibiotic prophylaxis dosage recommendations. One dose before incision.', title: 'Cefazolin surgical prophylaxis', fields: [['wt', 'Weight', 'kg'], ['ht', 'Height (not needed in pregnancy)', 'cm'], ['preg', 'Pregnant', '', [['0', 'No'], ['1', 'Yes']]]],
+  cefazolin: { group: 'Infections', source: 'STG chapter 11, surgical antibiotic prophylaxis dosage recommendations. One dose before incision.', title: 'Cefazolin surgical prophylaxis', fields: [['wt', 'Weight', 'kg'], ['ht', 'Height (not needed in pregnancy)', 'cm'], ['preg', 'Pregnant', '', [['0', 'No'], ['1', 'Yes']]]],
     run: ({ wt, ht, preg }) => {
       wt = num(wt); preg = num(preg);
       if (!ok(wt, preg) || wt < 30 || wt > 300) return null;
@@ -283,7 +283,7 @@ export const calcs = {
       const total = Math.min(0.9 * wt, 90);
       return `Total ${r1(total)} mg: bolus ${r1(total * 0.1)} mg, then ${r1(total * 0.9)} mg over 1 hour`;
     } },
-  gcs: { group: 'Circulation and neuro', source: 'Teasdale and Jennett, Lancet 1974; severity bands as used in head injury. Not from the STG.', notes: ['Severity: 13–15 mild, 9–12 moderate, 3–8 severe.', '8 or less: the airway may not be protected. Get senior help.', 'Score the best response. If needed, press on the trapezius or above the eye.', 'Cannot test a part (intubated, eyes swollen shut)? Record it as not testable, not as 1.', 'Record E, V and M separately, repeat to see the trend, and check glucose.'], title: 'Glasgow Coma Scale total', fields: [['e', 'Eye', '', [['4', 'Spontaneous'], ['3', 'To speech'], ['2', 'To pressure / pain'], ['1', 'None']]], ['v', 'Verbal', '', [['5', 'Oriented'], ['4', 'Confused'], ['3', 'Inappropriate words'], ['2', 'Sounds only'], ['1', 'None']]], ['m', 'Motor', '', [['6', 'Obeys commands'], ['5', 'Localises pain'], ['4', 'Withdraws (flexion)'], ['3', 'Abnormal flexion'], ['2', 'Extension'], ['1', 'None']]]],
+  gcs: { group: 'Neurology', source: 'Teasdale and Jennett, Lancet 1974; severity bands as used in head injury. Not from the STG.', notes: ['Severity: 13–15 mild, 9–12 moderate, 3–8 severe.', '8 or less: the airway may not be protected. Get senior help.', 'Score the best response. If needed, press on the trapezius or above the eye.', 'Cannot test a part (intubated, eyes swollen shut)? Record it as not testable, not as 1.', 'Record E, V and M separately, repeat to see the trend, and check glucose.'], title: 'Glasgow Coma Scale total', fields: [['e', 'Eye', '', [['4', 'Spontaneous'], ['3', 'To speech'], ['2', 'To pressure / pain'], ['1', 'None']]], ['v', 'Verbal', '', [['5', 'Oriented'], ['4', 'Confused'], ['3', 'Inappropriate words'], ['2', 'Sounds only'], ['1', 'None']]], ['m', 'Motor', '', [['6', 'Obeys commands'], ['5', 'Localises pain'], ['4', 'Withdraws (flexion)'], ['3', 'Abnormal flexion'], ['2', 'Extension'], ['1', 'None']]]],
     run: ({ e, v, m }) => {
       e = num(e); v = num(v); m = num(m);
       if (![[e, 4], [v, 5], [m, 6]].every(([x, max]) => Number.isInteger(x) && x >= 1 && x <= max)) return null;
