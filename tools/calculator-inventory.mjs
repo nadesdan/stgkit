@@ -17,7 +17,7 @@ export function inventory() {
   }).join('\n');
   const limitText = (d) => {
     const l = DOSE_LIMITS[`${d.topic}|${d.label}`] || {};
-    return [d.max ? `printed maximum ${d.max} ${d.unit}` : '', l.stop ? `app limit: adult dose ${l.stop[0]} ${d.unit} (${l.stop[1]})` : '', l.table ? 'dosing table first' : '', l.perKg ? `adults also by weight (${l.perKg})` : '', l.adult ? 'adult dose or note shown, no stop' : '',
+    return [d.max ? `printed maximum ${d.max} ${d.unit}` : '', l.bands ? 'printed doses by weight first' : '', l.stop && !l.bands ? `app limit: adult dose ${l.stop[0]} ${d.unit} (${l.stop[1]})` : '', l.table ? 'dosing table first' : '', l.perKg ? `adults also by weight (${l.perKg})` : '', l.adult ? 'adult dose or note shown, no stop' : '',
       l.upTo ? `only ${l.upTo[0] === '<' ? 'under' : 'up to'} ${l.upTo[1]} kg` : '', l.young ? 'newborn or infant dose' : ''].filter(Boolean).join('; ') || (d.unit.startsWith('mL') ? 'volume' : 'warning only: no maximum printed');
   };
   const doses = (rows, printed) => rows.map((d, i) => `| ${cell(d.topicTitle)}: ${cell(d.label)} | ${d.lo}${d.hi ? `–${d.hi}` : ''} ${d.unit}/kg | ${printed[i][2]} | ${cell(limitText(d))} |`).join('\n');

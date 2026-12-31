@@ -63,7 +63,7 @@ x phc-diarrhoea-persistent
 M Provide at least 460 kJ/kg a day within 3 days.
 M Day 3–7: lactose-free if not breastfed. Day 8–13: semi-elemental feed.
 M Zinc 10 mg daily. No antidiarrhoeals.
-M Giardia: metronidazole 7.5 mg/kg 8 hourly. Cystoisospora: co-trimoxazole 5 mg/kg trimethoprim 12 hourly for 10 days.
+M Giardia: metronidazole 7.5 mg/kg 8 hourly for 5 days. Cystoisospora: co-trimoxazole 5 mg/kg trimethoprim 12 hourly for 10 days.
 A@2.2.6 Think HIV, coeliac disease, cystic fibrosis, inflammatory bowel disease.
 E Not responding by day 12–13.
 

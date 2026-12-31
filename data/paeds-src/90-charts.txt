@@ -179,6 +179,7 @@ A! Life-threatening: saturation under 90%, drowsy, silent chest, rate over 60 or
 M Mild or moderate: salbutamol 2–4 puffs by spacer (max 10), or nebuliser 0.5 mL plus saline 3.5 mL; every 20 minutes for an hour.
 M! Severe: oxygen to 94%; salbutamol 0.5 mL + ipratropium 2 mL + saline 1.5 mL every 20 minutes for 2 hours.
 M! Life-threatening: salbutamol 1 mL + ipratropium 2 mL + saline 1 mL every 15 minutes; high care.
+M! Pages disagree on ipratropium here: this chart gives 2 mL (0.25 mg), the text on page 15.21 gives 4 mL (0.5 mg). Ask a senior.
 M! Prednisone 1 mg/kg (max 20 mg under 2, 30 mg 2–5 years); cannot swallow: hydrocortisone 4 mg/kg 6 hourly (max 100 mg).
 M! Over 2 years not responding: with paediatrician, magnesium 50 mg/kg in saline 20 mL over 20 minutes (max 2 g).
 A Check hourly; response: breathing rate under 30, normal speech, flow up over 20%.
@@ -197,6 +198,7 @@ A! Also life-threatening: breathing rate over 60 or feeble effort.
 M Mild or moderate: salbutamol 2–4 puffs by spacer (max 10), or nebuliser 1 mL plus saline 3 mL; every 20 minutes for an hour.
 M! Severe: oxygen to 94%; salbutamol 1 mL + ipratropium 2 mL + saline 1 mL every 20 minutes for 2 hours.
 M! Life-threatening: same mixture every 15 minutes; high care.
+M! Pages disagree on ipratropium here: this chart gives 2 mL (0.25 mg), the text on page 15.21 gives 4 mL (0.5 mg). Ask a senior.
 M! Prednisone 1 mg/kg (max 40 mg); cannot swallow: hydrocortisone 4 mg/kg 6 hourly (max 100 mg).
 M! Not responding: with paediatrician, magnesium 50 mg/kg in saline 20 mL over 20 minutes (max 2 g).
 E! No response: exclude airway obstruction, prepare to intubate, refer.

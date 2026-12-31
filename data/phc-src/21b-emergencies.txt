@@ -66,7 +66,7 @@ E! Urgent: all patients, after resuscitation.
 > Adrenaline IM at once, lie flat, then oxygen, fluids, nebulisers, hydrocortisone, promethazine. Refer all.
 x anaphylaxis
 A! Acute onset of urticaria or angioedema, wheeze, stridor, gut symptoms, hypotension.
-M! Adrenaline 1:1000 IM: adult 0.5 mL (0.5 mg) into the lateral thigh; child 0.01 mL/kg. Repeat in 5 minutes if no improvement.
+M! Adrenaline 1:1000 IM: adult 0.5 mL (0.5 mg) into the lateral thigh; child 0.01 mL/kg, not above the adult 0.5 mL (the page prints no child maximum). Repeat in 5 minutes if no improvement.
 M! Lie a shocked patient flat, do not sit up. Remove the trigger. Oxygen 15 L/min if severe.
 M! Hypotension not responding: sodium chloride 0.9%, adult 1–2 L fast; child 20 mL/kg over 5 to 10 minutes.
 M Wheeze: nebulised salbutamol 5 mg (child 2.5 to 5 mg) with ipratropium 0.5 mg (child 0.25 mg), made up to 4 mL.

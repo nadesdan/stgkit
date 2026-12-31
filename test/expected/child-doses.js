@@ -159,7 +159,7 @@ export const PHC_PRINTED = [
   ["phc-boil-impetigo","Up to 7 years: flucloxacillin","5.6","Flucloxacillin, oral, 12–25 mg/kg/dose 6 hourly for 5 days. See dosing table:"],
   ["phc-itch","Chlorphenamine","5.4","Chlorphenamine, oral, 0.1 mg/kg/dose 6 to 8 hourly. See dosing table: Appendix IV."],
   ["phc-urticaria","Airway obstruction: adrenaline 1:1000","5.26","Adrenaline (epinephrine), IM, 0.01 mL/kg of 1:1000 solution, administered immediately. o Maximum dose of 0.3 mL"],
-  ["phc-labour","Pain: morphine","6.6","Morphine, IM, 0.1 mg/kg 30 minutes before aspiration procedure, LoE:IVb 2 to a maximum of 10 mg (Doctor prescribed)."],
+  ["phc-labour","Pain: morphine","6.24","Morphine, IM, 0.1 mg/kg to a maximum of 10 mg, 4 hourly."],
   ["phc-neonatal-resus","Adrenaline 1:10 000","6.28","Adrenaline (epinephrine) » Asystole. » ↑Heart rate. o 0.1 mL/kg of a 1:10 000 dilution IV, » Heart rate <60 » ↑Myocardial"],
   ["phc-neonatal-resus","Naloxone","6.28","Naloxone, IV, 0.1 mg/kg."],
   ["phc-sick-neonate","Newborn low glucose: dextrose 10%","6.32","Dextrose 10%, IV, 2 mL/kg as a bolus."],

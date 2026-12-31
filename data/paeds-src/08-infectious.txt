@@ -93,7 +93,7 @@ M! Ceftriaxone 100 mg/kg daily.
 M Duration: meningococcus 5 days, pneumococcus and Haemophilus 10, other gram-negative 21.
 M Shunt infection: add vancomycin 15 mg/kg 6 hourly and rifampicin.
 M! Raised pressure: head up 30 degrees, mannitol 250 mg/kg over 30–60 minutes, dexamethasone 0.5 mg/kg 12 hourly.
-M Meningococcal contacts: ciprofloxacin 10 mg/kg once (under 12 years).
+M Meningococcal contacts: ciprofloxacin 10 mg/kg once (under 12 years; one 250 mg tablet if able to swallow it).
 M Haemophilus contacts: rifampicin 20 mg/kg daily for 4 days.
 E Complications or shunt infection, after starting antibiotics.
 

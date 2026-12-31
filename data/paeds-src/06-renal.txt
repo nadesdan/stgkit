@@ -19,6 +19,7 @@ A Exclude in any fever without a source; bag urine only to screen.
 M Complicated: 7 days (10–14 days for infant pyelonephritis or sepsis).
 M Oral: amoxicillin/clavulanic acid 45 mg/kg amoxicillin 12 hourly (14:1, maximum 1.5 g amoxicillin a dose).
 M! IV: amoxicillin/clavulanic acid 25 mg/kg 8 hourly, or cefotaxime 50 mg/kg 8 hourly.
+M! Clavulanate: page 6.7 warns against more than 15 mg/kg a day, which the 1.2 g vial (1 g amoxicillin, 200 mg clavulanate) reaches at this dose. Chapter 15 allows 10. Check with a pharmacist or senior.
 A No long-term prophylaxis routinely.
 E Poor response, obstruction, renal failure, recurrence.
 
