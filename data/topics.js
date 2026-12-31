@@ -61,6 +61,7 @@ export const TOPICS = [
         s('CHA₂DS₂-VASc ≥2, non-valvular AF: DOAC (e.g. rivaroxaban 20 mg daily with food; 15 mg daily if eGFR 30–50 mL/min) or warfarin.', 'anticoag'),
         s('Rheumatic mitral valve disease, prosthetic valve, eGFR <15 or DOAC hypersensitivity: warfarin 5 mg daily; INR at 48 h then every 1–2 days until 2–3; aim time in range >65%.', 'anticoag'),
         u('Rivaroxaban is contraindicated with protease inhibitors (e.g. ritonavir) and ketoconazole (bleeding), and rifampicin lowers its level (clotting): use warfarin with INR monitoring instead.', 'anticoag'),
+        u('No DOAC with active bleeding, a recent stomach or bowel ulcer, malignant tumour, recent brain, spinal or eye surgery, recent bleeding in the head, oesophageal varices, a vascular aneurysm, severe liver disease or eGFR below 15.', 'anticoag'),
         s('Phenytoin or carbamazepine also lower rivaroxaban levels: refer to switch to a safer antiseizure medicine such as lamotrigine. If that is not possible, consider warfarin with INR monitoring.', 'anticoag'),
         s('Rate control: atenolol 50–100 mg daily (contraindicated in asthma and heart failure). In heart failure: carvedilol (see Chapter 3, Congestive cardiac failure).'),
         s('If rate control inadequate, add digoxin 0.125 mg daily; trough 0.6–1 nmol/L. Higher toxicity risk: elderly, renal dysfunction, hypokalaemia, low lean body mass.'),
@@ -285,6 +286,7 @@ export const TOPICS = [
         s('Switching warfarin to rivaroxaban: stop warfarin, monitor INR until it falls to 2.5 or less, then start rivaroxaban 20 mg daily with food.'),
       ],
       escalation: [
+        u('Confirmed early pulmonary embolism, still haemodynamically unstable: thrombolysis may be indicated. Discuss with a specialist now.'),
         u('Suspected heparin-induced thrombocytopenia (platelets fall by 50% within 5–10 days of heparin): stop heparin and discuss with a specialist.'),
         s('Pregnancy: see VTE during pregnancy and the puerperium (use enoxaparin, not rivaroxaban or warfarin). All women of reproductive age need contraception on warfarin.'),
       ],

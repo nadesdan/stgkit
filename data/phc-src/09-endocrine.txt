@@ -55,8 +55,10 @@ x diabetic-ketoacidosis
 A! Dehydration, drowsiness or coma, abdominal pain, vomiting, deep sighing breathing, high glucose.
 M! Adult without renal or cardiac disease: sodium chloride 0.9% 15–20 mL/kg in the first hour.
 M! Then 10 mL/kg/hour, 20 mL/kg boluses if shocked; no more than 50 mL/kg in the first 4 hours.
+M Correct the rest of the adult deficit over 24 hours. Kidney or heart disease: the STG says to be cautious and prints no rate; discuss it with the referral hospital.
 M! Child in shock: sodium chloride 0.9% 20 mL/kg bolus; repeat if not corrected; consult a paediatrician before a third.
 M! Child not in shock (or after correction), per hour: 2–10 kg 6 mL/kg; over 10–20 kg 5 mL/kg; over 20–40 kg 4 mL/kg. Check often for shock.
+M Child over 40 kg: no mL/kg rate is printed. The rate table gives 150 mL an hour at 30–45 kg and 200 mL an hour at 45–80 kg.
 M! Referral over 2 hours and diabetes confirmed: short-acting insulin IM 0.1 units/kg (not with an insulin needle). Child: after the first hour of saline, glucose checked hourly.
 A! Do not give insulin if electrolytes, especially potassium, are not known: continue fluids and discuss with the referral hospital.
 E! Refer urgently with the drip running.

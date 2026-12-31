@@ -45,6 +45,21 @@ for (const [id, open] of Object.entries({
   'paed-anaesthetic-complications': 'The lipid emulsion infusion and maximum dose are printed in mg/kg, a likely error for mL/kg.',
 })) REVIEWS[id] = { ...REVIEWS[id], open };
 
+// Every emergency summary with text to compare was read again on 31 December 2026 (CLINICAL_REVIEW.md rows 74 to 79).
+// Not the flow-chart topics, nor these, which are not emergency summaries.
+const NOT_REREAD = ['phc-hypertension', 'tuberculosis', 'tuberculosis-resistant', 'inhaler-spacer-devices'];
+for (const [id, r] of Object.entries(REVIEWS)) {
+  if (NOT_REREAD.includes(id) || id.startsWith('paed-chart-')) continue;
+  REVIEWS[id] = { ...r, sourceChecked: { ...r.sourceChecked, date: '2026-12-31', scope: `${r.sourceChecked.scope}; every step read again on 31 December 2026 against the current books` } };
+}
+for (const [id, open] of Object.entries({
+  'paed-sedation': 'Page 14.5 prints haloperidol IM as 0.025 to 0.05 mg/kg a day with a maximum of 0.15 mg/kg a day, and no dose per injection.',
+  'phc-sexual-assault': 'Page 21.61 lists metronidazole and ceftriaxone only for children of 45 kg and over, but gives metronidazole doses from age 1.',
+  snakebite: 'Swelling that calls for antivenom is over 5 cm an hour here, over 2.5 cm an hour in the primary care and paediatric books.',
+  'phc-snakebite': 'Swelling that calls for antivenom is over 2.5 cm an hour here, over 5 cm an hour in the adult book.',
+  'paed-snakebite': 'Boomslang antivenom is 10 to 20 mL here, 20 mL for adults and children in the adult book. The adult book also uses a faster swelling limit.',
+})) REVIEWS[id] = { ...REVIEWS[id], open: [REVIEWS[id].open, open].filter(Boolean).join(' ') };
+
 // Clinician sign-offs. Only a named person may be recorded here, only when they have said which topic they reviewed.
 // 'topic-id': { by: 'Dr Name Surname', date: 'YYYY-MM-DD', edition: '<edition text of the guide on that date>' }
 export const SIGNOFFS = {};

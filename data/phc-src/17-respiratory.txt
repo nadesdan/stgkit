@@ -77,6 +77,7 @@ E Refer poor response, or protease inhibitor with a need for inhaled steroid.
 > Grade the stridor; prednisone; nebulised adrenaline from grade 2; refer.
 A! Grade 1 inspiratory stridor; 2 also expiratory; 3 active expiration; 4 cyanosis or apathy.
 M! Prednisone 2 mg/kg once, max 20 mg under 2 years, 30 mg 2–5, 40 mg 6–12 (not with measles or herpes).
+M Grade 1 only: the page gives a range, 1 to 2 mg/kg.
 M! Grade 2 or more: nebulised adrenaline 1:1000 2 mL plus 2 mL saline, repeat every 15 to 30 minutes until expiratory stridor stops.
 M! Grade 4: intubate if possible.
 M! Epiglottitis suspected (drooling, very ill, sits forward): ceftriaxone 80 mg/kg IM and refer.

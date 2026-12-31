@@ -8,7 +8,8 @@ M! Paralytic: suxamethonium 1–2 mg/kg or rocuronium 1 mg/kg.
 M Atropine 0.02 mg/kg only if bradycardia risk.
 M Maximum doses: etomidate 20 mg, midazolam 10 mg, atropine 0.5 mg (1 mg adolescents; at least 0.1 mg).
 M No IV or IO: suxamethonium 4 mg/kg IM (max 150 mg).
-A! No suxamethonium with high potassium, myopathy, recent burns or trauma.
+A! No suxamethonium with high potassium, chronic myopathy or denervating disease, extensive rhabdomyolysis, or personal or family history of malignant hyperthermia.
+A! No suxamethonium after burns, polytrauma or acute denervation: the page prints 48 to 72 hours after, with no end time. Caution in kidney disease and organophosphate poisoning.
 
 = paed-icu-sedation | ICU analgesia and sedation | Intensive care | 23.2
 ~ COMFORT-B; midazolam infusion | agitated ventilated child
@@ -69,7 +70,7 @@ A No tight control or routine insulin infusion.
 A! Saturation over 94%; PaCO2 35–40 mmHg; head up 30 degrees.
 A! Avoid low BP, low oxygen, fever, low glucose and high CO2. Isotonic fluids only; no dextrose or half-strength saline in resuscitation.
 A No NSAIDs in the first 24–48 hours.
-M! Raised pressure: sodium chloride 5% 3 mL/kg over 20 minutes, or mannitol 0.5–1 g/kg.
+M! Raised pressure: sodium chloride 5% 3 mL/kg over 20 minutes, or mannitol 0.5–1 g/kg over 10 minutes. Avoid both if sodium is over 160.
 M Phenytoin 20 mg/kg for early seizure prevention.
 A No corticosteroids.
 E! Specialist centre; neurosurgery.

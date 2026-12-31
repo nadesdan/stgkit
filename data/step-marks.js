@@ -12,6 +12,11 @@ export const STEP_MARKS = {
   ...Object.fromEntries(['phc-fever', 'phc-septic-arthritis', 'phc-newborn-eye', 'phc-diarrhoea-child', 'phc-dysentery', 'phc-shock'].map((id) => [id, [['unclear', 'Ceftriaxone in a jaundiced or premature newborn']]])),
   'paed-neonatal-seizures': [['unclear', 'No lipid dose is shown here']],
   'paed-anaesthetic-complications': [['unclear', 'Lipid infusion and maximum dose']],
+  'paed-sedation': [['unclear', 'Haloperidol: the page prints']],
+  'paed-snakebite': [['unclear', 'The books differ']],
+  'phc-sexual-assault': [['unclear', 'The page lists metronidazole']],
+  'phc-snakebite': [['unclear', 'The books differ']],
+  snakebite: [['unclear', 'The books differ']],
   'paed-burns': [['unclear', 'Exactly 10%: the STG is unclear']],
   hypertension: [['unclear', 'The STG flowchart (Figure 3.2) and its text differ']],
 };

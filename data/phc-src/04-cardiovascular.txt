@@ -50,7 +50,9 @@ M! Morphine 10 mg diluted to 10 mL slow IV (doctor prescribed): 5 mg, then 1 mg 
 M! ST elevation or left bundle branch block with pain 6 hours or less: streptokinase 1.5 million units in 100 mL sodium chloride 0.9% over 30 to 60 minutes (doctor initiated). No heparin with it.
 M! Blood pressure drops on streptokinase: slow the rate but finish within 60 minutes. Do not give it again 5 days to 2 years after a first dose.
 M! Beyond 6 hours with pain: consult a specialist. No pain after 6 hours: no thrombolytic.
-M! No streptokinase if: previous allergy or recent use, stroke within 3 months, recent major trauma, surgery or bleeding, aneurysm, aortic dissection.
+M! No streptokinase if: allergy, streptokinase in the last year, stroke within 3 months, bleeding within a month, active bleeding or a bleeding disorder, aneurysm, or aortic dissection.
+M! Also none after recent major trauma, brain or spinal surgery or head injury within a month, or major surgery within 3 weeks.
+M! Consult a specialist first: warfarin, pregnancy, resistant hypertension, TIA within 6 months, recent retinal laser, subclavian line, or traumatic resuscitation.
 E! Urgent: all suspected or diagnosed cases.
 F After hospital: aspirin 150 mg daily, atenolol 50 mg if stable, rosuvastatin; enalapril if heart failure.
 

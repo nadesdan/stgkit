@@ -43,6 +43,7 @@ A Poisons Information Helpline 0861 555 777.
 > No tourniquet; immobilise; pressure bandage only for neurotoxic bites; refer all.
 x snakebite
 M! Do not apply a tourniquet, cut, squeeze or suck the wound.
+M! No restrictive bandage on the head, neck or trunk.
 M! Remove rings and tight clothing, clean, splint the limb. Be ready to support ventilation.
 M! Neurotoxic bite only: wide crepe bandage from below the bite to 10 to 15 cm above it, as tight as for a sprain.
 A! Neurotoxic: ptosis, drooling, weak swallow or breathing. Cytotoxic: pain and swelling. Haemotoxic: bleeding, sometimes days later.
@@ -51,6 +52,7 @@ M Pain: non-opioid analgesics, not NSAIDs. Tetanus toxoid 0.5 mL IM if not immun
 M! Unidentified snake: observe for 24 hours with repeated examination.
 M! Most bites do not need antivenom, and reactions to it are common.
 A Antivenom criteria include neurotoxicity, or severe progressive swelling (faster than 2.5 cm an hour, whole limb within 12 hours).
+A The books differ on swelling speed: over 2.5 cm an hour here and in the paediatric guide, over 5 cm an hour in the adult hospital guide (page 19.5). Phone the helpline if unsure.
 E! Refer all bites or likely bites, even without puncture marks.
 A Poisons Information Helpline 0861 555 777.
 

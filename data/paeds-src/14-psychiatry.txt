@@ -6,7 +6,8 @@ A! Exclude medical causes and intoxication.
 A! De-escalation first; try oral lorazepam before injecting.
 M! Under 6 years: sedate only after specialist advice.
 M! Over 6: lorazepam 0.05–0.1 mg/kg oral or IM.
-M! Not enough: haloperidol IM 0.025–0.05 mg/kg (max 0.15 mg/kg a day).
+M! Not enough: haloperidol IM. Get specialist advice on the size of each injection first.
+M! Haloperidol: the page prints 0.025–0.05 mg/kg a day, then a maximum of 0.15 mg/kg a day. It does not give a dose per injection.
 M Dystonia: biperiden 0.05–0.1 mg/kg.
 F Restraint briefly; check every 10–20 minutes.
 

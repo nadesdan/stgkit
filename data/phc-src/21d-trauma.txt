@@ -17,9 +17,11 @@ M! Skin: wash with soap and water wearing protection. Eyes: irrigate 15 to 20 mi
 M! Activated charcoal only if the airway is protected and within 1 hour: adult 50 g in 100 mL water; child 1 g/kg.
 M! No charcoal for paraffin or petrol, corrosives, alcohols, iron, lithium and others listed in the guideline.
 M! Organophosphate: atropine IV 2 mg (child 0.05 mg/kg); reassess in 3 to 5 minutes and double until secretions dry.
-M! Opioid with poor breathing: bag-valve-mask with oxygen; naloxone 0.4 mg IV or IM (child 0.1 mg/kg), repeat every 2 to 3 minutes with rising doses, up to 10 mg.
+M! Opioid with poor breathing: bag-valve-mask with oxygen; naloxone every 2 to 3 minutes, up to 10 mg in all.
+M! Naloxone adult: 0.4 mg IV or IM, then double each dose. Child: 0.1 mg/kg each time, at most 2 mg a dose.
 M! Carbon monoxide: 100% oxygen by non-rebreather mask.
 M Paracetamol 200 mg/kg or 10 g, whichever is less: refer urgently for a level at 4 hours or later; if delayed, N-acetylcysteine 140 mg/kg oral, then 70 mg/kg 4 hourly for seventeen doses.
+M Do not give oral N-acetylcysteine together with charcoal: less is absorbed.
 E! Refer all intentional overdoses, all symptomatic patients and children with likely toxicity.
 A Poisons Information Helpline 0861 555 777, 24 hours.
 
