@@ -377,9 +377,13 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#3b4cb8}
 .quicktools a{justify-content:center;padding:.2rem .25rem;border-radius:10px;background:#dfecee;background:color-mix(in srgb,var(--brand) 14%,var(--bg));color:var(--brand);font-size:.82rem;line-height:1.2;text-align:center;overflow-wrap:anywhere}
 @container (max-width:19rem){.quicktools{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* on a wide screen the search lines up with the page under it */
+@media (min-width:800px){.topsearch{flex:none;width:712px;margin-left:calc(50% - 356px);margin-right:calc(50% - 356px)}}
+
 /* recent searches, under the search box while it is in use */
 #searches{position:absolute;left:0;right:0;top:100%;max-height:60vh;overflow:auto;padding:.2rem 1rem .6rem;background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 8px 16px rgba(0,0,0,.15)}
 #searches[hidden]{display:none}
+@media (min-width:800px){#searches{left:calc(50% - 356px);right:calc(50% - 356px)}}
 #searches [data-search]{display:block;width:100%;min-height:44px;padding:.3rem 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;text-align:left}
 #settings .theme{margin:0 0 1rem}
 #settings .theme button{font-size:.85rem}
