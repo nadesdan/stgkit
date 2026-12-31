@@ -137,7 +137,7 @@ export const PAEDS_DOSES = [
   {"topic": "paed-rsi", "label": "Ketamine", "lo": 1, "unit": "mg", "how": "IV, once", "hi": 2, "topicTitle": "Rapid sequence intubation", "ch": 23, "chapter": "Paediatric intensive care", "sec": "23.1", "page": "23.1"},
   {"topic": "paed-rsi", "label": "Rocuronium", "lo": 1, "unit": "mg", "how": "IV, once", "topicTitle": "Rapid sequence intubation", "ch": 23, "chapter": "Paediatric intensive care", "sec": "23.1", "page": "23.1"},
   {"topic": "paed-rsi", "label": "Suxamethonium", "lo": 1, "unit": "mg", "how": "IV, once", "hi": 2, "topicTitle": "Rapid sequence intubation", "ch": 23, "chapter": "Paediatric intensive care", "sec": "23.1", "page": "23.1"},
-  {"topic": "paed-icu-vte", "label": "Enoxaparin prophylaxis (over 2 months)", "lo": 0.5, "unit": "mg", "how": "SC, 12 hourly", "topicTitle": "Thromboprophylaxis in ICU", "ch": 23, "chapter": "Paediatric intensive care", "sec": "23.9.1", "page": "23.28"},
+  {"topic": "paed-icu-vte", "label": "Enoxaparin prophylaxis (over 2 months)", "lo": 0.5, "unit": "mg", "how": "SC, 12 hourly", "topicTitle": "Clot prevention and treatment in ICU", "ch": 23, "chapter": "Paediatric intensive care", "sec": "23.9.1", "page": "23.28"},
   {"topic": "paed-tbi", "label": "Raised pressure: sodium chloride 5%", "lo": 3, "unit": "mL", "how": "IV, over 20 minutes", "topicTitle": "Traumatic brain injury: neuroprotection", "ch": 23, "chapter": "Paediatric intensive care", "sec": "23.7", "page": "23.22"},
 ];
 export const PHC_DOSES = [

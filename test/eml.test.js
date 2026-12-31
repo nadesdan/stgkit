@@ -2,16 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { EML } from '../data/eml.js';
-import { buildIndex, searchMeds, suggest, typedName, topicLinker, byTopic, stepsNaming, isAntibiotic, conflictOf, PUBS } from '../js/eml.js';
+import { buildIndex, searchMeds, suggest, typedName, topicLinker, ruleFits, byTopic, stepsNaming, isAntibiotic, conflictOf, PUBS } from '../js/eml.js';
 import { CLASS_NAMES } from '../data/synonyms.js';
-import { EML_CONFLICTS } from '../data/eml-conflicts.js';
+import { EML_CONFLICTS, EML_MISNAMED } from '../data/eml-conflicts.js';
 import { EML_LINKS, EML_LINK_FIXES, STEP_NAMES } from '../data/eml-links.js';
 import { viewMedicines } from '../js/medicines-view.js';
 import { esc } from '../js/topic-view.js';
 import { ALL_TOPICS, findTopic } from '../data/guides.js';
 
 const index = buildIndex(EML);
-const all = index.meds.flatMap((m) => m.uses);
+const all = index.meds.flatMap((m) => [...m.uses, ...m.misnamed]);
 
 test('every spreadsheet row with a medicine name is kept, with its row number', () => {
   assert.equal(all.length, 5226);
@@ -65,15 +65,15 @@ test('every topic link goes to a real topic of the same guide', () => {
     }
   }
   assert.ok(n > 5000 && without < 30, `${n} rows link, ${without} do not`);
-  // Topics that live in another chapter than the spreadsheet says: the TB chapters, emergencies and acute heart failure.
-  assert.deepEqual([...other].sort(), ['acute-heart-failure', 'phc-status-epilepticus', 'phc-tb-adult', 'phc-tb-child', 'phc-tb-inh-resistant', 'phc-tb-preventive-child', 'tb-cryptococcal-meningitis', 'tuberculosis', 'tuberculosis-resistant']);
+  // Topics that live in another chapter than the spreadsheet says: the TB chapters, emergencies, acute heart failure and typhoid.
+  assert.deepEqual([...other].sort(), ['acute-heart-failure', 'paed-typhoid', 'phc-status-epilepticus', 'phc-tb-adult', 'phc-tb-child', 'phc-tb-inh-resistant', 'phc-tb-preventive-child', 'tb-cryptococcal-meningitis', 'tuberculosis', 'tuberculosis-resistant']);
 });
 
 test('every listed link names real topics and is used', () => {
   const rows = all.filter((x) => x.pub !== 'tq');
   for (const list of [EML_LINK_FIXES, EML_LINKS]) for (const [key, rules] of Object.entries(list)) {
     const here = rows.filter((u) => `${u.pub} ${u.chapterNo}` === key);
-    const used = new Set(here.map((u) => rules.findIndex(([g, w]) => u.group.toLowerCase().startsWith(g.toLowerCase()) && u.disorder.toLowerCase().includes(w.toLowerCase()))));
+    const used = new Set(here.map((u) => rules.findIndex((rule) => ruleFits(u, rule))));
     rules.forEach(([group, words, ...ids], i) => {
       assert.ok(used.has(i), `${key} ${group} ${words}`);
       assert.ok(ids.length && ids.every((id) => findTopic(id)), ids.join());
@@ -103,6 +103,50 @@ test('rows whose number points at the wrong topic go to the right one', () => {
   assert.equal(to('adult', '3.2.5', 'Peripheral'), 'cardiovascular-risk');
 });
 
+// Each expected topic was read from the STG section and the row, not from the link list.
+test('prevention, severity and age group decide the topic where one section has several', () => {
+  const link = topicLinker(ALL_TOPICS);
+  const to = (...rows) => [...new Set(rows.flatMap((row) => {
+    const u = all.find((x) => x.row === row); assert.ok(u, row); return link(u).map((t) => t.id);
+  }))].sort().join();
+  const group = (pub, disNo, test) => all.filter((u) => u.pub === pub && u.disNo === disNo && test(u)).map((u) => u.row);
+  // Adult 2.8: a prevention dose must not open a treatment topic, nor the reverse.
+  assert.equal(to(...group('adult', '2.8.1', () => true)), 'vte-prophylaxis');
+  assert.equal(to(...group('adult', '2.8.2', () => true)), 'pulmonary-embolism,vte-treatment');
+  assert.equal(to(...group('adult', '2.8.3', () => true)), 'vte-pregnancy');
+  // Adult 7.3.2 and 7.1.4.
+  assert.equal(to(...group('adult', '7.3.2', (u) => /pyelonephritis/.test(u.disorder))), 'pyelonephritis');
+  assert.equal(to(...group('adult', '7.3.2', (u) => !/pyelonephritis/.test(u.disorder))), 'cystitis-recurrent-uti');
+  assert.equal(to(...group('adult', '7.1.4', () => true)), 'hyperkalaemia');
+  // Adult 1.3.8: surgical and spontaneous peritonitis have different antibiotics.
+  assert.equal(to(17, 19), 'cirrhosis-ascites');
+  assert.equal(to(5, 6), 'liver-biliary-sepsis');
+  // Paediatric 8.9.1: artesunate, for severe malaria or a child who keeps vomiting (page 8.13), is not in the uncomplicated topic.
+  assert.equal(to(1790, 1791, 1792, 1793), 'paed-malaria-severe');
+  assert.equal(to(1788, 1789, 1869, 1962), 'paed-malaria');
+  // Paediatric 2.2.4, 4.1, 6.4, 20.1.1.1.
+  assert.equal(to(241, 253, 254, 297, 298), 'paed-dysentery');
+  assert.equal(to(242), 'paed-typhoid');
+  assert.equal(to(...group('paeds', '4.1', (u) => /brady/.test(u.disorder))), 'paed-bradycardia');
+  assert.equal(to(...group('paeds', '4.1', (u) => !/brady/.test(u.disorder))), 'paed-tachyarrhythmia');
+  assert.equal(to(...group('paeds', '6.4', (u) => /Hyperkalaemia/.test(u.disorder))), 'paed-hyperkalaemia');
+  assert.equal(to(...group('paeds', '6.4', (u) => !/Hyperkalaemia/.test(u.disorder))), 'paed-aki');
+  assert.equal(to(4287, 4303), 'paed-acute-pain');
+  // Primary care 17.1.3: the age group is in its own column.
+  assert.equal(to(...group('phc', '17.1.3', (u) => /^Child/.test(u.who))), 'phc-asthma-chronic-child');
+  assert.equal(to(...group('phc', '17.1.3', (u) => u.who === 'Adult')), 'phc-asthma-chronic-adult');
+  assert.equal(to(...group('phc', '17.1.3', (u) => /^Adults\//.test(u.who))), 'phc-asthma-chronic-adult,phc-asthma-chronic-child');
+});
+
+test('no row for one age group opens a primary care topic for the other', () => {
+  const link = topicLinker(ALL_TOPICS);
+  for (const u of all.filter((x) => x.pub === 'phc')) for (const { id, title } of link(u)) {
+    if (/^child/i.test(u.who)) assert.ok(!/adult|12 years and up/i.test(title), `row ${u.row} ${id}`);
+    // The newborn eye topic also gives the parents' treatment.
+    if (/^adults?$/i.test(u.who) && id !== 'phc-newborn-eye') assert.ok(!/child|newborn|infant/i.test(title), `row ${u.row} ${id}`);
+  }
+});
+
 test('a step that uses the short name counts as naming the medicine', () => {
   const names = (name, id) => stepsNaming(index.meds.find((m) => m.name === name), findTopic(id)).length;
   assert.ok(names('Rifampicin/Isoniazid/Pyrazinamide/Ethambutol', 'tuberculosis') && names('Rifampicin/Isoniazid', 'tuberculosis'));
@@ -126,6 +170,18 @@ test('every row that differs from the STG is still the row that was checked', ()
   }
 });
 
+test('every row filed under the wrong medicine is still the row that was checked, and opens nothing', () => {
+  assert.equal(Object.keys(EML_MISNAMED).length, 24);
+  for (const [row, c] of Object.entries(EML_MISNAMED)) {
+    const m = index.meds.find((x) => x.name === c.name);
+    const u = m.misnamed.find((x) => x.row === Number(row));
+    assert.ok(u && !m.uses.includes(u), row);
+    assert.equal([u.dose, u.interval].filter(Boolean).join(' '), c.was, row);
+    assert.ok(c.meant && /STG \d+\.\d+.*, page \d+\.\d+$/.test(c.at), row);
+  }
+  assert.equal(index.meds.reduce((n, m) => n + m.misnamed.length, 0), 24);
+});
+
 // The page as built, so the checks cover what a reader sees. Its level buttons need a real page; each guide opens on its own level.
 const page = async (slug, guide = 'phc') => {
   const app = { innerHTML: '', querySelector: () => null, querySelectorAll: () => [] };
@@ -143,6 +199,15 @@ test('a medicine page shows the STG wording for those rows', async () => {
   }
   const newborn = await page('ceftriaxone');
   assert.ok(newborn.includes('jaundice has been excluded') && newborn.includes('even if jaundiced') && !newborn.includes('jaundice excluded'));
+});
+
+test('a medicine is not shown for a condition that belongs to another medicine', async () => {
+  const cards = async (slug) => (await page(slug, 'paeds')).split('<details')[0];
+  const hib = index.meds.find((m) => m.name.startsWith('Haemophilus influenzae, type B (Hib) booster'));
+  assert.ok(!/warm antibody|haemolytic - chronic/.test(await cards(hib.slug)) && /splenectomy/.test(await cards(hib.slug)));
+  const cotri = index.meds.find((m) => m.uses.some((u) => u.row === 355));
+  assert.ok(!/Campylobacter|enterocolitica|Lamblia/.test(await cards(cotri.slug)) && /Cyclospora/.test(await cards(cotri.slug)));
+  assert.match(await page(hib.slug, 'paeds'), /Row 624: .*STG: prednisone/);
 });
 
 test('no spreadsheet dose reaches a medicine page', async () => {
