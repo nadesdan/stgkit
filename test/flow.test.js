@@ -58,7 +58,7 @@ test('plan content follows onset and heart-failure answers', () => {
   assert.match(text({ ...base, onset: 'unknown', hf: 'no' }), /Treat as >48 h/);
   assert.match(text({ ...base, onset: 6, hf: 'yes' }), /carvedilol/);
   assert.match(text({ ...base, onset: 6, hf: 'yes' }), /Avoid atenolol and verapamil/);
-  assert.match(text({ ...base, onset: 6, hf: 'unsure' }), /atenolol and verapamil are unsuitable in heart failure/i);
+  assert.match(text({ ...base, onset: 6, hf: 'unsure' }), /atenolol and verapamil are contraindicated in heart failure/i);
   assert.doesNotMatch(text({ ...base, onset: 6, hf: 'yes' }), /verapamil 40/);
 });
 
