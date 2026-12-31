@@ -53,11 +53,11 @@ E! Dialysis: pulmonary oedema, anuria over 24 hours, fits, resistant potassium o
 > Treat above 6.5 with ECG monitoring.
 x hyperkalaemia paed-aki
 A! Treat when potassium is above 6.5; ECG monitoring; stop all potassium intake.
-M! Calcium gluconate 10% 0.5 mL/kg over 3–5 minutes.
-M! Salbutamol nebulised 2.5–5 mg.
-M Sodium bicarbonate 4.2% 4 mL/kg over 4 hours; not with calcium.
-M Recheck potassium; no better: dextrose 10% 5 mL/kg over 20 minutes, with or without insulin 0.1 units/kg (check glucose hourly if insulin given).
-M Sodium polystyrene sulfonate 1 g/kg.
+M! Calcium gluconate 10% IV 0.5 mL/kg slowly over 3–5 minutes.
+M! Salbutamol nebulised 2.5–5 mg over 20 minutes, or IV 4 mcg/kg in 5 mL water over 30 minutes.
+M Sodium bicarbonate 4.2% IV 4 mL/kg over 4 hours; do not mix with calcium.
+M Recheck potassium; no better: dextrose 10% IV 5 mL/kg over 20 minutes, with or without soluble insulin 0.1 units/kg depending on glucose (if insulin given, check glucose hourly).
+M Sodium polystyrene sulfonate oral or rectal 1 g/kg in dextrose water.
 E! Persisting: urgent dialysis.
 
 = paed-ckd | Chronic kidney disease | Renal | 6.5
