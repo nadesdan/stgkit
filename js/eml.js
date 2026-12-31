@@ -3,6 +3,7 @@
 // public sector, not guidance on how to use them; the STG topic named on each row is the guide to use.
 
 import { otherNames } from '../data/synonyms.js';
+import { EML_CONFLICTS } from '../data/eml-conflicts.js';
 
 export const PUBS = {
   phc: { name: 'Primary care', short: 'Primary care' },
@@ -137,6 +138,9 @@ export function missingFrom(u) {
   return gaps.length ? `Not stated here: ${gaps.join(', ')}.` : '';
 }
 export const isAntibiotic = (m) => m.aware.length > 0;
+
+// Rows that do not match the current STG, or where the STG is unclear. They are shown with the STG's wording, not as a listing.
+export const conflictOf = (u) => EML_CONFLICTS[u.row] || null;
 
 // The same shape of use on several rows (one per indication) is shown once with its indications.
 export function groupUses(uses) {

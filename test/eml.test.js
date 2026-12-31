@@ -2,7 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { EML } from '../data/eml.js';
-import { buildIndex, searchMeds, typedName, topicLinker, groupUses, showDose, useLine, missingFrom, isAntibiotic, LISTING, PUBS } from '../js/eml.js';
+import { buildIndex, searchMeds, typedName, topicLinker, groupUses, showDose, useLine, missingFrom, isAntibiotic, conflictOf, LISTING, PUBS } from '../js/eml.js';
+import { EML_CONFLICTS } from '../data/eml-conflicts.js';
+import { viewMedicines } from '../js/medicines-view.js';
+import { esc } from '../js/topic-view.js';
 import { ALL_TOPICS, findTopic } from '../data/guides.js';
 
 const index = buildIndex(EML);
@@ -93,4 +96,32 @@ test('the Medicines page finds a medicine by brand or older name', () => {
     assert.ok(typedName(found[0], q).toLowerCase().startsWith(q.toLowerCase()));
   }
   assert.equal(typedName(index.bySlug.get('paracetamol'), 'paracetamol'), null);
+});
+
+test('every row that differs from the STG is still the row that was checked', () => {
+  assert.deepEqual(Object.keys(EML_CONFLICTS).map(Number).sort((a, b) => a - b), [974, 1477, 3207, 3630, 4505, 4507]);
+  for (const [row, c] of Object.entries(EML_CONFLICTS)) {
+    const m = index.meds.find((x) => x.uses.some((u) => u.row === Number(row)));
+    const u = m.uses.find((x) => x.row === Number(row));
+    assert.equal(m.name, c.name, row);
+    assert.equal(`${u.dose} ${u.interval}`, c.was, row);
+    assert.equal(conflictOf(u), c);
+    assert.ok(c.about && c.stg && /STG \d+\.\d+.*, page \d+\.\d+$/.test(c.at), row);
+  }
+});
+
+// The page as built, one row at a time, so the check covers what a reader sees.
+test('a medicine page shows the STG wording for those rows, never the spreadsheet dose', async () => {
+  const page = async (slug) => { const app = { innerHTML: '' }; await viewMedicines({ app, esc, guide: 'phc', slug, topics: ALL_TOPICS }); return app.innerHTML; };
+  for (const [row, c] of Object.entries(EML_CONFLICTS)) {
+    const m = index.meds.find((x) => x.name === c.name);
+    const html = await page(m.slug);
+    const card = html.split('<div class="refcard').find((x) => x.includes(`sheet row ${row}<`));
+    assert.ok(card.includes('differs') && card.includes(esc(c.stg)) && card.includes(esc(c.at)) && card.includes('#/topic/'), row);
+    const u = m.uses.find((x) => x.row === Number(row));
+    // For ceftriaxone the STG page itself disagrees, so both of its instructions must be there.
+    if (row === '1477') assert.ok(card.includes('jaundice has been excluded') && card.includes('even if jaundiced') && card.includes('two different things')); else assert.ok(!card.includes(esc(useLine(u))) && !card.includes(u.dose), row);
+    for (const x of m.uses) assert.match(html, new RegExp(`sheet row ${x.row}\\b`), `row ${x.row} is still on the page`);
+  }
+  assert.ok(!(await page('gentamicin')).includes('450mg'));
 });

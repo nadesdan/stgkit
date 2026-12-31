@@ -1,5 +1,5 @@
 // Medicines pages: a searchable list and one page per medicine, from the EML spreadsheet.
-import { buildIndex, searchMeds, typedName, matchedDisorders, topicLinker, groupUses, useLine, missingFrom, isAntibiotic, LISTING, PUBS, PUB_ORDER } from './eml.js';
+import { buildIndex, searchMeds, typedName, matchedDisorders, topicLinker, groupUses, useLine, missingFrom, isAntibiotic, conflictOf, LISTING, PUBS, PUB_ORDER } from './eml.js';
 
 export const EML_PAGE = 'https://www.health.gov.za/nhi-edp-stgs-eml/';
 let loaded = null;
@@ -55,7 +55,13 @@ function medicinePage({ app, esc, guide, slug, index, link }) {
   const order = [...PUB_ORDER].sort((a, b) => (a === own ? -1 : b === own ? 1 : 0)).filter((p) => m.pubs.includes(p));
   const meta = [m.classes.join(', '), m.subclasses.filter((s) => !m.classes.includes(s)).join(', '), m.atc.length ? `ATC ${m.atc.slice(0, 3).join(', ')}${m.atc.length > 3 ? ` and ${m.atc.length - 3} more` : ''}` : '', m.aware.length ? `AWaRe: ${m.aware.join(', ')}` : ''].filter(Boolean);
   const section = (p) => {
-    const gs = groupUses(m.uses.filter((u) => u.pub === p));
+    const rows = m.uses.filter((u) => u.pub === p);
+    const gs = groupUses(rows.filter((u) => !conflictOf(u)));
+    const differs = rows.filter(conflictOf).map((u) => {
+      const c = conflictOf(u);
+      const links = link(u).map((x) => `<a href="#/topic/${x.id}" data-guide="${p}">${esc(x.title)}</a>`).join(', ');
+      return `<div class="refcard medline differs"><p><strong>${esc(c.about)}</strong></p><p>${c.unclear ? 'The STG says two different things on this page. The EML spreadsheet repeats only the first.' : 'The EML spreadsheet does not match the current STG here, so its dose is not shown.'}</p><p>STG: ${esc(c.stg)}</p><p class="muted"><small>${esc(c.at)} · sheet row ${u.row}</small></p>${links ? `<p><small>See the topic: ${links}</small></p>` : ''}</div>`;
+    }).join('');
     const cards = gs.map((g) => {
       const head = [g.salt && `${g.salt}`, useLine(g)].filter(Boolean).join(' · ');
       const who = [g.who, g.acute, g.prescriber && `Prescriber: ${g.prescriber}`].filter(Boolean).join(' · ');
@@ -68,7 +74,7 @@ function medicinePage({ app, esc, guide, slug, index, link }) {
       const gaps = missingFrom(g);
       return `<div class="refcard medline"><p class="muted listing"><small>${LISTING}</small></p><p><strong>${esc(head || 'Listed')}</strong></p>${gaps ? `<p class="muted"><small>${esc(gaps)}</small></p>` : ''}${who ? `<p class="muted">${esc(who)}</p>` : ''}<ul>${ind}</ul></div>`;
     }).join('');
-    return `<h2>${esc(PUBS[p].name)}</h2>${p === 'tq' ? '<p class="newer">Tertiary and quaternary medicines are in the EML only. This app has no guide for that level.</p>' : ''}${cards}`;
+    return `<h2>${esc(PUBS[p].name)}</h2>${p === 'tq' ? '<p class="newer">Tertiary and quaternary medicines are in the EML only. This app has no guide for that level.</p>' : ''}${differs}${cards}`;
   };
   app.innerHTML = `<p><a href="#/medicines">← Medicines</a></p><h1>${esc(m.name)}</h1>
     ${meta.length ? `<p class="muted">${esc(meta.join(' · '))}</p>` : ''}${short(index)}${isAntibiotic(m) ? '<p class="banner">Antibiotics are listed one at a time. The full treatment may need other medicines with this one, and a set duration.</p>' : ''}
