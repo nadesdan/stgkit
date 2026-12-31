@@ -62,6 +62,7 @@ E! Medium and high risk to high care.
 > Biperiden for dystonia; glucose for alcohol; support breathing.
 x paed-poisoning
 M! Dystonia: biperiden 1 mg (under 1), 2 mg (1–6), 3 mg (6–10) slow IV.
+M! Fever with dry skin and mouth (anticholinergic signs): a benzodiazepine is preferred to biperiden.
 M!@18.1.6 Ethanol with low glucose: dextrose 10% 2 mL/kg then infusion.
 M@18.1.14 Benzodiazepines: supportive; ventilate if needed.
 
@@ -71,6 +72,7 @@ M@18.1.14 Benzodiazepines: supportive; ventilate if needed.
 x phc-poisoning
 A! Protect staff; remove clothes, wash skin.
 M! Atropine 0.05 mg/kg, double every 3–5 minutes until secretions dry; no maximum.
+M! Intubating: use another relaxant than suxamethonium or mivacurium if possible; their effect can last much longer.
 M! Then infusion of 10–20% of the loading total per hour; wean over 24 hours or more.
 M Infuse undiluted atropine by syringe driver; without one, keep giving boluses.
 M Agitation or seizures: benzodiazepine.
@@ -145,7 +147,8 @@ A Minor or no envenomation: observe; no antivenom. Paracetamol for pain; update 
 M! Antivenom: rapid swelling, systemic or any neurotoxic signs.
 M! Polyvalent: 50 mL cytotoxic, 80–100 mL neurotoxic (up to 200 mL for black mamba), diluted in 50–100 mL saline over 30 minutes; same dose as adults.
 A! Be ready to treat anaphylaxis before any antivenom; observe 24 hours after it.
-M! Boomslang monovalent only for boomslang coagulopathy: 10 mL slow IV over 3–5 minutes.
+M! Boomslang monovalent only for boomslang coagulopathy: 10 mL slow IV over 3–5 minutes, or 10–20 mL in 50–100 mL over 5–10 minutes.
+M! The books differ: the adult guide (page 19.6) gives 20 mL to adults and children alike. Phone the poisons line 0861 555 777 for the dose.
 M Premedicate: adrenaline 1:1000 SC 0.01 mL/kg (max 0.25 mL).
 A No NSAIDs.
 M@18.2.4 Venom in eye: irrigate 15–20 minutes; refer.

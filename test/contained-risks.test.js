@@ -95,3 +95,18 @@ test('snakebite: swelling with abnormal clotting shows both antivenoms and who g
   const t = end('snake', { neuro: 'no', haem: 'yes', both: 'yes' });
   assert.match(t, /raised INR/); assert.match(t, /puff adder 80 mL/); assert.match(t, /monovalent antivenom 20 mL/);
 });
+
+test('emergency summaries: disputed doses show both printed figures (rows 74, 75, 78)', () => {
+  const sed = steps('paed-sedation').filter((t) => /haloperidol/i.test(t)).join(' ');
+  assert.match(sed, /0\.05 mg\/kg a day/); assert.match(sed, /0\.15 mg\/kg a day/); assert.match(sed, /specialist advice/);
+  for (const id of ['snakebite', 'phc-snakebite']) { const t = steps(id).join(' '); assert.match(t, /2\.5 cm an hour/); assert.match(t, /5 cm an hour in the adult|5 cm an hour here/); }
+  assert.match(steps('paed-snakebite').join(' '), /20 mL to adults and children alike/);
+  assert.match(steps('phc-sexual-assault').join(' '), /45 kg and over, all once: azithromycin 1 g, metronidazole and ceftriaxone/);
+});
+
+test('emergency summaries: reasons not to give a medicine are all shown (rows 76, 77, 79)', () => {
+  assert.match(steps('paed-rsi').join(' '), /malignant hyperthermia/);
+  assert.match(steps('phc-stemi').join(' '), /bleeding disorder/);
+  assert.match(steps('atrial-fibrillation').join(' '), /No DOAC with active bleeding/);
+  assert.match(steps('paed-tbi').join(' '), /sodium is over 160/);
+});

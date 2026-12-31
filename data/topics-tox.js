@@ -18,6 +18,7 @@ export const TOX_TOPICS = [
         u('Neurotoxic: paraesthesia, ptosis, drooling, dysphagia, weakness, respiratory failure (mambas, non-spitting cobras).'),
         u('Cytotoxic: pain, swelling, blisters, necrosis (puff and Gaboon adder, spitting cobras). Haemotoxic: bleeding, may be after 24 hours (boomslang, vine snake).'),
         u('Severe cytotoxicity: whole hand or foot swollen within 1 hour, to knee or elbow within 6 hours, whole limb within 12 hours, over 5 cm an hour, necrosis, threatened airway, shock, Hb below 8, platelets below 100, raised INR.', 'antivenom'),
+        s('The books differ on swelling speed: over 5 cm an hour here (page 19.5), over 2.5 cm an hour in the primary care guide (page 21.42) and the paediatric guide (page 18.34). Phone the Poisons Information Helpline 0861 555 777 if unsure.', 'antivenom'),
         u('Suspected boomslang: 20-minute whole blood clotting test (5 mL in a dry glass tube), repeated over days; INR, fibrinogen.', 'boomslang'),
       ],
       management: [

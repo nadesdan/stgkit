@@ -64,9 +64,11 @@ x haemophilia
 A! Pain or tingling in a joint means bleeding.
 A! No IM injections, aspirin, NSAIDs, joint aspiration or femoral stabs.
 M!@3.6.1 Factor VIII: minor 20–40 units/kg; major 40–50 units/kg.
+M!@3.6.1 Bleeding in the head, haemophilia A: factor VIII 40–50 units/kg 6 hourly. Phone the haemophilia centre at once.
 M!@3.6.2 Factor IX: minor 50 units/kg; major 50–80 units/kg.
 M! No factor: freeze-dried plasma 20 mL/kg.
 M Mouth bleeds: tranexamic acid 15–25 mg/kg 6–8 hourly; not with haematuria.
+M Tranexamic acid with factor IX complex or FEIBA: caution, preferably only 12 hours after the factor.
 M@3.6.1 Prophylaxis: 25 units/kg twice weekly.
 M No freeze-dried plasma: fresh frozen plasma 10–15 mL/kg over 20–30 minutes.
 E All, to a haemophilia centre.
