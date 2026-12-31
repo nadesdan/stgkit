@@ -7,6 +7,7 @@ A! Severe: under 2 months with danger sign, indrawing or rate over 60; indrawing
 M! Oxygen 1–2 L a minute if saturation under 90% or moderate to severe distress, aim 90–94%.
 M Non-severe: amoxicillin 45 mg/kg 12 hourly for 5 days.
 M! Severe: amoxicillin/clavulanate IV 25 mg/kg (amoxicillin) 8 hourly; then oral 45 mg/kg 12 hourly, 10 days total.
+M! Clavulanate: page 15.3 also says at most 10 mg/kg a day. With the 1.2 g vial (1 g amoxicillin, 200 mg clavulanate) the IV dose gives 15. Check with a pharmacist or senior.
 M Poor response: piperacillin/tazobactam 100 mg/kg 8 hourly plus amikacin 15 mg/kg daily.
 M MRSA: vancomycin 15 mg/kg 6 hourly over 1 hour for 14 days.
 M Atypical: azithromycin 5 mg/kg daily for 5 days.
@@ -19,6 +20,7 @@ E Not better 48–72 hours on second line, or ICU if saturation not held or tiri
 > Match cover to the setting.
 M Viral: supportive; oxygen if saturation under 90% or moderate to severe distress, aim 90–94%; no routine antivirals.
 M@15.1.1.2 Anaerobic: amoxicillin/clavulanate 25 mg/kg 8 hourly for at least 7 days.
+M@15.1.1.2 Clavulanate with the IV dose: the chapter also says at most 10 mg/kg a day. With the 1.2 g vial (1 g amoxicillin, 200 mg clavulanate) it gives 15. Check with a pharmacist or senior.
 M@15.1.1.4 Hospital-acquired (after 48–72 hours): piperacillin/tazobactam 100 mg/kg 8 hourly plus amikacin 15 mg/kg daily.
 A@15.1.1.5 Recurrent: exclude HIV, TB, foreign body and structural disease.
 E@15.1.1.5 Underlying chronic disease or deterioration.
@@ -51,6 +53,7 @@ E Discuss severe cases with a paediatrician.
 x lung-abscess-empyema
 M Drain effusions that are not small; chest drain for pus.
 M Empyema: amoxicillin/clavulanate IV 25 mg/kg 8 hourly or cefazolin 25 mg/kg 8 hourly.
+M Clavulanate with the IV dose: the chapter also says at most 10 mg/kg a day. With the 1.2 g vial (1 g amoxicillin, 200 mg clavulanate) it gives 15. Check with a pharmacist or senior.
 M Straw-coloured or blood-stained effusion: start TB treatment.
 M@15.3.2 Lung abscess: amoxicillin/clavulanate for at least 14 days; physiotherapy.
 E No response; abscess with no known cause.
@@ -61,6 +64,7 @@ E No response; abscess with no known cause.
 x bronchiectasis
 M Physiotherapy and postural drainage; nutrition; yearly influenza vaccine.
 M Exacerbation: amoxicillin/clavulanate IV 25 mg/kg 8 hourly, then oral 45 mg/kg 12 hourly, 10 days total.
+M Clavulanate with the IV dose: the chapter also says at most 10 mg/kg a day. With the 1.2 g vial (1 g amoxicillin, 200 mg clavulanate) it gives 15. Check with a pharmacist or senior.
 M Prophylaxis: azithromycin 5 mg/kg 3 days a week for 3 months, repeat after 6 months.
 E All patients.
 
@@ -76,6 +80,7 @@ M! Cannot swallow: hydrocortisone 4 mg/kg (max 100 mg) 6 hourly.
 M! Severe or poor response: salbutamol 2.5 mg (under 6) or 5 mg with ipratropium 0.25 mg, every 20 minutes for 2 hours.
 M! Oxygen to keep saturation 94% or more.
 M! Life-threatening: salbutamol 5 mg with ipratropium 0.5 mg every 15 minutes; hydrocortisone.
+M! Pages disagree on ipratropium here: the text gives 0.5 mg (page 15.21), the charts give 0.25 mg (pages 15.24 and 15.25). Ask a senior.
 M! Still poor: magnesium sulfate 50 mg/kg (max 2 g) over 20 minutes (consult paediatrician).
 M ICU only: salbutamol infusion, or aminophylline 5 mg/kg then 1 mg/kg/hour.
 M IV fluids no more than 50 mL/kg a day; no antibiotics or sedation.

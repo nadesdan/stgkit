@@ -39,10 +39,11 @@ x phc-meningitis tb-cryptococcal-meningitis
 A! CT before lumbar puncture if drowsy or focal; do not delay treatment.
 M! Isoniazid 15–20 mg/kg (max 450 mg), rifampicin 22.5–30 mg/kg (max 900 mg) daily.
 M! Pyrazinamide 35–45 mg/kg, ethionamide 17.5–22.5 mg/kg daily, 6–9 months.
+M! Under 3 kg: get expert advice. Tablet numbers by weight: Table 6, page 10.22.
 M! Prednisone 2 mg/kg daily for 4 weeks (max 60 mg), taper over 2.
 M Pyridoxine daily by weight and age.
 M If in doubt treat bacterial meningitis too.
-M Communicating hydrocephalus: acetazolamide 50 mg/kg a day plus furosemide 1 mg/kg a day for a month.
+M Communicating hydrocephalus: acetazolamide 50 mg/kg a day in 3 doses (maximum 1000 mg a day) plus furosemide 1 mg/kg a day in 2 doses (maximum 40 mg a dose) for a month.
 M Sodium under 130: correct about 4 mmol/L a day, never over 8.
 M@10.1.2.1 Miliary TB: treat as meningitis even if CSF normal.
 M Pyrazinamide at most 2000 mg, ethionamide at most 1000 mg a day.
@@ -66,8 +67,8 @@ x phc-tb-preventive-child
 A Give to well contacts under 5 years or with HIV, whatever the skin test.
 A! Never give preventive therapy to a child with active TB.
 M@10.3.1 HIV negative under 25 kg: rifampicin/isoniazid daily for 3 months.
-M@10.3.1 HIV or on nevirapine: isoniazid 10 mg/kg daily for 6 months.
+M@10.3.1 HIV or on nevirapine: isoniazid 10 mg/kg daily for 6 months (maximum 300 mg).
 M@10.3.2 Isoniazid-resistant source: rifampicin 15 mg/kg (under 10 years) or 10 mg/kg for 4 months.
-M@10.3.2 Rifampicin-resistant source: levofloxacin 15–20 mg/kg daily for 6 months.
+M@10.3.2 Rifampicin-resistant source: levofloxacin 15–20 mg/kg daily for 6 months (maximum 1000 mg).
 F Repeat after each new exposure.
 E@10.3.2 Pre-XDR or XDR source.

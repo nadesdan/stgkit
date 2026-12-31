@@ -1,7 +1,7 @@
 // Calculators for children. Kept apart from the adult ones in calc.js so neither is shown for the other.
 import { KID_DOSES, PEF } from '../data/kid-doses.js';
 import { PAEDS_DOSES, PHC_DOSES } from '../data/child-doses.js';
-import { DOSE_LIMITS } from '../data/dose-limits.js';
+import { DOSE_LIMITS, TABLE_NOTES, OPEN_BOTTOM } from '../data/dose-limits.js';
 import { outOfRange } from './problem.js';
 
 const num = (v) => (v === '' || v === null || v === undefined ? NaN : Number(v));
@@ -49,9 +49,12 @@ const tableFirst = (id, kg, per, unit) => {
   return text === NO_BAND ? `the dosing table has no row for this weight. By ${per} ${unit}/kg: ${tidy(per * kg)} ${unit}` : `table dose ${text}. ${per} ${unit}/kg alone would be ${tidy(per * kg)} ${unit}`;
 };
 
-const rowText = (table, r) => {
-  const forms = r.forms.map((f, i) => (f === '–' || f === '-' ? '' : `${table.forms[i]}: ${f}`)).filter(Boolean);
-  return [`${r.band}: ${r.dose}`, ...forms, `Appendix IV page ${r.page}`].join('\n');
+// A row such as "<11 kg" gives every small baby the same dose, so the weight-based dose is shown beside it.
+const lowNote = (id, r, kg) => (r.min === 0 && OPEN_BOTTOM[id] ? `This row has no lowest weight. By ${OPEN_BOTTOM[id]} mg/kg: ${tidy(OPEN_BOTTOM[id] * kg)} mg. If they differ, check before giving.` : '');
+const rowText = (table, r, kg) => {
+  const extra = TABLE_NOTES[`${table.id}|${r.band}`] || {};
+  const forms = r.forms.map((f, i) => (f === '–' || f === '-' || i === extra.hide ? '' : `${table.forms[i]}: ${f}`)).filter(Boolean);
+  return [`${r.band}: ${r.dose}`, ...forms, extra.note, lowNote(table.id, r, kg), `Appendix IV page ${r.page}`].filter(Boolean).join('\n');
 };
 
 export const kidCalcs = {
@@ -206,10 +209,11 @@ export const kidCalcs = {
     run: ({ kg, age }) => {
       kg = num(kg); age = num(age);
       if (!kidWeight(kg)) return null;
-      return [`Adrenaline 1:1000 ${tidy(Math.min(0.01 * kg, 0.5))} mL IM; repeat in 5 minutes if no better`,
+      return [`Adrenaline 1:1000 ${tidy(Math.min(0.01 * kg, 0.5))} mL IM (0.01 mL/kg); repeat in 5 minutes if no better`,
+        bandText('adrenaline', kg) === NO_BAND ? '' : `Dosing table for the same dose: ${bandText('adrenaline', kg)}`,
         `Low blood pressure: sodium chloride 0.9% ${ml(20 * kg)} mL over 5 to 10 minutes`,
         'Wheeze: salbutamol 2.5–5 mg with ipratropium 0.25 mg, made up to 4 mL', `Hydrocortisone IM or slow IV, ${tableFirst('hydrocortisone-anaphylaxis', kg, 5, 'mg')}`,
-        !pos(age) ? 'Promethazine: enter the age' : age > 2 ? `Promethazine IM or slow IV, ${tableFirst('promethazine', kg, 0.25, 'mg')}` : 'Promethazine: only over 2 years'].join('\n');
+        !pos(age) ? 'Promethazine: enter the age' : age > 2 ? `Promethazine IM or slow IV, ${tableFirst('promethazine', kg, 0.25, 'mg')}` : 'Promethazine: only over 2 years'].filter(Boolean).join('\n');
     } },
   phcSeizure: { group: PHC_GROUP, title: 'Child seizure (clinic, under 12)', source: 'Primary care STG 21.2.11, pages 21.31 and 21.32. Stop any seizure lasting over 5 minutes.',
     notes: ['Watch breathing: benzodiazepines can depress it.', 'Section 15.5.1 gives a different midazolam dose for under 13s. Appendix IV gives banded doses.'],
@@ -236,7 +240,7 @@ export const kidCalcs = {
       const col = pct <= 20 ? 0 : pct <= 30 ? 1 : pct <= 40 ? 2 : 3;
       return `First 8 hours: ${row[2][col]} mL/hour\nNext 16 hours: ${row[3][col]} mL/hour`;
     } },
-  kidDose: { group: DOSE_GROUP, title: 'Child dose by weight', source: 'Primary care STG, Appendix IV Standard Paediatric Dosing Tables, 1 December 2026. These are primary care regimens, not hospital ones.',
+  kidDose: { group: DOSE_GROUP, title: 'Child dose by weight', source: 'Primary care STG, Appendix IV Standard Paediatric Dosing Tables, 18 August 2026: page numbers are from this file. The 1 December 2026 copy in the book prints the same doses. These are primary care regimens, not hospital ones.',
     notes: ['Check the indication, the route and the maximum before prescribing. Hospital doses may differ.'],
     fields: [['drug', 'Medicine', '', KID_DOSES.map((t) => [t.id, t.drug])], WEIGHT],
     link: ['excerpts/dosing/appendix-4.pdf', 'Open the original tables (PDF)'],
@@ -250,7 +254,7 @@ export const kidCalcs = {
       if (!kidWeight(kg)) return null;
       const row = bandFor(t, kg);
       if (!row) return `${head}\nNo band for ${r2(kg)} kg in this table. Open the original page ${t.rows[0].page}${extra}`;
-      return `${head}\n${rowText(t, row)}${extra}`;
+      return `${head}\n${rowText(t, row, kg)}${extra}`;
     } },
 };
 
@@ -275,9 +279,18 @@ export function doseText(d, kg, guideName) {
     lines.push(`${range(stop)} ${d.unit} ${d.how} (${rate})`, `The dosing table prints more: ${bandText(limit.table, kg)}`);
   } else if (limit.table) {
     // The section sends the reader to the table, so the table is the answer and mg/kg is the check.
-    lines.push(row ? `Dosing table: ${bandText(limit.table, kg)}, ${d.how}` : `The dosing table has no row for this weight. ${d.how}`, `By weight alone (${rate}): ${range(stop)} ${d.unit}`);
+    const extra = (row && TABLE_NOTES[`${limit.table}|${row.band}`]) || {};
+    lines.push(row ? `Dosing table: ${bandText(limit.table, kg)}, ${extra.how ? d.how.replace(/\S+ hourly/, extra.how) : d.how}` : `The dosing table has no row for this weight. ${d.how}`, `By weight alone (${rate}): ${range(stop)} ${d.unit}`);
+    if (extra.how) lines.push(extra.note);
+  } else if (limit.bands) {
+    const printed = limit.bands.filter(([from, to]) => kg >= from && (to === null || kg <= to));
+    const low = Math.min(d.lo * kg, stop), high = Math.min(top, stop);
+    lines.push(printed.length ? `Printed by weight: ${printed.map(([, , dose, band]) => `${dose} ${d.unit} (${band})`).join(' or ')}, ${d.how}` : `The page prints fixed doses only from ${limit.bands[0][0]} kg, so this is by weight, ${d.how}`,
+      `By ${rate}: ${range(stop)} ${d.unit}`);
+    if (printed.some(([, , dose]) => dose < low || dose > high)) lines.push(`Page ${limit.bandPage} prints both and they don't agree. Ask a doctor which to give.`);
   } else lines.push(`${range(stop)} ${d.unit} ${d.how} (${rate})`);
-  if (top > stop) {
+  if (top > stop && limit.bands) lines.push(`Stopped at ${stop} ${d.unit}, the most this page prints for a child (over 50 kg)`);
+  else if (top > stop) {
     lines.push(d.max ? `Stopped at the printed maximum, ${big(d.max)} ${d.unit}`
       : `Stopped at the adult dose, ${big(stop)} ${d.unit} (${limit.stop[1]}). This is the app’s limit: the STG prints no child maximum. By weight alone: ${range(Infinity)} ${d.unit}`);
   } else if (!d.max && !limit.stop && !limit.table && !limit.young && !limit.upTo && !d.unit.startsWith('mL')) {

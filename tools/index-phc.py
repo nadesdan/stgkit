@@ -46,7 +46,9 @@ for s in index:
     lines = [x.strip() for x in main[s['pdfPage'] - 1].get_text().split('\n')]
     hit = [x for x in lines if re.fullmatch(ch + r'\.\d{1,3}', x)]
     tail = [m[1] for x in lines if (m := re.search(r'\b(' + ch + r'\.\d{1,3})$', x)) and 'updated' in x.lower()]
-    s['page'] = (tail or hit or [None])[-1]
+    # a bare "8.2" can be the section number itself, not the page number
+    footer = [x for x in hit if not (s['n'] + '.').startswith(x + '.')]
+    s['page'] = (tail or footer or hit or [None])[-1]
 for ch, name in NEWER.items():
     d = pymupdf.open(f'guidelines/phc/{name}')
     index += sections(d, name, 0, len(d), only=ch)

@@ -89,7 +89,7 @@ test('every size limit belongs to a real dose with no printed maximum', () => {
 });
 
 test('with no printed maximum the dose stops at the adult dose and says so', () => {
-  for (const [id, limit] of Object.entries(DOSE_LIMITS).filter(([, l]) => l.stop && !l.table && !l.upTo)) {
+  for (const [id, limit] of Object.entries(DOSE_LIMITS).filter(([, l]) => l.stop && !l.table && !l.upTo && !l.bands)) {
     const [guide, d] = row(id);
     const top = 79 * (d.hi ?? d.lo);
     const out = doseText(d, 79, guide);

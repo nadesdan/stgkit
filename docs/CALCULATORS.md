@@ -74,7 +74,7 @@ What the tests check (`test/calculators.test.js`, `test/calc.test.js`, `test/kid
 | Child anaphylaxis (clinic) | Primary care STG 21.2.10, pages 21.29 and 21.30. | 21.29 and 21.30 | 0.01 and 20 mL/kg |
 | Child seizure (clinic, under 12) | Primary care STG 21.2.11, pages 21.31 and 21.32. Stop any seizure lasting over 5 minutes. | 21.31 and 21.32 | 0.5 × 10 = 5 mg = 1 mL; rectal 5 mg; phenobarbital row over 7 to 11 kg: 180 mg |
 | Child burns drip rate (clinic) | Primary care STG 21.3.2, Table 21.10, pages 21.46 and 21.47. | 21.46 and 21.47 | printed row over 17.5 to 25 kg, over 20 to 30%: 155 then 110 |
-| Child dose by weight | Primary care STG, Appendix IV Standard Paediatric Dosing Tables, 1 December 2026. These are primary care regimens, not hospital ones. | AIV.2 | printed row over 7 to 11 kg: 375 mg |
+| Child dose by weight | Primary care STG, Appendix IV Standard Paediatric Dosing Tables, 18 August 2026: page numbers are from this file. The 1 December 2026 copy in the book prints the same doses. These are primary care regimens, not hospital ones. | AIV.2 | printed row over 7 to 11 kg: 375 mg |
 
 ## Child dosing tables (primary care, Appendix IV)
 
@@ -290,12 +290,12 @@ Rows were compared with the book by script, and the HIV chart by eye on the page
 | Boils, abscess and impetigo: Up to 7 years: flucloxacillin | 12–25 mg/kg | 5.6 | dosing table first |
 | Dry and itchy skin: Chlorphenamine | 0.1 mg/kg | 5.4 | dosing table first |
 | Urticaria, angioedema and drug eruptions: Airway obstruction: adrenaline 1:1000 | 0.01 mL/kg | 5.26 | printed maximum 0.3 mL |
-| Labour and delivery: Pain: morphine | 0.1 mg/kg | 6.6 | printed maximum 10 mg |
+| Labour and delivery: Pain: morphine | 0.1 mg/kg | 6.24 | printed maximum 10 mg |
 | Newborn resuscitation: Adrenaline 1:10 000 | 0.1 mL/kg | 6.28 | volume |
 | Newborn resuscitation: Naloxone | 0.1 mg/kg | 6.28 | newborn or infant dose |
 | Sick or small newborn: Newborn low glucose: dextrose 10% | 2 mL/kg | 6.32 | volume |
 | Sick or small newborn: Suspected infection: ceftriaxone | 80 mg/kg | 6.31 | dosing table first |
-| Acute kidney injury and nephritic or nephrotic syndrome: High blood pressure: nifedipine | 0.25–0.5 mg/kg | 8.7 | app limit: adult dose 10 mg (the printed dose over 50 kg, Primary care STG 8.2, page 8.7); adult dose or note shown, no stop |
+| Acute kidney injury and nephritic or nephrotic syndrome: High blood pressure: nifedipine | 0.25–0.5 mg/kg | 8.7 | printed doses by weight first |
 | Chronic kidney disease: Overload: furosemide | 1 mg/kg | 8.5 | dosing table first |
 | Urinary tract infection: Amoxicillin/clavulanate (amoxicillin part), up to 35 kg | 45 mg/kg | 8.11 | printed maximum 1500 mg; dosing table first; only up to 35 kg |
 | Urinary tract infection: Awaiting transfer: ceftriaxone | 80 mg/kg | 8.11 | printed maximum 1000 mg; dosing table first |
