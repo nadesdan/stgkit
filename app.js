@@ -6,7 +6,7 @@ import { TOOL_TABLES } from './data/tool-tables.js';
 import { EDITION, REUSE, ERRATA } from './data/sources.js';
 import { search } from './js/search.js';
 import { lookup, vocabulary, readCode, lookupCode, coveredBy } from './js/lookup.js';
-import { walk, setAnswer, visibleBlocks } from './js/flow.js';
+import { walk, setAnswer, visibleBlocks, unsureAnswers } from './js/flow.js';
 import { newCase, openCase, addStep, goToStep, touchCase, caseLapsed, leaveTopic, step } from './js/flow-case.js';
 import { TOOL_LINKS, KID_TOOL_LINKS, PHC_TOOL_LINKS } from './data/tool-links.js';
 import { kidCalcs, PAEDS_GROUP, DOSE_GROUP, PHC_GROUP, PAEDS_DOSE_GROUP, PHC_DOSE_GROUP, DOSE_LINKS } from './js/kid-calc.js';
@@ -769,7 +769,7 @@ function figureHtml(id) {
 }
 
 function stepsHtml(topic, steps) {
-  return `<ol class="steps">${orderedSteps(steps).map((st) => `<li class="${st.urgent ? 'urgent' : ''}">${st.urgent ? '<span class="u-label">Urgent</span>' : ''}${stepText(st)}${fromHtml(topic, st)}</li>`).join('')}</ol>`;
+  return `<ol class="steps">${orderedSteps(steps).map((st) => `<li class="${st.urgent ? 'urgent' : ''}">${st.urgent ? '<span class="u-label">Urgent</span>' : ''}${stepText(st)}${fromHtml(topic, st)}${st.app ? '<span class="from">Not in the STG</span>' : ''}</li>`).join('')}</ol>`;
 }
 
 // Where the advice on a flow page comes from. A step taken from another topic says so beside it.
@@ -780,7 +780,7 @@ function fromHtml(topic, st) {
   return other ? `<a class="from" href="#/topic/${other.id}">${citeFrom(topic, other)}</a>` : '';
 }
 function flowSource(topic, steps) {
-  const used = [...new Set(steps.filter((st) => !st.from).map((st) => topic.sources[st.src || 'main']))];
+  const used = [...new Set(steps.filter((st) => !st.from && !st.app).map((st) => topic.sources[st.src || 'main']))];
   if (!used.length) return ''; // every step names its own source
   return `<p class="muted flowsrc">Source: ${used.map(cite).join('; ')}. <a href="#/topic/${topic.id}/guideline">Open the page</a></p>`;
 }
@@ -941,11 +941,13 @@ function paintFlow(topic, flow, { note = '', error = '', moved = false } = {}) {
     const n = flow.nodes[p.nodeId];
     return `<li><span><span class="q">${esc(n.title)}</span><br><span class="a">${esc(p.label)}</span></span><button class="link" data-edit="${p.nodeId}" aria-label="Change answer: ${esc(n.title)}">Change</button></li>`;
   }).join('');
+  const asked = unsureAnswers(flow, r.path);
+  const unsure = asked.length ? `Not sure about: ${asked.join(', ')}. The route taken from there is this app's choice, not the STG's.` : '';
   let body = '';
   if (node) {
     const prev = fs.answers[cur];
     const doNow = node.now ? `<div class="donow"><h3>Do now</h3>${stepsHtml(topic, node.now)}</div>` : '';
-    const own = (node.now || []).filter((st) => !st.from);
+    const own = (node.now || []).filter((st) => !st.from && !st.app);
     const source = flowSource(topic, own.length ? own : [{ src: node.src }]);
     if (node.type === 'choice') {
       body = `<div class="card"><h2 tabindex="-1">${esc(node.title)}</h2>${doNow}<p>${esc(node.prompt)}</p><div class="opts">${node.options.map((o) => `<button class="opt ${/unsure|unknown/.test(o.id) ? 'uncertain' : ''}" data-ans="${o.id}" aria-pressed="${prev === o.id}">${esc(o.label)}</button>`).join('')}</div>${source}</div>`;
@@ -954,7 +956,7 @@ function paintFlow(topic, flow, { note = '', error = '', moved = false } = {}) {
     }
   } else if (r.outcome) {
     const o = r.outcome;
-    body = `<div class="card ${o.urgent ? 'urgent' : ''}"><h2 tabindex="-1">${esc(o.title)}</h2><p><strong>${esc(o.lead)}</strong></p>${cautionsHtml(topic.id)}${visibleBlocks(o, r.path).map((b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}${stepsHtml(topic, b.steps)}`).join('')}${flowSource(topic, visibleBlocks(o, r.path).flatMap((b) => b.steps))}<div class="actions"><button class="btn primary" id="copy">Copy summary</button><button class="btn" data-new>New case</button></div><p class="muted" id="copied" aria-live="polite"></p></div>`;
+    body = `<div class="card ${o.urgent ? 'urgent' : ''}"><h2 tabindex="-1">${esc(o.title)}</h2><p><strong>${esc(o.lead)}</strong></p>${cautionsHtml(topic.id)}${visibleBlocks(o, r.path).map((b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}${stepsHtml(topic, b.steps)}`).join('')}${flowSource(topic, visibleBlocks(o, r.path).flatMap((b) => b.steps))}${unsure ? `<p class="muted flowsrc">${esc(unsure)}</p>` : ''}<div class="actions"><button class="btn primary" id="copy">Copy summary</button><button class="btn" data-new>New case</button></div><p class="muted" id="copied" aria-live="polite"></p></div>`;
   }
   $app.innerHTML = `${headerHtml(topic, 'flow')}
     ${note ? `<p class="flownote" role="status">${esc(note)}</p>` : ''}${trail ? `<div class="flowbar">${fs.editing ? '<button class="btn" id="keep">Keep this answer</button>' : ''}<button class="btn" data-new>New case</button></div>` : ''}<ol class="trail">${trail}</ol>${body}`;
@@ -975,7 +977,7 @@ function paintFlow(topic, flow, { note = '', error = '', moved = false } = {}) {
   $app.querySelector('#copy')?.addEventListener('click', async () => {
     const text = caseSummary({ topic: topic.title, edition: GUIDES[guideOf(topic)].edition.edition, outcome: r.outcome,
       path: r.path.map((p) => ({ q: flow.nodes[p.nodeId].title, a: p.label })),
-      blocks: [...(CAUTIONS[topic.id] ? [{ title: 'Caution', steps: CAUTIONS[topic.id].map((c) => c.text) }] : []), ...visibleBlocks(r.outcome, r.path).map((b) => ({ title: b.title, steps: orderedSteps(b.steps).map((s) => (s.from ? `${s.t} (${citeFrom(topic, byId(s.from))})` : s.t)) }))] });
+      blocks: [...(CAUTIONS[topic.id] ? [{ title: 'Caution', steps: CAUTIONS[topic.id].map((c) => c.text) }] : []), ...visibleBlocks(r.outcome, r.path).map((b) => ({ title: b.title, steps: orderedSteps(b.steps).map((s) => (s.from ? `${s.t} (${citeFrom(topic, byId(s.from))})` : s.app ? `${s.t} (not in the STG)` : s.t)) })), ...(unsure ? [{ title: 'Unsure answers', steps: [unsure] }] : [])] });
     const done = await copyText(text);
     $app.querySelector('#copied').textContent = done ? 'Copied. Paste into your note or message.' : 'Could not copy on this device.';
   });

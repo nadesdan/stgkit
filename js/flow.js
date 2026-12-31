@@ -63,6 +63,9 @@ export function setAnswer(flow, answers, nodeId, value) {
   return pruned;
 }
 
+/** Questions answered "unsure" or "don't know". What a flow does next is the app's choice, unless the STG covers it (`covered`). */
+export const unsureAnswers = (flow, path) => path.filter((p) => /unsure|unknown|not_available/.test(p.bucket) && !flow.nodes[p.nodeId].covered).map((p) => flow.nodes[p.nodeId].title);
+
 /** Outcome blocks visible for this path. `when` = {nodeId: bucket | [buckets]} */
 export function visibleBlocks(outcome, path) {
   return (outcome.blocks || []).filter((b) => {

@@ -11,7 +11,7 @@ export const CASES = {
     [{ kval: 6, ecg: 'no' }, 'k_recheck', /Repeat/, INSULIN_DOSE],
     [{ kval: 5.8, ecg: 'yes' }, 'k_ecg', /senior help/, INSULIN_DOSE],
     [{ kval: 5.8, ecg: 'unsure' }, 'k_noecg', /12-lead ECG/, INSULIN_DOSE],
-    [{ kval: 'unknown', ecg_nok: 'yes' }, 'k_ecg_nok', /senior help[\s\S]*does not say/, INSULIN_DOSE],
+    [{ kval: 'unknown', ecg_nok: 'yes' }, 'k_ecg_nok', /does not say[\s\S]*senior help/, /\d+ mL|\d+ units/],
     [{ kval: 'unknown', ecg_nok: 'unsure' }, 'k_nok', /urgent potassium/, INSULIN_DOSE],
     [['unknown', 'no'], 'k_nok', /urgent potassium/, INSULIN_DOSE],
   ],
@@ -36,7 +36,7 @@ export const CASES = {
     [{ glu: 6, onset: 3.1, sah: 'no' }, 'st_late', /Aspirin 300 mg/, /alteplase/],
     [{ glu: 6, onset: 30, sah: 'unsure' }, 'st_check', /not give aspirin/, /alteplase|spirin \d+/],
     [{ glu: 6, onset: 30, sah: 'yes' }, 'st_haem', /not give aspirin[\s\S]*CT/, /alteplase|spirin \d+/],
-    [{ glu: 6, onset: 'unknown' }, 'st_time', /last known well[\s\S]*does not cover/, /spirin \d+/],
+    [{ glu: 6, onset: 'unknown' }, 'st_time', /does not cover[\s\S]*when the symptoms began[\s\S]*specialist advice/, /spirin \d+/],
     [[6, 2, 'haem'], 'st_haem', /not give aspirin/, /alteplase|spirin \d+/],
   ],
   dka: [
@@ -79,7 +79,7 @@ export const CASES = {
   ],
   ecl: [
     [{ loaded: 'no' }, 'e_load', /4 g in 200 mL/],
-    [{ loaded: 'unsure' }, 'e_unsure', /chart[\s\S]*senior help/, /5 g IM/],
+    [{ loaded: 'unsure' }, 'e_unsure', /does not say[\s\S]*senior help/, /5 g IM/],
     [{ loaded: 'yes', tox: 'unsure' }, 'e_tox', /calcium gluconate/],
     [{ loaded: 'yes', tox: 'no', refit: 'yes' }, 'e_refit', /2 g over 10 minutes/],
     [{ loaded: 'yes', tox: 'no', refit: 'no' }, 'e_maint', /5 g IM/],
@@ -116,7 +116,7 @@ export const CASES = {
   ],
   copd: [
     [['yes'], 'c_icu', /1–2 L\/min[\s\S]*Prednisone 40 mg[\s\S]*azithromycin/],
-    [['unsure'], 'c_icu', /ICU referral/],
+    [['unsure'], 'c_icu', /ventilatory support/],
     [['no', 'yes'], 'c_niv', /non-invasive/i],
     [['no', 'no'], 'c_med', /Prednisone 40 mg/],
     [['no', 'not_available'], 'c_nogas', /not give high-flow oxygen[\s\S]*Prednisone 40 mg/],
@@ -168,7 +168,7 @@ export const CASES = {
     [['no', 'pre'], 'a_pre', /volume status/],
     [['no', 'post'], 'a_post', /Monitor/],
     [['no', 'intrinsic'], 'a_intr', /Stop nephrotoxins/],
-    [['no', 'unsure'], 'a_work', /Check K/],
+    [['no', 'unsure'], 'a_work', /volume status/],
   ],
   ugib: [
     [['yes', 'yes'], 'u_var', /ligation[\s\S]*large-bore/],
@@ -178,7 +178,7 @@ export const CASES = {
     [['yes', 'no'], 'u_non', /1–2 L IV/],
   ],
   mening: [
-    [['no'], 'm_other', /Re-examine/, /eftriaxone/],
+    [['no'], 'm_other', /Examine again/, /eftriaxone/],
     [['yes', 'yes'], 'm_ct', /ceftriaxone 2 g[\s\S]*CT brain before/],
     [['unsure', 'unsure'], 'm_ct', /ceftriaxone 2 g/],
     [['yes', 'no'], 'm_lp', /ceftriaxone 2 g[\s\S]*Lumbar puncture/],
@@ -194,7 +194,7 @@ export const CASES = {
   ],
   cell: [
     [['yes'], 'l_nec', /debridement/],
-    [['unsure'], 'l_nec', /Do not wait/],
+    [['unsure'], 'l_nec', /do not wait/],
     [['no', 'yes'], 'l_iv', /Cefazolin 1 g/],
     [['no', 'unsure'], 'l_iv', /Cefazolin 1 g/],
     [['no', 'no'], 'l_oral', /Cefalexin 500 mg/, /Cefazolin/],

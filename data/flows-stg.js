@@ -10,6 +10,8 @@ import { RENAL_TOPICS } from './topics-renal.js';
 import { TOX_TOPICS } from './topics-tox.js';
 const TOPICS = [...BLOOD_TOPICS, ...CARDIO_TOPICS, ...EMERGENCY_TOPICS, ...ENDO_TOPICS, ...OBS_TOPICS, ...RENAL_TOPICS, ...TOX_TOPICS];
 
+const a = (t) => ({ t, app: true });
+const au = (t) => ({ t, urgent: true, app: true });
 const C = (title, prompt, opts) => ({ type: 'choice', title, prompt, options: opts.map(([id, label, next]) => ({ id, label, next })) });
 const N = (title, prompt, unit, min, max, branches, els, unk) => ({ type: 'number', title, prompt, unit, min, max, branches, else: els, unknown: unk });
 const YNU = (y, n, u) => [['yes', 'Yes', y], ['no', 'No', n], ['unsure', 'Unsure / cannot assess yet', u]];
@@ -86,8 +88,8 @@ const list = [
   F('pet', 'preeclampsia', 'Pre-eclampsia: guided flow', 'fit', (O) => ({
     fit: C('Seizure', 'Has there been a seizure?', YNU('pe_fit', 'bp', 'bp')),
     bp: C('Blood pressure', 'Systolic 160 or more, or diastolic 110 or more?', YNU('oral', 'features', 'pe_bp')),
-    pe_bp: O(true, 'Measure the BP now', 'Treatment depends on it.', { t: 'Measure BP now, by hand if needed, then answer again. 160/110 or more needs treatment in high care.', urgent: true }, 'Monitor BP'),
-    pe_check: O(true, 'Look for severe features now', 'Severe features need magnesium and specialist care.', { t: 'Send platelets, ALT, AST and creatinine. Ask about headache, visual symptoms and upper abdominal pain, and check for pulmonary oedema. Then answer again.', urgent: true }, 'Severe features: specialist', 'Oral: methyldopa'),
+    pe_bp: O(true, 'Measure the BP now', 'Treatment depends on it.', au('Measure BP now, by hand if needed, then answer again.'), { t: '160/110 or more needs treatment in high care.', urgent: true }, 'Monitor BP'),
+    pe_check: O(true, 'Look for severe features now', 'Severe features need magnesium and specialist care.', au('Send platelets, ALT, AST and creatinine. Ask about headache, visual symptoms and upper abdominal pain, and check for pulmonary oedema. Then answer again.'), 'Severe features: specialist', 'Oral: methyldopa'),
     oral: C('Oral route', 'Can the patient swallow tablets?', [['yes', 'Yes', 'pe_nif'], ['no', 'No, or oral treatment not enough', 'pe_lab'], ['unsure', 'Unsure', 'pe_lab']]),
     features: C('Severe features', 'Low platelets, raised liver enzymes or creatinine, upper abdominal pain, headache, visual symptoms or pulmonary oedema?', YNU('pe_severe', 'pe_std', 'pe_check')),
     pe_fit: O(true, 'Eclampsia', 'Open the eclampsia topic now.', { t: 'Left lateral, clear airway, oxygen to keep saturation above 90%. Then magnesium sulfate 4 g in 200 mL sodium chloride 0.9% IV over 20 minutes.', urgent: true, from: 'eclampsia' }, 'Severe features: magnesium'),
@@ -101,7 +103,7 @@ const list = [
     tox: C('Toxicity', 'Knee reflexes absent, urine below 100 mL in 4 hours, or respiratory rate below 16?', YNU('e_tox', 'refit', 'e_tox')),
     refit: C('Further fit', 'Another seizure?', YNU('e_refit', 'e_maint', 'e_refit')),
     e_load: O(true, 'Start treatment', 'Magnesium sulfate now.', 'Left lateral', 'Magnesium sulfate 4 g', 'Then 5 g IM', 'STOP if', 'Refer all to high'),
-    e_unsure: O(true, 'Find out if magnesium was given', 'Check the chart and ask the referring team now.', { t: 'The STG does not say what to do if this stays unclear: get senior help before giving a loading dose.', urgent: true }, 'STOP if', { t: 'If no loading dose was given, it is due now: answer again with "No".', urgent: true }, 'Left lateral', 'Refer all to high'),
+    e_unsure: O(true, 'Find out if magnesium was given', 'The loading dose comes first, and only once.', au('The STG does not say what to do if this stays unclear. Get senior help before giving a loading dose.'), 'STOP if', { t: 'If no loading dose was given, it is due now.', urgent: true }, 'Left lateral', 'Refer all to high'),
     e_tox: O(true, 'Possible magnesium toxicity', 'Stop magnesium.', 'STOP if', 'Respiratory depression', 'Refer all to high'),
     e_refit: O(true, 'Another seizure', 'Extra magnesium, then benzodiazepine.', 'Another fit', 'Left lateral', 'STOP if', 'Refer all to high'),
     e_maint: O(true, 'Maintenance', 'Continue magnesium and monitor.', 'Then 5 g IM', 'STOP if', 'Keep checking reflexes', 'Refer all to high'),
@@ -171,7 +173,7 @@ const list = [
     volume: C('Hydration', 'What is the fluid state?', [['dry', 'Dehydrated', 'hn_dry'], ['over', 'Overloaded', 'hn_over'], ['normal', 'Normal', 'hn_workup'], ['unsure', 'Unsure', 'hn_workup']]),
     hn_severe: O(true, 'Severe symptoms', '5% saline 60 mL; limit the rise.', 'Below 120 with severe', 'Total rise no more', 'Consult a specialist before', 'Monitor sodium'),
     hn_moderate: O(true, 'Below 120, less severe', '5% saline 30 mL; limit the rise.', 'Below 120 with mild', 'Total rise no more', 'Consult a specialist before', 'Monitor sodium'),
-    hn_unsure: O(true, 'Severity unclear', 'Get senior advice now.', 'Severe symptoms', 'Consult a specialist before', 'Total rise no more'),
+    hn_unsure: O(true, 'Severity unclear', 'Consult a specialist before IV sodium chloride.', 'Severe symptoms', 'Consult a specialist before', 'Total rise no more'),
     hn_normal: O(false, 'Not low', 'Low is below 135 mmol/L.', { t: 'Sodium is 135 mmol/L or more: not hyponatraemia.' }),
     hn_unknown: O(true, 'Sodium not known', 'Measure sodium before treating.', 'Severe symptoms'),
     hn_dry: O(false, 'Dehydrated, 120 or more', '0.9% saline.', 'Above 120, dehydrated', 'Total rise no more', 'Monitor sodium'),
@@ -184,13 +186,13 @@ const list = [
     sympt_mild: C('Severity', 'Paralysis, rhabdomyolysis, arrhythmia, weak breathing or ECG change?', YNU('k_iv', 'vomit', 'k_senior')),
     vomit: C('Oral route', 'Vomiting?', YNU('k_senior', 'k_oral', 'k_senior')),
     k_iv: O(true, 'Severe and symptomatic', 'IV potassium, always diluted.', 'Severe or symptomatic', 'Ampoules must always', 'Check potassium after'),
-    k_senior: O(true, 'Get senior advice on the route', 'The STG gives IV potassium for severe, symptomatic cases, and tablets for 3 to 3.4 without vomiting. It does not cover this case.',
-      { t: 'Do an ECG, check for muscle and breathing weakness, and get senior advice on IV or oral potassium.', urgent: true }, 'Ampoules must always', 'Find the cause'),
+    k_senior: O(true, 'The STG does not cover this case', 'The STG gives IV potassium for severe, symptomatic cases, and tablets for 3 to 3.4 without vomiting.',
+      au('Do an ECG, check for muscle and breathing weakness, and get senior advice on IV or oral potassium.'), 'Ampoules must always', 'Find the cause'),
     k_oral: O(false, 'Mild to moderate', 'Oral replacement.', 'Mild to moderate', 'Continue until', 'Find the cause'),
-    k_normal: O(false, 'Not low', 'The STG defines low as below 3.5 mmol/L.', { t: 'Potassium is 3.5 mmol/L or more: not hypokalaemia. Look for another cause of the symptoms.' }),
+    k_normal: O(false, 'Not low', 'The STG defines low as below 3.5 mmol/L.', { t: 'Potassium is 3.5 mmol/L or more: not hypokalaemia.' }),
     k_high: O(true, 'Potassium is high, not low', 'Give no potassium.', { t: 'K⁺ is above 6.0 mmol/L: this needs emergency treatment for hyperkalaemia. Open the hyperkalaemia topic now.', urgent: true, from: 'hyperkalaemia' }),
-    k_unknown: O(true, 'Potassium not known', 'Give no potassium until the level is known.',
-      { t: 'Send an urgent potassium and do a 12-lead ECG, then answer again.', urgent: true }),
+    k_unknown: O(true, 'Potassium not known', 'The STG gives potassium by level.',
+      au('Give no potassium until the level is known. Send an urgent potassium and do a 12-lead ECG, then answer again.')),
   })),
   F('bleed', 'shock-hypovolaemic', 'Bleeding shock: guided flow', 'trauma', (O) => ({
     trauma: C('Cause', 'Trauma related?', YNU('hours', 'h_medical', 'hours')),

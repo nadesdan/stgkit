@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { coverage } from '../tools/flow-coverage.mjs';
 import { FLOWS } from '../data/flows.js';
 import { findTopic } from '../data/guides.js';
-import { walk, visibleBlocks } from '../js/flow.js';
+import { walk, visibleBlocks, unsureAnswers } from '../js/flow.js';
 import { CASES, byQuestion } from './flow-cases.js';
 
 const shown = (r) => [r.outcome.title, r.outcome.lead, ...visibleBlocks(r.outcome, r.path).flatMap((b) => b.steps.map((x) => x.t))].join('\n');
@@ -43,4 +43,21 @@ test('a step taken from another topic names a real one', () => {
   for (const f of Object.values(FLOWS)) for (const n of Object.values(f.nodes)) {
     for (const x of [...(n.now || []), ...(n.blocks || []).flatMap((b) => b.steps)]) if (x.from) assert.ok(findTopic(x.from)?.sources, `${f.id}: ${x.from}`);
   }
+});
+
+test('advice the STG does not print is labelled, and cites no page', () => {
+  for (const f of Object.values(FLOWS)) for (const [id, n] of Object.entries(f.nodes)) {
+    for (const x of [...(n.now || []), ...(n.blocks || []).flatMap((b) => b.steps)]) {
+      if (x.app) assert.ok(!x.from && !x.src || f.id === 'hyperk', `${f.id}.${id}: ${x.t}`);
+      else assert.doesNotMatch(x.t, /senior (help|advice|input|review)|answer again|change the answer/i, `${f.id}.${id}`);
+    }
+  }
+});
+
+test('unsure answers are named, except where the STG says what to do', () => {
+  const names = (id, given) => unsureAnswers(FLOWS[id], walk(FLOWS[id], byQuestion(FLOWS[id], given)).path);
+  assert.deepEqual(names('snake', ['unsure']), ['Neurotoxicity']);
+  assert.deepEqual(names('snake', ['yes']), []);
+  assert.deepEqual(names('dka', ['yes', 'unknown']), []);
+  assert.deepEqual(names('para', ['single', 'unknown']), []);
 });

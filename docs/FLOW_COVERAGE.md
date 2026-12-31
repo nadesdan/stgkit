@@ -2,7 +2,7 @@
 
 37 flows, 240 fictional cases. Every answer to every question, including "unsure" and "don't know", and every ending has at least one case. Each case also checks advice the ending must show and, where it matters, advice it must not show (`test/flow-endings.test.js`).
 
-The wording was compared with the cited pages by AI. That is not clinician review. Open questions are rows 30 to 39 of `CLINICAL_REVIEW.md`.
+The wording was compared with the cited pages by AI. That is not clinician review. Steps the STG does not print are labelled "Not in the STG" in the app. Open questions are rows 30 to 40 of `CLINICAL_REVIEW.md`.
 
 There are no guided flows for children: those topics have a Summary only.
 
@@ -57,8 +57,8 @@ Adult STG: 16.4 Chronic obstructive pulmonary disease, p. 16.18
 
 | Fictional answers | Ending |
 |---|---|
-| Danger signs: Yes | Severe: senior review and ICU referral |
-| Danger signs: Unsure / cannot assess yet | Severe: senior review and ICU referral |
+| Danger signs: Yes | Severe exacerbation |
+| Danger signs: Unsure / cannot assess yet | Severe exacerbation |
 | Danger signs: No; Blood gas: Yes: hypercapnia or acidosis | Hypercapnia or acidosis: reduce oxygen, ventilatory support |
 | Danger signs: No; Blood gas: Gas done: no hypercapnia | Medical treatment |
 | Danger signs: No; Blood gas: No gas available | No blood gas: treat cautiously and review often |
@@ -394,15 +394,15 @@ Adult STG: 7.2.2 Hypokalaemia, p. 7.13
 |---|---|
 | Potassium: Unknown | Potassium not known |
 | Potassium: 2.4 mmol/L; Severity: Yes | Severe and symptomatic |
-| Potassium: 2.4 mmol/L; Severity: Unsure / cannot assess yet | Get senior advice on the route |
+| Potassium: 2.4 mmol/L; Severity: Unsure / cannot assess yet | The STG does not cover this case |
 | Potassium: 3.2 mmol/L; Severity: No; Oral route: No | Mild to moderate |
 | Potassium: 3.5 mmol/L | Not low |
 | Potassium: 7 mmol/L | Potassium is high, not low |
-| Potassium: 2.4 mmol/L; Severity: No | Get senior advice on the route |
+| Potassium: 2.4 mmol/L; Severity: No | The STG does not cover this case |
 | Potassium: 3.2 mmol/L; Severity: Yes | Severe and symptomatic |
-| Potassium: 3.2 mmol/L; Severity: Unsure / cannot assess yet | Get senior advice on the route |
-| Potassium: 3.2 mmol/L; Severity: No; Oral route: Yes | Get senior advice on the route |
-| Potassium: 3.2 mmol/L; Severity: No; Oral route: Unsure / cannot assess yet | Get senior advice on the route |
+| Potassium: 3.2 mmol/L; Severity: Unsure / cannot assess yet | The STG does not cover this case |
+| Potassium: 3.2 mmol/L; Severity: No; Oral route: Yes | The STG does not cover this case |
+| Potassium: 3.2 mmol/L; Severity: No; Oral route: Unsure / cannot assess yet | The STG does not cover this case |
 
 ## Hypovolaemic and haemorrhagic shock
 
