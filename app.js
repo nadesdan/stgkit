@@ -28,6 +28,7 @@ import { buildIndex, PUBS } from './js/eml.js';
 import { CAUTIONS } from './data/cautions.js';
 import { SECTIONS, CHAPTERS } from './data/sections.js';
 import { searchSections, sectionFile } from './js/sections.js';
+import { brandTyped, brandNote, productNote } from './js/brands.js';
 import { viewMedicines, EML_PAGE } from './js/medicines-view.js';
 import { bookOrder, byLetter } from './js/toc.js';
 initOffline();
@@ -539,7 +540,8 @@ function paintHits(hit, res, others, bare, row) {
   const meds = $app.querySelectorAll('#medicines .item').length;
   const tools = $app.querySelectorAll('#tools .item').length;
   const all = showAll.has(allKey()) || res.length <= TOPICS_SHOWN + 2;
-  const nothing = !res.length && !meds && !tools && !others.length && !bare.length;
+  const products = hit.products?.length;
+  const nothing = !res.length && !meds && !products && !tools && !others.length && !bare.length;
   const name = GUIDES[guide].name;
   const why = !hit.code ? '' : hit.bare.length ? `No summary here. ${hit.code.code} is printed under section ${hit.bare.map((b) => `${b.n} ${b.t}`).join('; ')}.`
     : hit.code.kind === 'icd' ? `${hit.code.code} is not printed in the ${name} guide.` : bare.length ? '' : `No topic covers section ${hit.code.code} of the ${name} guide.`;
@@ -549,21 +551,24 @@ function paintHits(hit, res, others, bare, row) {
   // With a medicine on top, the topics below it are the ones that mention it.
   const head = $app.querySelector('#topichead');
   head.hidden = !res.length;
-  head.textContent = hit.order[0] === 'medicines' && hit.medicines[0]?.level === 3 ? `Topics that mention ${hit.medicines[0].m.name.replace(/\s*\(.*?\)/g, '').toLowerCase()}` : 'Topics';
+  head.textContent = products ? 'Topics that mention an ingredient' : hit.order[0] === 'medicines' && hit.medicines[0]?.level === 3 ? `Topics that mention ${hit.medicines[0].m.name.replace(/\s*\(.*?\)/g, '').toLowerCase()}` : 'Topics';
   const parts = [meds && plural(meds, 'medicine'), res.length && plural(res.length, 'topic'), tools && plural(tools, 'calculator or table', 'calculators and tables')].filter(Boolean);
-  $app.querySelector('#count').innerHTML = `<strong>${esc(name)}</strong>: ${parts.join(', ') || (bare.length ? 'original pages only' : 'nothing found')}`;
+  $app.querySelector('#count').innerHTML = `<strong>${esc(name)}</strong>: ${parts.join(', ') || (bare.length ? 'original pages only' : products ? 'not on the medicines list' : 'nothing found')}`;
 }
 
 function paintTools(tools) {
   $app.querySelector('#tools').innerHTML = tools.length ? `<h2 class="sechead">Calculators and tables</h2><ul class="list">${tools.slice(0, 5).map((i) => `<li class="item"><a href="#/tools${i.key.startsWith('r:') ? '/ref' : ''}?open=${i.key.slice(2)}">${esc(i.title)}</a></li>`).join('')}</ul>` : '';
 }
 // Medicines of the guide in use; one named in full is shown even when only another level of care lists it.
-function paintMedicines(found) {
+function paintMedicines(found, products = [], query = '') {
   const rows = found.filter((x) => x.m.pubs.includes(guide) || x.level === 3).slice(0, 5);
-  $app.querySelector('#medicines').innerHTML = rows.length ? `<h2 class="sechead">Medicines</h2><ul class="list">${rows.map(({ m, via }) => {
-    const note = [via && `also called ${via}`, !m.pubs.includes(guide) && `listed for ${m.pubs.map((p) => PUBS[p].name.toLowerCase()).join(', ')} only`].filter(Boolean).join('; ');
+  // Which ingredients the list holds is known only once it has loaded.
+  const about = meds ? products.map((p) => `<p class="muted">${esc(productNote(p, (n) => meds.some((m) => m.name === n)))}</p>`).join('') : '';
+  $app.querySelector('#medicines').innerHTML = rows.length || about ? `<h2 class="sechead">Medicines</h2>${about}${rows.length ? `<ul class="list">${rows.map(({ m, via }) => {
+    const brand = products.length ? null : brandTyped(m.name, query);
+    const note = [brand ? brandNote(m.name, brand) : via && `also called ${via}`, !m.pubs.includes(guide) && `listed for ${m.pubs.map((p) => PUBS[p].name.toLowerCase()).join(', ')} only`].filter(Boolean).join('; ');
     return `<li class="item"><a href="#/medicines/${m.slug}"><span class="rt"><strong>${esc(m.name)}</strong></span>${note ? `<small class="muted">${esc(note)}</small>` : ''}</a></li>`;
-  }).join('')}</ul>` : '';
+  }).join('')}</ul>` : ''}` : '';
 }
 
 // Topics opened lately, of the guide in use only, so a tap never lands in another guide.
@@ -676,7 +681,7 @@ function viewLibrary({ savedOnly = false }) {
     if (hit && !hit.code && guide === 'adult') for (const x of searchSections(SECTIONS, hit.query)) for (const t of coveredBy(topicsIn('adult'), x)) if (!hit.topics.includes(t)) hit.topics.push(t);
     const res = hit ? hit.topics : search(savedOnly ? ALL_TOPICS : topicsIn(guide), '', { ids: savedOnly ? m : null });
     paintTools(hit ? hit.tools : []);
-    paintMedicines(hit ? hit.medicines : []);
+    paintMedicines(hit ? hit.medicines : [], hit?.products, hit?.query);
     // The kind that answers the query best comes first.
     for (const k of hit ? hit.order : ['topics', 'medicines', 'tools']) $app.querySelector('#found').append($app.querySelector(`#${k}`));
     $app.querySelector('#spelling').innerHTML = !hit ? '' : hit.corrected ? `Showing results for <strong>${esc(hit.corrected)}</strong>.`
