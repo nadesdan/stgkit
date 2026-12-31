@@ -16,6 +16,7 @@ E@18.1.2 One-sided, vision loss, cloudy cornea, irregular pupil, or no response 
 M Prevention: chloramphenicol ointment to every newborn after birth.
 M Sticky without pus: chloramphenicol 6 hourly for 7 days.
 M! Pus: saline washes 2–3 hourly and ceftriaxone 50 mg/kg IM.
+M! Ceftriaxone in a jaundiced or premature newborn: sources conflict. Get neonatal specialist advice first; see Sick or small newborn.
 M! Abundant pus or swollen lids: hourly washes, ceftriaxone, refer.
 M Treat both parents: ceftriaxone 250 mg IM and azithromycin 1 g.
 E! Severe disease, or no response in 2 days.

@@ -35,6 +35,16 @@ REVIEWS['paed-hyperkalaemia'] = checked('2026-12-31', 'every step against Paedia
 REVIEWS['atrial-fibrillation'].open = 'The STG gives no rivaroxaban dose for eGFR 15 to 29 in atrial fibrillation. It starts rivaroxaban after warfarin at INR 3 or less here, but at 2.5 or less for venous thrombo-embolism.';
 REVIEWS['pulmonary-embolism'].open = 'The STG starts rivaroxaban after warfarin at INR 2.5 or less here, but at 3 or less for atrial fibrillation.';
 
+// Unresolved discrepancies held back or flagged on 31 December 2026 (CLINICAL_REVIEW.md rows 10, 15, 19, 27, 30, 31, 36).
+for (const [id, open] of Object.entries({
+  stroke: 'The STG gives aspirin after 3 hours without asking for a scan. UK guidance (NICE NG128) needs bleeding excluded by a scan first.',
+  'phc-stroke': 'The STG gives aspirin before referral without asking for a scan. UK guidance (NICE NG128) needs bleeding excluded by a scan first.',
+  hyperkalaemia: 'The STG gives no treatment for ECG changes when potassium is not known, or is 6.0 mmol/L or below.',
+  'phc-sick-neonate': 'Page 6.31 both excludes jaundiced newborns from ceftriaxone and says to give it even if jaundiced.',
+  'paed-neonatal-seizures': 'The first lipid emulsion dose is printed in mg/kg, a likely error for mL/kg.',
+  'paed-anaesthetic-complications': 'The lipid emulsion infusion and maximum dose are printed in mg/kg, a likely error for mL/kg.',
+})) REVIEWS[id] = { ...REVIEWS[id], open };
+
 // Clinician sign-offs. Only a named person may be recorded here, only when they have said which topic they reviewed.
 // 'topic-id': { by: 'Dr Name Surname', date: 'YYYY-MM-DD', edition: '<edition text of the guide on that date>' }
 export const SIGNOFFS = {};

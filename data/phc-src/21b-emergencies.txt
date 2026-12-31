@@ -57,6 +57,7 @@ M! Adult, not cardiogenic or septic: sodium chloride 0.9% 1 L rapid bolus, repea
 M! Child: sodium chloride 0.9% or Ringer's lactate 10 mL/kg over 20 minutes, repeat until improved. Stop if breathing worsens.
 M! Adult with suspected cardiogenic or septic shock: 500 mL over 30 minutes and assess; stop if breathless. No response: suspect septic shock and repeat.
 M! Child with shock not clearly from trauma or watery diarrhoea: ceftriaxone 80 mg/kg IM once, no more than 1 g per site.
+M! Ceftriaxone in a jaundiced or premature newborn: sources conflict. Get neonatal specialist advice first; see Sick or small newborn.
 M Neonates up to 28 days: no calcium-containing IV fluids for 48 hours after ceftriaxone. Write dose and route in the referral letter.
 E! Urgent: all patients, after resuscitation.
 

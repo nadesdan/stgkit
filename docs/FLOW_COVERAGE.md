@@ -1,8 +1,8 @@
 # Guided flow coverage
 
-32 flows, 218 fictional cases. Every answer to every question, including "unsure" and "don't know", and every ending has at least one case. Each case also checks advice the ending must show and, where it matters, advice it must not show (`test/flow-endings.test.js`).
+32 flows, 220 fictional cases. Every answer to every question, including "unsure" and "don't know", and every ending has at least one case. Each case also checks advice the ending must show and, where it matters, advice it must not show (`test/flow-endings.test.js`).
 
-The wording was compared with the cited pages by AI. That is not clinician review. Steps the STG does not print are labelled "Not in the STG" in the app. Open questions are rows 30 to 41 of `CLINICAL_REVIEW.md`.
+The wording was compared with the cited pages by AI. That is not clinician review. Steps the STG does not print are labelled "Not in the STG" in the app. Open questions are rows 30 to 42 of `CLINICAL_REVIEW.md`.
 
 There are no guided flows for children: those topics have a Summary only.
 
@@ -258,7 +258,7 @@ Adult STG: 6.4.2 Eclampsia, p. 6.11
 | Magnesium: Yes; Toxicity: No; Further fit: Yes | Another seizure |
 | Magnesium: Yes; Toxicity: No; Further fit: No | Maintenance |
 | Magnesium: Yes; Toxicity: Yes | Possible magnesium toxicity |
-| Magnesium: Yes; Toxicity: No; Further fit: Unsure / cannot assess yet | Another seizure |
+| Magnesium: Yes; Toxicity: No; Further fit: Unsure / cannot assess yet | Not clear whether the seizure has recurred |
 
 ## Postpartum haemorrhage
 
@@ -402,7 +402,7 @@ Adult STG: 7.2.1 Hyperkalaemia, p. 7.13; 7.1.4 Acute kidney injury, p. 7.11
 | Potassium: 6 mmol/L; ECG changes: No | K⁺ 6.0 or below, no ECG changes |
 | Potassium: 5.8 mmol/L; ECG changes: Yes | ECG changes with K⁺ 6.0 or below |
 | Potassium: 5.8 mmol/L; ECG changes: Unsure / no ECG yet | K⁺ 6.0 or below, no ECG yet |
-| Potassium: Unknown; ECG changes: Yes | ECG changes, potassium not known |
+| Potassium: Unknown; ECG changes: Yes | ECG changes, potassium not known: emergency |
 | Potassium: Unknown; ECG changes: Unsure / no ECG yet | Potassium not known |
 | Potassium: Unknown; ECG changes: No | Potassium not known |
 
@@ -416,7 +416,9 @@ Adult STG: 14.1.1 Stroke, p. 14.1
 | Glucose: Unknown | Check glucose now |
 | Glucose: 6 mmol/L; Hours since symptom onset: 2 h; Signs of bleeding: No | Within 3 hours: refer now |
 | Glucose: 6 mmol/L; Hours since symptom onset: 3 h; Signs of bleeding: Unsure / no CT | Within 3 hours: refer now |
-| Glucose: 6 mmol/L; Hours since symptom onset: 3.1 h; Signs of bleeding: No | Over 3 hours: aspirin now |
+| Glucose: 6 mmol/L; Hours since symptom onset: 3.1 h; Signs of bleeding: No; Brain imaging: Yes, bleeding excluded | Over 3 hours, bleeding excluded: aspirin now |
+| Glucose: 6 mmol/L; Hours since symptom onset: 3.1 h; Signs of bleeding: No; Brain imaging: No scan yet | Over 3 hours, bleeding not excluded: aspirin on hold |
+| Glucose: 6 mmol/L; Hours since symptom onset: 30 h; Signs of bleeding: No; Brain imaging: Unsure / no report yet | Over 3 hours, bleeding not excluded: aspirin on hold |
 | Glucose: 6 mmol/L; Hours since symptom onset: 30 h; Signs of bleeding: Unsure / cannot assess yet | Check for a subarachnoid bleed first |
 | Glucose: 6 mmol/L; Hours since symptom onset: 30 h; Signs of bleeding: Yes | Possible or confirmed bleed |
 | Glucose: 6 mmol/L; Hours since symptom onset: Unknown | Onset not known |
@@ -431,7 +433,7 @@ Adult STG: 8.6.2 Diabetic ketoacidosis (dka) and, p. 8.14
 | Diagnosis: No | Not DKA on these findings |
 | Diagnosis: Unsure / results pending | Complete the work-up |
 | Diagnosis: Yes, all present; Potassium: Unknown | Potassium unknown: fluids first, get K⁺ |
-| Diagnosis: Yes, all present; Potassium: 3.4 mmol/L | K⁺ below 3.5: add 40 mmol potassium per litre |
+| Diagnosis: Yes, all present; Potassium: 3.4 mmol/L | K⁺ below 3.5: senior advice before insulin |
 | Diagnosis: Yes, all present; Potassium: 3.5 mmol/L | K⁺ 3.5 to 5.5: insulin with 20 mmol potassium per litre |
 | Diagnosis: Yes, all present; Potassium: 5.6 mmol/L | K⁺ above 5.5: insulin, no potassium yet |
 

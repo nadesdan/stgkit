@@ -173,7 +173,7 @@ export const kidCalcs = {
         `Unstable fast rhythm: synchronised shock ${r1(0.5 * w)}–${ml(w)} J (max ${ml(4 * w)} J)`].join('\n');
     } },
   phcShock: { group: PHC_GROUP, title: 'Child shock (clinic)', source: 'Primary care STG 21.2.9, pages 21.26 and 21.27.',
-    notes: ['Stop fluids if breathing worsens. Refer all.', 'Ceftriaxone: not more than 1 g in one injection site; neonates get no calcium fluids for 48 hours after it.'], fields: [WEIGHT],
+    notes: ['Stop fluids if breathing worsens. Refer all.', 'Ceftriaxone: not more than 1 g in one injection site; neonates get no calcium fluids for 48 hours after it.', 'Jaundiced or premature newborn: get neonatal specialist advice before ceftriaxone.'], fields: [WEIGHT],
     run: ({ kg }) => {
       kg = num(kg);
       if (!kidWeight(kg)) return null;
@@ -248,6 +248,7 @@ export function doseText(d, kg, guideName) {
   return [`${d.topicTitle}: ${d.label}`,
     `${lo === hi ? lo : `${lo}–${hi}`} ${d.unit} ${d.how} (${d.lo}${d.hi ? `–${d.hi}` : ''} ${d.unit}/kg)`,
     d.max && (d.hi ?? d.lo) * kg > d.max ? `Stopped at the printed maximum, ${d.max} ${d.unit}` : '',
+    d.note,
     `${guideName} ${d.sec}, page ${d.page}`].filter(Boolean).join('\n');
 }
 
