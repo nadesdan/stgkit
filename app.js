@@ -154,8 +154,9 @@ window.addEventListener('pagehide', keepPlace);
 history.replaceState({ place: placeKey }, '');
 
 // ---- library ----
-// Headings the user has opened in the topic list. All start closed; kept while the app is open.
-const openGroups = new Set();
+// Headings the user has opened in the topic list. All start closed; kept for this tab, so a reload keeps them.
+const OPEN_KEY = 'ahc.open.v1';
+const openGroups = new Set((() => { try { return JSON.parse(sessionStorage.getItem(OPEN_KEY) || '[]'); } catch { return []; } })());
 let libState = { q: '' };
 // Ways to browse the topic list. The old 'ahc.order' called specialties 'az', so the choice has a new key.
 const ORDERS = [['specialty', 'Specialty', 'By specialty'], ['az', 'A–Z', 'A to Z'], ['book', 'Book', 'Book order']];
@@ -624,6 +625,7 @@ function viewLibrary({ savedOnly = false }) {
     if (head) {
       const key = head.dataset.group;
       if (!openGroups.delete(key)) openGroups.add(key);
+      try { sessionStorage.setItem(OPEN_KEY, JSON.stringify([...openGroups])); } catch { /* private mode */ }
       paint();
       const now = [...list.querySelectorAll('[data-group]')].find((h) => h.dataset.group === key);
       now?.focus({ preventScroll: true });
