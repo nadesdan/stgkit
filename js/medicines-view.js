@@ -1,5 +1,5 @@
 // Medicines pages: a searchable list and one page per medicine, from the EML spreadsheet.
-import { buildIndex, searchMeds, suggest, typedName, matchedDisorders, topicLinker, byTopic, isAntibiotic, conflictOf, PUBS, PUB_ORDER } from './eml.js';
+import { buildIndex, searchMeds, suggest, typedName, matchedDisorders, topicLinker, byTopic, isAntibiotic, conflictOf, misnamedOf, PUBS, PUB_ORDER } from './eml.js';
 import { brandTyped, brandNote, productsNamed, productNote } from './brands.js';
 import { stepText } from './topic-view.js';
 import { markOf } from '../data/step-marks.js';
@@ -83,6 +83,7 @@ function medicinePage({ app, esc, guide, slug, index, link, topics }) {
   const find = (id) => topics.find((t) => t.id === id);
   const { groups, bare } = byTopic(m, pub, link, find);
   const uses = m.uses.filter((u) => u.pub === pub);
+  const others = m.misnamed.filter((u) => u.pub === pub);
   const conditions = (us) => `<ul class="conds">${uniq(us.map(condition)).map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`;
   const checked = (us) => us.map(conflictOf).filter(Boolean).map((c) => `<div class="stgsays"><p>${esc(c.stg)}</p><small class="muted">${esc(c.at)}</small></div>`).join('');
   const card = ({ topic: t, steps, uses: us }) => {
@@ -105,7 +106,7 @@ function medicinePage({ app, esc, guide, slug, index, link, topics }) {
     <div id="mconds">${groups.map(card).join('')}
     ${bare.length ? `<section class="medcard bare"><h3>${pub === 'tq' ? 'Conditions' : 'Not linked to a topic'}</h3>${pub === 'tq' ? '' : '<p class="muted">Look these up in the guideline.</p>'}<ul class="conds">${bare.map((u) => `<li data-find="${esc(`${condition(u)} ${u.icd}`.toLowerCase())}">${esc(condition(u))}${pub !== 'tq' && place(u) ? ` <small class="muted">${esc(place(u))}</small>` : ''}</li>`).join('')}</ul>${checked(bare)}</section>` : ''}</div>
     <details class="refcard medsource"><summary>Source details</summary><p>Department of Health EML spreadsheet ${esc(index.version)}, ${esc(index.date)}, sheet "${esc(index.sheet)}": <a href="${EML_PAGE}" target="_blank" rel="noopener">${EML_PAGE.replace('https://', '')}</a>.</p>
-    <p>Its doses are not shown, because some do not match the current STG.</p>${m.atc.length ? `<p>ATC as listed: ${esc(m.atc.join(', '))}</p>` : ''}<ul>${uses.map(row).join('')}</ul></details>`;
+    <p>Its doses are not shown, because some do not match the current STG.</p>${m.atc.length ? `<p>ATC as listed: ${esc(m.atc.join(', '))}</p>` : ''}<ul>${uses.map(row).join('')}</ul>${others.length ? `<p>Left out above: the spreadsheet files these rows under ${esc(m.name)}, but the STG gives another medicine there.</p><ul>${others.map((u) => { const w = misnamedOf(u); return `<li>Row ${u.row}: ${esc(`${u.disorder} · STG: ${w.meant} (${w.at})`)}</li>`; }).join('')}</ul>` : ''}</details>`;
   app.querySelectorAll('[data-level]').forEach((b) => (b.onclick = () => { seen.pub = b.dataset.level; seen.q = ''; medicinePage({ app, esc, guide, slug, index, link, topics }); app.querySelector(`[data-level="${seen.pub}"]`).focus(); }));
   const box = app.querySelector('#mcond');
   if (!box) return;

@@ -1,12 +1,45 @@
 // Which topic covers a row of the EML spreadsheet, where its section number is missing or out of date.
 // Read against the topics one by one on 2026-12-31 by AI; not checked by a clinician.
 // Keys: guide and chapter. Each entry: start of the row's disorder group, words in its disorder, then topic ids. The first match wins.
+// Words can be a list: all of them must be there. They are looked for in the disorder followed by " | " and the spreadsheet's age group.
 
 // The number leads to the wrong topic, because the guide was renumbered or the topic was split. These go before the number.
 export const EML_LINK_FIXES = {
+  // Rows of one section that belong to different topics: prevention or treatment, severe or not, age group.
+  'adult 1': [
+    ['Diarrhoea', 'Peitonitis - spontaneous', 'cirrhosis-ascites'],
+    ['', 'Peptic Ulcer', 'dyspepsia-ulcer'],
+  ],
+  'adult 2': [
+    ['Venous', 'Pregnancy', 'vte-pregnancy'],
+    ['Venous', 'Prophylaxis', 'vte-prophylaxis'],
+    ['Venous', 'Acute Treatment', 'vte-treatment', 'pulmonary-embolism'],
+  ],
+  'adult 7': [
+    ['Nephrology', 'Hyperkalaemia', 'hyperkalaemia'],
+    ['Urological', 'pyelonephritis', 'pyelonephritis'],
+    ['Urological', 'community acquired cystitis', 'cystitis-recurrent-uti'],
+    ['Urological', 'pregnant', 'cystitis-recurrent-uti'],
+  ],
+  'paeds 2': [
+    ['Gastrointestinal', 'Diarrhoea, Acute - dysentery', 'paed-dysentery'],
+    ['Gastrointestinal', 'Diarrhoea, Acute - Typhoid', 'paed-typhoid'],
+  ],
+  'paeds 4': [
+    ['Cardiac Arrhythmias', 'bradyarrythmia', 'paed-bradycardia'],
+    ['Cardiac Arrhythmias', '', 'paed-tachyarrhythmia'],
+  ],
   'paeds 5': [
     ['Erythema', 'Steven Johnson', 'paed-sjs'],
     ['Erythema', 'Cellulitis', 'paed-cellulitis'],
+  ],
+  'paeds 6': [
+    ['Acute Kidney Injury', 'Hyperkalaemia', 'paed-hyperkalaemia'],
+    ['Acute Kidney Injury', '', 'paed-aki'],
+  ],
+  'paeds 8': [
+    ['Malaria', 'severe, complicated', 'paed-malaria-severe'],
+    ['Malaria', ['non-severe', 'vomiting'], 'paed-malaria-severe'],
   ],
   'paeds 10': [
     ['Tuberculosis, pulmonary', '', 'paed-tb'],
@@ -16,6 +49,7 @@ export const EML_LINK_FIXES = {
     ['', 'Nosocomial', 'paed-pneumonia-special'],
     ['', 'Recurrent Pneumonia', 'paed-pneumonia-special'],
     ['', 'anaerobic', 'paed-pneumonia-special'],
+    ['', ['Chronic Asthma', '>6 years'], 'paed-asthma-6to11'],
   ],
   'paeds 18': [
     ['Poisoning', 'Ethanol', 'paed-neuroleptic-benzo-ethanol'],
@@ -28,7 +62,19 @@ export const EML_LINK_FIXES = {
   'phc 3': [
     ['', 'Uncomplicated SAM', 'phc-malnutrition'],
   ],
+  'paeds 20': [
+    ['', 'Neuropathic pain', 'paed-special-pain'],
+    ['', 'neurological impairment', 'paed-special-pain'],
+    ['', 'adjuvant treatment', 'paed-special-pain'],
+    ['', 'Management of Pain - Acute Pain', 'paed-acute-pain'],
+  ],
+  'phc 16': [
+    ['Psychosis', 'extrapyramidal', 'phc-antipsychotic-reactions'],
+  ],
   'phc 17': [
+    ['', ['Chronic Asthma', '| Adults/'], 'phc-asthma-chronic-adult', 'phc-asthma-chronic-child'],
+    ['', ['Chronic Asthma', '| Adult'], 'phc-asthma-chronic-adult'],
+    ['', ['Chronic Asthma', '| Child'], 'phc-asthma-chronic-child'],
     ['', 'Pneumocystis', 'phc-pcp'],
     ['', 'Uncomplicated Pneumonia', 'phc-pneumonia-adult'],
     ['', 'Pneumonia in adults', 'phc-pneumonia-adult'],
@@ -36,9 +82,6 @@ export const EML_LINK_FIXES = {
   ],
   'phc 21': [
     ['', 'Snakebites', 'phc-snakebite'],
-  ],
-  'adult 1': [
-    ['', 'Peptic Ulcer', 'dyspepsia-ulcer'],
   ],
   'adult 3': [
     ['', 'Peripheral Arterial', 'cardiovascular-risk'],
@@ -559,6 +602,9 @@ export const EML_LINKS = {
 // Only read against steps of a topic the row links to, so "PCV" there is the vaccine.
 export const STEP_NAMES = {
   'Sodium chloride': ['saline'],
+  'Beclomethasone': ['beclometasone'],
+  'Probenacid': ['probenecid'],
+  'Silver sulphadiazine': ['silver sulfadiazine'],
   "Ringer's Lactate": ['ringer', "ringer's"],
   'Oral rehydration solution (ORS)': ['oral rehydration'],
   'Activated charcoal': ['charcoal'],

@@ -266,7 +266,7 @@ Rows were compared with the book by script, and the HIV chart by eye on the page
 | Rapid sequence intubation: Ketamine | 1–2 mg/kg | 23.3 | adults also by weight (Adult STG 12.2.1, page 12.2) |
 | Rapid sequence intubation: Rocuronium | 1 mg/kg | 23.3 | adults also by weight (Adult STG 12.3.3, page 12.4) |
 | Rapid sequence intubation: Suxamethonium | 1–2 mg/kg | 23.3 | adults also by weight (Adult STG 12.3.1, page 12.3) |
-| Thromboprophylaxis in ICU: Enoxaparin prophylaxis (over 2 months) | 0.5 mg/kg | 23.29 | adult dose or note shown, no stop |
+| Clot prevention and treatment in ICU: Enoxaparin prophylaxis (over 2 months) | 0.5 mg/kg | 23.29 | adult dose or note shown, no stop |
 | Traumatic brain injury: neuroprotection: Raised pressure: sodium chloride 5% | 3 mL/kg | 23.25 | volume |
 
 ## Child doses: Primary care STG

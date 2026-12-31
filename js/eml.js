@@ -3,7 +3,7 @@
 // public sector, not guidance on how to use them; the STG topic named on each row is the guide to use.
 
 import { MEDICINE_NAMES, CLASS_NAMES, otherNames } from '../data/synonyms.js';
-import { EML_CONFLICTS } from '../data/eml-conflicts.js';
+import { EML_CONFLICTS, EML_MISNAMED } from '../data/eml-conflicts.js';
 import { EML_LINKS, EML_LINK_FIXES, STEP_NAMES } from '../data/eml-links.js';
 import { productsNamed } from './brands.js';
 import { norm as plain } from './search.js';
@@ -44,7 +44,8 @@ export function buildIndex(eml) {
   const meds = [...groups.values()].map((g) => {
     const name = [...g.spellings.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
     let slug = slugOf(name); let n = 2; while (slugs.has(slug)) slug = `${slugOf(name)}-${n++}`; slugs.add(slug);
-    const uses = g.rows.map((r) => use(eml, r));
+    const every = g.rows.map((r) => use(eml, r));
+    const uses = every.filter((u) => !EML_MISNAMED[u.row]);
     const disorders = [...new Set(uses.map((u) => u.disorder))];
     const m = {
       slug, name,
@@ -54,6 +55,7 @@ export function buildIndex(eml) {
       aware: top(g.rows, 'AWaRe categorisation of antibiotics'),
       pubs: PUB_ORDER.filter((p) => uses.some((u) => u.pub === p)),
       uses,
+      misnamed: every.filter((u) => EML_MISNAMED[u.row]),
     };
     m.others = otherNames(name);
     m.hay = [name, ...m.others, ...m.classes, ...m.subclasses, ...m.atc, ...disorders, ...uses.map((u) => u.icd)].join(' | ').toLowerCase();
@@ -145,8 +147,9 @@ export function matchedDisorders(m, query, pub, max = 2) {
   return [...seen];
 }
 
-const listed = (list, u) => (list[`${u.pub} ${u.chapterNo}`] || []).find(([group, words]) =>
-  u.group.toLowerCase().startsWith(group.toLowerCase()) && u.disorder.toLowerCase().includes(words.toLowerCase()));
+export const ruleFits = (u, [group, words]) => u.group.toLowerCase().startsWith(group.toLowerCase())
+  && [].concat(words).every((w) => `${u.disorder} | ${u.who}`.toLowerCase().includes(w.toLowerCase()));
+const listed = (list, u) => (list[`${u.pub} ${u.chapterNo}`] || []).find((rule) => ruleFits(u, rule));
 
 // The topic that covers a row. Checked corrections come first (data/eml-links.js). Next, a topic in the same chapter
 // whose section number is the row's disorder number or its parent (at least two numbers, such as 3.6). Last, the checked list.
@@ -182,6 +185,7 @@ export const isAntibiotic = (m) => m.aware.length > 0;
 
 // Rows that do not match the current STG, or where the STG is unclear. They are shown with the STG's wording, not as a listing.
 export const conflictOf = (u) => EML_CONFLICTS[u.row] || null;
+export const misnamedOf = (u) => EML_MISNAMED[u.row] || null;
 
 // ---- one level of care, by topic ----
 const spell = (x) => String(x).toLowerCase().replace(/clavulanic acid/g, 'clavulanate').replace(/sulphate/g, 'sulfate').replace(/co-trimoxazole/g, 'cotrimoxazole').replace(/\s*\/\s*/g, '/').replace(/\s+/g, ' ').trim();
