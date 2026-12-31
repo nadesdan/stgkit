@@ -33,7 +33,7 @@ export async function viewMedicines({ app, esc, guide, slug, topics }) {
 function listPage({ app, esc, topics, index }) {
   const chip = (p, label) => `<button class="chip" data-pub="${p || ''}" aria-pressed="${(state.pub || null) === (p || null)}">${esc(label)}</button>`;
   app.innerHTML = `<h1>Medicines</h1>${notice(index)}
-    <div class="libbar"><input class="search" type="search" id="mq" placeholder="Medicine, brand, class, or condition" aria-label="Search medicines" autocomplete="off" value="${esc(state.q)}"></div>
+    <div class="libbar"><div class="searchwrap"><input class="search" type="search" id="mq" placeholder="Medicine, brand, class, or condition" aria-label="Search medicines" autocomplete="off" value="${esc(state.q)}"><button class="clearq" type="button" aria-label="Clear search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div></div>
     <div class="chips" role="group" aria-label="Level of care">${PUB_ORDER.map((p) => chip(p, PUBS[p].short)).join('')}${chip('', 'All levels')}</div>
     <div class="chips" role="group" aria-label="Antibiotic group (AWaRe)">${AWARE.map((a) => `<button class="chip" data-aware="${a}" aria-pressed="${state.aware === a}">${a} antibiotics</button>`).join('')}</div>
     <p class="muted" id="mcount" aria-live="polite"></p><p class="muted" id="mproduct" role="status"></p><div id="mnone"></div><ul class="list" id="mres"></ul>`;

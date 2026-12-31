@@ -195,7 +195,16 @@ details.orig[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.6r
 
 /* header draft pill and nav icons */
 .brandrow{display:flex;align-items:center;gap:.5rem}
-.topsearch{order:5;flex:1 0 100%;width:100%;padding:.5rem .8rem;margin-bottom:.4rem;border:0;background:var(--surface);color:var(--ink)}
+.topsearch{order:5;flex:1 0 100%;width:100%;margin-bottom:.4rem}
+.topsearch .search{padding:.5rem .8rem;border:0;background:var(--surface);color:var(--ink)}
+/* clear button inside a search box, shown once something is typed */
+.searchwrap{position:relative;min-width:0}
+.libbar .searchwrap{flex:1}
+.searchwrap .search{display:block;padding-right:48px}
+.search::-webkit-search-cancel-button{display:none}
+.clearq{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0;border:0;background:none;color:var(--mute);display:grid;place-items:center}
+.clearq svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.search:placeholder-shown+.clearq{display:none}
 .top nav a{gap:.35rem}
 .top nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:639px){

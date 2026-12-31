@@ -195,6 +195,16 @@ searchBox.oninput = () => {
   if (repaint) repaint();
   else if (searchBox.value) location.hash = '#/';
 };
+// The clear button in a search box, here and on the Medicines page: empties it in one tap and keeps the keyboard open.
+document.addEventListener('mousedown', (e) => { if (e.target.closest('.clearq')) e.preventDefault(); });
+document.addEventListener('click', (e) => {
+  const input = e.target.closest('.clearq')?.previousElementSibling;
+  if (!input) return;
+  input.value = '';
+  input.focus();
+  input.oninput();
+  if (input !== searchBox || repaint) window.scrollTo(0, 0);
+});
 searchBox.onkeydown = (e) => {
   if (e.key !== 'Enter' || !searchBox.value.trim()) return;
   const first = $app.querySelector('#found .item a');
