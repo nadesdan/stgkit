@@ -1,6 +1,6 @@
 // One search over topics, medicines, and calculators: corrects spelling, then ranks. Pure functions, no DOM.
 import { norm, toks, rankTopics } from './search.js';
-import { MEDICINE_NAMES, TOOL_NAMES } from '../data/synonyms.js';
+import { MEDICINE_NAMES, BRAND_NAMES, TOOL_NAMES, otherNames } from '../data/synonyms.js';
 
 // Letters changed, added, dropped or swapped with a neighbour. Stops counting past max.
 export function distance(a, b, max = 2) {
@@ -25,7 +25,7 @@ const medNames = new WeakMap();
 function namesOf(m) {
   if (!medNames.has(m)) {
     const inside = / with /i.test(m.name) ? [] : [...m.name.matchAll(/\(([^)]*)\)$/g)].map((x) => x[1]);
-    const other = MEDICINE_NAMES[m.name] || [];
+    const other = otherNames(m.name);
     medNames.set(m, { own: [...new Set([m.name, m.name.replace(/\(.*?\)/g, ' ')].map(norm))], other: [...inside, ...other].map((n) => ({ n: norm(n), shown: n })) });
   }
   return medNames.get(m);
@@ -47,7 +47,7 @@ export function vocabulary(topics, meds = [], tools = []) {
   for (const i of tools) add(i.title, 'topic');
   for (const m of meds) { const n = namesOf(m); [...n.own, ...n.other.map((o) => o.n)].forEach((x) => add(x, 'medicine')); }
   // Names on the synonym list count as medicines even before the medicines list has loaded.
-  for (const [n, other] of Object.entries(MEDICINE_NAMES)) [n, ...other].forEach((x) => add(x, 'medicine'));
+  for (const [n, other] of [...Object.entries(MEDICINE_NAMES), ...Object.entries(BRAND_NAMES)]) [n, ...other].forEach((x) => add(x, 'medicine'));
   return { known: [...known], set: known, names: [...names], spelt };
 }
 
@@ -117,6 +117,10 @@ export function lookup(query, { topics, meds = [], tools = [], vocab, first }) {
   const exact = medicines.filter((x) => x.level === 3);
   // Topics are also searched by the medicine's listed name, so "frusemide" finds what "furosemide" finds.
   const also = exact.flatMap(({ m }) => [m.name.replace(/\(.*?\)/g, ' '), ...namesOf(m).other.map((o) => o.shown)]);
+  // "panado overdose" is also searched as "paracetamol overdose".
+  if (!exact.length) for (const m of meds) for (const o of namesOf(m).other) {
+    if (` ${fix.query} `.includes(` ${o.n} `)) also.push(` ${fix.query} `.replace(` ${o.n} `, ` ${m.name.replace(/\(.*?\)/g, ' ')} `));
+  }
   const options = { fuzzy: false, also, first };
   const found = rankTopics(topics, fix.query, options);
   const calcs = rankTools(tools, fix.query);

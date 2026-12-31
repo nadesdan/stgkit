@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { EML } from '../data/eml.js';
-import { buildIndex, searchMeds, topicLinker, groupUses, showDose, useLine, missingFrom, isAntibiotic, LISTING, PUBS } from '../js/eml.js';
+import { buildIndex, searchMeds, typedName, topicLinker, groupUses, showDose, useLine, missingFrom, isAntibiotic, LISTING, PUBS } from '../js/eml.js';
 import { ALL_TOPICS, findTopic } from '../data/guides.js';
 
 const index = buildIndex(EML);
@@ -84,4 +84,13 @@ test('a dose line says it is a listing and names what it leaves out', () => {
   assert.ok(abx.length > 100);
   assert.ok(abx.every((u) => /how long/.test(missingFrom(u))));
   assert.ok(isAntibiotic(index.bySlug.get('ceftriaxone')) && !isAntibiotic(index.bySlug.get('albumin')));
+});
+
+test('the Medicines page finds a medicine by brand or older name', () => {
+  for (const [q, name] of [['Panado', 'Paracetamol'], ['panad', 'Paracetamol'], ['Lasix', 'Furosemide'], ['frusemide', 'Furosemide'], ['Allergex', 'Chlorphenamine']]) {
+    const found = searchMeds(index, q);
+    assert.deepEqual(found.map((m) => m.name), [name], q);
+    assert.ok(typedName(found[0], q).toLowerCase().startsWith(q.toLowerCase()));
+  }
+  assert.equal(typedName(index.bySlug.get('paracetamol'), 'paracetamol'), null);
 });
