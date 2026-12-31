@@ -662,7 +662,7 @@ function viewLibrary({ savedOnly = false }) {
       : hit.maybe.length ? `${hit.maybeMedicine ? 'Not found. Similar names, which may be different medicines' : 'Did you mean'}: ${hit.maybe.map((q) => `<button class="link" data-search="${esc(q)}">${esc(q)}</button>`).join(' ')}` : '';
     $app.querySelector('#count').textContent = savedOnly
       ? (res.length ? '' : 'No saved topics yet. Tap the star on any topic or tool.') : '';
-    const row = (t, tag) => `<li class="item${isEmergency(t) ? ' is-em' : ''}">
+    const row = (t, tag) => `<li class="item${isEmergency(t) ? ' is-em' : ''}"${savedOnly ? ` data-guide="${guideOf(t)}"` : ''}>
       <a href="#/topic/${t.id}"><span class="rt"><strong>${esc(SHORT[t.id] || t.title)}</strong>${isEmergency(t) ? '<span class="emtag" aria-label="Emergency">!</span>' : ''}${flowForTopic(t.id) ? '<svg class="flowic" viewBox="0 0 16 16" role="img" aria-label="Has a guided flow"><path d="M9 1 3 9h4l-1 6 7-9H9z"/></svg>' : ''}${tag ? `<span class="tag">${esc(tag)}</span>` : ''}</span></a>
       <button class="star" data-star="${t.id}" aria-pressed="${m.includes(t.id)}" aria-label="${m.includes(t.id) ? 'Remove bookmark' : 'Bookmark'} ${esc(t.title)}">${m.includes(t.id) ? '★' : '☆'}</button></li>`;
     const browsing = !libState.q && !savedOnly;
@@ -680,7 +680,7 @@ function viewLibrary({ savedOnly = false }) {
     } else if (browsing) {
       const groups = GUIDES[guide].specialties;
       list.innerHTML = groups.map((sp) => { const g = res.filter((t) => (sp === 'Emergency' ? isEmergency(t) : t.specialty === sp)); return g.length ? group(sp, g.map((t) => row(t, sp === 'Emergency' && t.specialty !== sp ? t.specialty : ''))) : ''; }).join('');
-    } else if (!hit) list.innerHTML = res.map((t) => row(t, t.specialty)).join('');
+    } else if (!hit) list.innerHTML = res.map((t) => row(t, `${GUIDES[guideOf(t)].name} · ${t.specialty}`)).join('');
     const others = !hit || libState.q.trim().length < 3 ? [] : Object.keys(GUIDES).filter((g) => g !== guide)
       .map((g) => [g, hit.code ? (hit.code.kind === 'icd' ? codeHit(g).topics : []) : search(topicsIn(g), hit.query, hit.options)]).filter(([, r]) => r.length);
     // Sections of the book that no topic covers. A covered one leads to its topic instead, above.
