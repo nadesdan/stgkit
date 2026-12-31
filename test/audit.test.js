@@ -7,7 +7,7 @@ import { EXCERPTS } from '../data/excerpts.js';
 
 const text = (f) => readFileSync(new URL(`../data/${f}`, import.meta.url), 'utf8');
 const topics = text('topics.js');
-const flows = text('flows-more.js');
+const flows = text('flows-more.js') + text('flows-urgent.js');
 const rows = (id) => JSON.stringify(FIGURES[id].rows);
 
 test('summary tables carry the STG thresholds and doses', () => {

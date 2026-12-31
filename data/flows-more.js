@@ -9,13 +9,6 @@ const k = (steps, when, title) => ({ steps, when, title });
 const YNU = (y, n, u, yl = 'Yes', nl = 'No', ul = 'Unsure / cannot assess yet') => [['yes', yl, y], ['no', nl, n], ['unsure', ul, u]];
 const F = (id, topic, title, start, nodes) => ({ id, topic, title, start, nodes });
 
-const ECGCHG = [
-  { t: 'Calcium gluconate 10% 10 mL IV over 10 minutes with ECG monitoring; repeat if ECG changes persist after 5 minutes or recur.', urgent: true },
-  { t: 'Dextrose 50% 100 mL IV bolus followed by soluble insulin 10 units as a push over 5 minutes, plus salbutamol 10–20 mg nebulised.', urgent: true },
-  { t: 'Glucose hourly for up to 6 hours after insulin. Recheck K⁺; treat the cause and stop offending drugs.', urgent: true },
-  'Refractory or oliguric: urgent dialysis discussion.',
-];
-
 export const MORE_FLOWS = {
   cp: F('cp', 'chest-pain-acs', 'Chest pain: guided flow', 'haemo', {
     haemo: C('Haemodynamics', 'Shock, sustained arrhythmia or acute pulmonary oedema?', YNU('cp_unstable', 'ecg', 'cp_unstable')),
@@ -86,13 +79,6 @@ export const MORE_FLOWS = {
     a_mild: O(false, 'Mild allergic reaction: observe closely', 'Escalate immediately if airway, breathing or circulation signs appear.', k(['Remove the trigger; antihistamine for itch or urticaria (cetirizine 10 mg orally or promethazine IV); observe with monitoring.', ['Any airway, breathing or circulation sign: give IM adrenaline.'], 'Generalised signs involving more than 2 body systems, or serious signs in one system, are anaphylaxis.'])),
   }),
 
-  sepsis: F('sepsis', 'sepsis', 'Sepsis: guided flow', 'sbp', {
-    sbp: N('Systolic BP', 'Lowest SBP now (mmHg). The STG treats hypotension with a fluid challenge and gives no number: 90 mmHg is used here.', 'mmHg', 0, 300, [{ lt: 90, bucket: 'shock', next: 's_shock' }], { bucket: 'ok', next: 's_sepsis' }, { bucket: 'unknown', next: 's_nobp' }),
-    s_nobp: O(true, 'Measure BP now', 'Treat as shock if it cannot be measured.', k([['Measure BP immediately; manual if needed.'], 'If hypotensive or the BP cannot be measured, follow septic shock steps.'])),
-    s_shock: O(true, 'Septic shock', 'Cultures, antibiotics and fluid challenge.', k([['Oxygen if SpO₂ <94%. Blood cultures, then ceftriaxone 2 g IV (broad-spectrum parenteral antibiotic) urgently.'], ['Sodium chloride 0.9% 500 mL boluses over 30 minutes up to 30 mL/kg, judging response by urine output >0.5 mL/kg/hour; avoid over-hydration.'], ['No haemodynamic response: adrenaline IV infusion 0.05 mcg/kg/minute titrated to MAP 65 and urine output 0.5 mL/kg/hour.']])),
-    s_sepsis: O(true, 'Suspected sepsis, not hypotensive', 'Still urgent: cultures and antibiotics.', k([['Blood cultures, then a broad-spectrum parenteral antibiotic (e.g. ceftriaxone 2 g IV daily) urgently, by source.'], 'Oxygen if SpO₂ <94%. Monitor BP, pulse and urine output closely; give a fluid challenge if hypotension develops.', 'Find and control the source; review antibiotics against cultures.'])),
-  }),
-
   cap: F('cap', 'community-acquired-pneumonia', 'Pneumonia: guided flow', 'danger', {
     danger: C('CURB-65 score', 'One point each: new confusion; urea >7 mmol/L; respiratory rate 30/min or more; systolic BP <90 or diastolic 60 mmHg or less; age 65 or older. What is the score?', [['yes', '3 or more', 'cap_severe'], ['pending', '2, urea not available yet', 'cap_pending'], ['no', '0 or 1, or 2 with urea known', 'grp'], ['unsure', 'Unsure / cannot assess yet', 'cap_severe']]),
     grp: C('Age and comorbidity', 'Age over 65, or comorbidity (COPD, HIV, cardiac failure, diabetes)?', [['older', 'Yes: over 65 or comorbidity', 'cap_older'], ['young', 'No: under 65 and healthy', 'cap_young'], ['unsure', 'Unsure', 'cap_older']]),
@@ -100,34 +86,6 @@ export const MORE_FLOWS = {
     cap_severe: O(true, 'Severe pneumonia', 'Oxygen, ceftriaxone plus azithromycin.', k([['Oxygen if SpO₂ <94%, aiming for 94–96%. Ceftriaxone 2 g IV daily plus azithromycin 500 mg slow IV (at least 60 minutes) daily for 3 days. Severe penicillin allergy: moxifloxacin 400 mg IV daily alone.'], ['Mechanical ventilation may be needed: refer to a centre if required.'], 'Offer an HIV test and send sputum for Xpert MTB/RIF Ultra. HIV with bilateral diffuse infiltrates: treat as Pneumocystis (exclude TB).'])),
     cap_older: O(false, 'Over 65, comorbidity or uncertain', 'Ceftriaxone IV.', k(['Oxygen if SpO₂ <94%, aiming for 94–96%. Ceftriaxone 2 g IV daily; severe penicillin allergy: moxifloxacin 400 mg daily.', 'Switch to amoxicillin/clavulanic acid 875/125 mg 12-hourly when stable (RR <25/min, temperature <37.8 °C); total 5 days.', 'HIV test, sputum for TB (Xpert MTB/RIF Ultra). Poor response at 48 hours: exclude TB and add a macrolide for atypical cover.'])),
     cap_young: O(false, 'Under 65, no comorbidity, not severe', 'Ampicillin IV.', k(['Oxygen if SpO₂ <94%, aiming for 94–96%. Ampicillin 1 g IV 6-hourly; severe penicillin allergy: moxifloxacin 400 mg daily.', 'Switch to amoxicillin 1 g 8-hourly when stable (RR <25/min, temperature <37.8 °C); total 5 days.', 'HIV test, sputum for TB. Poor response at 48 hours: exclude TB and consider atypical cover with a macrolide. Repeat X-ray at 4–6 weeks if over 50.'])),
-  }),
-
-  dka: F('dka', 'diabetic-ketoacidosis', 'DKA: guided flow', 'confirm', {
-    confirm: C('Diagnosis', 'Raised glucose, ketones present and acidosis (low pH or bicarbonate)?', YNU('sev', 'd_not', 'd_work', 'Yes, all present', 'No', 'Unsure / results pending')),
-    sev: C('Severity', 'Reduced consciousness, shock or severe acidosis?', YNU('kq', 'kq', 'kq')),
-    kq: N('Potassium', 'Serum potassium (mmol/L), before insulin.', 'mmol/L', 1, 9, [{ lt: 3.5, bucket: 'low', next: 'd_lowk' }, { lte: 5.5, bucket: 'mid', next: 'd_midk' }], { bucket: 'high', next: 'd_highk' }, { bucket: 'unknown', next: 'd_nok' }),
-    d_not: O(false, 'Not DKA on these findings', 'Consider HHS, starvation ketosis or other acidosis.', k(['Re-check glucose, ketones, gas and U&E; manage the alternative diagnosis. HHS (glucose >40, osmolality >320, ketones low) also needs fluids first.'])),
-    d_work: O(true, 'Complete the work-up', 'Do not start insulin on suspicion alone.', k([['Set up an IV line; send glucose, ketones, venous gas and U&E now; start sodium chloride 0.9% 15–20 mL/kg meanwhile.'], 'Return and answer once results are available.'])),
-    d_nok: O(true, 'Potassium unknown: fluids first, get K⁺', 'Potassium falls on insulin.', k([['Sodium chloride 0.9% 15–20 mL/kg in the first hour while the potassium result is awaited.'], ['Potassium result not readily available: potassium chloride 20 mmol per 1 L as soon as urine output is adequate.']]), k([['Reduced consciousness, shock or severe acidosis: high care.']], { sev: ['yes', 'unsure'] })),
-    d_lowk: O(true, 'K⁺ below 3.5: add 40 mmol potassium per litre', 'Insulin can worsen hypokalaemia. The STG does not say whether to delay insulin here: get senior advice.', k([['Get senior advice before starting insulin.'], ['Potassium chloride 40 mmol per 1 L of fluid (two 10 mL ampoules of 15%, 20 mmol each); maximum 40 mmol/hour; monitor K⁺ hourly.'], 'Sodium chloride 0.9% 15–20 mL/kg in the first hour; treat the trigger.']), k([['Reduced consciousness, shock or severe acidosis: high care.']], { sev: ['yes', 'unsure'] })),
-    d_midk: O(false, 'K⁺ 3.5 to 5.5: insulin with 20 mmol potassium per litre', 'Start insulin and add potassium.', k(['Sodium chloride 0.9% 15–20 mL/kg in the first hour, then 5–15 mL/kg/hour.', 'Potassium chloride 20 mmol per 1 L of fluid (one 10 mL ampoule of 15%); K⁺ hourly then 2-hourly.', 'Insulin IV infusion 0.1 unit/kg/hour (50 units in 200 mL); double hourly until glucose falls by 3–4 mmol/L per hour; reduce to 1–2 units/hour when glucose <14.', 'Dextrose-containing fluid when glucose <15 with ketones present. Enoxaparin 40 mg SC daily.']), k([['Reduced consciousness, shock or severe acidosis: high care.']], { sev: ['yes', 'unsure'] })),
-    d_highk: O(false, 'K⁺ above 5.5: insulin, no potassium yet', 'Recheck K⁺ often; it will fall with insulin.', k(['Sodium chloride 0.9% 15–20 mL/kg in the first hour.', 'Insulin IV infusion 0.1 unit/kg/hour; no potassium in fluids while K⁺ >5.5.', 'Monitor K⁺ hourly then 2-hourly and add potassium as it falls.', 'Treat the trigger; enoxaparin 40 mg SC daily.']), k([['Reduced consciousness, shock or severe acidosis: high care.']], { sev: ['yes', 'unsure'] })),
-  }),
-
-  hypo: F('hypo', 'hypoglycaemia', 'Hypoglycaemia: guided flow', 'glu', {
-    glu: N('Glucose', 'Finger-prick glucose (mmol/L). The STG says to act on the finger-prick value; 4 mmol/L is used here as the usual cut-off.', 'mmol/L', 0, 60, [{ gte: 4, bucket: 'ok', next: 'g_ok' }], { bucket: 'low', next: 'swallow' }, { bucket: 'unknown', next: 'swallow' }),
-    swallow: C('Consciousness and swallow', 'Alert and able to swallow safely?', YNU('g_oral', 'g_iv', 'g_iv')),
-    g_ok: O(false, 'Glucose 4 mmol/L or higher', 'Hypoglycaemia not confirmed.', k(['Confirm with a laboratory value if uncertain; look for another cause of altered consciousness or seizure.', 'Repeat glucose if symptoms recur.'])),
-    g_oral: O(false, 'Awake and can swallow', 'Awake and can swallow.', k(['Give a snack once awake and admit for observation and education.', 'Sulphonylurea cause: hospitalise; observe at least 12 hours after glucose infusion stops.'])),
-    g_iv: O(true, 'Severe: IV glucose now', 'Cannot swallow safely or unsure.', k([['Dextrose 50% 50 mL rapid IV injection; reassess clinically and by finger-prick over 5–10 minutes.'], ['Large-bore IV line kept open with dextrose 10%. No response: repeat dextrose 50% 50 mL.'], 'Continue dextrose 10% infusion about 1 L 6-hourly to prevent recurrence; glucose hourly for several hours; check potassium.', 'No return of consciousness after 30 minutes with normal glucose: look for other causes. Sulphonylurea cause: prolonged infusion, observe at least 12 hours after it stops.'])),
-  }),
-
-  hyperk: F('hyperk', 'hyperkalaemia', 'Hyperkalaemia: guided flow', 'ecg', {
-    ecg: C('ECG changes', 'Peaked T, flat P, wide QRS, sine wave or new arrhythmia?', YNU('k_emerg', 'kval', 'k_emerg', 'Yes', 'No', 'Unsure / no ECG')),
-    kval: N('Potassium', 'Serum K⁺ (mmol/L).', 'mmol/L', 2, 10, [{ lte: 6, bucket: 'norm', next: 'k_recheck' }], { bucket: 'sev', next: 'k_sev' }, { bucket: 'unknown', next: 'k_emerg' }),
-    k_emerg: O(true, 'ECG changes or uncertain: emergency', 'Protect the heart first.', k(ECGCHG)),
-    k_sev: O(true, 'K⁺ above 6.0: emergency measures', 'STG emergency threshold.', k(ECGCHG)),
-    k_recheck: O(false, 'K⁺ 6.0 or below, no ECG changes', 'Below the STG emergency threshold.', k(['Repeat the sample if clinically unexpected (haemolysis); repeat the ECG.', 'Review drugs (ACE-inhibitors, spironolactone, trimethoprim, NSAIDs), renal function and diet; recheck potassium.', ['Any ECG change or rising K⁺: treat as emergency.']])),
   }),
 
   aki: F('aki', 'acute-kidney-injury', 'AKI: guided flow', 'life', {
@@ -145,26 +103,6 @@ export const MORE_FLOWS = {
     liver: C('Liver disease', 'Chronic liver disease, ascites or known varices?', YNU('u_var', 'u_non', 'u_var')),
     u_var: O(true, 'Suspected variceal bleed', 'Immediate referral.', k([['Variceal bleeding: endoscopic variceal ligation and/or immediate referral for advanced management.'], ['If bleeding, check INR and correct coagulopathy with FFP or lyophilised plasma. Avoid vigorous paracentesis.'], 'The STG gives no vasoactive or antibiotic regimen for the acute bleed: follow the specialist or referral centre protocol.']), k([['Control bleeding; two large-bore IV lines; sodium chloride 0.9% 1–2 L, monitor response; early blood bank sample, notify of possible massive transfusion.']], { shock: ['yes', 'unsure'] })),
     u_non: O(false, 'Non-variceal bleed', 'Resuscitate and refer for endoscopy.', k(['Large-bore IV access; oxygen if SpO₂ <94%; blood bank sample early.', 'The STG gives no acute drug regimen for non-variceal bleeding: follow the specialist protocol.', 'Stop NSAIDs. Re-scope until the ulcer heals; if H. pylori positive give eradication therapy (amoxicillin 1 g 12-hourly, metronidazole 400 mg 12-hourly and pantoprazole 40 mg 12-hourly, all for 14 days).']), k([['Shock: sodium chloride 0.9% 1–2 L IV, monitor response; urgent referral if bleeding continues.']], { shock: ['yes', 'unsure'] })),
-  }),
-
-  se: F('se', 'status-epilepticus', 'Status epilepticus: guided flow', 'seiz', {
-    seiz: C('Seizure duration', 'Seizure lasting 5 minutes or more, or repeated seizures without recovery between?', YNU('glu', 'e_self', 'glu')),
-    glu: N('Glucose', 'Support airway, breathing and circulation; give a benzodiazepine now (e.g. midazolam 10 mg IM/buccal or IV, lorazepam 4 mg IV). Capillary glucose (mmol/L)?', 'mmol/L', 0, 60, [{ lt: 4, bucket: 'low', next: 'resp' }], { bucket: 'ok', next: 'resp' }, { bucket: 'unknown', next: 'resp' }),
-    resp: C('Response', '5 minutes after the benzodiazepine, has the seizure stopped?', YNU('e_stopped', 'e_second', 'e_second', 'Yes, stopped', 'No, still seizing', 'Unsure')),
-    e_self: O(false, 'Self-limited seizure', 'Treat as a first or breakthrough seizure.', k(['Recovery position, observe, glucose and electrolytes; find and treat the cause.', 'Escalate if it recurs without recovery or lasts 5 minutes.'])),
-    e_stopped: O(false, 'Seizure stopped', 'Find and treat the cause.', k(['Look for the cause: infection, stroke, poisoning, withdrawal, electrolytes, missed antiseizure medicine. Take drug levels if on treatment.', 'High recurrence risk (e.g. known epilepsy, defaulted treatment): load with an antiseizure medicine. Monitor for respiratory depression.']), k([['Glucose low or not checked: treat hypoglycaemia.']], { glu: ['low', 'unknown'] })),
-    e_second: O(true, 'Still seizing: repeat and escalate', 'Repeat the benzodiazepine once, then phenytoin unless toxin-induced.', k([['Repeat the benzodiazepine once if the seizure continues 5 minutes after the first dose. Watch for respiratory depression: bag-valve mask and high care if needed.'], ['10–30 minutes, IV access, not drug- or toxin-induced: phenytoin 20 mg/kg in 200 mL sodium chloride 0.9% at no more than 50 mg/minute with cardiac monitoring. Do not use phenytoin if drug- or toxin-induced seizures or phenytoin toxicity is suspected.'], ['No IV access: levetiracetam 60 mg/kg (maximum 4500 mg) crushed via nasogastric tube. Prepare for intubation; refer to a higher level of care.'], ['Beyond 30 minutes (refractory): propofol or midazolam infusion in a high or intensive care unit.']]), k([['Glucose low or not checked: treat hypoglycaemia.']], { glu: ['low', 'unknown'] })),
-  }),
-
-  stroke: F('stroke', 'stroke', 'Stroke: guided flow', 'glu', {
-    glu: N('Glucose', 'Capillary glucose now (mmol/L). Hypoglycaemia mimics stroke.', 'mmol/L', 0, 60, [{ lt: 4, bucket: 'low', next: 'st_hypo' }], { bucket: 'ok', next: 'onset' }, { bucket: 'unknown', next: 'st_noglu' }),
-    onset: N('Hours since symptom onset', 'Hours since the symptoms began (or since the patient was last known well).', 'h', 0, 720, [{ lte: 3, bucket: 'early', next: 'ct' }], { bucket: 'late', next: 'ct' }, { bucket: 'unknown', next: 'ct' }),
-    ct: C('CT brain', 'What does the CT show? Subarachnoid signs (headache, stiff neck) also rule out aspirin.', [['haem', 'Haemorrhage or subarachnoid signs', 'st_haem'], ['isch', 'No haemorrhage', 'st_isch'], ['not_done', 'CT not available / not yet done', 'st_noct']]),
-    st_hypo: O(true, 'Hypoglycaemia: treat first', 'Re-examine after correction.', k([['Dextrose 50% 50 mL IV, recheck glucose; reassess neurology after correction.']])),
-    st_noglu: O(true, 'Check glucose now', 'Cannot proceed without it.', k([['Capillary glucose immediately; answer again once measured.']])),
-    st_haem: O(true, 'Haemorrhage or subarachnoid signs', 'No aspirin; specialist referral.', k([['Do not give aspirin. Refer urgently to a facility with CT and specialist care.'], ['BP: do not actively lower unless above 220/120; then lower to about 180/110 within 24 hours.'], 'Airway protection if unconscious; palliative approach if massive stroke or deteriorating.'])),
-    st_isch: O(false, 'Ischaemic stroke', 'Treatment depends on time.', k(['Nil by mouth until swallow ability is checked; nasogastric tube if unable to swallow; hydration and nutrition; ECG for AF or ACS.', 'BP: do not lower unless above 220/120 (then to about 180/110 in 24 hours). Treat chest and urinary infections; DVT prophylaxis.', 'Secondary prevention: aspirin 150 mg daily and a statin (rosuvastatin 10 mg at night); physiotherapy and rehabilitation.']), k([['Within 3 hours: do not give aspirin. Refer immediately to a hospital that can give thrombolysis (alteplase 0.9 mg/kg, maximum 90 mg).']], { onset: 'early' }), k([['After 3 hours: aspirin 300 mg orally immediately, then 150 mg daily.']], { onset: ['late', 'unknown'] })),
-    st_noct: O(true, 'Urgent CT needed', 'Refer for imaging.', k(['Within 3 hours of onset do not give aspirin; refer immediately to a hospital that can provide thrombolysis.', 'Supportive care meanwhile.'])),
   }),
 
   mening: F('mening', 'bacterial-meningitis', 'Meningitis: guided flow', 'sus', {

@@ -90,6 +90,9 @@ details.orig>summary{cursor:pointer;font-weight:600;color:var(--brand);padding:.
 details.orig[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.6rem}
 
 .flowbar{display:flex;justify-content:flex-end;gap:.5rem;margin:.2rem 0}
+.steps .from{display:block;font-size:.8rem;margin-top:.2rem}
+.flowsrc{font-size:.85rem;margin:.6rem 0}
+.donow{border-bottom:1px solid var(--line);margin-bottom:.8rem}
 .flownote{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;margin:.6rem 0}
 .trail~.card{scroll-margin-top:7.5rem}
 .card h2:focus{outline:none}
