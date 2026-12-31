@@ -7,6 +7,7 @@ import { EDITION, REUSE, ERRATA } from './data/sources.js';
 import { search } from './js/search.js';
 import { lookup, vocabulary, readCode, lookupCode, coveredBy } from './js/lookup.js';
 import { walk, setAnswer, visibleBlocks } from './js/flow.js';
+import { newCase, openCase, addStep, goToStep, touchCase, caseLapsed, leaveTopic, step } from './js/flow-case.js';
 import { TOOL_LINKS, KID_TOOL_LINKS, PHC_TOOL_LINKS } from './data/tool-links.js';
 import { kidCalcs, PAEDS_GROUP, DOSE_GROUP, PHC_GROUP, PAEDS_DOSE_GROUP, PHC_DOSE_GROUP, DOSE_LINKS } from './js/kid-calc.js';
 import { parseHandover } from './js/handover.js';
@@ -88,10 +89,12 @@ const toggleMark = (id) => {
 };
 
 // ---- routing ----
+const topicInHash = () => decodeURIComponent((location.hash.match(/^#\/topic\/([^/?]+)/) || [])[1] || '');
 function route() {
   $app.onclick = null;
+  delete $app.dataset.flow;
   repaint = null;
-  const shown = byId(decodeURIComponent((location.hash.match(/^#\/topic\/([^/?]+)/) || [])[1] || ''));
+  const shown = byId(topicInHash());
   setGuide(shown ? guideOf(shown) : location.hash.startsWith('#/section/') ? 'adult' : guide);
   const [pathPart, query = ''] = location.hash.replace(/^#/, '').split('?');
   const parts = pathPart.split('/').filter(Boolean).map(decodeURIComponent);
@@ -120,8 +123,8 @@ function announce() {
   document.title = heading ? `${heading} | ${GUIDES[guide].brand}` : `${GUIDES[guide].brand}: ${GUIDES[guide].name}`;
 }
 window.addEventListener('hashchange', (ev) => {
-  // Looking something up in the Guideline tab must not wipe a half-answered flow.
-  keepFlow = /\/guideline(\?|$)/.test(ev.oldURL) && ev.oldURL.includes(`/topic/${location.hash.split('/')[2]?.split('?')[0]}/`) && location.hash.includes('/flow');
+  // The Summary and Guideline tabs keep a half-answered flow. Any other page ends the case.
+  leaveTopic(topicInHash());
   // Each history entry remembers where it was left, so going back returns to the same place.
   keepPlace();
   const seen = history.state?.place;
@@ -877,18 +880,47 @@ function viewTopic(topic, query) {
 }
 
 // ---- guided flow ----
-let fs = null; // {flowId, answers, editing}
-var keepFlow = false;
-function viewFlow(topic, q) {
+let onFlow = null; // the flow on screen: {topic, flow}
+function viewFlow(topic) {
   const flow = flowForTopic(topic.id);
   if (!flow) return (location.hash = `#/topic/${topic.id}`);
-  if (!(keepFlow && fs?.flowId === flow.id)) { // otherwise start a flow fresh on entry
-    fs = { flowId: flow.id, answers: {}, editing: null, error: '' };
-  }
-  paintFlow(topic, flow);
+  onFlow = { topic, flow };
+  const { kase, lapsed } = openCase(flow);
+  if (!goToStep(history.state?.flow)) goToStep({ id: kase.id, at: kase.at });
+  markEntry(kase);
+  paintFlow(topic, flow, lapsed ? { note: LAPSED } : {});
 }
+const LAPSED = 'Answers cleared after 15 minutes without use, in case this is a new patient.';
+// Browser history holds only the number of the case and step, never the answers.
+const flowMark = (kase) => ({ ...history.state, place: placeKey, flow: { id: kase.id, at: kase.at } });
+const markEntry = (kase) => history.replaceState(flowMark(kase), '');
+const flowShown = () => onFlow && location.hash.split('?')[0] === `#/topic/${onFlow.topic.id}/flow`;
 
-function paintFlow(topic, flow) {
+function startOver(note = '') {
+  markEntry(newCase(onFlow.flow));
+  paintFlow(onFlow.topic, onFlow.flow, { note, moved: true });
+}
+function showStep(next, replace) {
+  addStep(next, { replace });
+  const { kase } = openCase(onFlow.flow);
+  if (replace) markEntry(kase); else history.pushState(flowMark(kase), '');
+  paintFlow(onFlow.topic, onFlow.flow, { moved: true });
+}
+window.addEventListener('popstate', () => {
+  // Moving to another page changes the address, and the page change handles it.
+  if (!flowShown() || $app.dataset.flow !== onFlow.flow.id) return;
+  if (goToStep(history.state?.flow)) paintFlow(onFlow.topic, onFlow.flow, { moved: true });
+  else if (history.state?.flow) history.back(); // a step of an earlier case: pass over it
+});
+// A phone put down and picked up again may be with another patient.
+const checkCase = () => { if (flowShown() && !touchCase()) startOver(LAPSED); };
+for (const ev of ['pointerdown', 'keydown', 'scroll']) document.addEventListener(ev, checkCase, { capture: true, passive: true });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkCase(); });
+setInterval(() => { if (flowShown() && caseLapsed()) startOver(LAPSED); }, 30000);
+
+function paintFlow(topic, flow, { note = '', error = '', moved = false } = {}) {
+  const fs = step();
+  $app.dataset.flow = flow.id;
   const r = walk(flow, fs.answers);
   const cur = fs.editing || r.currentId;
   const node = cur ? flow.nodes[cur] : null;
@@ -900,26 +932,30 @@ function paintFlow(topic, flow) {
   if (node) {
     const prev = fs.answers[cur];
     if (node.type === 'choice') {
-      body = `<div class="card"><h2>${esc(node.title)}</h2><p>${esc(node.prompt)}</p><div class="opts">${node.options.map((o) => `<button class="opt ${/unsure|unknown/.test(o.id) ? 'uncertain' : ''}" data-ans="${o.id}" aria-pressed="${prev === o.id}">${esc(o.label)}</button>`).join('')}</div></div>`;
+      body = `<div class="card"><h2 tabindex="-1">${esc(node.title)}</h2><p>${esc(node.prompt)}</p><div class="opts">${node.options.map((o) => `<button class="opt ${/unsure|unknown/.test(o.id) ? 'uncertain' : ''}" data-ans="${o.id}" aria-pressed="${prev === o.id}">${esc(o.label)}</button>`).join('')}</div></div>`;
     } else {
-      body = `<div class="card"><h2>${esc(node.title)}</h2><p>${esc(node.prompt)}</p><form class="numrow" id="numf"><label>${esc(node.unit || 'Value')} <input id="num" inputmode="decimal" type="number" step="any" min="${node.min}" max="${node.max}" value="${typeof prev === 'number' ? prev : ''}"></label><button class="btn primary" type="submit">Continue</button><button class="btn" type="button" data-ans="unknown">Don't know</button></form><div class="err" role="alert">${esc(fs.error)}</div></div>`;
+      body = `<div class="card"><h2 tabindex="-1">${esc(node.title)}</h2><p>${esc(node.prompt)}</p><form class="numrow" id="numf"><label>${esc(node.unit || 'Value')} <input id="num" inputmode="decimal" type="number" step="any" min="${node.min}" max="${node.max}" value="${typeof prev === 'number' ? prev : ''}"></label><button class="btn primary" type="submit">Continue</button><button class="btn" type="button" data-ans="unknown">Don't know</button></form><div class="err" role="alert">${esc(error)}</div></div>`;
     }
   } else if (r.outcome) {
     const o = r.outcome;
-    body = `<div class="card ${o.urgent ? 'urgent' : ''}"><h2>${esc(o.title)}</h2><p><strong>${esc(o.lead)}</strong></p>${cautionsHtml(topic.id)}${visibleBlocks(o, r.path).map((b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}${stepsHtml(topic, b.steps)}`).join('')}<div class="actions"><button class="btn primary" id="copy">Copy summary</button><button class="btn" id="reset">Start over</button></div><p class="muted" id="copied" aria-live="polite"></p></div>`;
+    body = `<div class="card ${o.urgent ? 'urgent' : ''}"><h2 tabindex="-1">${esc(o.title)}</h2><p><strong>${esc(o.lead)}</strong></p>${cautionsHtml(topic.id)}${visibleBlocks(o, r.path).map((b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}${stepsHtml(topic, b.steps)}`).join('')}<div class="actions"><button class="btn primary" id="copy">Copy summary</button><button class="btn" data-new>New case</button></div><p class="muted" id="copied" aria-live="polite"></p></div>`;
   }
   $app.innerHTML = `${headerHtml(topic, 'flow')}
-    ${trail ? `<div class="flowbar"><button class="btn" id="reset-top">↺ Reset flow</button></div>` : ''}<ol class="trail">${trail}</ol>${body}`;
+    ${note ? `<p class="flownote" role="status">${esc(note)}</p>` : ''}${trail ? `<div class="flowbar">${fs.editing ? '<button class="btn" id="keep">Keep this answer</button>' : ''}<button class="btn" data-new>New case</button></div>` : ''}<ol class="trail">${trail}</ol>${body}`;
   $app.querySelector('#mark').onclick = () => { toggleMark(topic.id); paintFlow(topic, flow); };
-  $app.querySelectorAll('[data-edit]').forEach((b) => (b.onclick = () => { fs.editing = b.dataset.edit; fs.error = ''; paintFlow(topic, flow); }));
+  $app.querySelectorAll('[data-edit]').forEach((b) => (b.onclick = () => { showStep({ answers: fs.answers, editing: b.dataset.edit }, Boolean(fs.editing)); }));
   const answer = (v) => {
-    try { fs.answers = setAnswer(flow, fs.answers, cur, v); fs.editing = null; fs.error = ''; } catch { fs.error = 'Enter a number from ' + flow.nodes[cur].min + ' to ' + flow.nodes[cur].max + ', or choose Don\'t know.'; }
-    paintFlow(topic, flow);
-    $app.querySelector('.card')?.scrollIntoView({ block: 'nearest' });
+    let answers;
+    try { answers = setAnswer(flow, fs.answers, cur, v); } catch {
+      paintFlow(topic, flow, { error: `Enter a number from ${node.min} to ${node.max}, or choose Don't know.` });
+      return $app.querySelector('#num')?.focus();
+    }
+    showStep({ answers, editing: null }, Boolean(fs.editing));
   };
   $app.querySelectorAll('[data-ans]').forEach((b) => (b.onclick = () => answer(b.dataset.ans)));
   $app.querySelector('#numf')?.addEventListener('submit', (e) => { e.preventDefault(); const raw = $app.querySelector('#num').value; answer(raw === '' ? NaN : Number(raw)); });
-  $app.querySelector('#reset-top')?.addEventListener('click', () => { fs.answers = {}; fs.editing = null; fs.error = ''; paintFlow(topic, flow); });
+  $app.querySelectorAll('[data-new]').forEach((b) => (b.onclick = () => startOver()));
+  $app.querySelector('#keep')?.addEventListener('click', () => history.back());
   $app.querySelector('#copy')?.addEventListener('click', async () => {
     const text = caseSummary({ topic: topic.title, edition: GUIDES[guideOf(topic)].edition.edition, outcome: r.outcome,
       path: r.path.map((p) => ({ q: flow.nodes[p.nodeId].title, a: p.label })),
@@ -927,7 +963,12 @@ function paintFlow(topic, flow) {
     const done = await copyText(text);
     $app.querySelector('#copied').textContent = done ? 'Copied. Paste into your note or message.' : 'Could not copy on this device.';
   });
-  $app.querySelector('#reset')?.addEventListener('click', () => { fs.answers = {}; fs.editing = null; paintFlow(topic, flow); });
+  if (!moved) return;
+  // Keyboard and screen reader users follow on to what has just appeared; the page moves only if it does not fit.
+  const card = $app.querySelector('.card');
+  card.querySelector('h2').focus({ preventScroll: true });
+  const { top, bottom } = card.getBoundingClientRect();
+  if (top < 110 || bottom > innerHeight - 70) card.scrollIntoView({ block: 'start' });
 }
 
 // ---- cases, about ----
