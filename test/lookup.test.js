@@ -8,7 +8,7 @@ import { calcs } from '../js/calc.js';
 import { kidCalcs } from '../js/kid-calc.js';
 import { norm } from '../js/search.js';
 import { lookup, vocabulary, correctWord, distance } from '../js/lookup.js';
-import { MEDICINE_NAMES, TOOL_NAMES } from '../data/synonyms.js';
+import { MEDICINE_NAMES, BRAND_NAMES, TOOL_NAMES } from '../data/synonyms.js';
 import { TOOL_TABLES } from '../data/tool-tables.js';
 import { FIGURES } from '../data/figures.js';
 
@@ -42,7 +42,7 @@ test('every topic title, typed in full, puts that topic first', () => {
 test('every synonym leads to a medicine that is on the list', () => {
   const listed = new Set(meds.map((m) => m.name));
   const seen = new Map();
-  for (const [name, others] of Object.entries(MEDICINE_NAMES)) {
+  for (const [name, others] of [...Object.entries(MEDICINE_NAMES), ...Object.entries(BRAND_NAMES)]) {
     assert.ok(listed.has(name), `${name} is not in the EML spreadsheet`);
     for (const o of others) {
       assert.ok(!seen.has(norm(o)), `${o} is given for both ${seen.get(norm(o))} and ${name}`);
@@ -132,4 +132,19 @@ test('a synonym finds the topics that use the listed name', () => {
 test('one swap, slip, extra or missing letter each count once', () => {
   assert.deepEqual([distance('ab', 'ba'), distance('abc', 'abd'), distance('abc', 'abcd'), distance('abc', 'ab'), distance('abc', 'abc')], [1, 1, 1, 1, 0]);
   assert.ok(distance('ceftriaxone', 'cefazolin') > 2);
+});
+
+test('a brand name works with other words, and as it is typed', () => {
+  for (const g of GUIDES) {
+    assert.deepEqual(firstOf(find(g, 'Panado')), ['medicines', 'Paracetamol'], g);
+    assert.equal(find(g, 'panad').medicines[0].m.name, 'Paracetamol', g);
+  }
+  assert.equal(find('adult', 'panado overdose').topics[0].title, 'Paracetamol overdose');
+});
+
+test('medicines and brands that are not listed are not corrected to a listed one', () => {
+  for (const w of ['Celebrex', 'Stilnox', 'Zestril', 'Plendil', 'Bricanyl', 'Tritace', 'Cipralex', 'Aropax', 'Diovan', 'Lexamil', 'Myprodol', 'Stilpane', 'Zantac', 'Solian', 'Imdur', 'Medrone', 'Lamisil']) {
+    const { to } = correctWord(norm(w), vocab);
+    assert.equal(to, undefined, w);
+  }
 });

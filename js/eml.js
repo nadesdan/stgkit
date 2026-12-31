@@ -2,6 +2,8 @@
 // Pure functions: no DOM. The spreadsheet is a guide to which medicines are approved in the
 // public sector, not guidance on how to use them; the STG topic named on each row is the guide to use.
 
+import { otherNames } from '../data/synonyms.js';
+
 export const PUBS = {
   phc: { name: 'Primary care', short: 'Primary care' },
   adult: { name: 'Adult hospital', short: 'Adult hospital' },
@@ -48,7 +50,8 @@ export function buildIndex(eml) {
       pubs: PUB_ORDER.filter((p) => uses.some((u) => u.pub === p)),
       uses,
     };
-    m.hay = [name, ...m.classes, ...m.subclasses, ...m.atc, ...disorders, ...uses.map((u) => u.icd)].join(' | ').toLowerCase();
+    m.others = otherNames(name);
+    m.hay = [name, ...m.others, ...m.classes, ...m.subclasses, ...m.atc, ...disorders, ...uses.map((u) => u.icd)].join(' | ').toLowerCase();
     return m;
   }).sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
   return { meds, bySlug: new Map(meds.map((m) => [m.slug, m])), version: eml.version, date: eml.date, sheet: eml.sheet, rowCount: eml.rows.length };
@@ -69,10 +72,16 @@ function use(eml, r) {
   };
 }
 
-// Words must all appear, in any order, in the name, class, ATC code, indication or ICD-10 code.
+// Words must all appear, in any order, in the name, another name or brand, class, ATC code, indication or ICD-10 code.
 export function searchMeds(index, query, pub) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   return index.meds.filter((m) => (!pub || m.pubs.includes(pub)) && words.every((w) => m.hay.includes(w)));
+}
+
+// The other name or brand that was typed, for showing why a medicine came up.
+export function typedName(m, query) {
+  const q = query.trim().toLowerCase();
+  return q.length < 3 || m.name.toLowerCase().includes(q) ? null : m.others.find((o) => o.toLowerCase().startsWith(q)) || null;
 }
 
 // Indications that matched the words, for showing why a medicine came up.
