@@ -31,6 +31,7 @@ REVIEWS['inhaler-spacer-devices'] = checked('2026-12-30', 'every step against Ad
 for (const id of ['atrial-fibrillation', 'svt-atrial-flutter', 'wide-complex-tachycardia', 'bradycardia-heart-block', 'pulmonary-embolism', 'acute-kidney-injury', 'snakebite', 'scorpion-spider-sting', 'pep-occupational']) REVIEWS[id] = checked('2026-12-30', 'every step and guided-flow treatment against the text of the cited Adult STG sections, 21 December 2026', '');
 for (const id of ['phc-human-bite', 'phc-stings']) REVIEWS[id] = checked('2026-12-30', 'every step against the text of the cited Primary Care STG section, 21 December 2026', '');
 REVIEWS['paed-necrotic-spider'] = checked('2026-12-30', 'every step against Paediatric STG section 18.2.5.2, July 2026', '');
+REVIEWS['paed-hyperkalaemia'] = checked('2026-12-31', 'every step against Paediatric STG section 6.4, pages 6.18 and 6.19, July 2026; section 7.9 only refers to 6.4', '');
 REVIEWS['atrial-fibrillation'].open = 'The STG gives no rivaroxaban dose for eGFR 15 to 29 in atrial fibrillation. It starts rivaroxaban after warfarin at INR 3 or less here, but at 2.5 or less for venous thrombo-embolism.';
 REVIEWS['pulmonary-embolism'].open = 'The STG starts rivaroxaban after warfarin at INR 2.5 or less here, but at 3 or less for atrial fibrillation.';
 

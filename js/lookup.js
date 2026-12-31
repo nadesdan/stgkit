@@ -209,7 +209,10 @@ export function lookupCode(query, { topics, codes = {}, sections = [] }) {
   const read = readCode(query);
   if (!read) return null;
   if (read.kind === 'section') {
-    return { ...read, topics: topicsForSection(topics, read.code), sections: sections.filter((s) => within(s.n, read.code)) };
+    // A numbered heading that no topic cites, such as one that only refers elsewhere, still leads to the topic of its name.
+    const direct = topicsForSection(topics, read.code);
+    const named = codes[read.code] && !direct.some((x) => x.order !== undefined) ? topicsForCodedSection(topics, codes, read.code) : direct;
+    return { ...read, topics: named, sections: sections.filter((s) => within(s.n, read.code)) };
   }
   const at = sectionsForCode(codes, read.code);
   if (!at.length) return null;

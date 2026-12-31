@@ -24,6 +24,8 @@ test('a section number finds its own topic first, and only that section', () => 
   assert.deepEqual(ids('adult', '7.2.1'), ['hyperkalaemia']);
   assert.equal(ids('adult', '3.2')[0], 'chest-pain-acs');
   assert.deepEqual(ids('adult', '99.1'), []);
+  // Paediatric 7.9 Hyperkalaemia only says "see section 6.4", which is what the topic cites.
+  assert.deepEqual(ids('paeds', '7.9'), ['paed-hyperkalaemia']);
   for (const g of GUIDES) for (const t of topicsIn(g)) {
     const n = (t.sources.main.section.match(/^\d+(?:\.\d+)+/) || [])[0];
     if (n) assert.ok(find(g, n).topics.some((x) => x.t === t && x.order === 0), `${g} ${n} ${t.id}`);
