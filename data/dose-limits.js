@@ -5,6 +5,7 @@
 //   perKg: where                              adults are also dosed by weight, so there is no adult amount to stop at.
 //   table: id in kid-doses.js                 the primary care text says "See dosing table: Appendix IV", so the table comes first.
 //   upTo:  ['<' or '≤', kg, what then]        the printed dose is only for lighter children. Can go with any of the others.
+//   bands: [[from kg, to kg, dose, printed band]]  the page prints doses by weight beside the mg/kg dose. Both are shown, and any disagreement is named.
 //   young: true                               newborn or infant dose: an adult amount means nothing here.
 // The stop is this app's limit, chosen on 2026-12-31. It is not printed in the STG.
 const A = (sec, page) => `Adult STG ${sec}, page ${page}`;
@@ -98,7 +99,7 @@ export const DOSE_LIMITS = {
   'phc-itch|Chlorphenamine': { table: 'chlorphenamine' },
   'phc-neonatal-resus|Naloxone': { young: true },
   'phc-sick-neonate|Suspected infection: ceftriaxone': { table: 'ceftriaxone-80' },
-  'phc-aki|High blood pressure: nifedipine': { stop: [10, 'the printed dose over 50 kg, Primary care STG 8.2, page 8.7'], adult: 'Printed by weight: 10–25 kg 2.5 mg, 25–50 kg 5 mg, over 50 kg 10 mg.' },
+  'phc-aki|High blood pressure: nifedipine': { stop: [10, 'the printed dose over 50 kg, Primary care STG 8.2, page 8.7'], bands: [[10, 25, 2.5, '10–25 kg'], [25, 50, 5, '25–50 kg'], [50, null, 10, 'over 50 kg']], bandPage: '8.7' },
   'phc-ckd|Overload: furosemide': { table: 'furosemide' },
   'phc-uti|Amoxicillin/clavulanate (amoxicillin part), up to 35 kg': { table: 'amox-clav', upTo: ['≤', 35] },
   'phc-uti|Awaiting transfer: ceftriaxone': { table: 'ceftriaxone-80' },
@@ -125,3 +126,16 @@ export const DOSE_LIMITS = {
   'phc-neuropathy|Facial palsy: prednisone': { stop: [60, C('15.10.2', '15.56')], adult: 'The page also prints a table: 40 mg over 17.5 to 25 kg, 55 mg over 25 to 40 kg.' },
   'phc-tb-preventive-child|Isoniazid': { adult: 'The page also prints a tablet table by weight: from 20 kg it gives 300 mg a day (page 23.42).' },
 };
+
+// Rows of the Appendix IV tables (kid-doses.js) that can't be used exactly as printed. Keyed "table id|band".
+//   hide: index of a form whose printed amount is not the dose, so it isn't shown.
+//   how:  the interval printed for this row only, when it differs from the rest of the table.
+//   note: what is shown with the row.
+export const TABLE_NOTES = {
+  'metronidazole|>55 kg': { hide: 2, note: 'Tablet count not shown: the table prints 2 tablets of 400 mg, which is 800 mg, not 400 mg. Check with a pharmacist.' },
+  'amox-clav|>14-17.5 kg': { note: 'One 875/125 mg capsule holds 875 mg amoxicillin, more than the 720 mg in this row.' },
+  'amox-clav|>25': { note: 'One 875/125 mg capsule holds 875 mg amoxicillin, less than the 1200 mg in this row.' },
+  'chlorphenamine|3.5 – 12 kg': { how: '12 hourly', note: 'The table prints 12 hourly for this row, not 6–8 hourly.' },
+};
+// Tables whose lightest row has no lower weight: the mg/kg printed above the table for that age, to compare with the row.
+export const OPEN_BOTTOM = { 'hydrocortisone-anaphylaxis': 5, 'hydrocortisone-asthma': 4, morphine: 0.05 };

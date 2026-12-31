@@ -80,7 +80,7 @@ E pH under 7.1, shock, drowsy, under 5 years, or no improvement.
 x paed-raised-icp
 M! ICU; head up; fluids two thirds maintenance, deficit over 72 hours.
 M! Exclude hypoglycaemia; no bicarbonate.
-M!@13.12 Sodium chloride 5% 2 mL/kg, or mannitol 250 mg/kg.
+M!@13.12 Sodium chloride 5% 2 mL/kg over 30 minutes, or mannitol 250 mg/kg.
 M! Mannitol: not more than two doses without a specialist.
 
 = paed-diabetic-hypo | Hypoglycaemia in diabetes | Emergency | 7.5.2.3 | em

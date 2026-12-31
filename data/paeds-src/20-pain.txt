@@ -12,7 +12,7 @@ M Avoid IM injections.
 > Paracetamol, NSAID, opioid by severity.
 x acute-medical-pain phc-acute-pain
 M Paracetamol 15 mg/kg 6 hourly, at most 4 g a day (3 months to 12 years).
-M Ibuprofen 5–10 mg/kg 6–8 hourly (max 40 mg/kg a day); no aspirin.
+M Ibuprofen, over 3 months: 5–10 mg/kg 6–8 hourly (max 40 mg/kg a day); no aspirin.
 M Oral morphine over 12 months: 0.2–0.4 mg/kg 4–6 hourly; 1–12 months 0.1 mg/kg.
 M IV morphine 1–12 years: 0.1–0.2 mg/kg bolus, 20–30 mcg/kg/hour.
 M! Opioid sedation: naloxone 10 mcg/kg, repeat every 2 minutes, 4 doses.

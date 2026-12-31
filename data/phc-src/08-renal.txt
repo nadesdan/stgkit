@@ -18,7 +18,8 @@ A! Overload, little urine, raised creatinine; convulsions in children.
 M! Stop NSAIDs and aminoglycosides. Overloaded: no IV fluids, oxygen, sit up.
 M! Adult overload: furosemide 20–80 mg (up to 160 mg a day).
 M! Adult BP over 150/100: amlodipine 5 mg before referral.
-M! Child overload: furosemide 1 mg/kg IV; high BP nifedipine 0.25–0.5 mg/kg.
+M! Child overload: furosemide 1 mg/kg IV; high BP: nifedipine.
+M! Child nifedipine: page 8.7 prints 0.25–0.5 mg/kg, and also 2.5 mg at 10–25 kg, 5 mg at 25–50 kg, 10 mg over 50 kg. The weight list is lower for many children. Ask a doctor which to give.
 E! Refer all.
 E@8.3 Persistent haematuria, proteinuria over 1 g a day, nephritic or nephrotic picture.
 
