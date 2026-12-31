@@ -2,6 +2,7 @@
 // Onset boundary: <48 h = 'early'; exactly 48 h and above = 'late'; unknown handled separately.
 import { MORE_FLOWS } from './flows-more.js';
 import { STG_FLOWS } from './flows-stg.js';
+import { URGENT_FLOWS } from './flows-urgent.js';
 const t = (text, src, urgent) => ({ t: text, ...(src && { src }), ...(urgent && { urgent: true }) });
 
 export const FLOWS = {
@@ -108,7 +109,7 @@ export const FLOWS = {
       },
     },
   },
-  ...MORE_FLOWS, ...STG_FLOWS,
+  ...MORE_FLOWS, ...STG_FLOWS, ...URGENT_FLOWS,
 };
 
 export const flowForTopic = (topicId) => Object.values(FLOWS).find((f) => f.topic === topicId) || null;

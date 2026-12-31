@@ -759,7 +759,19 @@ function figureHtml(id) {
 }
 
 function stepsHtml(topic, steps) {
-  return `<ol class="steps">${orderedSteps(steps).map((st) => `<li class="${st.urgent ? 'urgent' : ''}">${st.urgent ? '<span class="u-label">Urgent</span>' : ''}${stepText(st)}</li>`).join('')}</ol>`;
+  return `<ol class="steps">${orderedSteps(steps).map((st) => `<li class="${st.urgent ? 'urgent' : ''}">${st.urgent ? '<span class="u-label">Urgent</span>' : ''}${stepText(st)}${fromHtml(topic, st)}</li>`).join('')}</ol>`;
+}
+
+// Where the advice on a flow page comes from. A step taken from another topic says so beside it.
+const cite = (src) => `STG ${esc(src.section.match(/^[\d.]+\d/)?.[0] || src.section)}, from p. ${esc(src.page)}`;
+const citeFrom = (topic, other) => `${guideOf(other) === guideOf(topic) ? '' : `${GUIDES[guideOf(other)].name} `}${cite(Object.values(other.sources)[0])}`;
+function fromHtml(topic, st) {
+  const other = st.from && byId(st.from);
+  return other ? `<a class="from" href="#/topic/${other.id}">${citeFrom(topic, other)}</a>` : '';
+}
+function flowSource(topic, steps) {
+  const used = [...new Set(steps.filter((st) => !st.from).map((st) => topic.sources[st.src || 'main']))];
+  return `<p class="muted flowsrc">Source: ${used.map(cite).join('; ')}. <a href="#/topic/${topic.id}/guideline">Open the page</a></p>`;
 }
 
 function origHtml(topic) {
@@ -921,14 +933,15 @@ function paintFlow(topic, flow, { note = '', error = '', moved = false } = {}) {
   let body = '';
   if (node) {
     const prev = fs.answers[cur];
+    const doNow = node.now ? `<div class="donow"><h3>Do now</h3>${stepsHtml(topic, node.now)}${flowSource(topic, node.now.filter((st) => !st.from))}</div>` : '';
     if (node.type === 'choice') {
-      body = `<div class="card"><h2 tabindex="-1">${esc(node.title)}</h2><p>${esc(node.prompt)}</p><div class="opts">${node.options.map((o) => `<button class="opt ${/unsure|unknown/.test(o.id) ? 'uncertain' : ''}" data-ans="${o.id}" aria-pressed="${prev === o.id}">${esc(o.label)}</button>`).join('')}</div></div>`;
+      body = `<div class="card"><h2 tabindex="-1">${esc(node.title)}</h2>${doNow}<p>${esc(node.prompt)}</p><div class="opts">${node.options.map((o) => `<button class="opt ${/unsure|unknown/.test(o.id) ? 'uncertain' : ''}" data-ans="${o.id}" aria-pressed="${prev === o.id}">${esc(o.label)}</button>`).join('')}</div></div>`;
     } else {
-      body = `<div class="card"><h2 tabindex="-1">${esc(node.title)}</h2><p>${esc(node.prompt)}</p><form class="numrow" id="numf"><label>${esc(node.unit || 'Value')} <input id="num" inputmode="decimal" type="number" step="any" min="${node.min}" max="${node.max}" value="${typeof prev === 'number' ? prev : ''}"></label><button class="btn primary" type="submit">Continue</button><button class="btn" type="button" data-ans="unknown">Don't know</button></form><div class="err" role="alert">${esc(error)}</div></div>`;
+      body = `<div class="card"><h2 tabindex="-1">${esc(node.title)}</h2>${doNow}<p>${esc(node.prompt)}</p><form class="numrow" id="numf"><label>${esc(node.unit || 'Value')} <input id="num" inputmode="decimal" type="number" step="any" min="${node.min}" max="${node.max}" value="${typeof prev === 'number' ? prev : ''}"></label><button class="btn primary" type="submit">Continue</button><button class="btn" type="button" data-ans="unknown">Don't know</button></form><div class="err" role="alert">${esc(error)}</div></div>`;
     }
   } else if (r.outcome) {
     const o = r.outcome;
-    body = `<div class="card ${o.urgent ? 'urgent' : ''}"><h2 tabindex="-1">${esc(o.title)}</h2><p><strong>${esc(o.lead)}</strong></p>${cautionsHtml(topic.id)}${visibleBlocks(o, r.path).map((b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}${stepsHtml(topic, b.steps)}`).join('')}<div class="actions"><button class="btn primary" id="copy">Copy summary</button><button class="btn" data-new>New case</button></div><p class="muted" id="copied" aria-live="polite"></p></div>`;
+    body = `<div class="card ${o.urgent ? 'urgent' : ''}"><h2 tabindex="-1">${esc(o.title)}</h2><p><strong>${esc(o.lead)}</strong></p>${cautionsHtml(topic.id)}${visibleBlocks(o, r.path).map((b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}${stepsHtml(topic, b.steps)}`).join('')}${flowSource(topic, visibleBlocks(o, r.path).flatMap((b) => b.steps))}<div class="actions"><button class="btn primary" id="copy">Copy summary</button><button class="btn" data-new>New case</button></div><p class="muted" id="copied" aria-live="polite"></p></div>`;
   }
   $app.innerHTML = `${headerHtml(topic, 'flow')}
     ${note ? `<p class="flownote" role="status">${esc(note)}</p>` : ''}${trail ? `<div class="flowbar">${fs.editing ? '<button class="btn" id="keep">Keep this answer</button>' : ''}<button class="btn" data-new>New case</button></div>` : ''}<ol class="trail">${trail}</ol>${body}`;
@@ -949,7 +962,7 @@ function paintFlow(topic, flow, { note = '', error = '', moved = false } = {}) {
   $app.querySelector('#copy')?.addEventListener('click', async () => {
     const text = caseSummary({ topic: topic.title, edition: GUIDES[guideOf(topic)].edition.edition, outcome: r.outcome,
       path: r.path.map((p) => ({ q: flow.nodes[p.nodeId].title, a: p.label })),
-      blocks: [...(CAUTIONS[topic.id] ? [{ title: 'Caution', steps: CAUTIONS[topic.id].map((c) => c.text) }] : []), ...visibleBlocks(r.outcome, r.path).map((b) => ({ title: b.title, steps: orderedSteps(b.steps).map((s) => s.t) }))] });
+      blocks: [...(CAUTIONS[topic.id] ? [{ title: 'Caution', steps: CAUTIONS[topic.id].map((c) => c.text) }] : []), ...visibleBlocks(r.outcome, r.path).map((b) => ({ title: b.title, steps: orderedSteps(b.steps).map((s) => (s.from ? `${s.t} (${citeFrom(topic, byId(s.from))})` : s.t)) }))] });
     const done = await copyText(text);
     $app.querySelector('#copied').textContent = done ? 'Copied. Paste into your note or message.' : 'Could not copy on this device.';
   });

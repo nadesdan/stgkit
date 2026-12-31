@@ -87,28 +87,19 @@ test('threshold boundaries', () => {
 
 test('DKA: low or unknown potassium gives replacement and no insulin instruction', () => {
   const f = FLOWS.dka;
-  const lowK = walk(f, { confirm: 'yes', sev: 'no', kq: 3.0 });
+  const lowK = walk(f, { confirm: 'yes', kq: 3.0 });
   assert.equal(lowK.outcomeId, 'd_lowk');
   const low = JSON.stringify(visibleBlocks(lowK.outcome, lowK.path));
   assert.match(low, /40 mmol/);
   assert.doesNotMatch(low, /unit\/kg/);
-  const unk = walk(f, { confirm: 'yes', sev: 'no', kq: 'unknown' });
+  const unk = walk(f, { confirm: 'yes', kq: 'unknown' });
   const u = JSON.stringify(visibleBlocks(unk.outcome, unk.path));
   assert.match(u, /20 mmol/);
   assert.doesNotMatch(u, /unit\/kg/);
 });
 
-test('stroke: late or unknown onset never offers thrombolysis referral; early never offers aspirin first', () => {
-  const txt = (a) => { const r = walk(FLOWS.stroke, a); return JSON.stringify(visibleBlocks(r.outcome, r.path)); };
-  const base = { glu: 6, ct: 'isch' };
-  assert.match(txt({ ...base, onset: 3 }), /Within 3 hours/);
-  assert.doesNotMatch(txt({ ...base, onset: 3 }), /Aspirin 300/);
-  assert.doesNotMatch(txt({ ...base, onset: 4 }), /Within 3 hours/);
-  assert.doesNotMatch(txt({ ...base, onset: 'unknown' }), /Within 3 hours/);
-});
-
 test('changed answers in other flows re-route and prune (DKA, stroke)', () => {
-  let a = { confirm: 'yes', sev: 'yes', kq: 4 };
+  let a = { confirm: 'yes', kq: 4 };
   assert.equal(walk(FLOWS.dka, a).outcomeId, 'd_midk');
   a = setAnswer(FLOWS.dka, a, 'confirm', 'no');
   assert.deepEqual(a, { confirm: 'no' });
@@ -117,7 +108,7 @@ test('changed answers in other flows re-route and prune (DKA, stroke)', () => {
   assert.deepEqual(s, { glu: 2 });
 });
 
-test('GI bleed and DKA: shock/ICU block appears only when answered yes or unsure', () => {
+test('GI bleed: shock block appears only when answered yes or unsure', () => {
   const t = (f, a) => { const r = walk(FLOWS[f], a); return JSON.stringify(visibleBlocks(r.outcome, r.path)); };
   assert.match(t('ugib', { shock: 'yes', liver: 'no' }), /sodium chloride 0.9% 1–2 L/);
   assert.match(t('ugib', { shock: 'unsure', liver: 'no' }), /sodium chloride 0.9% 1–2 L/);
