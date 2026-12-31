@@ -1,5 +1,5 @@
 import { GUIDES, ALL_TOPICS, ALL_EXCERPTS as EXCERPTS, guideOf, findTopic as byId, topicsIn, isEmergency, linkedTopics } from './data/guides.js';
-import { CONTENT_CHECK, SECTION_LABELS, orderedSteps, urgentSteps } from './data/topics.js';
+import { CONTENT_CHECK, orderedSteps } from './data/topics.js';
 import { FLOWS, flowForTopic } from './data/flows.js';
 import { FIGURES } from './data/figures.js';
 import { TOOL_TABLES } from './data/tool-tables.js';
@@ -10,8 +10,7 @@ import { walk, setAnswer, visibleBlocks } from './js/flow.js';
 import { TOOL_LINKS, KID_TOOL_LINKS, PHC_TOOL_LINKS } from './data/tool-links.js';
 import { kidCalcs, PAEDS_GROUP, DOSE_GROUP, PHC_GROUP, PAEDS_DOSE_GROUP, PHC_DOSE_GROUP, DOSE_LINKS } from './js/kid-calc.js';
 import { parseHandover } from './js/handover.js';
-import { highlight, markTrailingJoin, headsOwnLine } from './js/highlight.js';
-import { doseLines, isStepLabel } from './js/doses.js';
+import { esc, hl, stepText, urgentHtml, sectionsHtml } from './js/topic-view.js';
 import { initOffline } from './js/offline.js';
 import { initInstall, buildName } from './js/install.js';
 import { calcs, CALC_GROUPS } from './js/calc.js';
@@ -71,8 +70,6 @@ document.addEventListener('click', (e) => {
 });
 
 const $app = document.getElementById('app');
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const hl = (s) => highlight(esc(s));
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { /* fall back */ }
   const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.append(ta); ta.select();
@@ -749,18 +746,8 @@ function viewSection(s) {
 function figureHtml(id) {
   const f = FIGURES[id] || TOOL_TABLES[id]; if (!f) return '';
   if (f.kind === 'svg') return `<figure class="fig"><strong>${esc(f.title)}</strong>${f.svg}<figcaption>${esc(f.caption)}</figcaption></figure>`;
-  if (f.kind === 'table') return `<figure class="fig"><strong>${esc(f.title)}</strong><div class="tablewrap"><table><thead><tr>${f.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${f.rows.map((r, i) => `<tr>${r.map((c, j) => `<td>${j === r.length - 1 && f.pages?.[i] ? `<a href="${EXCERPTS[f.excerpt].file}#page=${f.pages[i]}&${NO_PANEL}" target="_blank" rel="noopener">${esc(c)} (PDF p. ${f.pages[i]})</a>` : hl(c).replace(/(?<!<)\/(?=[A-Za-z]{4})/g, '/<wbr>')}</td>`).join('')}</tr>`).join('')}</tbody></table></div><figcaption>${esc(f.caption)}</figcaption></figure>`;
+  if (f.kind === 'table') return `<figure class="fig${f.head.length > 2 ? ' stack' : ''}"><strong>${esc(f.title)}</strong><div class="tablewrap"><table><thead><tr>${f.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${f.rows.map((r, i) => `<tr>${r.map((c, j) => `<td data-h="${esc(f.head[j])}"><span>${j === r.length - 1 && f.pages?.[i] ? `<a href="${EXCERPTS[f.excerpt].file}#page=${f.pages[i]}&${NO_PANEL}" target="_blank" rel="noopener">${esc(c)} (PDF p. ${f.pages[i]})</a>` : hl(c).replace(/(?<!<)\/(?=[A-Za-z]{4})/g, '/<wbr>')}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div><figcaption>${esc(f.caption)}</figcaption></figure>`;
   return `<figure class="fig placeholder"><strong>${esc(f.title)}</strong><p class="muted">${esc(f.where)}</p><figcaption>${esc(f.caption)}</figcaption></figure>`;
-}
-
-// Steps that name a medicine and its amount start each medicine and each sentence on its own line.
-function stepText(st) {
-  const rows = doseLines(st.t);
-  if (!rows) return hl(st.t);
-  // A name is capitalised where it opens a line, not where it continues one.
-  const cap = (s, pre) => (!pre || headsOwnLine(pre) || /^(or|and|with|plus|then)$/i.test(pre) ? s[0].toUpperCase() + s.slice(1) : s);
-  const ownLine = (pre) => headsOwnLine(pre) && !isStepLabel(pre);
-  return `<span class="doses">${rows.map((r) => r.text ? `<span class="rx">${hl(r.text)}</span>` : `<span class="rx">${r.pre ? `<span class="when${ownLine(r.pre) ? '' : ' inline'}">${markTrailingJoin(hl(r.pre))} </span>` : ''}<b>${esc(cap(r.n, r.pre))} <span class="amt">${esc(r.d)}</span></b> ${hl(r.m).replace(/\([^()]*\)/g, '<span class="aside">$&</span>')}</span>`).join('')}</span>`;
 }
 
 function stepsHtml(topic, steps) {
@@ -770,11 +757,12 @@ function stepsHtml(topic, steps) {
 function origHtml(topic) {
   const rows = Object.entries(topic.sources).map(([k, s], i) => `<tr data-src="${k}"><td>§${i + 1}</td><td>${typeof s.chapterNo === 'number' ? 'Ch ' : ''}${s.chapterNo}${s.chapter ? `: ${esc(s.chapter)}` : ''}<br><span class="muted">${esc(s.section)}</span></td><td>${s.page ? `${esc(s.page)}<br><span class="muted">PDF p.${s.pdfPage}</span>` : '<span class="badge-warn">n/a</span>'}</td><td>${s.errata?.length ? s.errata.map((e) => esc(e.title)).join('<br>') : 'none listed'}${s.verified ? '' : ' <span class="badge-warn">not in STG text</span>'}</td></tr>`).join('');
   const first = Object.values(topic.sources)[0];
+  const pdf = EXCERPTS[topic.id];
   return `<section class="orig" id="orig"><h2>${esc(first.section)}, p.${esc(first.page || '')}</h2>
+    ${pdf ? `<p><a class="btn primary" href="${pdf.file}#${NO_PANEL}" target="_blank" rel="noopener">Open PDF</a> <button class="btn" id="view-pages">View pages here</button></p><p class="muted">Excerpt: ${pdf.pages.length} pages (${Math.round(pdf.bytes / 1024)} KB), cut from the STG. Adapted under the NDoH free, not-for-profit reuse notice.</p><div id="pages"></div>` : ''}
     <p><strong>${esc(GUIDES[guideOf(topic)].edition.title)}</strong>, ${esc(GUIDES[guideOf(topic)].edition.edition)}<br><span class="muted">${esc(GUIDES[guideOf(topic)].edition.publisher)}</span></p>
     ${[...new Map(Object.values(topic.sources).filter((s) => s.newer).map((s) => [s.newer, s])).values()].map((s) => `<p class="newer">Chapter ${s.chapterNo} here is from a newer chapter file (${esc(s.chapterVersion)}) that replaces the edition above. <a href="${s.newer}" target="_blank" rel="noopener">Open it</a></p>`).join('')}
-    <table><thead><tr><th>Ref</th><th>Chapter / section</th><th>Page</th><th>Errata</th></tr></thead><tbody>${rows}</tbody></table>
-    ${EXCERPTS[topic.id] ? `<p><button class="btn primary" id="view-pages">View original pages</button> <a class="btn" href="${EXCERPTS[topic.id].file}#${NO_PANEL}" target="_blank" rel="noopener">Open PDF</a></p><p class="muted">Excerpt: ${EXCERPTS[topic.id].pages.length} pages (${Math.round(EXCERPTS[topic.id].bytes / 1024)} KB), cut from the STG. Adapted under the NDoH free, not-for-profit reuse notice.</p><div id="pages"></div>` : ''}</section>`;
+    <table><thead><tr><th>Ref</th><th>Chapter / section</th><th>Page</th><th>Errata</th></tr></thead><tbody>${rows}</tbody></table></section>`;
 }
 
 document.addEventListener('click', (e) => {
@@ -818,8 +806,8 @@ function viewGuideline(topic, q) {
 function headerHtml(topic, active) {
   const flow = flowForTopic(topic.id);
   const saved = getMarks().includes(topic.id);
-  return `<p class="muted crumb"><span><a href="#/">Home</a> › ${esc(topic.specialty)}</span><button class="link" id="print" aria-label="Print or save as PDF">Print</button></p>
-    <div class="titlerow"><h1>${esc(topic.title)}</h1><span class="titlebtns"><button class="btn save" id="mark" aria-pressed="${saved}" aria-label="${saved ? 'Remove from saved' : 'Save topic'}">${saved ? '★ Saved' : '☆ Save'}</button></span></div>
+  return `<div class="titlerow"><div><p class="muted crumb"><span><a href="#/">Home</a> › ${esc(topic.specialty)}</span></p><h1>${esc(topic.title)}</h1></div><span class="titlebtns"><button class="icb" id="print" aria-label="Print or save as PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-8h16v8h-3M7 14h10v7H7z"/></svg></button><button class="icb" id="mark" aria-pressed="${saved}" aria-label="${saved ? 'Remove from saved' : 'Save topic'}">${saved ? '★' : '☆'}</button></span></div>
+    ${reviewHtml(topic)}
     <nav class="tabs" aria-label="Topic views"><a href="#/topic/${topic.id}" ${active === 'summary' ? 'aria-current="page"' : ''}>Summary</a>${flow ? `<a href="#/topic/${topic.id}/flow" ${active === 'flow' ? 'aria-current="page"' : ''}>Guided flow</a>` : ''}<a href="#/topic/${topic.id}/guideline" ${active === 'guideline' ? 'aria-current="page"' : ''}>Guideline</a></nav>`;
 }
 
@@ -842,39 +830,32 @@ const CALC_GROUPS_FOR = { adult: CALC_GROUPS, phc: [PHC_GROUP, PHC_DOSE_GROUP, D
 function toolLinksHtml(id) {
   const links = { ...TOOL_LINKS, ...KID_TOOL_LINKS, ...PHC_TOOL_LINKS, ...DOSE_LINKS };
   const keys = Object.keys(links).filter((k) => links[k].includes(id));
-  return keys.length ? `<p class="toollinks">${keys.map((k) => `<a class="btn" href="#/tools?open=${k}">Calculator: ${esc(SHORT[k] || allCalcs[k].title)}</a>`).join('')}</p>` : '';
+  return keys.length ? `<p class="toollinks">${keys.map((k) => `<a class="btn" href="#/tools?open=${k}"><span class="vh">Calculator: </span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>${esc(SHORT[k] || allCalcs[k].title)}</a>`).join('')}</p>` : '';
 }
 
 function viewTopic(topic, query) {
   pushRecent(topic.id);
   const ho = parseHandover(query, location.href.split('#')[0]);
-  const urgent = urgentSteps(topic);
   const flow = flowForTopic(topic.id);
   const marks = getMarks();
-  const secKeys = Object.keys(topic.sections).filter((k) => topic.sections[k].some((x) => !x.urgent));
   $app.innerHTML = `
     ${ho ? `<div class="banner handover"><strong>Hospital-level guidance.</strong> You came from Adult Primary Care: ${esc(ho.label)}.<br><span class="muted">This page is written for doctors at hospital level and includes drugs, procedures and monitoring that are outside nurse and basic-clinician scope. At clinic level, follow the APC pathway and your referral protocol.</span><div class="actions"><a class="btn primary" href="${esc(ho.back)}">← Back to APC: ${esc(ho.label)}</a></div></div>` : ''}
     ${headerHtml(topic, 'summary')}
     <p class="muted lead">${hl(topic.summary)}</p>
     ${cautionsHtml(topic.id)}
-    ${urgent.length ? `<div class="banner urgent" role="region" aria-label="Urgent actions"><h2>Urgent actions first</h2><ul class="todo">${urgent.map((u) => `<li>${stepText(u)}</li>`).join('')}</ul></div>` : ''}
+    ${urgentHtml(topic)}
     ${toolLinksHtml(topic.id)}
-    <div id="acc">${secKeys.map((k) => { const rest = topic.sections[k].filter((x) => !x.urgent); const on = k === 'management'; return `<section class="acc"><button id="b-${k}" aria-expanded="${on}" aria-controls="p-${k}" data-sec="${k}">${SECTION_LABELS[k]}</button><div class="body" id="p-${k}" role="region" aria-labelledby="b-${k}" ${on ? '' : 'hidden'}>${stepsHtml(topic, rest)}</div></section>`; }).join('')}</div>
-    ${(topic.figures || []).map(figureHtml).join('')}
+    ${sectionsHtml(topic, (topic.figures || []).map(figureHtml).join(''))}
     ${localBox(topic.id, esc)}
     ${linkedHtml(topic)}
-    ${reviewHtml(topic)}
     <p class="printsrc">Source: ${esc(GUIDES[guideOf(topic)].edition.title)}, ${esc(GUIDES[guideOf(topic)].edition.edition)}, ${esc(Object.values(topic.sources)[0].section)}.</p>
     <p class="reportrow"><button class="link" id="report">Report an error</button></p><div id="reportbox"></div>`;
-  const open = (key) => secKeys.forEach((k) => {
-    const on = k === key;
-    $app.querySelector(`#b-${k}`).setAttribute('aria-expanded', String(on));
-    $app.querySelector(`#p-${k}`).hidden = !on;
-  });
+  // Each section opens and closes on its own, so the text being read does not move.
   $app.querySelector('#acc').onclick = (e) => {
     const b = e.target.closest('[data-sec]'); if (!b) return;
-    const isOpen = b.getAttribute('aria-expanded') === 'true';
-    open(isOpen ? null : b.dataset.sec); // opening one closes the others
+    const on = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(on));
+    $app.querySelector(`#p-${b.dataset.sec}`).hidden = !on;
   };
   $app.querySelector('#mark').onclick = () => { toggleMark(topic.id); viewTopic(topic, query); };
   bindReport(topic);
@@ -1055,7 +1036,11 @@ function patientBox(changed) {
 function reviewHtml(topic) {
   const r = reviewState(topic, GUIDES[guideOf(topic)].edition);
   const signed = r.reviewer ? ` · ${esc(r.reviewer)}, ${esc(r.reviewedOn)}` : '';
-  return `<details class="muted review"><summary>${esc(r.label)}${signed}</summary>
+  const src = Object.values(topic.sources)[0];
+  // The date of the text this topic uses: its own chapter file where that is newer than the book.
+  const dated = src.newer ? src.chapterVersion : r.edition.match(/updated ([^,]+)/)?.[1];
+  const where = [`STG ${src.section.match(/^[\d.]+/)?.[0] || src.section}`, src.page && `p. ${src.page}`, dated].filter(Boolean).join(' · ');
+  return `<details class="muted review"><summary>${esc(where)}<span class="state ${r.state}">${esc(r.label)}${signed}</span></summary>
     <p>Source: ${esc(r.edition)}, ${esc(r.section)}, page ${esc(r.page)}.<br>${r.checkedOn
       ? `Compared with the source by AI on ${esc(r.checkedOn)}: ${esc(r.scope)}.`
       : 'No step-by-step comparison with the source is on record.'}${r.open ? `<br>Unresolved: ${esc(r.open)}` : ''}${r.reviewer ? '' : '<br>No clinician has reviewed this topic.'}</p></details>`;

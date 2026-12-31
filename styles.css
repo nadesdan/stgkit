@@ -32,8 +32,6 @@ h2{font-size:1.1rem;margin:1.2rem 0 .5rem}
 .star[aria-pressed=true]{color:#e0a100}
 .banner{border-radius:var(--r);padding:.75rem 1rem;margin:.6rem 0;border:1px solid var(--line);background:var(--surface)}
 .banner.handover{background:#eaf6ec;border-color:#b6dcbf}
-.banner.urgent{background:var(--urgent-bg);border-color:#f1b9b4}
-.banner.urgent h2{color:var(--urgent);margin:0 0 .3rem;font-size:1rem}
 .banner ul{margin:.2rem 0 0;padding-left:1.1rem}
 .banner li{margin:.25rem 0}
 .actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
@@ -118,7 +116,6 @@ details.orig[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.6r
   .btn.primary,.chip[aria-pressed=true]{color:#06242b}
   .tag{background:#1d3a42}.tag.flow{background:#2b2750;color:#c9c0ff}
   .banner.handover{background:#14301d;border-color:#2c5a3a}
-  .banner.urgent{border-color:#7a2d27}
   .opt[aria-pressed=true]{background:#1d3a42}
   .orig tr.hl{background:#4a3f12}
   .draft-bar{border-bottom-color:#4a3f12}
@@ -145,7 +142,7 @@ details.orig[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.6r
   mark.drug{background:none;font-weight:700}
   .acc .body[hidden]{display:block!important}
   .acc>button{font-weight:700}
-  .banner.urgent{border:2px solid #000;background:#fff}
+  .act{border:2px solid #000}
   details.orig{border:1px solid #000}
   @page{margin:12mm}
   main::after{content:"Printed from STGkit. DRAFT, not clinically reviewed.";display:block;margin-top:1rem;font-size:.8rem}
@@ -294,10 +291,6 @@ mark.dose,.amt{white-space:nowrap}
 .calc .seg input:focus-visible+span{outline:3px solid #e0a100;outline-offset:2px}
 .calc-notes{margin:.6rem 0 0;padding-left:1.1rem}
 .calc-notes li{margin:.25rem 0}
-.todo{margin:0;padding-left:1.1rem}
-.todo li{padding:.3rem 0}
-.todo li::marker{color:var(--urgent)}
-.todo li.note{font-size:.9rem;color:var(--mute)}
 #warning{width:min(26rem,calc(100vw - 2rem));border:1px solid var(--line);border-radius:var(--r);padding:1rem;background:var(--card);color:var(--ink)}
 #warning::backdrop{background:rgba(0,0,0,.6)}
 #warning h2{margin-top:0}
@@ -341,8 +334,12 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#3b4cb8}
 .kidtag{display:inline-block;margin:.2rem 0;padding:.1rem .5rem;border:2px solid currentColor;border-radius:6px;font-weight:700;font-size:.85rem}
 
 /* review state: one quiet line, details on tap */
-.review{font-size:.85rem}
-.review summary{cursor:pointer;padding:.7rem 0}
+.review{font-size:.8rem}
+.review summary{cursor:pointer;min-height:44px;padding:.35rem 0;line-height:1.35}
+.review .state{display:block}
+.review .state::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;margin-right:.4em;background:#c98a00}
+.review .state.reviewed::before{background:var(--ok)}
+.review .state.pending::before{background:var(--mute)}
 .review p{margin:.2rem 0 .6rem}
 
 /* medicines */
@@ -466,3 +463,55 @@ main:focus{outline:none}
 #medicines .list,#tools .list,#sections .list{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 #medicines .item:last-child,#tools .item:last-child,#sections .item:last-child{border-bottom:0}
 #medicines .item strong{font-weight:600}
+
+/* topic page: title line, urgent card, sections, medicine lines */
+.titlerow{align-items:center;gap:.2rem}
+.titlerow>div{min-width:0}
+.titlerow h1{margin:0;font-size:1.35rem;overflow-wrap:anywhere}
+.crumb{font-size:.82rem}
+.crumb a{margin:-.5rem 0}
+.titlebtns{gap:0}
+.icb{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:none;color:var(--brand);font-size:1.6rem;line-height:1}
+.icb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.tabs{margin:.1rem 0 .6rem}
+.vh{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.plain{list-style:none;margin:0;padding:0}
+.plain li{padding:.6rem 0;border-top:1px solid var(--line);overflow-wrap:break-word}
+.plain li:first-child{border-top:0}
+.act{border:1px solid var(--line);border-left:5px solid var(--urgent);border-radius:var(--r);background:var(--surface);padding:.6rem .9rem .3rem;margin:.6rem 0}
+.act h2{margin:0;font-size:1rem;color:var(--urgent)}
+.act h3{font-size:.78rem;font-weight:700;color:var(--mute);margin:.5rem 0 0}
+.act h3+.plain li:first-child:not(.warning,.unclear){padding-top:.2rem}
+.act .plain+h3{border-top:1px solid var(--line);padding-top:.6rem}
+.plain li.warning,.plain li.unclear{border-top:0;border-left:4px solid var(--urgent);border-radius:0 8px 8px 0;background:var(--urgent-bg);padding:.55rem .7rem;margin:.3rem 0}
+.plain li.unclear{border-left-color:#c98a00;background:var(--warn-bg)}
+.plain li.warning+li,.plain li.unclear+li{border-top:0}
+.acc>button{min-height:48px;padding:.6rem .9rem}
+.acc .body{padding:0 .9rem .5rem}
+.acc .fig{border:0;padding:0 0 .5rem;margin:0}
+/* name and dose share a line where they fit; route, frequency and duration are set apart by thin rules */
+.rx.med,.rx.med:last-child{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.45rem;margin:.1rem 0 .3rem}
+.rx.med>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.rx.med .when:not(.inline){flex:1 0 100%}
+.part{font-weight:600}
+.part::before{content:"";display:inline-block;width:1px;height:.85em;margin:0 .45em 0 .2em;background:var(--mute);opacity:.6;vertical-align:-.05em}
+.toollinks{gap:.4rem;margin:.6rem 0}
+.toollinks .btn{padding:.3rem .8rem;border-width:1px;font-size:.85rem}
+.toollinks svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.caution{border-width:1px 1px 1px 5px}
+.caution li{font-weight:400}
+/* on a phone, a table of three or more columns becomes one labelled block per row */
+@media screen and (max-width:639px){
+  .fig.stack thead{position:absolute;clip-path:inset(50%)}
+  .fig.stack tr{display:block;padding:.35rem 0;border-bottom:1px solid var(--line)}
+  .fig.stack td{display:grid;grid-template-columns:4.8rem minmax(0,1fr);gap:.5rem;border:0;padding:.1rem 0}
+  .fig.stack td::before{content:attr(data-h);color:var(--mute);font-size:.8rem;padding-top:.1rem}
+  .fig.stack td:first-child{display:block;font-weight:700}
+  .fig.stack td:first-child::before{content:none}
+  .fig.stack td>span{min-width:0;overflow-wrap:anywhere}
+}
+@media (max-width:360px){
+  .fig.stack td{grid-template-columns:minmax(0,1fr);gap:0}
+  .tabs a{padding:.55rem .55rem}
+  .fig mark.dose,.plain mark.dose,.plain .amt{white-space:normal}
+}
