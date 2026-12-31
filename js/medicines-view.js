@@ -84,7 +84,7 @@ function medicinePage({ app, esc, guide, slug, index, link, topics }) {
   const { groups, bare } = byTopic(m, pub, link, find);
   const uses = m.uses.filter((u) => u.pub === pub);
   const conditions = (us) => `<ul class="conds">${uniq(us.map(condition)).map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`;
-  const checked = (us) => us.map(conflictOf).filter(Boolean).map((c) => `<div class="stgsays"><p>${c.unclear ? '<strong>The STG says two different things here.</strong> ' : ''}${esc(c.stg)}</p><small class="muted">${esc(c.at)}</small></div>`).join('');
+  const checked = (us) => us.map(conflictOf).filter(Boolean).map((c) => `<div class="stgsays"><p>${esc(c.stg)}</p><small class="muted">${esc(c.at)}</small></div>`).join('');
   const card = ({ topic: t, steps, uses: us }) => {
     const src = t.sources?.main || {};
     const sec = (src.section || '').match(/^\d+(?:\.\d+)*/)?.[0];
