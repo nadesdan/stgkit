@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { EML } from '../data/eml.js';
-import { buildIndex, searchMeds, typedName, topicLinker, groupUses, showDose, useLine, missingFrom, isAntibiotic, conflictOf, LISTING, PUBS } from '../js/eml.js';
+import { buildIndex, searchMeds, typedName, topicLinker, byTopic, stepsNaming, isAntibiotic, conflictOf, PUBS } from '../js/eml.js';
 import { EML_CONFLICTS } from '../data/eml-conflicts.js';
 import { viewMedicines } from '../js/medicines-view.js';
 import { esc } from '../js/topic-view.js';
@@ -61,32 +61,8 @@ test('every topic link goes to a real topic of the same guide, chapter and secti
   assert.ok(n > 3000, 'most rows link to a topic');
 });
 
-test('grouping keeps every indication and its row', () => {
-  const m = index.bySlug.get('amoxicillin');
-  const g = groupUses(m.uses);
-  assert.equal(g.reduce((s, x) => s + x.indications.length, 0), m.uses.length);
-  assert.ok(g.length < m.uses.length);
-});
-
-test('display helpers', () => {
-  assert.match(showDose('Paed'), /paediatric STG/);
-  assert.equal(showDose('1g'), '1g');
-  assert.equal(useLine({ form: 'Tablet', conc: '', dose: '875/125 mg', interval: '12 hourly', duration: '', route: 'Oral' }), 'Tablet, 875/125 mg, 12 hourly, Oral');
-});
-
 test('the offline cache lists the medicines data', () => {
   assert.ok(readFileSync(new URL('../sw.js', import.meta.url), 'utf8').includes('data/eml.js'));
-});
-
-test('a dose line says it is a listing and names what it leaves out', () => {
-  assert.match(LISTING, /not a full regimen/);
-  assert.equal(missingFrom({ dose: '1g', interval: 'Daily', route: 'IV', duration: '' }), 'Not stated here: how long.');
-  assert.equal(missingFrom({ dose: '1g', interval: '', route: '', duration: '5 days' }), 'Not stated here: how often, route.');
-  assert.equal(missingFrom({ dose: '1g', interval: 'Daily', route: 'IV', duration: '5 days' }), '');
-  const abx = index.meds.filter(isAntibiotic).flatMap((m) => groupUses(m.uses)).filter((u) => u.dose && !u.duration);
-  assert.ok(abx.length > 100);
-  assert.ok(abx.every((u) => /how long/.test(missingFrom(u))));
-  assert.ok(isAntibiotic(index.bySlug.get('ceftriaxone')) && !isAntibiotic(index.bySlug.get('albumin')));
 });
 
 test('the Medicines page finds a medicine by brand or older name', () => {
@@ -110,18 +86,99 @@ test('every row that differs from the STG is still the row that was checked', ()
   }
 });
 
-// The page as built, one row at a time, so the check covers what a reader sees.
-test('a medicine page shows the STG wording for those rows, never the spreadsheet dose', async () => {
-  const page = async (slug) => { const app = { innerHTML: '' }; await viewMedicines({ app, esc, guide: 'phc', slug, topics: ALL_TOPICS }); return app.innerHTML; };
+// The page as built, so the checks cover what a reader sees. Its level buttons need a real page; each guide opens on its own level.
+const page = async (slug, guide = 'phc') => {
+  const app = { innerHTML: '', querySelector: () => null, querySelectorAll: () => [] };
+  await viewMedicines({ app, esc, guide, slug, topics: ALL_TOPICS });
+  return app.innerHTML;
+};
+const link = topicLinker(ALL_TOPICS);
+
+test('a medicine page shows the STG wording for those rows', async () => {
   for (const [row, c] of Object.entries(EML_CONFLICTS)) {
     const m = index.meds.find((x) => x.name === c.name);
-    const html = await page(m.slug);
-    const card = html.split('<div class="refcard').find((x) => x.includes(`sheet row ${row}<`));
-    assert.ok(card.includes('differs') && card.includes(esc(c.stg)) && card.includes(esc(c.at)) && card.includes('#/topic/'), row);
     const u = m.uses.find((x) => x.row === Number(row));
-    // For ceftriaxone the STG page itself disagrees, so both of its instructions must be there.
-    if (row === '1477') assert.ok(card.includes('jaundice has been excluded') && card.includes('even if jaundiced') && card.includes('two different things')); else assert.ok(!card.includes(esc(useLine(u))) && !card.includes(u.dose), row);
-    for (const x of m.uses) assert.match(html, new RegExp(`sheet row ${x.row}\\b`), `row ${x.row} is still on the page`);
+    const html = await page(m.slug, u.pub);
+    assert.ok(html.includes(esc(c.stg)) && html.includes(esc(c.at)) && html.includes(esc(c.about)), row);
   }
-  assert.ok(!(await page('gentamicin')).includes('450mg'));
+  const newborn = await page('ceftriaxone');
+  assert.ok(newborn.includes('jaundice has been excluded') && newborn.includes('even if jaundiced') && !newborn.includes('jaundice excluded'));
+});
+
+test('no spreadsheet dose reaches a medicine page', async () => {
+  // Entries known to be wrong: a unit slip, a dose meant for another medicine, and the older doses.
+  for (const [slug, guide, wrong] of [['paracetamol', 'paeds', '15ml/kg'], ['piperacillin-tazobactam', 'adult', '4.5mg'], ['anti-d-immunoglobulin', 'adult', '0.1mg/kg 4 hourly'], ['anti-d-immunoglobulin', 'adult', '100mcg single'], ['ciprofloxacin', 'paeds', '15ml/kg'], ['gentamicin', 'adult', '450mg']]) {
+    assert.ok(index.bySlug.get(slug).uses.some((u) => `${u.dose} ${u.interval}`.startsWith(wrong)), `${slug} ${wrong} is in the spreadsheet`);
+    assert.ok(!(await page(slug, guide)).includes(wrong), `${slug} ${wrong}`);
+  }
+  // Nor any other: everything on the page outside the steps and the STG quotations is free of amounts from the dose column.
+  for (const m of index.meds) {
+    const pub = m.pubs[0];
+    if (pub === 'tq') continue;
+    const html = (await page(m.slug, pub)).replace(/<div class="stgsteps">[\s\S]*?<\/ul><\/div>/g, '').replace(/<div class="stgsays">[\s\S]*?<\/div>/g, '');
+    for (const u of m.uses.filter((x) => x.pub === pub && x.dose && !x.disorder.includes(x.dose))) {
+      const line = `${u.dose}, ${u.interval}`;
+      assert.ok(!html.includes(esc(line)) && !html.includes(esc(`${u.form}, ${u.dose}`)), `${m.name} row ${u.row}`);
+    }
+  }
+});
+
+test('every row is still on the page of its level, with its condition', async () => {
+  for (const guide of ['phc', 'adult', 'paeds']) for (const m of index.meds.filter((x) => x.pubs.includes(guide))) {
+    const html = await page(m.slug, guide);
+    for (const u of m.uses.filter((x) => x.pub === guide)) {
+      assert.ok(html.includes(`Row ${u.row}: `), `${m.name} row ${u.row}`);
+      assert.ok(html.includes(`>${esc(conflictOf(u)?.about || u.disorder)}<`) || html.includes(`>${esc(conflictOf(u)?.about || u.disorder)} <`), `${m.name} ${u.disorder}`);
+    }
+  }
+});
+
+test('steps are shown whole, and only from a topic that covers the row', () => {
+  let shown = 0;
+  for (const m of index.meds) for (const pub of m.pubs) {
+    const { groups, bare } = byTopic(m, pub, link, findTopic);
+    const rows = new Set([...groups.flatMap((g) => g.uses), ...bare].map((u) => u.row));
+    assert.equal(rows.size, m.uses.filter((u) => u.pub === pub).length, `${m.name} ${pub}`);
+    for (const g of groups) {
+      assert.equal(g.topic.guide || 'adult', pub);
+      const all = Object.values(g.topic.sections).flat();
+      for (const x of g.steps) { shown++; assert.ok(all.includes(x)); }
+    }
+  }
+  assert.ok(shown > 1000);
+});
+
+test('a step counts only when it names this medicine, not a mixture or a drug class', () => {
+  const step = (t) => ({ sections: { management: [{ t }] } });
+  const names = (slug, t) => stepsNaming(index.bySlug.get(slug), step(t)).length === 1;
+  assert.ok(names('amoxicillin', 'Amoxicillin 1 g 8-hourly.'));
+  assert.ok(!names('amoxicillin', 'Amoxicillin/clavulanate 875/125 mg 12-hourly.'));
+  assert.ok(names('amoxicillin-clavulanic-acid', 'Amoxicillin/clavulanate 875/125 mg 12-hourly.'));
+  assert.ok(!names('calcium', 'Stop the calcium channel blocker.'));
+  assert.ok(names('calcium', 'Calcium gluconate 10% 10 mL IV.'));
+  assert.ok(names('furosemide', 'Furosemide 40 mg IV.'));
+  assert.ok(names('adrenaline-epinephrine', 'Nebulised adrenaline 1:1000 2 mL.'));
+});
+
+test('the DKA potassium warning is with the insulin steps, before any dose', async () => {
+  const html = await page('insulin', 'adult');
+  const card = html.slice(html.indexOf('#/topic/diabetic-ketoacidosis"'));
+  const words = card.replace(/<[^>]*>/g, '');
+  const warning = words.indexOf('Check potassium before starting insulin');
+  assert.ok(warning > 0 && words.indexOf('50 units') > warning);
+  assert.ok(card.includes('<li class="warning">'));
+});
+
+test('antibiotics are told apart, and their page says other medicines may be needed', async () => {
+  assert.ok(isAntibiotic(index.bySlug.get('ceftriaxone')) && !isAntibiotic(index.bySlug.get('albumin')));
+  assert.match(await page('ceftriaxone'), /other medicines may be needed/);
+});
+
+test('the Medicines page finds a medicine by brand or older name', () => {
+  for (const [q, name] of [['Panado', 'Paracetamol'], ['panad', 'Paracetamol'], ['Lasix', 'Furosemide'], ['frusemide', 'Furosemide'], ['Allergex', 'Chlorphenamine']]) {
+    const found = searchMeds(index, q);
+    assert.deepEqual(found.map((m) => m.name), [name], q);
+    assert.ok(typedName(found[0], q).toLowerCase().startsWith(q.toLowerCase()));
+  }
+  assert.equal(typedName(index.bySlug.get('paracetamol'), 'paracetamol'), null);
 });

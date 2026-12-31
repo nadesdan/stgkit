@@ -1,9 +1,13 @@
 // Medicines pages: a searchable list and one page per medicine, from the EML spreadsheet.
-import { buildIndex, searchMeds, typedName, matchedDisorders, topicLinker, groupUses, useLine, missingFrom, isAntibiotic, conflictOf, LISTING, PUBS, PUB_ORDER } from './eml.js';
+import { buildIndex, searchMeds, typedName, matchedDisorders, topicLinker, byTopic, isAntibiotic, conflictOf, PUBS, PUB_ORDER } from './eml.js';
+import { stepText } from './topic-view.js';
+import { markOf } from '../data/step-marks.js';
 
 export const EML_PAGE = 'https://www.health.gov.za/nhi-edp-stgs-eml/';
 let loaded = null;
 const state = { q: '', pub: undefined };
+// What was open on a medicine page, so coming back from a topic finds it as it was.
+const seen = { slug: null, pub: null, q: '' };
 
 async function load(topics) {
   if (!loaded) {
@@ -13,14 +17,13 @@ async function load(topics) {
 }
 
 const PUB_FOR_GUIDE = { phc: 'phc', adult: 'adult', paeds: 'paeds' };
-const short = (index) => `<p class="newer">From the EML spreadsheet ${index.version}. It lists approved medicines, not how to use them: follow the STG topic named on each line.</p>`;
 const notice = (index) => `<p class="newer">From the Department of Health consolidated EML spreadsheet, ${index.version} (${index.date}). It lists which medicines are approved in the public sector. It does not say how to use them: follow the STG topic named on each line.</p>`;
 
 export async function viewMedicines({ app, esc, guide, slug, topics }) {
   app.innerHTML = '<p class="muted">Loading medicines…</p>';
   let data;
   try { data = await load(topics); } catch { app.innerHTML = '<p class="banner urgent">Medicines could not be loaded. Check the connection and try again.</p>'; loaded = null; return; }
-  if (slug) return medicinePage({ app, esc, guide, slug, ...data });
+  if (slug) return medicinePage({ app, esc, guide, slug, topics, ...data });
   if (state.pub === undefined) state.pub = PUB_FOR_GUIDE[guide] || null;
   return listPage({ app, esc, ...data });
 }
@@ -48,37 +51,52 @@ function listPage({ app, esc, index }) {
   paint();
 }
 
-function medicinePage({ app, esc, guide, slug, index, link }) {
+const uniq = (xs) => [...new Set(xs.filter(Boolean))];
+const condition = (u) => conflictOf(u)?.about || u.disorder;
+
+function medicinePage({ app, esc, guide, slug, index, link, topics }) {
   const m = index.bySlug.get(slug);
   if (!m) { app.innerHTML = '<h1>Medicine not found</h1><p><a href="#/medicines">Back to Medicines</a></p>'; return; }
   const own = PUB_FOR_GUIDE[guide];
-  const order = [...PUB_ORDER].sort((a, b) => (a === own ? -1 : b === own ? 1 : 0)).filter((p) => m.pubs.includes(p));
-  const meta = [m.classes.join(', '), m.subclasses.filter((s) => !m.classes.includes(s)).join(', '), m.atc.length ? `ATC ${m.atc.slice(0, 3).join(', ')}${m.atc.length > 3 ? ` and ${m.atc.length - 3} more` : ''}` : '', m.aware.length ? `AWaRe: ${m.aware.join(', ')}` : ''].filter(Boolean);
-  const section = (p) => {
-    const rows = m.uses.filter((u) => u.pub === p);
-    const gs = groupUses(rows.filter((u) => !conflictOf(u)));
-    const differs = rows.filter(conflictOf).map((u) => {
-      const c = conflictOf(u);
-      const links = link(u).map((x) => `<a href="#/topic/${x.id}" data-guide="${p}">${esc(x.title)}</a>`).join(', ');
-      return `<div class="refcard medline differs"><p><strong>${esc(c.about)}</strong></p><p>${c.unclear ? 'The STG says two different things on this page. The EML spreadsheet repeats only the first.' : 'The EML spreadsheet does not match the current STG here, so its dose is not shown.'}</p><p>STG: ${esc(c.stg)}</p><p class="muted"><small>${esc(c.at)} · sheet row ${u.row}</small></p>${links ? `<p><small>See the topic: ${links}</small></p>` : ''}</div>`;
-    }).join('');
-    const cards = gs.map((g) => {
-      const head = [g.salt && `${g.salt}`, useLine(g)].filter(Boolean).join(' · ');
-      const who = [g.who, g.acute, g.prescriber && `Prescriber: ${g.prescriber}`].filter(Boolean).join(' · ');
-      const ind = g.indications.map((i) => {
-        const t = link(i);
-        const where = [i.chapterNo ? `chapter ${i.chapterNo}` : '', i.disNo ? `section ${i.disNo}` : ''].filter(Boolean).join(', ');
-        const links = t.map((x) => `<a href="#/topic/${x.id}" data-guide="${p}">${esc(x.title)}</a>`).join(', ');
-        return `<li>${esc(i.disorder)}${i.icd ? ` <small class="muted">(ICD-10 ${esc(i.icd)})</small>` : ''}<small class="muted"> · sheet row ${i.row}${where ? `, ${where}` : ''}</small><br><small>${links ? `Full treatment: see ${links}` : p === 'tq' ? 'No guide for this level in the app' : 'No matching topic in this app: check the STG'}</small></li>`;
-      }).join('');
-      const gaps = missingFrom(g);
-      return `<div class="refcard medline"><p class="muted listing"><small>${LISTING}</small></p><p><strong>${esc(head || 'Listed')}</strong></p>${gaps ? `<p class="muted"><small>${esc(gaps)}</small></p>` : ''}${who ? `<p class="muted">${esc(who)}</p>` : ''}<ul>${ind}</ul></div>`;
-    }).join('');
-    return `<h2>${esc(PUBS[p].name)}</h2>${p === 'tq' ? '<p class="newer">Tertiary and quaternary medicines are in the EML only. This app has no guide for that level.</p>' : ''}${differs}${cards}`;
+  if (seen.slug !== slug || seen.guide !== guide) Object.assign(seen, { slug, guide, q: '', pub: m.pubs.includes(own) ? own : m.pubs[0] });
+  const pub = seen.pub;
+  const find = (id) => topics.find((t) => t.id === id);
+  const { groups, bare } = byTopic(m, pub, link, find);
+  const uses = m.uses.filter((u) => u.pub === pub);
+  const conditions = (us) => `<ul class="conds">${uniq(us.map(condition)).map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`;
+  const checked = (us) => us.map(conflictOf).filter(Boolean).map((c) => `<div class="stgsays"><p>${c.unclear ? '<strong>The STG says two different things here.</strong> ' : ''}${esc(c.stg)}</p><small class="muted">${esc(c.at)}</small></div>`).join('');
+  const card = ({ topic: t, steps, uses: us }) => {
+    const src = t.sources?.main || {};
+    const sec = (src.section || '').match(/^\d+(?:\.\d+)*/)?.[0];
+    const where = [uniq(us.map((u) => u.who)).join(', '), [sec && `STG ${sec}`, src.page && `page ${src.page}`].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
+    return `<section class="medcard" data-find="${esc([t.title, ...us.map(condition), ...us.map((u) => u.icd)].join(' ').toLowerCase())}">
+      <h3><a href="#/topic/${t.id}" data-guide="${pub}">${esc(t.title)}</a></h3><p class="muted">${esc(where)}</p>${conditions(us)}
+      ${steps.length ? `<div class="stgsteps"><small class="muted">Steps in this topic that name it</small><ul class="plain">${steps.map((x) => `<li class="${markOf(t.id, x)}">${stepText(x)}</li>`).join('')}</ul></div>`
+        : `<p class="notnamed">No step in this topic names it. <a href="#/topic/${t.id}/guideline" data-guide="${pub}">Check the guideline</a></p>`}${checked(us)}</section>`;
   };
-  app.innerHTML = `<p><a href="#/medicines">← Medicines</a></p><h1>${esc(m.name)}</h1>
-    ${meta.length ? `<p class="muted">${esc(meta.join(' · '))}</p>` : ''}${short(index)}${isAntibiotic(m) ? '<p class="banner">Antibiotics are listed one at a time. The full treatment may need other medicines with this one, and a set duration.</p>' : ''}
-    ${order.map(section).join('')}
-    <p class="muted">Source: EML spreadsheet ${esc(index.version)}, sheet "${esc(index.sheet)}", <a href="${EML_PAGE}" target="_blank" rel="noopener">${EML_PAGE.replace('https://', '')}</a>. Row numbers are the spreadsheet's.</p>`;
+  const place = (u) => [u.chapterNo && `chapter ${u.chapterNo}`, u.disNo && `section ${u.disNo}`].filter(Boolean).join(', ');
+  const row = (u) => `<li>Row ${u.row}: ${esc([condition(u), u.icd && `ICD-10 ${u.icd}`, place(u), u.salt, u.form, u.route, u.who, u.acute, u.prescriber && `prescriber ${u.prescriber.toLowerCase()}`].filter(Boolean).join(' · '))}</li>`;
+  const n = groups.length + bare.length;
+  app.innerHTML = `<p class="crumb"><a href="#/medicines">← Medicines</a></p><h1 class="medname">${esc(m.name)}</h1>
+    <p class="muted medclass">${esc(m.subclasses[0] || m.classes[0] || '')}${m.aware.length ? ` <span class="tag">AWaRe: ${esc(m.aware.join(', '))}</span>` : ''}</p>
+    ${m.pubs.length > 1 ? `<div class="levels" role="group" aria-label="Level of care">${m.pubs.map((p) => `<button data-level="${p}" aria-pressed="${p === pub}">${esc(PUBS[p].short)}</button>`).join('')}</div>` : `<p class="muted">${esc(PUBS[pub].name)} only</p>`}
+    <p class="banner">${pub === 'tq' ? 'Listed for these conditions at tertiary and quaternary level. This app has no guide for that level.' : `Listed for these conditions. Open the topic for the full treatment${isAntibiotic(m) ? ': other medicines may be needed with this one, for a set time' : ''}.`}</p>
+    ${n > 6 ? `<input class="search" type="search" id="mcond" placeholder="Find a condition" aria-label="Find a condition" autocomplete="off" value="${esc(seen.q)}"><p class="muted" id="mfound" aria-live="polite"></p>` : ''}
+    <div id="mconds">${groups.map(card).join('')}
+    ${bare.length ? `<section class="medcard bare"><h3>${pub === 'tq' ? 'Conditions' : 'Not linked to a topic'}</h3>${pub === 'tq' ? '' : '<p class="muted">Look these up in the guideline.</p>'}<ul class="conds">${bare.map((u) => `<li data-find="${esc(`${condition(u)} ${u.icd}`.toLowerCase())}">${esc(condition(u))}${pub !== 'tq' && place(u) ? ` <small class="muted">${esc(place(u))}</small>` : ''}</li>`).join('')}</ul>${checked(bare)}</section>` : ''}</div>
+    <details class="refcard medsource"><summary>Source details</summary><p>Department of Health EML spreadsheet ${esc(index.version)}, ${esc(index.date)}, sheet "${esc(index.sheet)}": <a href="${EML_PAGE}" target="_blank" rel="noopener">${EML_PAGE.replace('https://', '')}</a>.</p>
+    <p>Its doses are not shown, because some do not match the current STG.</p>${m.atc.length ? `<p>ATC as listed: ${esc(m.atc.join(', '))}</p>` : ''}<ul>${uses.map(row).join('')}</ul></details>`;
+  app.querySelectorAll('[data-level]').forEach((b) => (b.onclick = () => { seen.pub = b.dataset.level; seen.q = ''; medicinePage({ app, esc, guide, slug, index, link, topics }); app.querySelector(`[data-level="${seen.pub}"]`).focus(); }));
+  const box = app.querySelector('#mcond');
+  if (!box) return;
+  const filter = () => {
+    seen.q = box.value;
+    const words = box.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    app.querySelectorAll('#mconds [data-find]').forEach((x) => { x.hidden = !words.every((w) => x.dataset.find.includes(w)); if (!x.hidden) shown++; });
+    const other = app.querySelector('.bare');
+    if (other) other.hidden = words.length > 0 && !other.querySelector('li:not([hidden])');
+    app.querySelector('#mfound').textContent = words.length ? (shown ? `${shown} found` : 'None found at this level of care') : '';
+  };
+  box.oninput = filter; filter();
 }
-
