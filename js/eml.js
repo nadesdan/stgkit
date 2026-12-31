@@ -123,32 +123,40 @@ export function topicLinker(topics) {
   };
 }
 
-// Tidy one cell for display. "Paed" is the spreadsheet's own wording for a dose given in the child guide.
-export const showDose = (v) => (v === 'Paed' ? 'Paed (see the paediatric STG)' : v);
-
-// One use line, as read from the row: "Tablet 875/125 mg, 12 hourly, oral".
-export function useLine(u) {
-  return [u.form, u.conc && u.conc !== u.dose ? u.conc : '', showDose(u.dose), u.interval, u.duration, u.route].filter(Boolean).join(', ');
-}
-
-// What a dose line leaves out. The spreadsheet lists medicines one at a time, so a line is never a whole regimen.
-export const LISTING = 'EML listing, not a full regimen';
-export function missingFrom(u) {
-  const gaps = u.dose || u.conc ? [!u.interval && 'how often', !u.duration && 'how long', !u.route && 'route'].filter(Boolean) : [];
-  return gaps.length ? `Not stated here: ${gaps.join(', ')}.` : '';
-}
 export const isAntibiotic = (m) => m.aware.length > 0;
 
 // Rows that do not match the current STG, or where the STG is unclear. They are shown with the STG's wording, not as a listing.
 export const conflictOf = (u) => EML_CONFLICTS[u.row] || null;
 
-// The same shape of use on several rows (one per indication) is shown once with its indications.
-export function groupUses(uses) {
-  const g = new Map();
-  for (const u of uses) {
-    const k = [u.pub, u.salt, u.form, u.conc, u.dose, u.interval, u.duration, u.route, u.who, u.prescriber, u.acute].join('\u0001');
-    if (!g.has(k)) g.set(k, { ...u, indications: [] });
-    g.get(k).indications.push({ disorder: u.disorder, disNo: u.disNo, icd: u.icd, row: u.row, chapterNo: u.chapterNo, chapter: u.chapter, group: u.group, pub: u.pub });
+// ---- one level of care, by topic ----
+const spell = (x) => String(x).toLowerCase().replace(/clavulanic acid/g, 'clavulanate').replace(/sulphate/g, 'sulfate').replace(/co-trimoxazole/g, 'cotrimoxazole').replace(/\s*\/\s*/g, '/').replace(/\s+/g, ' ').trim();
+const quote = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// "Amoxicillin" is not named by "amoxicillin/clavulanate", nor calcium by "calcium channel blocker" or "calcium-containing".
+const matchers = new WeakMap();
+function matcher(m) {
+  if (!matchers.has(m)) {
+    const inside = / with /i.test(m.name) ? [] : [...m.name.matchAll(/\(([^)]*)\)/g)].map((x) => x[1]);
+    const names = [...new Set([m.name.replace(/\(.*?\)/g, ' '), ...inside, ...m.others].map(spell))].filter((x) => x.length > 2);
+    matchers.set(m, new RegExp(`(?<![a-z/-])(?:${names.map(quote).join('|')})(?![a-z]|/[a-z]|-[a-z]| channel| antagonist)`));
   }
-  return [...g.values()];
+  return matchers.get(m);
+}
+/** The steps of a topic that name the medicine, whole and in the topic's order. */
+export const stepsNaming = (m, topic) => Object.values(topic.sections || {}).flat().filter((x) => matcher(m).test(spell(x.t)));
+
+/** One level of care: conditions grouped under the topic that covers them, and those no topic covers. */
+export function byTopic(m, pub, link, findTopic) {
+  const groups = new Map(); const bare = [];
+  for (const u of m.uses.filter((x) => x.pub === pub)) {
+    const hits = link(u);
+    if (!hits.length) { bare.push(u); continue; }
+    // A section can have several topics. Those that name the medicine come first; the rest are kept when none does.
+    const topics = hits.map((h) => findTopic(h.id));
+    const naming = topics.filter((t) => stepsNaming(m, t).length);
+    for (const t of naming.length ? naming : topics) {
+      if (!groups.has(t.id)) groups.set(t.id, { topic: t, steps: stepsNaming(m, t), uses: [] });
+      groups.get(t.id).uses.push(u);
+    }
+  }
+  return { groups: [...groups.values()].sort((a, b) => a.topic.title.localeCompare(b.topic.title)), bare };
 }

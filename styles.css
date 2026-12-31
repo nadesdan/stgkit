@@ -344,11 +344,25 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#3b4cb8}
 
 /* medicines */
 .item small{display:block}
-.medline ul{margin:.2rem 0 .6rem;padding-left:1.1rem}
-.medline li{overflow-wrap:anywhere}
-.medline li{margin:.35rem 0}
-.medline p{margin:.5rem 0 .2rem}
-.medline.differs{border-left:5px solid #c98a00}
+.medname{overflow-wrap:anywhere}
+.medclass{margin:.1rem 0 .5rem}
+.levels{display:flex;flex-wrap:wrap;gap:.35rem;margin:.3rem 0 .6rem}
+.levels button{flex:1 1 5rem;min-height:44px;padding:.25rem .4rem;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:.85rem;line-height:1.2}
+.levels [aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.medcard{margin:.6rem 0;padding:.3rem .9rem .7rem;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow-wrap:anywhere}
+.medcard[hidden]{display:none}
+.medcard h3{margin:0;font-size:1rem}
+.medcard h3 a{display:flex;align-items:center;min-height:44px}
+.medcard>p.muted{margin:0;font-size:.85rem}
+.conds{margin:.3rem 0;padding-left:1.1rem;font-size:.9rem}
+.stgsteps,.stgsays{margin:.5rem 0 0;padding:.4rem .7rem;border-radius:8px;background:#eaf2f3;background:color-mix(in srgb,var(--brand) 8%,var(--card))}
+.stgsteps .plain{margin:.2rem 0;padding:0;list-style:none}
+.stgsteps li+li{margin-top:.4rem;padding-top:.4rem;border-top:1px solid var(--line)}
+.stgsays p{margin:0}
+.notnamed{margin:.4rem 0 0;font-size:.9rem}
+.notnamed a{display:inline-flex;align-items:center;min-height:44px}
+.medsource ul{padding-left:1.1rem;font-size:.85rem}
+.medsource li{overflow-wrap:anywhere;margin:.3rem 0}
 
 /* STGkit wordmark and the guide named beside it */
 .brand{font-weight:800;font-size:1.15rem;white-space:nowrap}
