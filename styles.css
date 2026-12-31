@@ -464,6 +464,17 @@ main:focus{outline:none}
 .list{grid-template-columns:minmax(0,1fr)}
 .item,.item>a{min-width:0;overflow-wrap:anywhere}
 
+/* Tools page */
+.toolgroup{border-top:1px solid var(--line)}
+.toolgroup>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:.5rem}
+.toolgroup>summary::before{content:'›';font-weight:700;width:.7rem}
+.toolgroup[open]>summary::before{transform:rotate(90deg)}
+.toolgroup>summary::-webkit-details-marker{display:none}
+.toolgroup>summary h2{margin:0}
+.who{display:inline-block;padding:0 .4rem;border:1px solid currentColor;border-radius:5px;font-size:.75rem;font-weight:600;color:var(--mute)}
+#toolcount{margin:.3rem 0}
+#toolcount:empty{margin:0}
+
 /* calculator popup */
 #toolpop{width:min(30rem,calc(100vw - 1rem));max-height:92vh;border:1px solid var(--line);border-radius:var(--r);padding:.6rem;background:var(--bg);color:var(--ink)}
 #toolpop::backdrop{background:rgba(0,0,0,.5)}
