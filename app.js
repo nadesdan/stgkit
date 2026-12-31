@@ -125,22 +125,32 @@ window.addEventListener('hashchange', (ev) => {
   // Looking something up in the Guideline tab must not wipe a half-answered flow.
   keepFlow = /\/guideline(\?|$)/.test(ev.oldURL) && ev.oldURL.includes(`/topic/${location.hash.split('/')[2]?.split('?')[0]}/`) && location.hash.includes('/flow');
   // Each history entry remembers where it was left, so going back returns to the same place.
-  places.set(placeKey, { y: window.scrollY, guide, q: libState.q, specialty: libState.specialty });
+  keepPlace();
   const seen = history.state?.place;
   placeKey = seen ?? placeKey + 1;
-  if (seen === undefined) history.replaceState({ place: placeKey }, '');
+  // Also drops the mark of a tool that was open when this page was left.
+  if (seen === undefined || history.state.tool) history.replaceState({ place: placeKey }, '');
   const back = seen === undefined ? null : places.get(seen);
   if (back && !location.hash.startsWith('#/topic/')) { setGuide(back.guide); libState = { q: back.q, specialty: back.specialty }; }
   route();
   announce();
   if (document.activeElement !== searchBox) $app.focus({ preventScroll: true });
   window.scrollTo(0, back?.y || 0);
+  if (back?.q && !meds) settle = back.y;
   // Tool pages scroll to an opened card a frame later; put the remembered place back after that.
   if (back) requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, back.y)));
 });
 history.scrollRestoration = 'manual';
-const places = new Map();
-let placeKey = history.state?.place ?? 0;
+// Kept for this tab only, so a reload does not lose the search either.
+const PLACES_KEY = 'ahc.places.v1';
+const places = new Map((() => { try { return JSON.parse(sessionStorage.getItem(PLACES_KEY) || '[]'); } catch { return []; } })());
+let placeKey = history.state?.place ?? Math.max(-1, ...places.keys()) + 1;
+const reopened = history.state ? places.get(placeKey) : null;
+function keepPlace() {
+  places.set(placeKey, { y: window.scrollY, guide, q: libState.q, specialty: libState.specialty });
+  try { sessionStorage.setItem(PLACES_KEY, JSON.stringify([...places].slice(-50))); } catch { /* private mode */ }
+}
+window.addEventListener('pagehide', keepPlace);
 history.replaceState({ place: placeKey }, '');
 
 // ---- library ----
@@ -473,11 +483,13 @@ function remember(e) {
 }
 
 // The medicines and ICD-10 lists are large, so they are fetched when a search starts. Until then topics and calculators still show.
-let meds = null; let icd = null; let medsAsked = false; let vocab = null;
+let meds = null; let icd = null;
+// Where a reopened search was left, until the lists above have loaded and the page has its full length again.
+let settle = null; let medsAsked = false; let vocab = null;
 function loadMeds() {
   if (medsAsked) return;
   medsAsked = true;
-  Promise.all([import('./data/eml.js'), import('./data/icd.js')]).then(([{ EML }, { ICD }]) => { meds = buildIndex(EML).meds; icd = ICD; vocab = null; if (libState.q && repaint) repaint(); }).catch(() => { medsAsked = false; });
+  Promise.all([import('./data/eml.js'), import('./data/icd.js')]).then(([{ EML }, { ICD }]) => { meds = buildIndex(EML).meds; icd = ICD; vocab = null; if (libState.q && repaint) { repaint(); if (settle !== null) window.scrollTo(0, settle); } settle = null; }).catch(() => { medsAsked = false; });
 }
 const wordList = () => (vocab ||= vocabulary(ALL_TOPICS, meds || [], Object.entries(allCalcs).map(([k, c]) => ({ key: `c:${k}`, title: c.title }))));
 const codeIn = (g) => lookupCode(libState.q, { topics: topicsIn(g), codes: icd?.[g], sections: g === 'adult' ? SECTIONS : [] });
@@ -1038,9 +1050,13 @@ document.addEventListener('click', (e) => {
   card.querySelector('summary').onclick = (ev) => ev.preventDefault();
   toolPop.querySelector('div').replaceChildren(row);
   toolPop.showModal();
+  if (!history.state?.tool) history.pushState({ place: placeKey, tool: true }, '');
   toolPop.scrollTop = 0;
 });
 window.addEventListener('hashchange', () => toolPop.close());
+// An open tool is a step in the history, so going back closes it and stays on the page.
+toolPop.addEventListener('close', () => { if (history.state?.tool) history.back(); });
+window.addEventListener('popstate', () => { if (!history.state?.tool && toolPop.open) toolPop.close(); });
 
 function savedTools() {
   const favs = new Set(getToolFavs());
@@ -1093,7 +1109,11 @@ function viewAbout() {
   buildName().then((v) => { const el = document.getElementById('build'); if (el && v) el.textContent = `App version ${v}. Updates load by themselves when you are online.`; });
 }
 
+// A reloaded page comes back with its search, guide and scroll position.
+if (reopened && !location.hash.startsWith('#/topic/')) { setGuide(reopened.guide); libState = { q: reopened.q, specialty: reopened.specialty }; }
 route();
 announce();
+if (reopened?.q) settle = reopened.y;
+if (reopened) requestAnimationFrame(() => window.scrollTo(0, reopened.y));
 initInstall(document.getElementById('install'));
 document.querySelector('.skip').onclick = (e) => { e.preventDefault(); $app.focus(); };
