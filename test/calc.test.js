@@ -91,7 +91,7 @@ test('every calculator belongs to a group that the Tools page shows', () => {
 });
 
 test('blood calculators from STG chapter 2', () => {
-  assert.equal(calcs.ivIron.run({ wt: 60, hb: 7 }), 'About 2087 mg total (iron sucrose 200 mg doses: 11)');
+  assert.match(calcs.ivIron.run({ wt: 60, hb: 7 }), /^About 2087 mg total \(iron sucrose 200 mg doses: 11\)\nThe STG says 600 mg/);
   assert.equal(calcs.ivIron.run({ wt: 60, hb: 15 }), null);
   assert.equal(calcs.enoxaparin.run({ wt: 70, renal: '0' }), '105 mg once daily, or 70 mg 12-hourly');
   assert.equal(calcs.enoxaparin.run({ wt: 70, renal: '1' }), '70 mg once daily');
@@ -111,7 +111,7 @@ test('benzodiazepine equivalents from STG 15.8.6', () => {
 });
 
 test('pregnancy insulin starting doses from STG 6.2', () => {
-  assert.equal(calcs.gdmInsulin.run({ wt: 90, plan: '1' }), 'Total 9 units a day: intermediate 3 at bedtime; short-acting 2 before each meal');
+  assert.match(calcs.gdmInsulin.run({ wt: 90, plan: '1' }), /^Total 9 units a day: intermediate 3 at bedtime; short-acting 2 before each meal\n/);
   assert.equal(calcs.gdmInsulin.run({ wt: 90, plan: '2' }), 'Total 45 units a day: 30 before breakfast, 15 before supper');
   assert.equal(calcs.gdmInsulin.run({ wt: 10, plan: '1' }), null);
 });

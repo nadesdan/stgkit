@@ -2,7 +2,7 @@
 
 32 flows, 220 fictional cases. Every answer to every question, including "unsure" and "don't know", and every ending has at least one case. Each case also checks advice the ending must show and, where it matters, advice it must not show (`test/flow-endings.test.js`).
 
-The wording was compared with the cited pages by AI. That is not clinician review. Steps the STG does not print are labelled "Not in the STG" in the app. Open questions are rows 30 to 42 of `CLINICAL_REVIEW.md`.
+The wording was compared with the cited pages by AI. That is not clinician review. Steps the STG does not print are labelled "Not in the STG" in the app. Open questions are rows 30 to 41 and 52 of `CLINICAL_REVIEW.md`.
 
 There are no guided flows for children: those topics have a Summary only.
 

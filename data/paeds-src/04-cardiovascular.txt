@@ -127,7 +127,7 @@ A@4.11 95th percentile for age, sex, height; over 13 years over 130/90.
 A@4.11 Cuff bladder at least 80% around the arm.
 M Medicines for stage 2, or stage 1 with risk factors.
 M Enalapril 0.04 mg/kg 12 hourly; under 10 kg captopril 0.1 mg/kg 8 hourly.
-M Others: amlodipine 0.1–0.2 mg/kg daily, atenolol 0.5–1 mg/kg, hydrochlorothiazide 0.5–1 mg/kg.
+M Others: amlodipine 0.1–0.2 mg/kg daily (maximum 10 mg), atenolol 0.5–1 mg/kg, hydrochlorothiazide 0.5–1 mg/kg.
 E All for diagnosis.
 
 = paed-prosthetic-valve | Prosthetic heart valve and warfarin | Cardiovascular | 4.12

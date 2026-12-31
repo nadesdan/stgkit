@@ -13,7 +13,7 @@ import { EML_CONFLICTS } from '../data/eml-conflicts.js';
 const steps = (id) => Object.values(findTopic(id).sections).flat().map((x) => x.t);
 const end = (id, answers) => { const r = walk(FLOWS[id], answers); return visibleBlocks(r.outcome, r.path).flatMap((b) => b.steps.map((x) => x.t)).join('\n'); };
 
-test('stroke: no aspirin dose unless a scan has excluded bleeding (row 42)', () => {
+test('stroke: no aspirin dose unless a scan has excluded bleeding (row 52)', () => {
   const doses = /spirin \d+ ?mg/;
   for (const onset of [0, 3, 3.1, 24, 'unknown']) for (const sah of ['yes', 'no', 'unsure']) for (const ct of ['haem', 'isch', 'unsure']) for (const bleed of ['yes', 'no', 'unsure']) {
     const given = doses.test(end('stroke', { glu: 6, onset, ct, sah, bleed }));

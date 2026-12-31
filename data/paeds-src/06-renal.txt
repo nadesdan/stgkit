@@ -17,7 +17,7 @@ E Haematuria over 4 weeks or low complement over 6.
 x phc-uti
 A Exclude in any fever without a source; bag urine only to screen.
 M Complicated: 7 days (10–14 days for infant pyelonephritis or sepsis).
-M Oral: amoxicillin/clavulanic acid 45 mg/kg 12 hourly (14:1).
+M Oral: amoxicillin/clavulanic acid 45 mg/kg amoxicillin 12 hourly (14:1, maximum 1.5 g amoxicillin a dose).
 M! IV: amoxicillin/clavulanic acid 25 mg/kg 8 hourly, or cefotaxime 50 mg/kg 8 hourly.
 A No long-term prophylaxis routinely.
 E Poor response, obstruction, renal failure, recurrence.
