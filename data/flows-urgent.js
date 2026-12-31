@@ -169,5 +169,5 @@ const list = [
   }),
 ];
 // The hyperkalaemia section only points to 7.1.4, where the treatment is printed.
-for (const n of Object.values(list.find((f) => f.id === 'hyperk').nodes)) for (const b of n.blocks || []) for (const x of b.steps) x.src = 'emerg';
+for (const n of Object.values(list.find((f) => f.id === 'hyperk').nodes)) { n.src = 'emerg'; for (const b of n.blocks || []) for (const x of b.steps) x.src = 'emerg'; }
 export const URGENT_FLOWS = Object.fromEntries(list.map((f) => [f.id, f]));

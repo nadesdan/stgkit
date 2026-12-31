@@ -933,11 +933,13 @@ function paintFlow(topic, flow, { note = '', error = '', moved = false } = {}) {
   let body = '';
   if (node) {
     const prev = fs.answers[cur];
-    const doNow = node.now ? `<div class="donow"><h3>Do now</h3>${stepsHtml(topic, node.now)}${flowSource(topic, node.now.filter((st) => !st.from))}</div>` : '';
+    const doNow = node.now ? `<div class="donow"><h3>Do now</h3>${stepsHtml(topic, node.now)}</div>` : '';
+    const own = (node.now || []).filter((st) => !st.from);
+    const source = flowSource(topic, own.length ? own : [{ src: node.src }]);
     if (node.type === 'choice') {
-      body = `<div class="card"><h2 tabindex="-1">${esc(node.title)}</h2>${doNow}<p>${esc(node.prompt)}</p><div class="opts">${node.options.map((o) => `<button class="opt ${/unsure|unknown/.test(o.id) ? 'uncertain' : ''}" data-ans="${o.id}" aria-pressed="${prev === o.id}">${esc(o.label)}</button>`).join('')}</div></div>`;
+      body = `<div class="card"><h2 tabindex="-1">${esc(node.title)}</h2>${doNow}<p>${esc(node.prompt)}</p><div class="opts">${node.options.map((o) => `<button class="opt ${/unsure|unknown/.test(o.id) ? 'uncertain' : ''}" data-ans="${o.id}" aria-pressed="${prev === o.id}">${esc(o.label)}</button>`).join('')}</div>${source}</div>`;
     } else {
-      body = `<div class="card"><h2 tabindex="-1">${esc(node.title)}</h2>${doNow}<p>${esc(node.prompt)}</p><form class="numrow" id="numf"><label>${esc(node.unit || 'Value')} <input id="num" inputmode="decimal" type="number" step="any" min="${node.min}" max="${node.max}" value="${typeof prev === 'number' ? prev : ''}"></label><button class="btn primary" type="submit">Continue</button><button class="btn" type="button" data-ans="unknown">Don't know</button></form><div class="err" role="alert">${esc(error)}</div></div>`;
+      body = `<div class="card"><h2 tabindex="-1">${esc(node.title)}</h2>${doNow}<p>${esc(node.prompt)}</p><form class="numrow" id="numf"><label>${esc(node.unit || 'Value')} <input id="num" inputmode="decimal" type="number" step="any" min="${node.min}" max="${node.max}" value="${typeof prev === 'number' ? prev : ''}"></label><button class="btn primary" type="submit">Continue</button><button class="btn" type="button" data-ans="unknown">Don't know</button></form><div class="err" role="alert">${esc(error)}</div>${source}</div>`;
     }
   } else if (r.outcome) {
     const o = r.outcome;
