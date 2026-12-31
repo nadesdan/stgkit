@@ -163,6 +163,17 @@ let listOrder = (() => { try { return localStorage.getItem('ahc.order') === 'boo
 let guide = (() => { try { return GUIDES[localStorage.getItem('ahc.guide')] ? localStorage.getItem('ahc.guide') : 'adult'; } catch { return 'adult'; } })();
 const guideSelect = document.getElementById('guide-now');
 guideSelect.innerHTML = ['adult', 'phc', 'paeds'].map((k) => [k, GUIDES[k]]).map(([k, g]) => `<option value="${k}">${g.name}</option>`).join('');
+// Where the full name of the guide would be cut off, the menu shows its short name instead.
+const ink = document.createElement('canvas').getContext('2d');
+function fitGuideNames() {
+  const style = getComputedStyle(guideSelect);
+  ink.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  const name = (key) => [...guideSelect.options].forEach((o) => { o.textContent = GUIDES[o.value][key]; });
+  name('name');
+  const room = guideSelect.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 20; // 20 for the arrow
+  if (Object.values(GUIDES).some((g) => ink.measureText(g.name).width > room)) name('short');
+}
+new ResizeObserver(fitGuideNames).observe(document.querySelector('.top'));
 guideSelect.onchange = () => {
   setGuide(guideSelect.value);
   // A topic belongs to one guide, so changing guide from a topic goes home.
@@ -575,6 +586,16 @@ function homeTopHtml() {
     + block('Quick tools', '#/tools', 'All tools', 'quicktools', quickTools().map((i) => link(`#/tools${i.key.startsWith('r:') ? '/ref' : ''}?open=${i.key.slice(2)}`, i.key.slice(2), i.title)));
 }
 
+// On a phone Recent is one line: topics that do not fit are left out, and All lists them.
+function fitRecents() {
+  const links = [...($app.querySelector('.recents')?.children || [])];
+  links.forEach((a) => { a.hidden = false; });
+  if (matchMedia('(min-width:700px)').matches) return;
+  const over = links.filter((a) => a.offsetTop > links[0].offsetTop);
+  over.forEach((a) => { a.hidden = true; });
+}
+new ResizeObserver(fitRecents).observe($app);
+
 function viewRecent() {
   const topics = recentTopics();
   $app.innerHTML = `<p class="muted crumb"><span><a href="#/">Library</a> › Recent</span></p><h1>Recent topics</h1>
@@ -689,6 +710,7 @@ function viewLibrary({ savedOnly = false }) {
   }
   paint();
   if (savedOnly) $app.append(savedTools());
+  else fitRecents();
   // A search is remembered once it has led somewhere.
   $app.addEventListener('click', remember);
   const spelling = $app.querySelector('#spelling');

@@ -358,24 +358,24 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#3b4cb8}
 .brand .kit{font-weight:500;color:#ffd58a}
 .guidechip{font:inherit;font-size:.8rem;font-weight:700;border:1.5px solid currentColor;border-radius:8px;padding:0 .3rem;min-height:36px;max-width:11rem;background:var(--brand);color:inherit;cursor:pointer}
 @media (prefers-color-scheme:dark){.brand .kit{color:#4a2c00}}
+@media (max-width:359px){.top{padding-left:.6rem;padding-right:.6rem;column-gap:.3rem}.brandrow{gap:.35rem}.emergbtn{padding:.2rem .45rem;font-size:.8rem}.emergbtn+.gear{margin-left:0;margin-right:-.4rem}}
 @media print{.guidechip{display:none}}
 
-/* home screen: recent topics (swiped sideways on a phone) and four calculators that are always in view */
+/* home screen: recent topics (one line on a phone) and four calculators that are always in view */
 #mine:not(:empty){padding-bottom:.7rem;border-bottom:1px solid var(--line)}
 .homehead{display:flex;align-items:center;justify-content:space-between}
 .homehead h2{margin:0;font-size:.9rem}
 .homehead a,.homehead .link{display:inline-flex;align-items:center;min-height:44px;padding:0 .3rem 0 1rem;font-size:.85rem;font-weight:600;text-decoration:none}
 .hometop+.hometop{margin-top:.1rem}
-.recents{display:flex;gap:.4rem;margin:0 -1rem;padding:0 1rem;overflow-x:auto;scrollbar-width:none}
-.recents::-webkit-scrollbar{display:none}
+.recents{display:flex;flex-wrap:wrap;gap:.4rem}
+.recents a[hidden]{display:none}
 .recents a,.quicktools a{display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;font-size:.85rem;text-decoration:none}
-.recents a{flex:none;padding:0 .9rem;border-radius:99px;background:#e6ebee;background:color-mix(in srgb,var(--ink) 9%,var(--bg));white-space:nowrap}
+.recents a{flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:0 .9rem;border-radius:99px;background:#e6ebee;background:color-mix(in srgb,var(--ink) 9%,var(--bg));white-space:nowrap}
 .recents a:focus-visible{outline-offset:-3px}
 .hometop{container-type:inline-size}
 .quicktools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}
 .quicktools a{justify-content:center;padding:.2rem .25rem;border-radius:10px;background:#dfecee;background:color-mix(in srgb,var(--brand) 14%,var(--bg));color:var(--brand);font-size:.82rem;line-height:1.2;text-align:center;overflow-wrap:anywhere}
 @container (max-width:19rem){.quicktools{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:700px){.recents{flex-wrap:wrap;margin:0;padding:0;overflow:visible}}
 
 /* recent searches, under the search box while it is in use */
 #searches{position:absolute;left:0;right:0;top:100%;max-height:60vh;overflow:auto;padding:.2rem 1rem .6rem;background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 8px 16px rgba(0,0,0,.15)}
