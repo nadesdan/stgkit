@@ -69,3 +69,29 @@ test('child lipid emulsion: no figure whose unit is in doubt is shown (rows 15 a
   assert.match(calcs.lipidRescue.run({ wt: 70 }), /^Bolus 105 mL/); // Adult STG 12.6.2 prints mL/kg throughout
   assert.equal(calcs.lipidRescue.run({ wt: 20 }), null);
 });
+
+test('emergency flows: an "Unsure" answer never leads straight to a treatment that depends on it (row 53)', () => {
+  const at = (id, a) => end(id, a);
+  assert.doesNotMatch(at('ahf', { perf: 'unsure' }), /obutamine/);
+  assert.doesNotMatch(at('pe', { shock: 'no', dx: 'yes', rx: 'unsure' }), /warfarin 5 mg|Rivaroxaban 15/);
+  assert.doesNotMatch(at('hte', { organ: 'yes', type: 'unsure' }), /abetalol IV/);
+  assert.doesNotMatch(at('delir', { agit: 'yes', withdraw: 'unsure' }), /(lorazepam|clonazepam|diazepam|haloperidol) \d/i);
+  assert.doesNotMatch(at('bleed', { trauma: 'unsure' }), /acid 1 g/);
+  assert.doesNotMatch(at('brady', { arrest: 'no', sympt: 'yes', block: 'unsure' }), /tropine \d|orphine \d/);
+});
+
+test('chest pain: a thrombolytic dose only when time and contraindications are both answered (row 54)', () => {
+  for (const time of ['early', 'pain', 'late', 'unsure']) for (const contra of ['yes', 'no', 'unsure']) {
+    const given = /treptokinase 1\.5|lteplase \(max/.test(end('cp', { haemo: 'no', ecg: 'stemi', time, contra }));
+    assert.equal(given, ['early', 'pain'].includes(time) && contra === 'no', `${time} ${contra}`);
+  }
+});
+
+test('asthma: one severe feature outranks a good peak flow (row 55)', () => {
+  assert.match(end('wheeze', { lt: 'no', pef: 90, sevf: 'yes' }), /ipratropium 0\.5 mg/);
+});
+
+test('snakebite: swelling with abnormal clotting shows both antivenoms and who gets each (row 56)', () => {
+  const t = end('snake', { neuro: 'no', haem: 'yes', both: 'yes' });
+  assert.match(t, /raised INR/); assert.match(t, /puff adder 80 mL/); assert.match(t, /monovalent antivenom 20 mL/);
+});

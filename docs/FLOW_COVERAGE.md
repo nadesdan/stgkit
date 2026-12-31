@@ -1,8 +1,8 @@
 # Guided flow coverage
 
-32 flows, 220 fictional cases. Every answer to every question, including "unsure" and "don't know", and every ending has at least one case. Each case also checks advice the ending must show and, where it matters, advice it must not show (`test/flow-endings.test.js`).
+32 flows, 234 fictional cases. Every answer to every question, including "unsure" and "don't know", and every ending has at least one case. Each case also checks advice the ending must show and, where it matters, advice it must not show (`test/flow-endings.test.js`).
 
-The wording was compared with the cited pages by AI. That is not clinician review. Steps the STG does not print are labelled "Not in the STG" in the app. Open questions are rows 30 to 41 and 52 of `CLINICAL_REVIEW.md`.
+The wording was compared with the cited pages by AI. That is not clinician review. Steps the STG does not print are labelled "Not in the STG" in the app. Open questions are rows 30 to 41 and 52 to 59 of `CLINICAL_REVIEW.md`.
 
 There are no guided flows for children: those topics have a Summary only.
 
@@ -32,7 +32,12 @@ Adult STG: 3.2 Acute coronary syndromes, p. 3.4; 20.4 Acute coronary syndromes, 
 |---|---|
 | Haemodynamics: Yes | Unstable: resuscitate and treat as ACS |
 | Haemodynamics: Unsure / cannot assess yet | Unstable: resuscitate and treat as ACS |
-| Haemodynamics: No; ECG (within 10 minutes): ST elevation in contiguous leads, or new LBBB with typical story | STEMI: thrombolysis within 6 hours, or later if pain ongoing |
+| Haemodynamics: No; ECG (within 10 minutes): ST elevation in contiguous leads, or new LBBB with typical story; Time since onset: 6 hours or less; Reasons not to give thrombolysis: No | STEMI: thrombolysis now |
+| Haemodynamics: No; ECG (within 10 minutes): ST elevation in contiguous leads, or new LBBB with typical story; Time since onset: Over 6 hours, pain ongoing; Reasons not to give thrombolysis: No | STEMI: thrombolysis now |
+| Haemodynamics: No; ECG (within 10 minutes): ST elevation in contiguous leads, or new LBBB with typical story; Time since onset: 6 hours or less; Reasons not to give thrombolysis: Yes | STEMI, thrombolysis contraindicated |
+| Haemodynamics: No; ECG (within 10 minutes): ST elevation in contiguous leads, or new LBBB with typical story; Time since onset: Over 6 hours, pain ongoing; Reasons not to give thrombolysis: Unsure / cannot assess yet | STEMI: check for contraindications now |
+| Haemodynamics: No; ECG (within 10 minutes): ST elevation in contiguous leads, or new LBBB with typical story; Time since onset: Over 6 hours, no pain now | STEMI over 6 hours, no pain: no thrombolysis |
+| Haemodynamics: No; ECG (within 10 minutes): ST elevation in contiguous leads, or new LBBB with typical story; Time since onset: Unsure | STEMI: time of onset not known |
 | Haemodynamics: No; ECG (within 10 minutes): ST depression or T-wave inversion | NSTEMI / unstable angina pathway |
 | Haemodynamics: No; ECG (within 10 minutes): Normal or non-diagnostic, pain suspicious | Normal ECG: do not exclude ACS on one tracing |
 | Haemodynamics: No; ECG (within 10 minutes): Features of dissection, PE or pneumothorax | Non-coronary life-threatening cause suspected |
@@ -47,9 +52,11 @@ Adult STG: 16.1 Asthma, acute exacerbation, p. 16.1; 20.5 Asthma, acute, p. 20.8
 | Life-threatening features: Yes | Life-threatening asthma |
 | Life-threatening features: Unsure / cannot assess yet | Life-threatening asthma |
 | Life-threatening features: No; Peak flow: 32 % | Life-threatening asthma |
-| Life-threatening features: No; Peak flow: 33 % | Severe asthma (or PEFR not measured: treat as severe) |
-| Life-threatening features: No; Peak flow: Unknown | Severe asthma (or PEFR not measured: treat as severe) |
-| Life-threatening features: No; Peak flow: 60 % | Mild to moderate asthma |
+| Life-threatening features: No; Peak flow: 33 % | Severe asthma (or severity not certain: treat as severe) |
+| Life-threatening features: No; Peak flow: Unknown | Severe asthma (or severity not certain: treat as severe) |
+| Life-threatening features: No; Peak flow: 60 %; Severe features: No | Mild to moderate asthma |
+| Life-threatening features: No; Peak flow: 85 %; Severe features: Yes | Severe asthma (or severity not certain: treat as severe) |
+| Life-threatening features: No; Peak flow: 85 %; Severe features: Unsure / cannot assess yet | Severe asthma (or severity not certain: treat as severe) |
 
 ## COPD exacerbation
 
@@ -70,7 +77,7 @@ Adult STG: 3.4 Congestive cardiac failure (ccf), p. 3.29; 20.10 Pulmonary oedema
 | Fictional answers | Ending |
 |---|---|
 | Perfusion: Yes | Hypotension or poor perfusion |
-| Perfusion: Unsure / cannot assess yet | Hypotension or poor perfusion |
+| Perfusion: Unsure / cannot assess yet | Check perfusion now |
 | Perfusion: No; Respiratory distress: Severe: frothy sputum, hypoxic, unable to lie flat | Severe pulmonary oedema |
 | Perfusion: No; Respiratory distress: Unsure | Severe pulmonary oedema |
 | Perfusion: No; Respiratory distress: Mild to moderate | Decompensated heart failure, mild to moderate distress |
@@ -88,7 +95,7 @@ Adult STG: 3.6.3 Hypertensive crisis, hypertensive, p. 3.45; 3.6.1 Hypertension,
 | Organ damage: Yes; Type of emergency: Eclampsia or severe pre-eclampsia | Eclampsia or severe pre-eclampsia |
 | Organ damage: Yes; Type of emergency: Acute stroke | Acute stroke with high BP |
 | Organ damage: Yes; Type of emergency: Encephalopathy or other | Hypertensive emergency |
-| Organ damage: Yes; Type of emergency: Unsure which | Hypertensive emergency |
+| Organ damage: Yes; Type of emergency: Unsure which | Find out which complication first |
 | Organ damage: No; Symptoms: Yes: symptomatic | Hypertensive urgency |
 | Organ damage: No; Symptoms: No: asymptomatic | Asymptomatic severe hypertension |
 
@@ -104,7 +111,7 @@ Adult STG: 2.8 Venous thrombo-embolism, p. 2.23; 20.12 Shock, p. 20.20
 | Haemodynamics: No; Diagnosis: Unsure | Complete the work-up |
 | Haemodynamics: No; Diagnosis: Confirmed or strongly suspected; Rivaroxaban contraindication: None | Rivaroxaban pathway |
 | Haemodynamics: No; Diagnosis: Confirmed or strongly suspected; Rivaroxaban contraindication: Yes, any | Heparin plus warfarin pathway |
-| Haemodynamics: No; Diagnosis: Confirmed or strongly suspected; Rivaroxaban contraindication: Unsure | Heparin plus warfarin pathway |
+| Haemodynamics: No; Diagnosis: Confirmed or strongly suspected; Rivaroxaban contraindication: Unsure | Check these before choosing |
 
 ## Community-acquired pneumonia
 
@@ -168,8 +175,8 @@ Adult STG: 19.5.1 Paracetamol poisoning, p. 19.16; 19 Poisoning: general approac
 | Pattern of ingestion: Yes, single and time known; Hours since ingestion: 8.1 h | Over 8 hours, repeated or unknown time |
 | Pattern of ingestion: Yes, single and time known; Hours since ingestion: Unknown | Over 8 hours, repeated or unknown time |
 | Pattern of ingestion: Yes, single and time known; Hours since ingestion: 4 h; Level at 4 hours or later: Above the treatment line, or ALT abnormal | Start N-acetylcysteine IV |
-| Pattern of ingestion: Yes, single and time known; Hours since ingestion: 8 h; Level at 4 hours or later: Level not available | Start N-acetylcysteine IV |
-| Pattern of ingestion: Yes, single and time known; Hours since ingestion: 6 h; Level at 4 hours or later: Unsure | Start N-acetylcysteine IV |
+| Pattern of ingestion: Yes, single and time known; Hours since ingestion: 8 h; Level at 4 hours or later: Level not available | No usable level yet |
+| Pattern of ingestion: Yes, single and time known; Hours since ingestion: 6 h; Level at 4 hours or later: Unsure | No usable level yet |
 | Pattern of ingestion: Yes, single and time known; Hours since ingestion: 6 h; Level at 4 hours or later: Below the line, ALT normal | Below the treatment line: N-acetylcysteine not needed |
 
 ## Atrial flutter and SVT
@@ -179,7 +186,8 @@ Adult STG: 3.3.1.2 Atrial flutter, p. 3.22; 3.3.1.3 Av junctional re-entry tachy
 | Fictional answers | Ending |
 |---|---|
 | Stability: Yes | Unstable: consider cardioversion |
-| Stability: Unsure / cannot assess yet | Unstable: consider cardioversion |
+| Stability: Unsure / cannot assess yet | Check stability now |
+| Stability: No; ECG: Irregular narrow: atrial fibrillation | Atrial fibrillation |
 | Stability: No; ECG: Regular narrow, P waves not visible | Junctional re-entry |
 | Stability: No; ECG: Atrial flutter; Duration of flutter: No | Atrial flutter, under 48 hours |
 | Stability: No; ECG: Atrial flutter; Duration of flutter: Yes | Atrial flutter, over 48 hours or unknown |
@@ -213,7 +221,8 @@ Adult STG: 3.3.3 Heart block (second or third degree), p. 3.28
 | Pulse: Not sure | Arrest |
 | Pulse: No, pulse present; Effect: Yes; ECG: Yes, narrow QRS | Narrow QRS block with symptoms |
 | Pulse: No, pulse present; Effect: Yes; ECG: No: other rhythm or broad QRS | Symptomatic bradycardia |
-| Pulse: No, pulse present; Effect: Unsure / cannot assess yet; ECG: Unsure | Symptomatic bradycardia |
+| Pulse: No, pulse present; Effect: Unsure / cannot assess yet | Check BP and symptoms now |
+| Pulse: No, pulse present; Effect: Yes; ECG: Unsure | Read the ECG first |
 | Pulse: No, pulse present; Effect: No; Heart rate: 39 bpm | Needs referral |
 | Pulse: No, pulse present; Effect: No; Heart rate: Unknown | Needs referral |
 | Pulse: No, pulse present; Effect: No; Heart rate: 40 bpm; Block: Yes | Needs referral |
@@ -239,7 +248,8 @@ Adult STG: 6.4.1 Preeclampsia, p. 6.9; 6.4 Hypertensive disorders in pregnancy, 
 |---|---|
 | Seizure: Yes | Eclampsia |
 | Seizure: No; Blood pressure: Unsure / cannot assess yet | Measure the BP now |
-| Seizure: Unsure / cannot assess yet; Blood pressure: Yes; Oral route: Yes | Severe hypertension |
+| Seizure: Unsure / cannot assess yet | Possible seizure: treat as an emergency |
+| Seizure: No; Blood pressure: Yes; Oral route: Yes | Severe hypertension |
 | Seizure: No; Blood pressure: Yes; Oral route: No, or oral treatment not enough | Severe hypertension, IV treatment |
 | Seizure: No; Blood pressure: Yes; Oral route: Unsure | Severe hypertension, IV treatment |
 | Seizure: No; Blood pressure: No; Severe features: Yes | Severe features |
@@ -254,7 +264,7 @@ Adult STG: 6.4.2 Eclampsia, p. 6.11
 |---|---|
 | Magnesium: No | Start treatment |
 | Magnesium: Unsure: check the chart | Find out if magnesium was given |
-| Magnesium: Yes; Toxicity: Unsure / cannot assess yet | Possible magnesium toxicity |
+| Magnesium: Yes; Toxicity: Unsure / cannot assess yet | Check for magnesium toxicity now |
 | Magnesium: Yes; Toxicity: No; Further fit: Yes | Another seizure |
 | Magnesium: Yes; Toxicity: No; Further fit: No | Maintenance |
 | Magnesium: Yes; Toxicity: Yes | Possible magnesium toxicity |
@@ -270,7 +280,7 @@ Adult STG: 6.17 Postpartum haemorrhage, p. 6.29
 | Blood loss: Yes; Stage: Yes, still bleeding; Ergometrine safety: No | Ongoing bleeding |
 | Blood loss: Yes; Stage: Yes, still bleeding; Ergometrine safety: Unsure / cannot assess yet | Ongoing bleeding, ergometrine to be avoided |
 | Blood loss: No | Below threshold: watch closely |
-| Blood loss: Unsure / cannot assess yet; Stage: Unsure what was given | First-line treatment |
+| Blood loss: Unsure / cannot assess yet; Stage: Unsure what was given | Act now, and find out what was given |
 | Blood loss: Yes; Stage: Yes, still bleeding; Ergometrine safety: Yes | Ongoing bleeding, ergometrine to be avoided |
 
 ## Snakebite
@@ -281,7 +291,9 @@ Adult STG: 19.2 Snake bites, p. 19.2; 19.2.1 Cytotoxic and neurotoxic snakebite,
 |---|---|
 | Neurotoxicity: Yes | Neurotoxic |
 | Neurotoxicity: Unsure / cannot assess yet | Not yet clear |
-| Neurotoxicity: No; Bleeding: Yes | Haemotoxic |
+| Neurotoxicity: No; Bleeding: Yes; Swelling with bleeding: No | Haemotoxic |
+| Neurotoxicity: No; Bleeding: Yes; Swelling with bleeding: Yes | Bleeding with swelling: which antivenom? |
+| Neurotoxicity: No; Bleeding: Yes; Swelling with bleeding: Unsure / cannot assess yet | Bleeding with swelling: which antivenom? |
 | Neurotoxicity: No; Bleeding: Unsure / cannot assess yet | Not yet clear |
 | Neurotoxicity: No; Bleeding: No; Swelling: Yes | Severe cytotoxicity |
 | Neurotoxicity: No; Bleeding: No; Swelling: Unsure / cannot assess yet | Not yet clear |
@@ -330,7 +342,7 @@ Adult STG: 20.8 Delirium, p. 20.13
 | Behaviour: No | Not agitated |
 | Behaviour: Unsure / cannot assess yet | Behaviour unclear |
 | Behaviour: Yes; Cautions: Yes | Use a benzodiazepine |
-| Behaviour: Yes; Cautions: Unsure / cannot assess yet | Use a benzodiazepine |
+| Behaviour: Yes; Cautions: Unsure / cannot assess yet | Find out before sedating |
 | Behaviour: Yes; Cautions: No; Oral route: Yes | Oral haloperidol |
 | Behaviour: Yes; Cautions: No; Oral route: No | IM treatment |
 | Behaviour: Yes; Cautions: No; Oral route: Unsure / cannot assess yet | IM treatment |
@@ -376,7 +388,8 @@ Adult STG: 20.12.1 Hypovolaemic shock, p. 20.20; 20.12.1.2 Trauma-related hypovo
 | Fictional answers | Ending |
 |---|---|
 | Cause: Yes; Time since injury: 3 h | Trauma, within 3 hours |
-| Cause: Unsure / cannot assess yet; Time since injury: 3.1 h | Trauma, over 3 hours |
+| Cause: Unsure / cannot assess yet | Cause of bleeding not clear |
+| Cause: Yes; Time since injury: 3.1 h | Trauma, over 3 hours |
 | Cause: Yes; Time since injury: Unknown | Time of injury unknown |
 | Cause: No | Not trauma related |
 
@@ -447,7 +460,8 @@ Adult STG: 14.5 Status epilepticus, p. 14.10; 20.13 Status epilepticus, p. 20.26
 | Seizure duration: Yes; Glucose: 6 mmol/L; Response: Yes, stopped | Seizure stopped |
 | Seizure duration: Yes; Glucose: Unknown; Response: Yes, stopped | Seizure stopped |
 | Seizure duration: Yes; Glucose: 6 mmol/L; Response: Unsure | Not clear whether the seizure has stopped |
-| Seizure duration: Unsure; Glucose: 2 mmol/L; Response: No, still seizing | Still seizing: repeat and escalate |
+| Seizure duration: Unsure if this is a seizure | Not clear whether this is a seizure |
+| Seizure duration: Seizing now, start not seen; Glucose: 2 mmol/L; Response: No, still seizing | Still seizing: repeat and escalate |
 | Seizure duration: Yes; Glucose: 6 mmol/L; Response: No, still seizing | Still seizing: repeat and escalate |
 | Seizure duration: Yes; Glucose: 2 mmol/L; Response: Yes, stopped | Seizure stopped |
 | Seizure duration: Yes; Glucose: 2 mmol/L; Response: Unsure | Not clear whether the seizure has stopped |
