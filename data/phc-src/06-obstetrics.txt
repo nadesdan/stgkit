@@ -146,7 +146,9 @@ E! Refer all who are not completely normal.
 A! Danger: convulsions, lethargy, cannot feed, fast breathing over 60, indrawing, jaundice on day 1, abnormal temperature.
 M! Keep warm; treat glucose below 2.6 with a feed and recheck in 15 minutes.
 M! Below 1.4 or still low: dextrose 10% 2 mL/kg, then 3 mL/kg an hour.
-M! Suspected infection: ceftriaxone 80 mg/kg IM, even if jaundiced; no more than 1 g per site.
+M! Suspected infection, not jaundiced or premature: ceftriaxone 80 mg/kg IM; no more than 1 g per site.
+M! Jaundiced: the STG says two things on page 6.31. The treatment line gives ceftriaxone only if jaundice has been excluded; the caution box says to give it even if jaundiced. Not in the STG: get neonatal specialist advice now, before giving it, and do not delay referral.
+M! Not in the STG: SAHPRA-approved product information (Fresenius Kabi, August 2024) contraindicates ceftriaxone in premature newborns, and in term newborns with jaundice.
 M! Up to 28 days old: no calcium-containing IV fluids for 48 hours after ceftriaxone. Write dose and route in the referral letter.
 M! Grunting or indrawing: oxygen 1 L a minute.
 E! Urgent: possible serious infection, early jaundice, small and not feeding.

@@ -5,6 +5,7 @@ x stroke
 A! Sudden weakness, numbness, speech, vision or balance loss.
 M! ABC, treat low glucose, nil by mouth; do not lower BP at the clinic.
 M! Aspirin 300 mg, unless unconscious, cannot swallow, anticoagulated, neck stiffness or headache, or thrombolysis within 3 hours is possible.
+M! Aspirin before a scan: the STG does not ask for one first. UK guidance (NICE NG128) gives aspirin only once a scan has excluded bleeding. No scan yet: get advice from the referral hospital before giving it.
 E! All acute strokes, preferably within 3 hours.
 F Aftercare: aspirin 150 mg daily, BP, lipids, diabetes, rehabilitation.
 

@@ -101,11 +101,12 @@ const list = [
   F('ecl', 'eclampsia', 'Eclampsia: guided flow', 'loaded', (O) => ({
     loaded: C('Magnesium', 'Has the magnesium loading dose been given?', [['no', 'No', 'e_load'], ['yes', 'Yes', 'tox'], ['unsure', 'Unsure: check the chart', 'e_unsure']]),
     tox: C('Toxicity', 'Knee reflexes absent, urine below 100 mL in 4 hours, or respiratory rate below 16?', YNU('e_tox', 'refit', 'e_tox')),
-    refit: C('Further fit', 'Another seizure?', YNU('e_refit', 'e_maint', 'e_refit')),
+    refit: C('Further fit', 'Another seizure?', YNU('e_refit', 'e_maint', 'e_refit_unsure')),
     e_load: O(true, 'Start treatment', 'Magnesium sulfate now.', 'Left lateral', 'Magnesium sulfate 4 g', 'Then 5 g IM', 'STOP if', 'Refer all to high'),
     e_unsure: O(true, 'Find out if magnesium was given', 'The loading dose comes first, and only once.', au('The STG does not say what to do if this stays unclear. Get senior help before giving a loading dose.'), 'STOP if', { t: 'If no loading dose was given, it is due now.', urgent: true }, 'Left lateral', 'Refer all to high'),
     e_tox: O(true, 'Possible magnesium toxicity', 'Stop magnesium.', 'STOP if', 'Respiratory depression', 'Refer all to high'),
     e_refit: O(true, 'Another seizure', 'Extra magnesium, then benzodiazepine.', 'Another fit', 'Left lateral', 'STOP if', 'Refer all to high'),
+    e_refit_unsure: O(true, 'Not clear whether the seizure has recurred', 'No extra magnesium until a senior has decided.', au('Get senior help now, before any extra magnesium. The STG does not cover this.'), au('Check airway, breathing, consciousness, knee reflexes and urine output. If it is clearly another seizure, answer again.'), { t: 'The STG gives extra magnesium only for a recurrent seizure after the loading dose.', urgent: true }, 'Left lateral', 'STOP if', 'Refer all to high'),
     e_maint: O(true, 'Maintenance', 'Continue magnesium and monitor.', 'Then 5 g IM', 'STOP if', 'Keep checking reflexes', 'Refer all to high'),
   })),
   F('pph', 'postpartum-haemorrhage', 'Postpartum haemorrhage: guided flow', 'loss', (O) => ({

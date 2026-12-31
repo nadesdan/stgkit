@@ -416,7 +416,7 @@ export const TOPICS = [
         s('If an infusion cannot be given safely: 0.5 unit/kg loading (half IV, half IM), then 5–10 units IM hourly. For IM doses dilute 100 units to 10 mL with sodium chloride 0.9% (10 units/mL); do not use an insulin syringe and needle.'),
         s('Fluid change by sodium corrected for glucose: Na⁺ above 140 use sodium chloride 0.45%, 140 or below use 0.9%; if glucose <15 mmol/L with ketones still present use dextrose 5% or 10% in sodium chloride 0.9%. Corrected Na⁺ = Na + glucose/3.'),
         s('Do not give bicarbonate: no proven role and possible harm.'),
-        s('Potassium falls on insulin: monitor and replace it, even if the first value is normal or high.'),
+        s('Potassium falls on insulin: monitor and replace it, even if the first value is normal or high. If it falls below 3.5 mmol/L, get senior advice about the insulin: the STG does not cover this.'),
         s('Heparin for all patients: enoxaparin 40 mg SC daily, or unfractionated heparin 5000 units SC 12-hourly.'),
       ],
       escalation: [
@@ -424,7 +424,7 @@ export const TOPICS = [
         s('Cerebral oedema can follow over-aggressive fluid replacement or rapid sodium change: reduction in osmolality must not exceed 3 mOsm/kg/hour.'),
       ],
       followup: [
-        s('Continue insulin until acidosis and ketosis have resolved and the patient can eat; then subcutaneous insulin (new diabetes 0.5–1 unit/kg/day in at least 2 doses, 2/3 morning and 1/3 night).'),
+        s('Once started, continue insulin until acidosis and ketosis have resolved and the patient can eat; then subcutaneous insulin (new diabetes 0.5–1 unit/kg/day in at least 2 doses, 2/3 morning and 1/3 night).'),
         s('Overlap infusion with subcutaneous insulin for 1–2 hours to avoid relapse. Ketones clear more slowly than glucose: do not focus on glucose alone.'),
       ],
     },
@@ -470,6 +470,7 @@ export const TOPICS = [
     sections: {
       assessment: [
         u('Serum K⁺ >6.0 mmol/L (STG definition for emergency measures). Check an ECG at once: peaked T waves, flat P, wide QRS, sine wave.'),
+        u('ECG changes with potassium not known, or 6.0 or below: the STG gives no treatment for this. Get senior help now and ask whether to treat; do not wait for the result to call.'),
         s('Hyperkalaemia is managed within acute kidney injury (STG 7.1.4). Repeat an unexpected result in a well patient (haemolysis).'),
         s('Avoid nephrotoxic medicines (NSAIDs, aminoglycosides) and check all medicines for dose changes.', 'emerg'),
       ],
@@ -586,7 +587,7 @@ export const TOPICS = [
     abbreviations: ['CVA', 'TIA', 'ICH'], aliases: ['cerebrovascular accident', 'brain attack'],
     symptoms: ['facial droop', 'arm weakness', 'speech difficulty', 'sudden visual loss', 'sudden severe headache'],
     keywords: ['thrombolysis', 'CT brain', 'aspirin', 'FAST'],
-    summary: 'Within 3 hours: refer for alteplase, no aspirin. After 3 hours: aspirin 300 mg then 150 mg. Do not lower BP unless above 220/120.',
+    summary: 'Within 3 hours: refer for alteplase, no aspirin. After 3 hours: aspirin 300 mg then 150 mg; no scan yet, get specialist advice first. Do not lower BP unless above 220/120.',
     chapter: 'Nervous system', sources: src('Nervous system', 'Stroke'),
     figures: ['stroke-windows'],
     sections: {
@@ -598,6 +599,7 @@ export const TOPICS = [
       management: [
         u('Symptom onset within 3 hours: do not give aspirin. Refer immediately to a hospital that can give thrombolysis: alteplase IV 0.9 mg/kg (maximum 90 mg), 10% as a bolus and the rest over one hour.'),
         u('Onset more than 3 hours (and no signs of subarachnoid bleed): aspirin 300 mg orally immediately, then 150 mg daily (by nasogastric tube if unable to swallow).'),
+        u('Aspirin before a scan: the STG does not ask for a CT first. UK guidance (NICE NG128) gives aspirin only once a scan has excluded bleeding. No scan yet: get specialist advice before giving aspirin.'),
         s('Optimise hydration and nutrition; nasogastric tube if unable to swallow; secure the airway if unconscious. Treat secondary pulmonary and urinary infections. DVT prophylaxis: see VTE section.'),
         u('Blood pressure: do not actively lower unless SBP >220 or DBP >120. If above 220/120, lower to about 180/110 within the first 24 hours (amlodipine 5 mg daily, or hydrochlorothiazide 12.5 mg daily if fluids adequate).'),
         s('Stop antihypertensives in acute stroke unless BP >220/120; reintroduce cautiously after 7 days.'),

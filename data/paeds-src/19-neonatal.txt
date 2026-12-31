@@ -145,7 +145,8 @@ M! Glucose under 2.6: dextrose 250–500 mg/kg, then 6–12 mg/kg/minute.
 M! Phenobarbital 20 mg/kg over 10 minutes; further 10 mg/kg up to 40 mg/kg; then 4 mg/kg a day.
 M Refractory: midazolam 0.05 mg/kg then 0.03–0.3 mg/kg/hour, in high care.
 M Or lidocaine 2 mg/kg then infusion (term 6 mg/kg/hour first); not after phenytoin or in heart disease.
-M! Lidocaine toxicity: lipid 20% (guideline prints 1.5 mg/kg over 1 minute; check the unit), then 0.25 mL/kg/minute.
+M! Lidocaine toxicity (life-threatening dysrhythmia): lipid emulsion 20% IV. Get neonatal specialist advice now for the dose, and refer urgently.
+M! No lipid dose is shown here: the STG prints the first dose in mg/kg and the infusion in mL/kg, a likely error.
 M Calcium 1.8 or less: calcium gluconate 10% 100–200 mg/kg over 10 minutes with ECG.
 M Magnesium under 0.6: magnesium sulfate 50% 0.25 mL/kg. Pyridoxine deficiency: 20 mg/kg.
 E Refractory or unclear cause.

@@ -34,7 +34,7 @@ test('every flow has cases', () => assert.deepEqual(Object.keys(FLOWS).filter((i
 
 test('the time-critical step comes first', () => {
   assert.match(first(walk(FLOWS.stroke, { glu: 6, onset: 2, ct: 'isch' })), /not give aspirin/);
-  assert.match(first(walk(FLOWS.stroke, { glu: 6, onset: 5, sah: 'no' })), /Aspirin 300 mg/);
+  assert.match(first(walk(FLOWS.stroke, { glu: 6, onset: 5, sah: 'no', bleed: 'yes' })), /Aspirin 300 mg/);
   assert.match(first(walk(FLOWS.pph, { loss: 'yes', stage: 'yes', htn: 'yes' })), /Avoid ergometrine/);
   assert.match(FLOWS.se.nodes.glu.now[0].t, /lorazepam 4 mg/);
 });
