@@ -105,7 +105,7 @@ test('primary care child calculators', () => {
   assert.match(kidCalcs.phcSeizure.run({ kg: 40, age: 11 }), /Midazolam buccal 10 mg = 2 mL/);
   assert.match(kidCalcs.phcSeizure.run({ kg: 6, age: 0.3 }), /no buccal midazolam/);
   assert.match(kidCalcs.phcAnaphylaxis.run({ kg: 60, age: 11 }), /0\.5 mL IM/);
-  assert.match(kidCalcs.phcShock.run({ kg: 20 }), /1600 mg IM once, split/);
+  assert.match(kidCalcs.phcShock.run({ kg: 20 }), /ceftriaxone IM once, table dose 1 500 mg/);
 });
 
 test('primary care links and child tables are complete', () => {
