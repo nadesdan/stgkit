@@ -17,3 +17,13 @@ test('emergency topics filed elsewhere all exist', async () => {
   const ids = new Set(TOPICS.map((t) => t.id));
   for (const id of EMERGENCY_ELSEWHERE) assert.ok(ids.has(id), id);
 });
+
+test('every topic under the Emergency button is marked as an emergency', async () => {
+  const { GUIDES, findTopic, guideOf, isEmergency } = await import('../data/guides.js');
+  for (const [g, { emergencies }] of Object.entries(GUIDES)) {
+    for (const [id] of emergencies) {
+      const t = findTopic(id);
+      assert.ok(t && guideOf(t) === g && isEmergency(t), `${g}: ${id}`);
+    }
+  }
+});

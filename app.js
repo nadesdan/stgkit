@@ -577,7 +577,7 @@ function homeTopHtml() {
 
 function viewRecent() {
   const topics = recentTopics();
-  $app.innerHTML = `<p class="muted crumb"><span><a href="#/">Library</a> › Recent</span></p><h1>Recent topics</h1>
+  $app.innerHTML = `<p class="muted crumb"><span><a href="#/">Home</a> › Recent</span></p><h1>Recent topics</h1>
     ${topics.length ? `<ul class="list" id="results">${topics.map((t) => `<li class="item"><a href="#/topic/${t.id}"><span class="rt"><strong>${esc(SHORT[t.id] || t.title)}</strong><span class="tag">${esc(t.specialty)}</span></span></a></li>`).join('')}</ul>` : '<p class="muted">No topics opened yet in this guide.</p>'}`;
 }
 
@@ -710,7 +710,7 @@ const NO_PANEL = 'navpanes=0&pagemode=none';
 function viewSection(s) {
   const { file, page } = sectionFile(CHAPTERS, s);
   const topics = coveredBy(topicsIn('adult'), s);
-  $app.innerHTML = `<p class="muted crumb"><span><a href="#/">Library</a> › Guideline section ${s.n}</span></p>
+  $app.innerHTML = `<p class="muted crumb"><span><a href="#/">Home</a> › Guideline section ${s.n}</span></p>
     <h1>${esc(s.t)}</h1>
     ${topics.length ? `<p>Summarised in: ${topics.map((t) => `<a href="#/topic/${t.id}">${esc(t.title)}</a>`).join(', ')}.</p>` : '<p>This app has no summary of this section. Read the original guideline pages.</p>'}
     <p><a class="btn primary" href="${file}#page=${page}&${NO_PANEL}" target="_blank" rel="noopener">Open original pages</a></p>
@@ -791,7 +791,7 @@ function viewGuideline(topic, q) {
 function headerHtml(topic, active) {
   const flow = flowForTopic(topic.id);
   const saved = getMarks().includes(topic.id);
-  return `<p class="muted crumb"><span><a href="#/">Library</a> › ${esc(topic.specialty)}</span><button class="link" id="print" aria-label="Print or save as PDF">Print</button></p>
+  return `<p class="muted crumb"><span><a href="#/">Home</a> › ${esc(topic.specialty)}</span><button class="link" id="print" aria-label="Print or save as PDF">Print</button></p>
     <div class="titlerow"><h1>${esc(topic.title)}</h1><span class="titlebtns"><button class="btn save" id="mark" aria-pressed="${saved}" aria-label="${saved ? 'Remove from saved' : 'Save topic'}">${saved ? '★ Saved' : '☆ Save'}</button></span></div>
     <nav class="tabs" aria-label="Topic views"><a href="#/topic/${topic.id}" ${active === 'summary' ? 'aria-current="page"' : ''}>Summary</a>${flow ? `<a href="#/topic/${topic.id}/flow" ${active === 'flow' ? 'aria-current="page"' : ''}>Guided flow</a>` : ''}<a href="#/topic/${topic.id}/guideline" ${active === 'guideline' ? 'aria-current="page"' : ''}>Guideline</a></nav>`;
 }
