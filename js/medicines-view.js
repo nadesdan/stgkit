@@ -72,7 +72,7 @@ function medicinePage({ app, esc, guide, slug, index, link, topics }) {
     return `<section class="medcard" data-find="${esc([t.title, ...us.map(condition), ...us.map((u) => u.icd)].join(' ').toLowerCase())}">
       <h3><a href="#/topic/${t.id}" data-guide="${pub}">${esc(t.title)}</a></h3><p class="muted">${esc(where)}</p>${conditions(us)}
       ${steps.length ? `<div class="stgsteps"><small class="muted">Steps in this topic that name it</small><ul class="plain">${steps.map((x) => `<li class="${markOf(t.id, x)}">${stepText(x)}</li>`).join('')}</ul></div>`
-        : `<p class="notnamed">No step in this topic names it. <a href="#/topic/${t.id}/guideline" data-guide="${pub}">Check the guideline</a></p>`}${checked(us)}</section>`;
+        : `<p class="notnamed">This topic's steps don't use this name. <a href="#/topic/${t.id}/guideline" data-guide="${pub}">Check the guideline</a></p>`}${checked(us)}</section>`;
   };
   const place = (u) => [u.chapterNo && `chapter ${u.chapterNo}`, u.disNo && `section ${u.disNo}`].filter(Boolean).join(', ');
   const row = (u) => `<li>Row ${u.row}: ${esc([condition(u), u.icd && `ICD-10 ${u.icd}`, place(u), u.salt, u.form, u.route, u.who, u.acute, u.prescriber && `prescriber ${u.prescriber.toLowerCase()}`].filter(Boolean).join(' · '))}</li>`;
