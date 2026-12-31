@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { EML } from '../data/eml.js';
 import { buildIndex, searchMeds, typedName, topicLinker, byTopic, stepsNaming, isAntibiotic, conflictOf, PUBS } from '../js/eml.js';
 import { EML_CONFLICTS } from '../data/eml-conflicts.js';
+import { EML_LINKS, EML_LINK_FIXES, STEP_NAMES } from '../data/eml-links.js';
 import { viewMedicines } from '../js/medicines-view.js';
 import { esc } from '../js/topic-view.js';
 import { ALL_TOPICS, findTopic } from '../data/guides.js';
@@ -45,20 +46,67 @@ test('search finds by name, class, condition and ICD-10, and filters by level', 
   assert.equal(searchMeds(index, 'zzzz-no-such').length, 0);
 });
 
-test('every topic link goes to a real topic of the same guide, chapter and section', () => {
+test('every topic link goes to a real topic of the same guide', () => {
   const link = topicLinker(ALL_TOPICS);
-  let n = 0;
-  for (const u of all) {
-    for (const t of link(u)) {
-      n++;
+  let n = 0; let without = 0;
+  const other = new Set();
+  for (const u of all.filter((x) => x.pub !== 'tq')) {
+    const hits = link(u);
+    if (hits.length) n++; else without++;
+    for (const t of hits) {
       const topic = findTopic(t.id);
       assert.ok(topic, t.id);
       assert.equal(topic.guide || 'adult', u.pub);
-      assert.equal(String(topic.sources.main.chapterNo), u.chapterNo);
-      assert.ok(u.disNo === t.section || u.disNo.startsWith(t.section + '.'), `${u.disNo} vs ${t.section}`);
+      if (t.section) {
+        assert.equal(String(topic.sources.main.chapterNo), u.chapterNo);
+        assert.ok(u.disNo === t.section || u.disNo.startsWith(t.section + '.'), `${u.disNo} vs ${t.section}`);
+      } else if (String(topic.sources.main.chapterNo) !== u.chapterNo) other.add(t.id);
     }
   }
-  assert.ok(n > 3000, 'most rows link to a topic');
+  assert.ok(n > 5000 && without < 30, `${n} rows link, ${without} do not`);
+  // Topics that live in another chapter than the spreadsheet says: the TB chapters, emergencies and acute heart failure.
+  assert.deepEqual([...other].sort(), ['acute-heart-failure', 'phc-status-epilepticus', 'phc-tb-adult', 'phc-tb-child', 'phc-tb-inh-resistant', 'phc-tb-preventive-child', 'tb-cryptococcal-meningitis', 'tuberculosis', 'tuberculosis-resistant']);
+});
+
+test('every listed link names real topics and is used', () => {
+  const rows = all.filter((x) => x.pub !== 'tq');
+  for (const list of [EML_LINK_FIXES, EML_LINKS]) for (const [key, rules] of Object.entries(list)) {
+    const here = rows.filter((u) => `${u.pub} ${u.chapterNo}` === key);
+    const used = new Set(here.map((u) => rules.findIndex(([g, w]) => u.group.toLowerCase().startsWith(g.toLowerCase()) && u.disorder.toLowerCase().includes(w.toLowerCase()))));
+    rules.forEach(([group, words, ...ids], i) => {
+      assert.ok(used.has(i), `${key} ${group} ${words}`);
+      assert.ok(ids.length && ids.every((id) => findTopic(id)), ids.join());
+    });
+  }
+  for (const name of Object.keys(STEP_NAMES)) assert.ok(index.meds.some((m) => m.name === name), name);
+});
+
+test('rows whose number points at the wrong topic go to the right one', () => {
+  const link = topicLinker(ALL_TOPICS);
+  const to = (pub, disNo, words) => {
+    const us = all.filter((u) => u.pub === pub && u.disNo === disNo && u.disorder.includes(words));
+    assert.ok(us.length, `${pub} ${disNo} ${words}`);
+    return [...new Set(us.flatMap((u) => link(u).map((t) => t.id)))].join();
+  };
+  assert.equal(to('paeds', '5.2.2', 'Cellulitis'), 'paed-cellulitis');
+  assert.equal(to('paeds', '5.2.1', 'Steven Johnson'), 'paed-sjs');
+  assert.equal(to('paeds', '5.2.1', 'Erythema Multiforme'), 'paed-erythema-multiforme');
+  assert.equal(to('paeds', '10.2.1', 'Non-severe Tuberculosis'), 'paed-tb');
+  assert.equal(to('paeds', '10.2.2', 'Severe Tuberculosis'), 'paed-tb');
+  assert.equal(to('paeds', '10.3', 'Miliary'), 'paed-tbm');
+  assert.equal(to('paeds', '19.5.4', 'Hepatitis B'), 'paed-neonatal-exposures');
+  assert.equal(to('phc', '21.1.3.4', 'Snakebites'), 'phc-snakebite');
+  assert.equal(to('phc', '17.3.4.2.4', 'Pneumocystis'), 'phc-pcp');
+  assert.equal(to('adult', '14.8.1.1', 'Tuberculosis'), 'tb-cryptococcal-meningitis');
+  assert.equal(to('adult', '20.12.3', 'Cardiogenic'), 'shock-cardiogenic-neurogenic');
+  assert.equal(to('adult', '3.2.5', 'Peripheral'), 'cardiovascular-risk');
+});
+
+test('a step that uses the short name counts as naming the medicine', () => {
+  const names = (name, id) => stepsNaming(index.meds.find((m) => m.name === name), findTopic(id)).length;
+  assert.ok(names('Rifampicin/Isoniazid/Pyrazinamide/Ethambutol', 'tuberculosis') && names('Rifampicin/Isoniazid', 'tuberculosis'));
+  assert.ok(names('Anti-D immunoglobulin', 'antenatal-problems') && names('Benzathine benzylpenicillin', 'pregnancy-infections'));
+  assert.equal(names('Factor IX concentrate', 'paed-von-willebrand'), 0);
 });
 
 test('the offline cache lists the medicines data', () => {

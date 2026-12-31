@@ -4,6 +4,7 @@
 
 import { otherNames } from '../data/synonyms.js';
 import { EML_CONFLICTS } from '../data/eml-conflicts.js';
+import { EML_LINKS, EML_LINK_FIXES, STEP_NAMES } from '../data/eml-links.js';
 
 export const PUBS = {
   phc: { name: 'Primary care', short: 'Primary care' },
@@ -99,12 +100,15 @@ export function matchedDisorders(m, query, pub, max = 2) {
   return [...seen];
 }
 
-// Where a row's disorder number matches a section of one of the app's guides, the topic that covers it.
-// `topics` are the app's topics. A row links to a topic when the chapter matches and the topic's section
-// number is the row's disorder number or its parent (at least two numbers, such as 3.6).
+const listed = (list, u) => (list[`${u.pub} ${u.chapterNo}`] || []).find(([group, words]) =>
+  u.group.toLowerCase().startsWith(group.toLowerCase()) && u.disorder.toLowerCase().includes(words.toLowerCase()));
+
+// The topic that covers a row. Checked corrections come first (data/eml-links.js). Next, a topic in the same chapter
+// whose section number is the row's disorder number or its parent (at least two numbers, such as 3.6). Last, the checked list.
 export function topicLinker(topics) {
-  const byKey = new Map();
+  const byKey = new Map(); const byId = new Map();
   for (const t of topics) {
+    byId.set(t.id, t);
     const main = t.sources?.main; if (!main?.section) continue;
     const num = (main.section.match(/^\d+(?:\.\d+)*/) || [])[0]; if (!num) continue;
     const pub = (t.guide || 'adult');
@@ -112,7 +116,8 @@ export function topicLinker(topics) {
     if (!byKey.has(key)) byKey.set(key, []);
     byKey.get(key).push({ id: t.id, title: t.title, section: num, chapterNo: String(main.chapterNo) });
   }
-  return (u) => {
+  const fromList = (hit) => hit.slice(2).map((id) => byId.get(id)).filter(Boolean).map((t) => ({ id: t.id, title: t.title }));
+  const byNumber = (u) => {
     if (!u.disNo || !/^\d+(?:\.\d+)+$/.test(u.disNo)) return [];
     const parts = u.disNo.split('.');
     for (let n = parts.length; n >= 2; n--) {
@@ -120,6 +125,11 @@ export function topicLinker(topics) {
       if (hit.length) return hit;
     }
     return [];
+  };
+  return (u) => {
+    const fix = listed(EML_LINK_FIXES, u); if (fix) return fromList(fix);
+    const hits = byNumber(u); if (hits.length) return hits;
+    const more = listed(EML_LINKS, u); return more ? fromList(more) : [];
   };
 }
 
@@ -136,7 +146,7 @@ const matchers = new WeakMap();
 function matcher(m) {
   if (!matchers.has(m)) {
     const inside = / with /i.test(m.name) ? [] : [...m.name.matchAll(/\(([^)]*)\)/g)].map((x) => x[1]);
-    const names = [...new Set([m.name.replace(/\(.*?\)/g, ' '), ...inside, ...m.others].map(spell))].filter((x) => x.length > 2);
+    const names = [...new Set([m.name.replace(/\(.*?\)/g, ' '), ...inside, ...m.others].map(spell).filter((x) => x.length > 2).concat(STEP_NAMES[m.name] || []))];
     matchers.set(m, new RegExp(`(?<![a-z/-])(?:${names.map(quote).join('|')})(?![a-z]|/[a-z]|-[a-z]| channel| antagonist)`));
   }
   return matchers.get(m);
