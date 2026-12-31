@@ -424,6 +424,13 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#3b4cb8}
 #emergencies h2{margin-top:0;font-size:1rem}
 #emergencies .emerg{margin-bottom:.8rem}
 #emergencies .emerg a{min-height:48px}
+.patientbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .5rem;align-items:start;margin:.6rem 0}
+.patientbar:has(details[open]){grid-template-columns:minmax(0,1fr)}
+.patientbar .newpatient{min-height:48px;margin:0}
+.patnote{grid-column:1/-1;margin:0;font-weight:600}
+.patnote:empty{display:none}
+.patientbar .patient{margin:0}
+.patfill.edited{border-left:4px solid var(--warn);padding-left:.5rem}
 .patient{border:2px dashed var(--line);border-radius:var(--r);padding:0 .8rem;margin:.6rem 0}
 .patient>summary{cursor:pointer;font-weight:700;min-height:44px;padding:.7rem 0}
 .patient select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
@@ -436,7 +443,7 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#3b4cb8}
 .tpl{padding:.7rem .8rem}
 .tpl small{display:block}
 .tpl a{display:inline-flex;min-height:44px;align-items:center}
-@media print{.emergbtn,.patient,.patfill{display:none}}
+@media print{.emergbtn,.patientbar,.patfill{display:none}}
 
 /* keyboard and screen reader */
 .skip{position:absolute;left:-999px;top:0;z-index:100;padding:.7rem 1rem;background:var(--surface);color:var(--brand);font-weight:700}
