@@ -149,7 +149,7 @@ export const CASES = {
   ],
   cap: [
     [['yes'], 'cap_severe', /Ceftriaxone 2 g/],
-    [['unsure'], 'cap_severe', /Ceftriaxone 2 g/],
+    [['unsure'], 'cap_unsure', /Call a senior now/, /eftriaxone|moxifloxacin/],
     [['pending'], 'cap_pending', /urea[\s\S]*Ceftriaxone 2 g/],
     [['no', 'older'], 'cap_older', /Ceftriaxone 2 g/],
     [['no', 'unsure'], 'cap_older', /Ceftriaxone 2 g/],
@@ -164,7 +164,7 @@ export const CASES = {
   pyelo: [
     [['yes'], 'p_sepsis', /cultures[\s\S]*gentamicin/],
     [['unsure'], 'p_sepsis', /ultrasound/],
-    [['no', 'yes'], 'p_obs', /ultrasound/],
+    [['no', 'yes'], 'p_obs', /ultrasound[\s\S]*Pregnancy: urgent referral; do not give gentamicin/],
     [['no', 'unsure'], 'p_obs', /ultrasound/],
     [['no', 'no', 'yes'], 'p_iv', /Pregnancy: urgent referral; do not give gentamicin/],
     [['no', 'no', 'unsure'], 'p_iv', /Pregnancy/],

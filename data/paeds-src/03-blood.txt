@@ -51,6 +51,7 @@ E All except clear dietary folate deficiency.
 > Iron 3 mg/kg twice daily; deworm.
 x phc-anaemia anaemia-iron
 M Elemental iron 3 mg/kg 12 hourly with meals.
+M Iron is very toxic in overdose: keep it out of children's reach.
 F Expect Hb up 2 g/dL in 3 weeks; continue 3–4 weeks after normal.
 M Deworm: mebendazole 500 mg once over 2 years; 100 mg 12 hourly 3 days at 1–2 years.
 M Preterm: iron 2 mg/kg daily from day 15 to 1 year.

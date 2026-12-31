@@ -5,6 +5,7 @@ x ckd
 A Kidney damage for more than 3 months; yearly creatinine for those at risk.
 M Limit salt; avoid NSAIDs, aminoglycosides and (when impaired) tenofovir.
 M Proteinuria: enalapril 5 mg 12 hourly, up to 10 mg 12 hourly; check potassium and creatinine.
+M No enalapril with high potassium, bilateral renal artery stenosis, pregnancy or known allergy.
 M Creatinine up more than 20% on enalapril: stop and refer.
 M BP target below 140/90. eGFR below 60: replace sulphonylurea with insulin; below 30 stop metformin.
 M Overload: furosemide 20–80 mg daily (child 1 mg/kg IV); no IV fluids.
@@ -35,6 +36,7 @@ M Pregnancy: fosfomycin 3 g once, or nitrofurantoin 100 mg 6 hourly for 5 days.
 M Child up to 35 kg: amoxicillin/clavulanate 45 mg/kg amoxicillin 12 hourly for 7 days (maximum 1.5 g a dose).
 M Pyelonephritis, well woman of reproductive age: ciprofloxacin 500 mg 12 hourly for 7–10 days.
 M! Awaiting transfer: ceftriaxone 1 g (child 80 mg/kg).
+M Never give calcium-containing fluids, such as Ringer's lactate, together with ceftriaxone.
 E! Pyelonephritis in men, pregnancy, older women, diabetes or sepsis; infant 3 months or younger.
 E Child after treatment, no response, recurrence (more than 3 a year in women).
 

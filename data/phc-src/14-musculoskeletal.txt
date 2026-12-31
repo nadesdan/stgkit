@@ -12,6 +12,7 @@ E Child with pain 1 week, adult over 2 weeks, severe, recurrent, fever or severa
 x rheumatoid-arthritis
 A Stiffness over 30 minutes, joint swelling, tender squeeze of hands or feet.
 M While waiting (doctor initiated): ibuprofen 400 mg 8 hourly.
+M No NSAID in pregnancy or breastfeeding.
 M NSAIDs contraindicated: prednisone 7.5 mg daily for up to 2 weeks.
 M Over 65, ulcer history, warfarin, aspirin or steroids: add lansoprazole 30 mg.
 E Refer all; urgently for severe disease outside the joints.
@@ -32,6 +33,7 @@ E! All patients.
 > NSAID early; allopurinol once the attack settles if indicated.
 x gout
 M Ibuprofen 400 mg 8 hourly for the attack; avoid aspirin.
+M No NSAID in pregnancy or breastfeeding.
 M NSAID unsuitable: prednisone 40 mg daily for 5 days (doctor prescribed).
 M@14.4.2 Urate lowering if 2 or more attacks a year, tophi, urate stones or nephropathy.
 M@14.4.2 After about 3 weeks: allopurinol 100 mg daily, up 100 mg monthly to urate below 0.35.
@@ -45,5 +47,6 @@ x osteoarthritis-spondylo
 M Weight loss, exercise, walking stick, physiotherapy.
 M Paracetamol; once responding 500 mg 6–8 hourly.
 M Inflamed: ibuprofen 400 mg 8 hourly for 7 days (aspirin first, 30 minutes before).
+M No NSAID in pregnancy or breastfeeding.
 M High risk: add lansoprazole 30 mg.
 E Uncertain, intractable, suspected infection, or for joint replacement.

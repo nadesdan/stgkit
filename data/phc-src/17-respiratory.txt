@@ -113,6 +113,7 @@ M Uncomplicated: amoxicillin 1 g 8 hourly for 5 days.
 M Comorbidity or over 65, mild: amoxicillin/clavulanic acid 875/125 mg 12 hourly for 5 days.
 M Severe penicillin allergy: moxifloxacin 400 mg daily for 5 days.
 M! Severe: oxygen if saturation under 94%, aim 94–96%; ceftriaxone 1 g IV or IM before referral.
+M Never give calcium-containing fluids, such as Ringer's lactate, together with ceftriaxone.
 E! Urgent: all severe pneumonia.
 E Refer confusion, cyanosis, deterioration, no response in 48 hours, or poor social circumstances.
 F Over 50: follow-up X-ray ideally.

@@ -94,6 +94,8 @@ M! Spironolactone can cause severe hyperkalaemia: use only if potassium and rena
 M! No spironolactone if eGFR below 30 or with potassium supplements; avoid NSAIDs. Potassium checks are essential with an ACE inhibitor, other potassium-sparing medicines or in the elderly.
 M Over 80 or frail: consider one drug. Elderly without other disease: treat above 160/90, lower slowly.
 M Pregnancy: methyldopa; no ACE inhibitor, thiazide or spironolactone.
+M No ACE inhibitor either with renal artery stenosis (both sides, or a single kidney), aortic stenosis, past angioedema or high potassium, or with eGFR below 30 unless a specialist advises the dose.
+M No hydrochlorothiazide with gout, severe liver disease or eGFR below 30. No calcium channel blocker with untreated heart failure.
 E Refer: under 30 years, pregnancy, organ damage, uncontrolled on 4 medicines, eGFR below 30, serious side effects.
 F Monthly until controlled, then every 3 to 6 months. Check adherence before escalating.
 F Potassium every 6 months on spironolactone or if eGFR below 30.

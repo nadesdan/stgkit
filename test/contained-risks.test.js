@@ -110,3 +110,13 @@ test('emergency summaries: reasons not to give a medicine are all shown (rows 76
   assert.match(steps('atrial-fibrillation').join(' '), /No DOAC with active bleeding/);
   assert.match(steps('paed-tbi').join(' '), /sodium is over 160/);
 });
+
+test('non-emergency topics: printed limits sit beside the medicine (row 81)', () => {
+  for (const id of ['phc-dysentery', 'phc-fever', 'phc-uti', 'phc-postpartum-infection', 'phc-pneumonia-adult']) assert.match(steps(id).join(' '), /calcium-containing fluids/, id);
+  for (const id of ['chronic-pain', 'rheumatoid-arthritis', 'osteoarthritis-spondylo', 'phc-osteoarthritis', 'phc-gout', 'phc-rheumatoid']) assert.match(steps(id).join(' '), /No NSAID in pregnancy/, id);
+  for (const id of ['phc-ckd', 'phc-hypertension', 'paed-heart-failure', 'paed-hypertension', 'paed-neonatal-heart-failure']) assert.match(steps(id).join(' '), /renal artery stenosis/, id);
+});
+
+test('pneumonia: an unsure severity gives no antibiotic dose (row 80)', () => {
+  assert.doesNotMatch(end('cap', { danger: 'unsure' }), /ceftriaxone|azithromycin|moxifloxacin/i);
+});

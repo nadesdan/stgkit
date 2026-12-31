@@ -21,6 +21,7 @@ E Cannot feel the implant, infection not settling, or heavy bleeding despite tre
 ~ DMPA; NET-EN; depo | injection contraceptive
 > Medroxyprogesterone every 12 weeks; rules for late injections.
 M Medroxyprogesterone 150 mg IM or 104 mg SC every 12 weeks.
+M Not with unexplained vaginal bleeding.
 M IM after day 7 of the cycle: condoms for 7 days.
 M Late: DMPA up to 4 weeks and NET-EN up to 2 weeks can still be given.
 M Later than that: give only if pregnancy risk is covered, with backup for 7 days; consider emergency contraception.

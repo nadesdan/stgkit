@@ -15,6 +15,7 @@ A Look for pain, breathlessness, infection, retention, medicines.
 M Anxiety: fluoxetine 20 mg alternate days, then daily; acute: diazepam 2.5–5 mg up to 10 days.
 M!@22.2.2 Severe agitation: diazepam 2.5–5 mg IV, or midazolam 1–5 mg IM; resuscitation kit ready.
 M@22.2.3 Depression: fluoxetine or citalopram 10 mg; amitriptyline from 25 mg if sedation wanted.
+M@22.2.3 No fluoxetine if eGFR is below 10.
 E All children.
 
 = phc-palliative-breath | Breathlessness and end of life care | Pain and palliative | 22.4.1

@@ -32,6 +32,7 @@ x pep-occupational
 M! Start HIV PEP immediately, within 72 hours; do not wait for confirmatory tests. Avoid starting after 7 days.
 A No PEP for intact skin, HIV-negative source without seroconversion illness, or an HIV-positive health worker.
 M! TDF 300 mg, 3TC 300 mg and DTG 50 mg once daily for 4 weeks (TDF only if eGFR above 50).
+M No TDF with other medicines that harm the kidney, such as aminoglycosides.
 M DTG not tolerated: TDF plus FTC 200 mg plus atazanavir/ritonavir 300/100 mg daily.
 M TDF contraindicated: AZT 300 mg and 3TC 150 mg, both 12 hourly.
 M Hepatitis B, source positive or unknown and worker unvaccinated or antibody below 10: HBIG 500 units IM plus vaccine.
