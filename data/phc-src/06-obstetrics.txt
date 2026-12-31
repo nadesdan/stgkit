@@ -7,7 +7,7 @@ A!@6.10 Think of ectopic: missed period, pain, bleeding, dizziness, shoulder tip
 M! Inevitable or incomplete: oxytocin 20 units in 1000 mL saline at 125 mL an hour (not if threatened).
 M! Septic: ceftriaxone 1 g IV and metronidazole 400 mg before referral.
 M@6.2.1 Incomplete first trimester: misoprostol 800 mcg sublingual, vaginal or buccal; repeat after 24 hours if needed.
-M Rh negative, 13 to 22 weeks: anti-D 50 mcg IM within 72 hours.
+M Rh negative and not sensitised, 13 to 22 weeks: anti-D 50 mcg IM, best within 72 hours, but can be given up to 7 days.
 M! Ceftriaxone: no calcium-containing fluids (such as Ringer Lactate) at the same time.
 E! Urgent: septic miscarriage, suspected ectopic, previous miscarriage or incompetent cervix.
 F@6.2.1 Review at 1 week; pregnancy test 3 weeks after medical treatment.
@@ -64,6 +64,7 @@ x preeclampsia
 M! Airway, left lateral position, oxygen, urinary catheter.
 M! Magnesium sulfate 4 g IV in 200 mL saline over 20 minutes and 5 g IM in each buttock; then 5 g every 4 hours.
 M! Fits again: magnesium 2 g in 100 mL over 10 minutes.
+M! Still fitting: look for another cause and treat as status epilepticus.
 M! Stop magnesium if knee reflexes go, urine under 100 mL in 4 hours, or respiratory rate under 16.
 M! Respiratory depression: calcium gluconate 10% 10 mL IV slowly, not faster than 5 mL/minute.
 M Urine output hourly; BP and reflexes every 30 minutes.

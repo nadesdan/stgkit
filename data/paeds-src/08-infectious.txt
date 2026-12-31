@@ -69,7 +69,7 @@ x malaria-severe
 M! Artesunate 3 mg/kg (under 20 kg) or 2.4 mg/kg at 0, 12, 24 hours, then daily.
 M! Glucose under 2.2: 10% dextrose 4 mL/kg.
 M Hb under 7: packed cells 10 mL/kg over 3 hours. Avoid overhydration.
-M Bacterial sepsis too: ceftriaxone 100 mg/kg daily.
+M Bacterial sepsis too: ceftriaxone 100 mg/kg daily for 10 days (maximum 4 g a day).
 M Switch after 2–3 days to artemether/lumefantrine (or quinine plus clindamycin under 5 kg).
 E! All severe cases.
 

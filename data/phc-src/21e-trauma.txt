@@ -11,6 +11,10 @@ M! Emergency contraception within 5 days: copper IUCD, or levonorgestrel 1.5 mg 
 M On enzyme inducers, over 80 kg or BMI 30 or more: prefer copper IUCD, otherwise double the levonorgestrel dose.
 M Adult STI prophylaxis: ceftriaxone 250 mg IM, azithromycin 1 g and metronidazole 2 g, all once.
 M Child under 45 kg: azithromycin 20 mg/kg once and refer.
+M Child 45 kg and over, all once: azithromycin 1 g, metronidazole and ceftriaxone, then refer.
+M Metronidazole by age: 1–3 years 500 mg, 3–7 years 600–800 mg, 7–10 years 1 g, over 10 years 2 g.
+M Child ceftriaxone: 80 mg/kg IM, no more than 1 g per site.
+M The page lists metronidazole and ceftriaxone only at 45 kg and over, yet gives metronidazole doses from age 1. Ask the hospital whether a smaller child needs them too.
 M! Also prevent hepatitis B, managed as for occupational exposure.
 M Ongoing high HIV risk: start PrEP after PEP. Child emergency contraception from breast Tanner stage III.
 E! Refer severe injuries, all children after starting PEP, pregnancy, bleeding, multiple injuries, abdominal pain or foreign object use.

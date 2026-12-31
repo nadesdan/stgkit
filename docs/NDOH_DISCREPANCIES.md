@@ -81,3 +81,10 @@ Also in the spreadsheet: section numbers from older editions; no section number 
 | Adult 8.15 | DKA fluid deficit: 24 hours and 48 hours both given |
 | Adult 8.15 to 8.17 | DKA with potassium below 3.5 mmol/L: does not say whether to hold insulin |
 | Adult 14.17 | Propofol: a maximum total of 4 mg/kg/hour over 48 hours and a maximum rate of 12 mg/kg/hour are not reconciled |
+| Adult 19.5; PHC 21.42; Paediatric 18.34 | Snakebite, swelling that calls for antivenom: over 5 cm an hour in the adult book, over 2.5 cm an hour in the other two |
+| Paediatric 18.35; Adult 19.6 | Boomslang antivenom for a child: 10 mL, or 10–20 mL diluted, in the paediatric book; 20 mL "the same for adults and children" in the adult book |
+| Paediatric 14.5 | Haloperidol IM printed as 0.025–0.05 mg/kg/day with a maximum of 0.15 mg/kg/day. The first figure may be meant per dose |
+| Paediatric 13.8; PHC section 15.5.1 | Midazolam IM for a child's seizure: 0.1 mg/kg in one, 0.2 mg/kg in the other |
+| Paediatric 19.47, 19.51 | Newborn magnesium sulfate 50%: 0.2 mL/kg in one section, 0.25 mL/kg in the other |
+| PHC 21.61 | Metronidazole and ceftriaxone after sexual assault sit under "Children ≥45 kg", but the metronidazole doses start at 1 year, so they may be meant for smaller children too. The age bands also overlap at 3 and 7 years |
+| PHC 9.17 | Child DKA fluids: the mL/kg rates stop at 40 kg but the rate table goes to 80 kg |

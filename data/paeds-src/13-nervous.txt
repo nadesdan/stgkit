@@ -122,7 +122,7 @@ E All.
 > Head up, controlled ventilation, hypertonic saline or mannitol.
 x intracranial-pressure
 M! Head midline at 30 degrees; PaCO2 4.5–5 kPa; glucose 6–10.
-M! Sodium chloride 5% 2 mL/kg over 30 minutes, or mannitol 250 mg/kg.
+M! Sodium chloride 5% 2 mL/kg over 30 minutes, or mannitol 250 mg/kg over 30–60 minutes, not more than two doses without a specialist.
 M Space-occupying lesion: dexamethasone 0.5 mg/kg 12 hourly (max 12 mg).
 M If meningitis not excluded, treat it.
 A!@13.11 No lumbar puncture with coma, focal signs, instability, purpura or coagulopathy.
