@@ -1,8 +1,8 @@
 # Guided flow coverage
 
-37 flows, 240 fictional cases. Every answer to every question, including "unsure" and "don't know", and every ending has at least one case. Each case also checks advice the ending must show and, where it matters, advice it must not show (`test/flow-endings.test.js`).
+32 flows, 218 fictional cases. Every answer to every question, including "unsure" and "don't know", and every ending has at least one case. Each case also checks advice the ending must show and, where it matters, advice it must not show (`test/flow-endings.test.js`).
 
-The wording was compared with the cited pages by AI. That is not clinician review. Steps the STG does not print are labelled "Not in the STG" in the app. Open questions are rows 30 to 40 of `CLINICAL_REVIEW.md`.
+The wording was compared with the cited pages by AI. That is not clinician review. Steps the STG does not print are labelled "Not in the STG" in the app. Open questions are rows 30 to 41 of `CLINICAL_REVIEW.md`.
 
 There are no guided flows for children: those topics have a Summary only.
 
@@ -106,16 +106,6 @@ Adult STG: 2.8 Venous thrombo-embolism, p. 2.23; 20.12 Shock, p. 20.20
 | Haemodynamics: No; Diagnosis: Confirmed or strongly suspected; Rivaroxaban contraindication: Yes, any | Heparin plus warfarin pathway |
 | Haemodynamics: No; Diagnosis: Confirmed or strongly suspected; Rivaroxaban contraindication: Unsure | Heparin plus warfarin pathway |
 
-## Anaphylaxis
-
-Adult STG: 20.7 Anaphylaxis/anaphylactic shock, p. 20.10
-
-| Fictional answers | Ending |
-|---|---|
-| Airway, breathing, circulation: Yes, any present | Anaphylaxis: adrenaline now |
-| Airway, breathing, circulation: Unsure | Anaphylaxis: adrenaline now |
-| Airway, breathing, circulation: Skin or mild GI symptoms only | Mild allergic reaction: observe closely |
-
 ## Community-acquired pneumonia
 
 Adult STG: 16.6 Pneumonia, community acquired, p. 16.23
@@ -128,31 +118,6 @@ Adult STG: 16.6 Pneumonia, community acquired, p. 16.23
 | CURB-65 score: 0 or 1, or 2 with urea known; Age and comorbidity: Yes: over 65 or comorbidity | Over 65, comorbidity or uncertain |
 | CURB-65 score: 0 or 1, or 2 with urea known; Age and comorbidity: Unsure | Over 65, comorbidity or uncertain |
 | CURB-65 score: 0 or 1, or 2 with urea known; Age and comorbidity: No: under 65 and healthy | Under 65, no comorbidity, not severe |
-
-## Acute kidney injury
-
-Adult STG: 7.1.4 Acute kidney injury, p. 7.11; 20.14 Acute kidney injury, p. 20.26
-
-| Fictional answers | Ending |
-|---|---|
-| Life-threatening complication: Yes | Complication: treat now, discuss dialysis |
-| Life-threatening complication: Unsure / cannot assess yet | Complication: treat now, discuss dialysis |
-| Life-threatening complication: No; Likely cause: Volume depletion or hypotension | Pre-renal |
-| Life-threatening complication: No; Likely cause: Retention or obstruction (palpable bladder, hydronephrosis) | Post-renal cause |
-| Life-threatening complication: No; Likely cause: Nephrotoxin, sepsis or intrinsic renal disease | Intrinsic / nephrotoxic |
-| Life-threatening complication: No; Likely cause: Unsure or mixed | Work up the cause |
-
-## Upper GI bleed (haematemesis / melaena)
-
-Adult STG: 1.1.8 Peptic ulcer, p. 1.7; 1.2.3 Portal hypertension and cirrhosis, p. 1.11; 20.12 Shock, p. 20.20
-
-| Fictional answers | Ending |
-|---|---|
-| Haemodynamics: Yes; Liver disease: Yes | Suspected variceal bleed |
-| Haemodynamics: No; Liver disease: Unsure / cannot assess yet | Suspected variceal bleed |
-| Haemodynamics: Unsure / cannot assess yet; Liver disease: No | Non-variceal bleed |
-| Haemodynamics: No; Liver disease: No | Non-variceal bleed |
-| Haemodynamics: Yes; Liver disease: No | Non-variceal bleed |
 
 ## Bacterial meningitis
 
@@ -484,25 +449,3 @@ Adult STG: 14.5 Status epilepticus, p. 14.10; 20.13 Status epilepticus, p. 20.26
 | Seizure duration: Yes; Glucose: 6 mmol/L; Response: No, still seizing | Still seizing: repeat and escalate |
 | Seizure duration: Yes; Glucose: 2 mmol/L; Response: Yes, stopped | Seizure stopped |
 | Seizure duration: Yes; Glucose: 2 mmol/L; Response: Unsure | Not clear whether the seizure has stopped |
-
-## Hypoglycaemia
-
-Adult STG: 8.6.1 Hypoglycaemia, p. 8.12
-
-| Fictional answers | Ending |
-|---|---|
-| Glucose: 4 mmol/L | Glucose 4 mmol/L or higher |
-| Glucose: Unknown | Check the glucose now |
-| Glucose: 2.1 mmol/L; Consciousness and swallow: Yes | Awake and can swallow |
-| Glucose: 2.1 mmol/L; Consciousness and swallow: Unsure | IV dextrose now |
-| Glucose: 2.1 mmol/L; Consciousness and swallow: No | IV dextrose now |
-
-## Sepsis and septic shock
-
-Adult STG: 20.12 Shock, p. 20.20
-
-| Fictional answers | Ending |
-|---|---|
-| Systolic BP: Unknown | Measure BP now |
-| Systolic BP: 89 mmHg | Septic shock |
-| Systolic BP: 90 mmHg | Suspected sepsis, not hypotensive |

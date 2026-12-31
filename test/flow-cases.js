@@ -57,18 +57,6 @@ export const CASES = {
     [['yes', 2, 'yes'], 'e_stopped', /respiratory depression/],
     [['yes', 2, 'unsure'], 'e_unsure', /senior help/, /phenytoin 20/],
   ],
-  hypo: [
-    [{ glu: 4 }, 'g_ok', /not confirmed/, /Dextrose/],
-    [{ glu: 'unknown' }, 'g_unknown', /finger-prick[\s\S]*Dextrose 50%/],
-    [{ glu: 2.1, swallow: 'yes' }, 'g_oral', /15 g\) sugar/],
-    [{ glu: 2.1, swallow: 'unsure' }, 'g_iv', /Dextrose 50% 50 mL/, /15 g/],
-    [[2.1, 'no'], 'g_iv', /Dextrose 50% 50 mL/, /15 g/],
-  ],
-  sepsis: [
-    [{ sbp: 'unknown' }, 's_nobp', /Measure BP[\s\S]*ceftriaxone 2 g[\s\S]*500 mL/],
-    [{ sbp: 89 }, 's_shock', /ceftriaxone 2 g[\s\S]*500 mL[\s\S]*adrenaline/],
-    [{ sbp: 90 }, 's_sepsis', /ceftriaxone 2 g/],
-  ],
   pph: [
     [{ loss: 'yes', stage: 'no' }, 'p_first', /Oxytocin 20 units/],
     [{ loss: 'yes', stage: 'yes', htn: 'no' }, 'p_ergo', /ergometrine 0\.5 mg/],
@@ -149,11 +137,6 @@ export const CASES = {
     [['no', 'yes', 'yes'], 'pe_warf', /Pregnancy: enoxaparin 1 mg\/kg[\s\S]*no warfarin/, /Rivaroxaban 15 mg/],
     [['no', 'yes', 'unsure'], 'pe_warf', /enoxaparin/, /Rivaroxaban 15 mg/],
   ],
-  ana: [
-    [['yes'], 'a_adr', /Adrenaline 1:1000, 0\.5 mL IM/],
-    [['unsure'], 'a_adr', /Adrenaline 1:1000, 0\.5 mL IM/],
-    [['skin'], 'a_mild', /airway, breathing or circulation sign: give IM adrenalin/],
-  ],
   cap: [
     [['yes'], 'cap_severe', /Ceftriaxone 2 g/],
     [['unsure'], 'cap_severe', /Ceftriaxone 2 g/],
@@ -161,21 +144,6 @@ export const CASES = {
     [['no', 'older'], 'cap_older', /Ceftriaxone 2 g/],
     [['no', 'unsure'], 'cap_older', /Ceftriaxone 2 g/],
     [['no', 'young'], 'cap_young', /Ampicillin 1 g/, /Ceftriaxone 2 g/],
-  ],
-  aki: [
-    [['yes'], 'a_life', /calcium gluconate[\s\S]*Dialysis/],
-    [['unsure'], 'a_life', /Dialysis/],
-    [['no', 'pre'], 'a_pre', /volume status/],
-    [['no', 'post'], 'a_post', /Monitor/],
-    [['no', 'intrinsic'], 'a_intr', /Stop nephrotoxins/],
-    [['no', 'unsure'], 'a_work', /volume status/],
-  ],
-  ugib: [
-    [['yes', 'yes'], 'u_var', /ligation[\s\S]*large-bore/],
-    [['no', 'unsure'], 'u_var', /ligation/],
-    [['unsure', 'no'], 'u_non', /1–2 L IV/],
-    [['no', 'no'], 'u_non', /Large-bore/],
-    [['yes', 'no'], 'u_non', /1–2 L IV/],
   ],
   mening: [
     [['no'], 'm_other', /Examine again/, /eftriaxone/],

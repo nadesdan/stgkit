@@ -446,6 +446,7 @@ export const TOPICS = [
       management: [
         u('Start immediately: dextrose 50% 50 mL by rapid IV injection. Reassess clinically and by finger-prick over the next 5–10 minutes.'),
         u('Establish a large-bore IV line kept open with dextrose 10%. No clinical response: repeat dextrose 50% 50 mL IV.'),
+        s('Awake and able to eat: this book gives only IV dextrose. The primary care STG (p. 21.22) gives sugar by mouth: sweets, sugar, glucose or milk; or 3 teaspoons (15 g) sugar in 200 mL water.'),
         s('To prevent recurrence: dextrose 10% infusion at about 1 L 6-hourly.'),
         s('Once glucose is normal and the patient is awake: check glucose hourly for several hours, check potassium, give a snack and admit for observation and education.'),
       ],
