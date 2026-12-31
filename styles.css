@@ -358,7 +358,9 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#3b4cb8}
 .brand .kit{font-weight:500;color:#ffd58a}
 .guidechip{font:inherit;font-size:.8rem;font-weight:700;border:1.5px solid currentColor;border-radius:8px;padding:0 .3rem;min-height:36px;max-width:11rem;background:var(--brand);color:inherit;cursor:pointer}
 @media (prefers-color-scheme:dark){.brand .kit{color:#4a2c00}}
-@media (max-width:359px){.top{padding-left:.6rem;padding-right:.6rem;column-gap:.3rem}.brandrow{gap:.35rem}.emergbtn{padding:.2rem .45rem;font-size:.8rem}.emergbtn+.gear{margin-left:0;margin-right:-.4rem}}
+/* room for the guide's short name at any text size: the Emergency button moves down a line instead */
+.titles{min-width:min-content}
+.guidechip{flex:1 1 6.8rem;width:6.8rem;min-width:6.8rem}
 @media print{.guidechip{display:none}}
 
 /* home screen: recent topics (one line on a phone) and four calculators that are always in view */
@@ -416,6 +418,7 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#3b4cb8}
 main:focus{outline:none}
 .tabs a{min-height:44px;display:inline-flex;align-items:center}
 .emergbtn,.gear{min-height:44px;min-width:44px}
+@media (max-width:379px){.top{padding-left:.5rem;padding-right:.5rem;column-gap:.25rem}.brandrow{gap:.3rem}.emergbtn{padding:.2rem .35rem;font-size:.8rem}.emergbtn+.gear{margin-left:0;margin-right:-.5rem}}
 #settings h3{font-size:.95rem;margin:.8rem 0 .2rem}
 #settings{max-height:85vh;overflow:auto}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

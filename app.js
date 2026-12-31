@@ -168,10 +168,10 @@ const ink = document.createElement('canvas').getContext('2d');
 function fitGuideNames() {
   const style = getComputedStyle(guideSelect);
   ink.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-  const name = (key) => [...guideSelect.options].forEach((o) => { o.textContent = GUIDES[o.value][key]; });
-  name('name');
+  const options = [...guideSelect.options];
+  options.forEach((o) => { o.textContent = GUIDES[o.value].name; });
   const room = guideSelect.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 20; // 20 for the arrow
-  if (Object.values(GUIDES).some((g) => ink.measureText(g.name).width > room)) name('short');
+  options.forEach((o) => { if (ink.measureText(o.textContent).width > room) o.textContent = GUIDES[o.value].short; });
 }
 new ResizeObserver(fitGuideNames).observe(document.querySelector('.top'));
 guideSelect.onchange = () => {
@@ -224,6 +224,7 @@ function setGuide(g) {
   document.body.dataset.guide = g;
   // The guide in use is always named in the header, so it is never told apart by colour alone.
   guideSelect.value = g;
+  fitGuideNames();
   document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue('--brand').trim();
   document.title = `${GUIDES[g].brand}: ${GUIDES[g].name}`;
 }
