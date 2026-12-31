@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { setPatient, getPatient, clearPatient, fillFor, EXPIRY_MS } from '../js/patient.js';
+import { setPatient, getPatient, clearPatient, fillFor, EXPIRY_MS, markTyped, clearTyped, calcLapsed, changedFrom } from '../js/patient.js';
 import { explain } from '../js/problem.js';
 import { calcs } from '../js/calc.js';
 import { kidCalcs } from '../js/kid-calc.js';
@@ -44,4 +44,25 @@ test('a calculator says which input is missing or unusable', () => {
   assert.match(explain(c.fields, { dose: '', kg: '700', conc: '' }), /^Weight 700 is outside/);
   assert.match(explain(calcs.map.fields, { sbp: '60', dbp: '120' }), /outside what this calculator accepts/);
   for (const calc of Object.values({ ...calcs, ...kidCalcs })) assert.ok(explain(calc.fields, {}).length);
+});
+
+test('typed numbers lapse after 15 minutes, with or without patient details', () => {
+  clearPatient(); clearTyped();
+  assert.equal(calcLapsed(1e9), false);
+  markTyped(0);
+  assert.equal(calcLapsed(EXPIRY_MS), false);
+  assert.equal(calcLapsed(EXPIRY_MS + 1), true);
+  // Later use of either one keeps both.
+  setPatient({ age: 30, kg: 70 }, 1000);
+  assert.equal(calcLapsed(EXPIRY_MS + 1000), false);
+  assert.equal(calcLapsed(EXPIRY_MS + 1001), true);
+  clearPatient(); clearTyped();
+  assert.equal(calcLapsed(1e9), false);
+});
+
+test('a filled number that is typed over is named', () => {
+  const fields = [['age', 'Age'], ['kg', 'Weight'], ['cr', 'Creatinine']];
+  assert.deepEqual(changedFrom(fields, { age: 30, kg: 70 }, { age: '30', kg: '70', cr: '90' }), []);
+  assert.deepEqual(changedFrom(fields, { age: 30, kg: 70 }, { age: '30', kg: '90' }), ['Weight']);
+  assert.deepEqual(changedFrom(fields, { age: 30, kg: 70 }, { age: '', kg: '70' }), ['Age']);
 });

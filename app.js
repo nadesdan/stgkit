@@ -21,7 +21,7 @@ import { editionStatus } from './js/edition.js';
 import { caseSummary } from './js/summary.js';
 import { pushRecent, getRecents } from './js/recents.js';
 import { getTheme, setTheme, applyTheme } from './js/theme.js';
-import { setPatient, getPatient, clearPatient, touchPatient, fillFor } from './js/patient.js';
+import { setPatient, getPatient, clearPatient, touchPatient, fillFor, markTyped, clearTyped, calcLapsed, changedFrom } from './js/patient.js';
 import { explain } from './js/problem.js';
 import { reviewState, STATES } from './js/review.js';
 import { viewHospital, localBox } from './js/hospital-view.js';
@@ -910,6 +910,7 @@ const markEntry = (kase) => history.replaceState(flowMark(kase), '');
 const flowShown = () => onFlow && location.hash.split('?')[0] === `#/topic/${onFlow.topic.id}/flow`;
 
 function startOver(note = '') {
+  forgetPatient(); // a new case is a new patient
   markEntry(newCase(onFlow.flow));
   paintFlow(onFlow.topic, onFlow.flow, { note, moved: true });
 }
@@ -922,6 +923,7 @@ function showStep(next, replace) {
 window.addEventListener('popstate', () => {
   // Moving to another page changes the address, and the page change handles it.
   if (!flowShown() || $app.dataset.flow !== onFlow.flow.id) return;
+  if (restartFlow) { restartFlow = false; startOver(); return; }
   if (goToStep(history.state?.flow)) paintFlow(onFlow.topic, onFlow.flow, { moved: true });
   else if (history.state?.flow) history.back(); // a step of an earlier case: pass over it
 });
@@ -1039,9 +1041,7 @@ function toolRow(item, favs, changed) {
   const form = el.querySelector('.calc');
   if (form) {
     fillPatient(form);
-    // Numbers from a patient who has since expired must not stay behind.
-    form.addEventListener('focusin', () => { if (form.querySelector('.patfill') && !getPatient()) resetCalc(form); });
-    form.addEventListener('input', () => { showResult(form); touchPatient(); });
+    form.addEventListener('input', () => { markTyped(); touchPatient(); showResult(form); showChanged(form); });
   }
   return el;
 }
@@ -1060,6 +1060,33 @@ function resetCalc(form) {
   fillPatient(form);
 }
 
+// ---- one patient at a time ----
+const LAPSED_CALC = 'Numbers cleared after 15 minutes without use, in case this is a new patient.';
+let restartFlow = false; // New patient was tapped in a calculator opened over a guided flow
+/** Empties every calculator on screen, so a new patient never inherits the last one's numbers. */
+function forgetPatient(note = '') {
+  clearPatient();
+  clearTyped();
+  refreshPatient(note);
+}
+function refreshPatient(note = '') {
+  document.querySelectorAll('form[data-calc]').forEach(resetCalc);
+  document.querySelectorAll('.patientbar').forEach((el) => el.repaint(note));
+}
+const checkNumbers = () => { if (calcLapsed()) forgetPatient(LAPSED_CALC); };
+for (const ev of ['pointerdown', 'keydown', 'focusin']) document.addEventListener(ev, checkNumbers, { capture: true, passive: true });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkNumbers(); });
+setInterval(checkNumbers, 30000);
+
+// Says when a filled number has been typed over, so the line above never vouches for it.
+function showChanged(form) {
+  const el = form.querySelector('.patfill.on');
+  if (!el) return;
+  const labels = changedFrom(allCalcs[form.dataset.calc].fields, el.filled, Object.fromEntries(new FormData(form)));
+  el.classList.toggle('edited', labels.length > 0);
+  el.textContent = labels.length ? `Changed here: ${labels.join(', ')}. The patient details above still say ${el.who}.` : `Filled from patient: ${el.who}`;
+}
+
 // The patient's values go into each matching calculator, with a line saying whose they are.
 function fillPatient(form) {
   const calc = allCalcs[form.dataset.calc];
@@ -1071,7 +1098,10 @@ function fillPatient(form) {
   el.className = 'patfill';
   if (blocked) el.textContent = blocked;
   else {
-    el.textContent = `Filled from patient: ${patient.ageText}, ${patient.kg} kg`;
+    el.classList.add('on');
+    el.filled = values;
+    el.who = `${patient.ageText}, ${patient.kg} kg`;
+    el.textContent = `Filled from patient: ${el.who}`;
     for (const [name, value] of Object.entries(values)) {
       const field = form.elements[name];
       if (field) field.value = value;
@@ -1081,28 +1111,36 @@ function fillPatient(form) {
   if (!blocked) showResult(form);
 }
 
-function patientBox(changed) {
-  const el = document.createElement('details');
-  el.className = 'patient';
-  const paint = () => {
+function patientBox() {
+  const el = document.createElement('div');
+  el.className = 'patientbar';
+  const paint = (note = '') => {
     const p = getPatient();
-    el.innerHTML = `<summary>${p ? `Patient: ${esc(p.ageText)}, ${p.kg} kg${p.sex ? `, ${p.sex === 'm' ? 'male' : 'female'}` : ''}${p.cr ? `, creatinine ${p.cr}` : ''}` : 'Patient details (optional)'}</summary>
+    el.innerHTML = `<details class="patient"><summary>${p ? `Patient: ${esc(p.ageText)}, ${p.kg} kg${p.sex ? `, ${p.sex === 'm' ? 'male' : 'female'}` : ''}${p.cr ? `, creatinine ${p.cr}` : ''}` : 'Patient details (optional)'}</summary>
       <form class="calc" autocomplete="off">
       <label>Age <input name="age" type="number" step="any" min="0" inputmode="decimal"><select name="unit" aria-label="Age unit"><option>years</option><option>months</option><option>days</option></select></label>
       <label>Weight <span class="muted">kg</span><input name="kg" type="number" step="any" min="0" inputmode="decimal"></label>
       <label>Creatinine <span class="muted">µmol/L</span><input name="cr" type="number" step="any" min="0" inputmode="decimal"></label>
       <label class="pick">Sex <select name="sex"><option value="">Not given</option><option value="m">Male</option><option value="f">Female</option></select></label>
       <p class="err" role="alert"></p>
-      <p><button class="btn primary">Use for this patient</button> <button type="button" class="btn" data-clear>New patient</button></p>
-      <p class="muted src">Held in memory only, never saved. Cleared after 15 minutes without use or when the app is closed.</p></form>`;
+      <p><button class="btn primary">Use for this patient</button></p>
+      <p class="muted src">Held in memory only, never saved. Cleared after 15 minutes without use or when the app is closed. Do not enter names or folder numbers.</p></form></details>
+      <button type="button" class="btn newpatient">New patient</button><p class="patnote" role="status">${esc(note)}</p>`;
     el.querySelector('form').onsubmit = (e) => {
       e.preventDefault();
       const problem = setPatient(Object.fromEntries(new FormData(e.target)));
       if (problem) { el.querySelector('.err').textContent = problem; return; }
-      el.open = false; paint(); changed();
+      clearTyped();
+      refreshPatient();
+      el.querySelector('summary').focus({ preventScroll: true });
     };
-    el.querySelector('[data-clear]').onclick = () => { clearPatient(); paint(); changed(); };
+    el.querySelector('.newpatient').onclick = () => {
+      if (flowShown()) restartFlow = true;
+      forgetPatient('Cleared. Ready for a new patient.');
+      el.querySelector('.newpatient').focus({ preventScroll: true });
+    };
   };
+  el.repaint = paint;
   paint();
   return el;
 }
@@ -1134,7 +1172,7 @@ document.addEventListener('click', (e) => {
   card.open = true;
   // The heading is a title here, not a fold.
   card.querySelector('summary').onclick = (ev) => ev.preventDefault();
-  toolPop.querySelector('div').replaceChildren(row);
+  toolPop.querySelector('div').replaceChildren(...(item.key.startsWith('c:') ? [patientBox()] : []), row);
   toolPop.showModal();
   if (!history.state?.tool) history.pushState({ place: placeKey, tool: true }, '');
   toolPop.scrollTop = 0;
@@ -1174,10 +1212,7 @@ function viewTools(tab, openKey) {
   };
   const rows = items.map((i) => ({ ...i, el: toolRow(i, favs, () => place()) }));
   place();
-  if (!refs) $app.querySelector('h1').after(patientBox(() => {
-    // A new patient must never inherit the last one's numbers.
-    $app.querySelectorAll('form[data-calc]').forEach(resetCalc);
-  }));
+  if (!refs) $app.querySelector('h1').after(patientBox());
   const card = rows.find((r) => r.key === `c:${openKey}` || r.key === `r:${openKey}`)?.el;
   if (card) { card.querySelector('details').open = true; requestAnimationFrame(() => card.scrollIntoView({ block: 'start' })); }
 }

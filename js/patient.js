@@ -34,3 +34,16 @@ export function fillFor(fields, forChild, patient) {
   for (const [name] of fields) if (has[name] !== undefined && has[name] !== null && has[name] !== '') values[name] = has[name];
   return { values, blocked: '' };
 }
+
+// Numbers typed into calculators without patient details lapse on the same clock.
+let typed = null;
+export const markTyped = (now = Date.now()) => { typed = now; };
+export const clearTyped = () => { typed = null; };
+/** True when calculator numbers or patient details have been left unused for 15 minutes. */
+export function calcLapsed(now = Date.now()) {
+  const last = Math.max(typed ?? -Infinity, current?.used ?? -Infinity);
+  return Number.isFinite(last) && now - last > EXPIRY_MS;
+}
+
+/** Labels of the filled numbers that no longer match the patient. */
+export const changedFrom = (fields, filled, now) => fields.filter(([name]) => name in filled && String(now[name] ?? '') !== String(filled[name])).map(([, label]) => label);
