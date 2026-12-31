@@ -40,3 +40,16 @@ export function bookOrder(topics) {
       .map(({ topic, s }) => ({ topic, number: numbers(s.section)[0] ? s.section.match(/^\d+(\.\d+)*/)[0] : '' })),
   }));
 }
+
+/** Topics under their first letter, by the name shown in the list. Names that start with a digit or sign come last, under #. */
+export function byLetter(topics, nameOf = (t) => t.title) {
+  const groups = new Map();
+  for (const t of [...topics].sort((a, b) => nameOf(a).localeCompare(nameOf(b), 'en', { sensitivity: 'base', numeric: true }))) {
+    const first = nameOf(t).trim().normalize('NFD')[0].toUpperCase();
+    const letter = /[A-Z]/.test(first) ? first : '#';
+    if (!groups.has(letter)) groups.set(letter, []);
+    groups.get(letter).push(t);
+  }
+  return [...groups].map(([letter, list]) => ({ letter, topics: list }))
+    .sort((a, b) => (a.letter === '#') - (b.letter === '#') || a.letter.localeCompare(b.letter));
+}
