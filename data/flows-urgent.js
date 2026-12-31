@@ -136,40 +136,6 @@ const list = [
       u('No IV access: levetiracetam 60 mg/kg (maximum 4500 mg), crushed, via nasogastric tube.'),
       u('Refractory (30–60 minutes): propofol or midazolam infusion in high or intensive care. Doses are on the Summary tab. Prepare for intubation and arrange referral.')),
   }),
-
-  F('hypo', 'hypoglycaemia', 'Hypoglycaemia: guided flow', 'glu', {
-    glu: N('Glucose', 'Finger-prick glucose (mmol/L). The adult STG says to act on this value but gives no number. The primary care STG gives two: below 3 (p. 21.22), and below 4 with symptoms in diabetes (p. 9.3). Below 4 is used here.', 'mmol/L', 0, 60, [{ gte: 4, bucket: 'ok', next: 'g_ok' }], { bucket: 'low', next: 'swallow' }, { bucket: 'unknown', next: 'g_unknown' }),
-    swallow: C('Consciousness and swallow', 'Alert and able to swallow safely?', [['yes', 'Yes', 'g_oral'], ['no', 'No', 'g_iv'], ['unsure', 'Unsure', 'g_iv']]),
-    g_ok: O(false, 'Glucose 4 mmol/L or higher', 'Hypoglycaemia not confirmed.', s('Confirm with a laboratory value if uncertain, and look for another cause of altered consciousness or seizure.')),
-    g_unknown: O(true, 'Check the glucose now', 'Altered consciousness and no glucometer: treat as low.',
-      u('Do a finger-prick glucose now.'),
-      u('No glucometer and altered consciousness: treat as hypoglycaemia.', 'phc-diabetic-hypo'), u(DEXTROSE)),
-    g_oral: O(true, 'Awake and can swallow', 'The adult hospital STG gives only IV dextrose. The primary care STG gives sugar by mouth.',
-      u('Awake adult able to eat: sweets, sugar, glucose or milk; or 3 teaspoons (15 g) sugar in 200 mL water.', 'phc-hypoglycaemia'),
-      u(`Not improving, or no longer safe to swallow: ${DEXTROSE[0].toLowerCase()}${DEXTROSE.slice(1)}`),
-      s('Then a snack, and admit for observation and education. Check glucose hourly for several hours.'),
-      s('Caused by a sulphonylurea: admit for a prolonged IV glucose infusion, and observe for at least 12 hours after it stops.')),
-    g_iv: O(true, 'IV dextrose now', 'Not safe to swallow, or unsure.', u(DEXTROSE),
-      u('Large-bore IV line kept open with dextrose 10%. No response: repeat dextrose 50% 50 mL IV.'),
-      s('Continue dextrose 10% at about 1 L 6-hourly. Check glucose hourly for several hours, and check potassium.'),
-      s('Not awake 30 minutes after glucose is normal: look for other causes of coma. Caused by a sulphonylurea: prolonged infusion, and observe for at least 12 hours after it stops.')),
-  }),
-
-  F('sepsis', 'sepsis', 'Sepsis: guided flow', 'sbp', {
-    sbp: N('Systolic BP', 'Lowest SBP now (mmHg). The STG treats hypotension with a fluid challenge and gives no number: 90 mmHg is used here.', 'mmHg', 0, 300, [{ lt: 90, bucket: 'shock', next: 's_shock' }], { bucket: 'ok', next: 's_sepsis' }, { bucket: 'unknown', next: 's_nobp' }),
-    ...(() => {
-      const abx = u('Take blood cultures, then give a broad-spectrum antibiotic urgently, e.g. ceftriaxone 2 g IV daily.');
-      const o2 = u('Oxygen if SpO₂ is below 94%.');
-      const fluid = 'sodium chloride 0.9% 500 mL boluses over 30 minutes, up to 30 mL/kg, judged by urine output above 0.5 mL/kg/hour and cerebral perfusion. Avoid over-hydration.';
-      const adr = u('No response to early fluids: adrenaline IV infusion from 0.05 mcg/kg/minute, titrated (10 mg in 1 L sodium chloride 0.9%). Aim for MAP 65 mmHg and urine output 0.5 mL/kg/hour.');
-      return {
-        s_nobp: O(true, 'Measure BP now', 'Antibiotics do not wait for it.', au('Measure BP now, by hand if needed, then answer again.'), o2, abx, u(`Hypotensive: ${fluid}`)),
-        s_shock: O(true, 'Septic shock', 'Cultures, antibiotics and fluid challenge.', o2, abx, u(`S${fluid.slice(1)}`), adr),
-        s_sepsis: O(true, 'Suspected sepsis, not hypotensive', 'Still urgent: cultures and antibiotics.', o2, abx,
-          s(`Watch BP, pulse and urine output closely. If hypotension develops: ${fluid}`)),
-      };
-    })(),
-  }),
 ];
 // The hyperkalaemia section only points to 7.1.4, where the treatment is printed.
 for (const n of Object.values(list.find((f) => f.id === 'hyperk').nodes)) { n.src = 'emerg'; for (const b of n.blocks || []) for (const x of b.steps) x.src = 'emerg'; }

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { TOPICS, urgentSteps } from '../data/topics.js';
 import { FLOWS, flowForTopic } from '../data/flows.js';
+import { findTopic } from '../data/guides.js';
 import { FIGURES } from '../data/figures.js';
 import { CASES } from '../data/cases.js';
 import { walk, setAnswer, validateFlow, evaluate, visibleBlocks } from '../js/flow.js';
@@ -70,9 +71,7 @@ test('every flow numeric node: invalid values rejected, unknown handled', () => 
 // Explicit threshold boundaries: [flow, node, value, expected bucket]
 const B = [
   ['wheeze', 'pef', 32.9, 'lt33'], ['wheeze', 'pef', 33, 'sev'], ['wheeze', 'pef', 59.9, 'sev'], ['wheeze', 'pef', 60, 'mod'],
-  ['sepsis', 'sbp', 89, 'shock'], ['sepsis', 'sbp', 90, 'ok'],
   ['dka', 'kq', 3.49, 'low'], ['dka', 'kq', 3.5, 'mid'], ['dka', 'kq', 5.5, 'mid'], ['dka', 'kq', 5.51, 'high'],
-  ['hypo', 'glu', 3.9, 'low'], ['hypo', 'glu', 4, 'ok'],
   ['hyperk', 'kval', 6, 'norm'], ['hyperk', 'kval', 6.01, 'sev'],
   ['se', 'glu', 3.9, 'low'], ['se', 'glu', 4, 'ok'],
   ['stroke', 'glu', 3.9, 'low'], ['stroke', 'glu', 4, 'ok'], ['stroke', 'onset', 3, 'early'], ['stroke', 'onset', 3.1, 'late'],
@@ -108,11 +107,11 @@ test('changed answers in other flows re-route and prune (DKA, stroke)', () => {
   assert.deepEqual(s, { glu: 2 });
 });
 
-test('GI bleed: shock block appears only when answered yes or unsure', () => {
-  const t = (f, a) => { const r = walk(FLOWS[f], a); return JSON.stringify(visibleBlocks(r.outcome, r.path)); };
-  assert.match(t('ugib', { shock: 'yes', liver: 'no' }), /sodium chloride 0.9% 1–2 L/);
-  assert.match(t('ugib', { shock: 'unsure', liver: 'no' }), /sodium chloride 0.9% 1–2 L/);
-  assert.doesNotMatch(t('ugib', { shock: 'no', liver: 'no' }), /sodium chloride 0.9% 1–2 L/);
+test('topics whose flow was removed keep a Summary with the first treatment', () => {
+  for (const [id, first] of [['anaphylaxis', /Adrenaline 1:1000, 0\.5 mL IM/], ['sepsis', /ceftriaxone 2 g[\s\S]*500 mL boluses/], ['hypoglycaemia', /dextrose 50% 50 mL[\s\S]*sugar by mouth/], ['acute-kidney-injury', /calcium gluconate 10%[\s\S]*Indications: refractory/], ['upper-gi-bleed', /1–2 L IV[\s\S]*variceal ligation/]]) {
+    assert.equal(flowForTopic(id), null, id);
+    assert.match(Object.values(findTopic(id).sections).flat().map((s) => s.t).join('\n'), first, id);
+  }
 });
 
 test('every flow has at least one fictional case and all cases reach expected outcomes', () => {
