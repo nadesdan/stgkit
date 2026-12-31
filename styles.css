@@ -444,3 +444,19 @@ main:focus{outline:none}
 #results>li:last-child,#results>.grp:last-child button{border-bottom:0}
 #results .empty{padding:1rem .8rem}
 #results :focus-visible{outline-offset:-3px}
+
+/* Search results: one line naming the guide, then each kind under its own heading. */
+#count strong{color:var(--brand)}
+.list .more{padding:.2rem .4rem}
+.list .more .link{width:100%;text-align:left}
+#results .empty p{margin:.2rem 0}
+.otherguide{border:1px solid var(--line);border-radius:var(--r);background:var(--card);margin:.4rem 0;overflow:hidden}
+.otherguide>summary{display:flex;align-items:center;gap:.5rem;min-height:44px;padding:.3rem .8rem;cursor:pointer;font-weight:600;list-style:none}
+.otherguide>summary::-webkit-details-marker{display:none}
+.otherguide>summary::before{content:'▸';color:var(--mute)}
+.otherguide[open]>summary::before{content:'▾'}
+.otherguide>summary .n{margin-left:auto;font-weight:400;color:var(--mute);font-size:.9rem}
+.otherguide .list{border:0;border-top:1px solid var(--line);border-radius:0}
+#medicines .list,#tools .list,#sections .list{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+#medicines .item:last-child,#tools .item:last-child,#sections .item:last-child{border-bottom:0}
+#medicines .item strong{font-weight:600}

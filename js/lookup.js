@@ -162,6 +162,23 @@ export function topicsForSection(topics, n) {
   return around.filter((x) => x.at.length === deepest);
 }
 
+// A topic's names as sets of words, so "Malaria, severe" and "Severe malaria" are one name.
+const wordSets = new WeakMap();
+const wordSet = (s) => [...new Set(toks(s))].sort().join(' ');
+function calledSets(t) {
+  if (!wordSets.has(t)) wordSets.set(t, new Set([t.title, ...t.title.split('/'), ...(t.aliases || [])].map(wordSet)));
+  return wordSets.get(t);
+}
+
+// Topics that cover a section: they cite it, or share its name, or their main section contains it, or they summarise a part of it.
+export function coveredBy(topics, { n, t: title }) {
+  const exact = topics.filter((t) => sectionsOf(t).includes(n));
+  if (exact.length) return exact;
+  const named = topics.filter((t) => calledSets(t).has(wordSet(title)));
+  if (named.length) return named;
+  return topics.filter((t) => { const main = sectionOf(t.sources?.main); return main && (within(n, main) || within(main, n)); });
+}
+
 // Sections printed with this code. A three-character code also finds its subdivisions, and the reverse.
 export function sectionsForCode(codes, code) {
   const fits = (c) => c === code || c.startsWith(`${code}.`) || code.startsWith(`${c}.`);
