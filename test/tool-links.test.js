@@ -27,3 +27,21 @@ test('every topic under the Emergency button is marked as an emergency', async (
     }
   }
 });
+
+test('a guided flow offers a calculator only where its ending gives that medicine or sum', async () => {
+  const { FLOW_TOOLS } = await import('../data/tool-links.js');
+  const { FLOWS } = await import('../data/flows.js');
+  const { ADULT_CASES } = await import('./expected/calculators.js');
+  const names = { dobutamine: /dobutamine 5/i, gtn: /GTN IV|glyceryl trinitrate IV/i, enoxaparin: /1\.5 mg\/kg daily/, nac: /N-acetylcysteine/, atropineOp: /10% of the total bolus/, alteplase: /alteplase IV 0\.9 mg\/kg/, osmolality: /osmolality/ };
+  const checked = new Set(ADULT_CASES.map(([key]) => key));
+  for (const [ending, keys] of Object.entries(FLOW_TOOLS)) {
+    const nodes = Object.values(FLOWS).map((f) => f.nodes[ending]).filter(Boolean);
+    assert.equal(nodes.length, 1, ending);
+    assert.equal(nodes[0].type, 'outcome', ending);
+    const text = nodes[0].blocks.flatMap((b) => b.steps.map((s) => s.t)).join(' ');
+    for (const key of keys) {
+      assert.ok(calcs[key] && checked.has(key), `${key} needs a hand-worked case`);
+      assert.match(text, names[key], `${ending}: ${key}`);
+    }
+  }
+});

@@ -10,7 +10,7 @@ import { walk, setAnswer, visibleBlocks, unsureAnswers } from './js/flow.js';
 import { toolWords, findTools } from './js/tool-search.js';
 import { splitResult } from './js/calc-result.js';
 import { newCase, openCase, addStep, goToStep, touchCase, caseLapsed, leaveTopic, step } from './js/flow-case.js';
-import { TOOL_LINKS, KID_TOOL_LINKS, PHC_TOOL_LINKS } from './data/tool-links.js';
+import { TOOL_LINKS, KID_TOOL_LINKS, PHC_TOOL_LINKS, FLOW_TOOLS } from './data/tool-links.js';
 import { kidCalcs, PAEDS_GROUP, DOSE_GROUP, PHC_GROUP, PAEDS_DOSE_GROUP, PHC_DOSE_GROUP, DOSE_LINKS } from './js/kid-calc.js';
 import { parseHandover } from './js/handover.js';
 import { esc, hl, stepText, urgentHtml, sectionsHtml } from './js/topic-view.js';
@@ -860,10 +860,10 @@ const allCalcs = { ...calcs, ...kidCalcs };
 // Adult tools are never listed for children, and child hospital tools never for adults.
 const CALC_GROUPS_FOR = { adult: CALC_GROUPS, phc: [PHC_GROUP, PHC_DOSE_GROUP, DOSE_GROUP, ...CALC_GROUPS], paeds: [PAEDS_GROUP, PAEDS_DOSE_GROUP, DOSE_GROUP] };
 
+const toolButtons = (keys) => (keys.length ? `<p class="toollinks">${keys.map((k) => `<a class="btn" href="#/tools?open=${k}"><span class="vh">Calculator: </span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>${esc(SHORT[k] || allCalcs[k].title)}</a>`).join('')}</p>` : '');
 function toolLinksHtml(id) {
   const links = { ...TOOL_LINKS, ...KID_TOOL_LINKS, ...PHC_TOOL_LINKS, ...DOSE_LINKS };
-  const keys = Object.keys(links).filter((k) => links[k].includes(id));
-  return keys.length ? `<p class="toollinks">${keys.map((k) => `<a class="btn" href="#/tools?open=${k}"><span class="vh">Calculator: </span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>${esc(SHORT[k] || allCalcs[k].title)}</a>`).join('')}</p>` : '';
+  return toolButtons(Object.keys(links).filter((k) => links[k].includes(id)));
 }
 
 function viewTopic(topic, query) {
@@ -960,7 +960,7 @@ function paintFlow(topic, flow, { note = '', error = '', moved = false } = {}) {
     }
   } else if (r.outcome) {
     const o = r.outcome;
-    body = `<div class="card ${o.urgent ? 'urgent' : ''}"><h2 tabindex="-1">${esc(o.title)}</h2><p><strong>${esc(o.lead)}</strong></p>${cautionsHtml(topic.id)}${visibleBlocks(o, r.path).map((b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}${stepsHtml(topic, b.steps)}`).join('')}${flowSource(topic, visibleBlocks(o, r.path).flatMap((b) => b.steps))}${unsure ? `<p class="muted flowsrc">${esc(unsure)}</p>` : ''}<div class="actions"><button class="btn primary" id="copy">Copy summary</button><button class="btn" data-new>New case</button></div><p class="muted" id="copied" aria-live="polite"></p></div>`;
+    body = `<div class="card ${o.urgent ? 'urgent' : ''}"><h2 tabindex="-1">${esc(o.title)}</h2><p><strong>${esc(o.lead)}</strong></p>${cautionsHtml(topic.id)}${visibleBlocks(o, r.path).map((b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}${stepsHtml(topic, b.steps)}`).join('')}${toolButtons(FLOW_TOOLS[r.outcomeId] || [])}${flowSource(topic, visibleBlocks(o, r.path).flatMap((b) => b.steps))}${unsure ? `<p class="muted flowsrc">${esc(unsure)}</p>` : ''}<div class="actions"><button class="btn primary" id="copy">Copy summary</button><button class="btn" data-new>New case</button></div><p class="muted" id="copied" aria-live="polite"></p></div>`;
   }
   $app.innerHTML = `${headerHtml(topic, 'flow')}
     ${note ? `<p class="flownote" role="status">${esc(note)}</p>` : ''}${trail ? `<div class="flowbar">${fs.editing ? '<button class="btn" id="keep">Keep this answer</button>' : ''}<button class="btn" data-new>New case</button></div>` : ''}<ol class="trail">${trail}</ol>${body}`;
