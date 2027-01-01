@@ -3,6 +3,7 @@
 import { MORE_FLOWS } from './flows-more.js';
 import { STG_FLOWS } from './flows-stg.js';
 import { URGENT_FLOWS } from './flows-urgent.js';
+import { CHILD_FLOWS } from './flows-child.js';
 const t = (text, src, urgent) => ({ t: text, ...(src && { src }), ...(urgent && { urgent: true }) });
 
 const a = (text, urgent) => ({ t: text, app: true, ...(urgent && { urgent: true }) }); // not printed in the STG; the page says so
@@ -112,7 +113,7 @@ export const FLOWS = {
       },
     },
   },
-  ...MORE_FLOWS, ...STG_FLOWS, ...URGENT_FLOWS,
+  ...MORE_FLOWS, ...STG_FLOWS, ...URGENT_FLOWS, ...CHILD_FLOWS,
 };
 
 export const flowForTopic = (topicId) => Object.values(FLOWS).find((f) => f.topic === topicId) || null;

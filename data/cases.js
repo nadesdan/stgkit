@@ -43,4 +43,9 @@ export const CASES = [
   { id: 'pyelo-obs', flow: 'pyelo', title: 'Pyelonephritis: known stone', story: 'Fictional 40-year-old, loin pain, fever, known renal stone, stable.', answers: { sepsis: 'no', obs: 'yes' }, expect: 'p_obs' },
   { id: 'cell-oral', flow: 'cell', title: 'Cellulitis: mild leg', story: 'Fictional 45-year-old, red shin, afebrile.', answers: { nec: 'no', sys: 'no' }, expect: 'l_oral' },
   { id: 'para-4h', flow: 'para', title: 'Paracetamol: exactly 4 hours', story: 'Fictional 20-year-old, single ingestion exactly 4 hours ago, level above line.', answers: { pattern: 'single', tm: 4, lvl: 'above' }, expect: 'p_treat' },
+  {"id":"paed-asthma-case","flow":"paed_asthma","title":"Case: wheezy 4-year-old","story":"Fictional 4-year-old, saturation 92%, speaking in words only, no life-threatening signs.","answers":{"lt":"no","sev":"yes"},"expect":"ast_sev"},
+  {"id":"paed-se-case","flow":"paed_se","title":"Case: child still fitting","story":"Fictional 3-year-old, fitting for 10 minutes, IV line in, no benzodiazepine yet.","answers":{"dur":"yes","route":"iv","doses":"none"},"expect":"se_first"},
+  {"id":"paed-shock-case","flow":"paed_shock","title":"Case: cold, floppy child with diarrhoea","story":"Fictional 18-month-old, cold hands, weak pulse, capillary refill 4 seconds after diarrhoea.","answers":{"signs":"yes","type":"hypo"},"expect":"shock_hypo"},
+  {"id":"paed-croup-case","flow":"paed_croup","title":"Case: barking cough at night","story":"Fictional 2-year-old with inspiratory and expiratory stridor, no measles or herpes.","answers":{"grade":"g2","mh23":"no"},"expect":"croup_g23"},
+  {"id":"phc-asthma-case","flow":"phc_asthma","title":"Case: breathless teenager at the clinic","story":"Fictional 15-year-old, respiratory rate 34, speaking in words, no life-threatening signs.","answers":{"lt":"no","sev":"yes"},"expect":"pa_sev"},
 ];

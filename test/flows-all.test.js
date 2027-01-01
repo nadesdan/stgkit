@@ -43,7 +43,7 @@ for (const flow of Object.values(FLOWS)) {
       assert.ok(blocks.length && blocks.every((b) => b.steps.length), `${flow.id}:${r.outcomeId} has no visible content`);
     }
     assert.ok(n > 0 && urgent > 0);
-    assert.ok(TOPICS.find((t) => t.id === flow.topic));
+    assert.ok(findTopic(flow.topic), `${flow.id}: topic ${flow.topic}`);
   });
 
   test(`flow ${flow.id}: uncertain answers never fall through to a stable-looking default`, () => {
