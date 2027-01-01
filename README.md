@@ -17,6 +17,7 @@ npm start              # http://localhost:5173/  (PORT=... to change)
 npm test               # data, flow, search, calculator and EML tests
 npm run check:links    # integrity + handover round-trip (add :strict / :online)
 npm run build:sw       # regenerate sw.js after any file change
+npm run release        # on the release computer: pull, rebuild, test, then ask before deploying
 ```
 
 ## Medicines section
