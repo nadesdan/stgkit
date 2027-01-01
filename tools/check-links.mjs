@@ -4,6 +4,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TOPICS, CONTENT_CHECK } from '../data/topics.js';
 import { FLOWS } from '../data/flows.js';
+import { findTopic } from '../data/guides.js';
 import { FIGURES } from '../data/figures.js';
 import { CASES } from '../data/cases.js';
 import { EDITION, CHAPTERS, ERRATA } from '../data/sources.js';
@@ -33,9 +34,10 @@ for (const t of TOPICS) {
 }
 for (const e of ERRATA) for (const id of e.affects) if (!ids.has(id)) err(`erratum ${e.id}: unknown topic ${id}`);
 for (const f of Object.values(FLOWS)) {
-  if (!ids.has(f.topic)) err(`flow ${f.id}: topic ${f.topic} missing`);
+  // A flow may belong to a topic in any guide.
+  if (!findTopic(f.topic)) err(`flow ${f.id}: topic ${f.topic} missing`);
   for (const p of validateFlow(f)) err(`flow ${f.id}: ${p}`);
-  const topic = TOPICS.find((t) => t.id === f.topic);
+  const topic = findTopic(f.topic);
   for (const [nid, n] of Object.entries(f.nodes)) if (n.type === 'outcome')
     for (const st of outcomeSteps(n)) if (topic && !topic.sources[st.src || 'main']) err(`flow ${f.id}/${nid}: unknown src ${st.src}`);
 }
