@@ -2,12 +2,14 @@
 ~ pyrexia; febrile child | temperature
 > Find the cause; no antibiotics for unexplained fever except the young infant at risk.
 A Fever is 38 or more; test for malaria if exposed in the past 12 weeks.
-M Fluids; paracetamol only for distress; no aspirin in children; no sponging.
-M! Under 2 months with serious infection signs: ceftriaxone 80 mg/kg IM and refer.
+M Fluids; no aspirin in children or adolescents; no sponging.
+M Paracetamol for distress, or adults with tachycardia or cardiac risk; a child above 40°C needs urgent lowering. Child 10–15 mg/kg/dose 6 hourly; adult 500 mg–1 g 4–6 hourly (max 4 g in 24 hours).
+M! Under 2 months with serious infection signs: ceftriaxone 80 mg/kg IM once (no more than 1 g per injection site) and refer; write the dose and route in the referral letter.
 M! Ceftriaxone in a jaundiced or premature newborn: sources conflict. Get neonatal specialist advice first; see Sick or small newborn.
 M Never give calcium-containing fluids, such as Ringer's lactate, together with ceftriaxone. Up to 28 days old: none for 48 hours after it. Older: one after the other, flushing the line well between them.
-E! Under 2 months with fever or danger signs; meningism, confusion, jaundice, convulsion, not feeding.
-E Fever over 2 days without a cause, or recurring.
+E! Under 2 months with any of: axillary temperature above 37.5°C, bulging fontanelle, reduced movement, convulsion, reduced consciousness, breathing difficulty (RR above 60, nasal flaring, chest in-drawing, apnoea), or pus (umbilicus, skin pustules, eye).
+E! Fever with signs of meningitis, coma or confusion, toxic look, jaundice, convulsion or failure to feed.
+E Any child without a definite, easily managed cause; fever over 2 days without a treatable cause; recurring fever.
 
 = phc-chickenpox | Chickenpox | Infections | 10.2
 ~ varicella | itchy blisters
@@ -15,17 +17,17 @@ E Fever over 2 days without a cause, or recurring.
 x varicella-zoster
 A Infectious until all lesions crust; isolate from pregnant and immunocompromised people.
 M Calamine; chlorphenamine; no aspirin under 16.
-M Aciclovir if immunocompromised, severe, pregnant, or adult within 48 hours: 800 mg 6 hourly for 7 days.
+M Aciclovir if immunocompromised, severe, pregnant, or adult or adolescent within 48 hours of rash: adult 800 mg 6 hourly for 7 days (doctor prescribed).
 M Child: aciclovir 20 mg/kg 6 hourly for 7 days (doctor prescribed).
-E Pneumonia, encephalitis, severely ill, pregnant, affected newborn.
+E Pneumonia, encephalitis, severely ill, pregnant, newborn with chickenpox, or well newborn whose mother had chickenpox from 7 days before to 7 days after delivery.
 
 = phc-shingles | Shingles | Infections | 10.13
 ~ herpes zoster | painful blistering band
 > Early aciclovir and good pain control.
 x varicella-zoster zoster-ophthalmicus
-A Offer HIV test.
+A Offer HIV test. Isolate from immunocompromised or pregnant non-immune people.
 M Within 72 hours (or any active lesions if immunocompromised): aciclovir 800 mg five times daily for 7 days.
-M Paracetamol, tramadol if severe; amitriptyline 25 mg at night, up to 75 mg, for neuralgia.
+M Paracetamol 500 mg–1 g 4–6 hourly (max 4 g in 24 hours); severe pain: tramadol 50–100 mg 6 hourly, max 400 mg a day (doctor prescribed). Neuralgia: amitriptyline 25 mg at night, up to 75 mg (doctor prescribed).
 E Eye involvement (tip of nose), dissemination, neurological signs, uncontrolled pain, all children.
 
 = phc-malaria | Malaria | Emergency | 10.7.1 | em
@@ -44,15 +46,15 @@ E!@10.7.2 All severe malaria.
 ~ travel | going to a malaria area
 > Bite avoidance plus doxycycline.
 M Nets, repellent, long clothing dusk to dawn.
-M Doxycycline 100 mg daily from 2 days before until 4 weeks after (over 8 years: 2 mg/kg).
+M Doxycycline 100 mg daily from 2 days before until 4 weeks after (children 8 years and over: 2 mg/kg daily).
 M Not in pregnancy or under 8 years.
 
 = phc-measles | Measles, mumps and rubella | Infections | 10.8
 ~ rash with fever; parotitis | measles; swollen jaw
 > Notify measles, give vitamin A, isolate.
 A Measles: fever, blotchy rash and cough, runny nose or red eyes.
-M Under 5: vitamin A 200 000 IU (6–11 months 100 000), repeat next day.
-M Treat pneumonia or otitis with amoxicillin 45 mg/kg.
+M Under 5, unless vitamin A was given in the last month: vitamin A 200 000 IU (6–11 months 100 000), repeat next day.
+M Pneumonia: amoxicillin 45 mg/kg/dose as a first dose, then refer. Otitis media: amoxicillin 45 mg/kg/dose.
 E Adults, under 6 months, malnourished, immunocompromised, TB or complications.
 M@10.10 Mumps: fluids, paracetamol; isolate until swelling settles.
 E@10.10 Abdominal pain, swollen testes, meningitis.
@@ -63,9 +65,9 @@ E!@10.11 Rubella in, or contact with, a pregnant woman.
 > Single dose praziquantel.
 x schistosomiasis
 M Praziquantel 40 mg/kg once.
-A Exclude glomerulonephritis before empirical treatment.
+A Treat empirically only in endemic areas where urine microscopy cannot be done, after excluding glomerulonephritis (no raised BP, no oedema, no shortness of breath). Elsewhere treat only if eggs are found in urine or stool.
 M Acute infection suspected: praziquantel can harm; consult first.
-E Under 2 years, blood in urine at 60 days, suspected acute disease.
+E Under 2 years; urinary symptoms, including blood in urine, persisting 60 days after treatment; signs of bleeding disorders or glomerulonephritis; suspected acute disease.
 
 = phc-tick-bite | Tick bite fever | Infections | 10.14
 ~ rickettsia; eschar | black scab; fever; rash
@@ -99,8 +101,8 @@ E! All, after discussion; list contacts.
 ~ SARS-CoV-2 | cough; loss of smell
 > Home care if mild; oxygen and referral if severe.
 x covid-19
-A Mild: saturation 95% or more, breathing under 25, pulse under 120, alert.
-M Paracetamol; no antibiotics; no steroids unless on oxygen.
+A Home care (over 12 years) if mild (saturation 95% or more, breathing under 25, pulse under 120, alert) and able to self-isolate safely and return if worse.
+M Paracetamol; no antibiotics unless clear evidence of a coexisting infection; no steroids for COVID-19 unless on oxygen, but give them if needed for another reason (e.g. asthma or COPD exacerbation).
 E! Breathing over 25, saturation below 94%, pulse over 120 or confusion: oxygen and refer.
 
 = phc-disinfection | Antiseptics and disinfectants | Infections | 10.1

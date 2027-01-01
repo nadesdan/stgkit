@@ -30,23 +30,26 @@ E! Urgent: severe, life-threatening, poor response or worsening.
 ~ asthma control; AIR; MART; budesonide formoterol | recurrent wheeze; night cough
 > Budesonide/formoterol as reliever, then maintenance and reliever; beclometasone if on a protease inhibitor.
 x asthma-chronic
-A Diagnose with history and a 20% rise in peak flow after salbutamol. Consider TB and COPD.
+A Diagnose with history and a rise in peak flow of 20% or 60 L/min, 10–20 minutes after salbutamol 400 mcg. Consider TB and COPD.
 A@17.1.1 First wheeze at 50 years or older: consider pulmonary oedema from heart failure.
 A Control in the last 4 weeks: day symptoms more than twice a week, night waking, activity limit. None is well controlled.
 M Steps 1 and 2: budesonide/formoterol 160/4.5 mcg, one inhalation as needed; maximum 12 a day.
 M Step 3: add one inhalation twice daily as maintenance (doctor initiated).
 M Step 4: two inhalations twice daily while awaiting referral.
-M On protease inhibitor: beclometasone with salbutamol; step 2 beclometasone 200 mcg twice daily; step 3 add formoterol 12 mcg twice daily; step 4 beclometasone 400 mcg twice daily.
+M Steps 3 and 4: maximum 12 inhalations a day including maintenance (10 extra reliever inhalations at step 3, 8 at step 4).
+M On protease inhibitor, beclometasone with salbutamol 200 mcg as needed: step 1 beclometasone 200 mcg as needed; step 2 beclometasone 200 mcg twice daily; step 3 add formoterol 12 mcg twice daily (doctor initiated); step 4 beclometasone 400 mcg twice daily with formoterol 12 mcg twice daily, and refer.
 M Never use formoterol without an inhaled corticosteroid; salmeterol is not a reliever.
-F Check adherence and technique before stepping up; step down only after 2–3 months of good control, not in pregnancy.
+F Check adherence and technique before stepping up.
+F Step down only if control has been good for at least 2–3 months, no exacerbation in the past year, fewer than 2 risk factors for exacerbations, and not pregnant or travelling.
 E Refer step 4, poor control or diagnostic doubt.
 
 = phc-asthma-chronic-child | Chronic asthma, child under 12 | Respiratory | 17.1.3.2
 ~ childhood asthma | recurrent wheeze in a child
 > Inhaled corticosteroid is the mainstay; use a spacer; refer under 6 years and steps 3–4.
-M Under 6, step 1: salbutamol 100–200 mcg as needed. Step 2: add beclometasone 100 mcg daily. Step 3: 100 mcg twice daily.
-M Age 6–11, step 1: salbutamol with beclometasone 100 mcg as needed. Step 2: beclometasone 100 mcg twice daily. Step 3: 200 mcg twice daily and refer.
+M Under 6, step 1: salbutamol 100–200 mcg as needed. Step 2: add beclometasone 100 mcg daily. Step 3 (doctor initiated): 100 mcg twice daily.
+M Age 6–11, step 1: salbutamol with beclometasone 100 mcg as needed. Step 2 (doctor initiated): beclometasone 100 mcg twice daily. Step 3 (doctor initiated): 200 mcg twice daily and refer.
 M Hospital-started budesonide/formoterol 80/4.5 mcg: continue; no more than 8 inhalations a day.
+M On an HIV protease inhibitor: no budesonide; use a beclometasone-based regimen.
 M No MART under 6 years. No salbutamol-only treatment from age 6.
 A Salbutamol more than four times daily means poor control.
 E Refer all under 6; after a life-threatening attack or 2 steroid courses in 6 months. Step 4: urgently to a paediatrician.
@@ -54,7 +57,7 @@ E Refer all under 6; after a life-threatening attack or 2 steroid courses in 6 m
 = phc-bronchiolitis | Bronchiolitis | Respiratory | 17.1.4
 ~ wheezy baby | wheeze under 2 years; fast breathing
 > Viral; no antibiotics or steroids; oxygen and refer if severe or high risk.
-A Severe: indrawing, grunting, saturation below 90%, apnoea, cannot feed, lethargy.
+A Severe: severe indrawing, grunting, central cyanosis or saturation below 90%, apnoea, cannot feed, lethargy.
 A High risk: under 3 months, ex-premature, chronic lung or congenital heart disease.
 M No routine antibiotics, corticosteroids or sedation. Good response to salbutamol suggests asthma.
 M! Severe or high risk: humidified oxygen 1 to 2 L a minute.
@@ -68,8 +71,9 @@ A Post-bronchodilator FEV1/FVC below 70%. A 20% rise in peak flow suggests asthm
 M Stop smoking, exercise, yearly influenza vaccine.
 M Salbutamol 1 to 2 puffs 3 to 4 times daily as needed.
 M Not controlled, confirmed by spirometry: add formoterol 12 mcg 12 hourly (doctor).
-M No spirometry, or 2 or more flares a year with eosinophils above 0.1: salmeterol/fluticasone 50/250 mcg 12 hourly.
-M Flare with purulent sputum and more volume or breathlessness: amoxicillin 500 mg 8 hourly for 5 days; severe penicillin allergy azithromycin 500 mg daily for 3 days.
+M Not controlled on salbutamol and no spirometry: salmeterol/fluticasone 50/250 mcg 12 hourly (doctor initiated).
+M Not controlled on formoterol, or 2 or more flares a year: measure blood eosinophils (not while on oral steroids). Above 0.1 × 10⁹ cells/L: replace with salmeterol/fluticasone 50/250 mcg 12 hourly (doctor initiated).
+M Flare: treat as for acute asthma; add amoxicillin 500 mg 8 hourly for 5 days if purulent sputum and more volume or breathlessness (severe penicillin allergy: azithromycin 500 mg daily for 3 days).
 E Refer poor response, or protease inhibitor with a need for inhaled steroid.
 
 = phc-croup | Croup and stridor, child | Emergency | 17.2.1 | em
@@ -89,6 +93,7 @@ E! Urgent: grade 2–4, indrawing, fast breathing, altered consciousness, cannot
 > Supportive care; no antibiotics.
 A Malaria, measles and HIV seroconversion can look like flu.
 M No antibiotics. Fluids, rest.
+F Return if earache or sinus pain develops, or cough or fever lasts over a week.
 M Paracetamol 500 mg to 1 g 4 to 6 hourly, maximum 4 g a day (child 10 to 15 mg/kg).
 M@17.3.2 Acute bronchitis without COPD: no antibiotics.
 E Severe complications.
@@ -107,7 +112,8 @@ E Poor response, or cough over 3 weeks.
 ~ community-acquired pneumonia; CAP | cough; fever; chest pain
 > Amoxicillin if well; add clavulanate with comorbidity; severe cases get ceftriaxone and referral.
 x community-acquired-pneumonia
-A Chest X-ray ideally; sputum Xpert for TB.
+A Chest X-ray ideally; sputum TB-NAAT for TB.
+A With HIV a negative TB-NAAT does not rule out TB: urine LAM if symptomatic with CD4 200 or less in the last 6 months, advanced HIV disease, or illness needing admission.
 A! Severe (2 or more): confusion, systolic below 90, diastolic below 60, rate 30 or more, over 65.
 M Uncomplicated: amoxicillin 1 g 8 hourly for 5 days.
 M Comorbidity or over 65, mild: amoxicillin/clavulanic acid 875/125 mg 12 hourly for 5 days.
@@ -115,7 +121,7 @@ M Severe penicillin allergy: moxifloxacin 400 mg daily for 5 days.
 M! Severe: oxygen if saturation under 94%, aim 94–96%; ceftriaxone 1 g IV or IM before referral.
 M Never give calcium-containing fluids, such as Ringer's lactate, together with ceftriaxone.
 E! Urgent: all severe pneumonia.
-E Refer confusion, cyanosis, deterioration, no response in 48 hours, or poor social circumstances.
+E Refer any one of: confusion, cyanosis, respiratory rate 30 or more, systolic below 90, diastolic below 60, deterioration, no response in 48 hours, or poor social circumstances.
 F Over 50: follow-up X-ray ideally.
 
 = phc-pcp | Pneumocystis pneumonia | HIV | 17.3.4.2
@@ -123,6 +129,6 @@ F Over 50: follow-up X-ray ideally.
 > High-dose cotrimoxazole for 3 weeks, then prophylaxis.
 x pneumocystis
 A Advanced HIV with breathlessness or dry cough; X-ray may be normal early.
-M Cotrimoxazole 6 hourly for 3 weeks: 80/400 mg tablets, 2 if under 40 kg, 3 if 40–56 kg, 4 if over 56 kg.
+M Adults: cotrimoxazole 6 hourly for 3 weeks: 80/400 mg tablets, 2 if under 40 kg, 3 if 40–56 kg, 4 if over 56 kg.
 F Then 2 tablets (80/400 mg) daily until CD4 above 200 for at least 6 months.
 E Refer all children, rate above 24, breathless on mild effort or cyanosed.

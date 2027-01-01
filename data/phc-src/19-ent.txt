@@ -3,7 +3,8 @@
 > Nasal steroid for allergy; no antibiotics for colds.
 x rhinitis-vertigo
 M Over 6 and adults: fluticasone 1 spray (100 mcg) each nostril 12 hourly.
-M Short term: chlorphenamine 4 mg 6–8 hourly; then cetirizine 10 mg daily if needed.
+M Short term: chlorphenamine, adult 4 mg 6–8 hourly; child 0.1 mg/kg/dose 6–8 hourly.
+M Long term, only after an adequate trial of nasal steroid and added to it: cetirizine 10 mg daily (over 6 years and adults); 5 mg daily at 2–6 years.
 M Night blockage: oxymetazoline 0.05% for at most 5 days.
 E Persistent or severe, or on a protease inhibitor and needing nasal steroid.
 M@19.2 Cold: fluids, saline drops for infants, paracetamol; no antibiotics.
@@ -13,14 +14,17 @@ F@19.2 Return for earache, sinus pain or symptoms over 14 days.
 ~ ear canal infection | painful ear; itchy ear
 > Clean and dry; antibiotic only for a boil.
 M Dry mop; acetic acid 2% in alcohol 3–4 drops 6 hourly for 5 days.
-M Boil in the canal: cefalexin or flucloxacillin 500 mg 6 hourly for 5 days (child by weight).
+M Boil in the canal, over 7 years and adults: cefalexin or flucloxacillin 500 mg 6 hourly for 5 days.
+M Boil, child: cefalexin 25 mg/kg 12 hourly or flucloxacillin 12–25 mg/kg 6 hourly, for 5 days.
+M Boil with severe penicillin allergy: azithromycin daily for 3 days, 500 mg (adults and children over 35 kg) or 10 mg/kg (children).
 E No response.
 
 = phc-otitis-media | Acute otitis media | Ear, nose and throat | 19.4.2
 ~ middle ear infection | earache; fever in child
 > High-dose amoxicillin and pain relief.
 x otitis-media
-M Child: amoxicillin 45 mg/kg 12 hourly for 5 days. Adult: 1500 mg 12 hourly.
+M Child: amoxicillin 45 mg/kg 12 hourly for 5 days. Adult: 1500 mg 12 hourly for 5 days.
+M Child: review at 5 days; if pain or discharge persists, consider another diagnosis and continue antibiotics for 5 more days.
 M Amoxicillin in the last 30 days or failed: amoxicillin/clavulanate for 5–10 days.
 M Severe penicillin allergy: azithromycin daily for 3 days.
 M Nothing in the ear; paracetamol.
@@ -31,7 +35,7 @@ E Not better in 72 hours (24 if drum not seen), recurrent, swelling behind ear, 
 > Dry mopping is the treatment; oral antibiotics do not work.
 x complicated-sinusitis-mastoiditis
 A Perforation with pus over 2 weeks; consider TB; test for HIV.
-M Teach wicking until dry; keep water out.
+M Teach wicking until dry; leave nothing in the ear and instil nothing else; keep water out.
 E Still discharging at 4 weeks, swelling behind ear, sick child, attic perforation, hearing loss.
 E Perforation not improving by 3 months or not closed by 6.
 
@@ -40,18 +44,18 @@ E Perforation not improving by 3 months or not closed by 6.
 > Amoxicillin if a cold worsens after 5–7 days with sinus features.
 x complicated-sinusitis-mastoiditis
 M Adults and over 3: amoxicillin 500 mg 8 hourly for 5 days (3 and under: 45 mg/kg 12 hourly).
-M Severe penicillin allergy: azithromycin 500 mg daily for 3 days.
-M Oxymetazoline for at most 5 days, saline drops, paracetamol.
+M Severe penicillin allergy: azithromycin daily for 3 days, 500 mg (adults and children over 35 kg) or 10 mg/kg (children).
+M Oxymetazoline drops, 2 drops each nostril 6–8 hourly, at most 5 days: over 5 years 0.025%, adults 0.05%. Saline drops; paracetamol.
 E Fever over 48 hours, no response in 5 days, periorbital swelling, meningism, recurrent.
 
 = phc-sore-throat | Tonsillitis and pharyngitis | Ear, nose and throat | 19.6
 ~ strep throat | sore throat
 > Antibiotics for those at rheumatic fever risk with typical features.
 x epiglottitis-quinsy rheumatic-heart-disease
-A Age 3–21 with big tonsils plus exudate, no cough or no runny nose: treat.
+A Age 3–21 with enlarged tonsils plus at least one of: exudate, no cough, no runny nose: treat.
 M Benzathine penicillin 1.2 MU IM once (under 30 kg: 600 000 IU).
 M Or amoxicillin 1000 mg 12 hourly for 10 days (child 50 mg/kg daily).
-M Or phenoxymethylpenicillin 500 mg 12 hourly for 10 days.
-M Severe penicillin allergy: azithromycin 500 mg daily for 3 days.
-M Salt gargle, fluids, paracetamol.
+M Or phenoxymethylpenicillin 12 hourly for 10 days: 500 mg over 11 years and adults; 250 mg at 18 months–11 years.
+M Severe penicillin allergy: azithromycin daily for 3 days, 500 mg (adults and children over 35 kg) or 10 mg/kg (children over 3 years).
+M Salt gargle for 1 minute twice daily (not for children unable to gargle), fluids, paracetamol.
 E Abscess, trismus, 6 or more episodes a year, rheumatic fever, nephritis, new murmur.

@@ -46,9 +46,15 @@ for s in index:
     lines = [x.strip() for x in main[s['pdfPage'] - 1].get_text().split('\n')]
     hit = [x for x in lines if re.fullmatch(ch + r'\.\d{1,3}', x)]
     tail = [m[1] for x in lines if (m := re.search(r'\b(' + ch + r'\.\d{1,3})$', x)) and 'updated' in x.lower()]
+    # some PyMuPDF versions put the page number on the line after the "Last updated" footer
+    full = [x for x in lines if x]
+    after = [full[i + 1] for i, x in enumerate(full[:-1]) if 'updated' in x.lower() and re.fullmatch(ch + r'\.\d{1,3}', full[i + 1])]
     # a bare "8.2" can be the section number itself, not the page number
     footer = [x for x in hit if not (s['n'] + '.').startswith(x + '.')]
-    s['page'] = (tail or footer or hit or [None])[-1]
+    # nor the heading of the next section on the same page
+    heads = {x['n'] for x in index if x['pdfPage'] == s['pdfPage']}
+    footer = [x for x in footer if x not in heads] or footer
+    s['page'] = (tail or after or footer or hit or [None])[-1]
 for ch, name in NEWER.items():
     d = pymupdf.open(f'guidelines/phc/{name}')
     index += sections(d, name, 0, len(d), only=ch)

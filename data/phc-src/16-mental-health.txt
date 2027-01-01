@@ -15,8 +15,9 @@ E! All cases.
 
 = phc-antipsychotic-reactions | Antipsychotic side effects | Mental health | 16.2.1
 ~ dystonia; neuroleptic malignant syndrome | stiff neck on antipsychotic; fever with rigidity
-> Anticholinergic for dystonia; stop everything for malignant syndrome.
-M! Adult dystonia: biperiden 2.5 mg IM (up to 3 doses a day) or promethazine 50 mg IM.
+> Anticholinergic for dystonia; stop all antipsychotics for malignant syndrome.
+M! Adult dystonia: biperiden 2.5 mg IM, may repeat every 30 minutes, max 3 doses in 24 hours; or promethazine 50 mg IM.
+M! Child dystonia: biperiden 0.05–0.1 mg/kg IM or slow IV, max 1–6 years 1–2 mg, 7–10 years 3 mg, over 10 years 5 mg; or promethazine 0.125–0.5 mg/kg IM, max 5–10 years 12.5 mg, 10–16 years 25 mg.
 M Parkinsonism: orphenadrine 50 mg 8 hourly until review.
 A!@16.2.2 Fever, rigidity, confusion, unstable BP: neuroleptic malignant syndrome.
 M!@16.2.2 Stop all antipsychotics, cool, hydrate; admit urgently.
@@ -28,9 +29,11 @@ E All children urgently; all for medicine review.
 x anxiety-trauma-insomnia
 A Exclude medical causes and substances; ask about suicide.
 M Fluoxetine 20 mg alternate days 2–4 weeks, then daily (doctor prescribed).
-M Or citalopram 10 mg, then 20 mg.
-M Panic: diazepam 2.5–5 mg, at most 10 days.
-F Continue 12 months after remission; longer if recurrent.
+M If fluoxetine is poorly tolerated: citalopram 10 mg daily for the 1st week, then 20 mg daily (doctor prescribed).
+M Severe panic (doctor prescribed): diazepam 2.5–5 mg now, then 2.5–5 mg at night, at most 10 days.
+M Avoid benzodiazepines in people at high risk of addiction (personality disorder, other substance misuse).
+F Continue at least 12 months after remission; reduce gradually over 4 weeks.
+F At least 3 years if previous episode, severe anxiety, suicide attempt, sudden onset or family history of bipolar; lifelong after 3 or more episodes.
 E Risk of harm, poor response, repeated panic, children.
 
 = phc-depression | Depression | Mental health | 16.4.1
@@ -39,18 +42,21 @@ E Risk of harm, poor response, repeated panic, children.
 x depression
 A Exclude thyroid disease, anaemia, HIV, TB, substances.
 M! Suicidal thoughts: refer before starting an SSRI.
-M Fluoxetine 20 mg alternate days 2 weeks, then daily (doctor prescribed).
-M Sedating option: amitriptyline 25 mg at night, up to 150 mg; dangerous in overdose.
-M Continue at least 9 months after remission.
-E Suicidal ideas, psychosis, bipolar, no response in 8 weeks, pregnancy, children.
+M Fluoxetine 20 mg alternate days for 2 weeks, then 20 mg daily after 2–4 weeks; delay the increase if agitation or panic (doctor prescribed).
+M Sedating option (doctor prescribed): amitriptyline 25 mg at bedtime, increase by 25 mg every 3–5 days, max 150 mg a day.
+M Amitriptyline can be fatal in overdose: assess risk for the patient and household. Avoid in the elderly, heart disease, urinary retention, glaucoma, epilepsy.
+M Continue at least 9 months after remission; reduce gradually over 4 weeks.
+M At least 1 year if also generalised anxiety; at least 3 years if previous episode, severe, suicide attempt, sudden onset or family history of bipolar; lifelong after 3 or more episodes.
+E Suicidal ideas, psychosis, bipolar, no response in 8 weeks, pregnancy or breastfeeding, children and adolescents.
 
 = phc-bipolar | Bipolar disorder | Mental health | 16.4.2
 ~ mania | elated; not sleeping
 > Specialist diagnosis; stop antidepressants in mania.
 x bipolar
 M! Mania: stop antidepressants; manage disturbed behaviour.
-M@16.6 Lithium: level and eGFR 6 monthly, TSH and calcium yearly.
-M@16.6 No valproate or carbamazepine where pregnancy is possible.
+M@16.6 Lithium: level and eGFR 6 monthly (3 monthly if elderly or medical comorbidity); TSH and calcium yearly.
+M@16.6 No valproate or carbamazepine where pregnancy is possible; if no alternative, folic acid 5 mg daily, reliable contraception and a signed valproate risk acknowledgement.
+M@16.6 Women who could become pregnant: family planning. Refer pregnant women on lithium immediately.
 E All patients.
 
 = phc-psychosis | Psychosis and schizophrenia | Mental health | 16.5
@@ -58,11 +64,12 @@ E All patients.
 > Refer new or active psychosis; maintain stable patients on haloperidol or depot.
 x psychosis
 E! All active or new psychosis.
-M@16.5.2 Haloperidol 1.5 mg daily up to 5 mg (elderly 0.75 mg twice daily).
-M@16.5.2 Depot: flupenthixol 10–40 mg or zuclopenthixol 100–400 mg every 4 weeks.
-M@16.5.2 Risperidone 2 mg daily, up to 4 mg, if depot fails.
+M@16.5.2 Haloperidol (doctor prescribed) 1.5 mg daily up to 5 mg daily; elderly 0.75 mg twice daily, increase more slowly, max 5 mg daily. Once stable, one dose at bedtime.
+M@16.5.2 Depot, once stable on oral (doctor prescribed): flupenthixol decanoate IM 10–40 mg every 4 weeks, initial dose 10 mg; or zuclopenthixol decanoate IM 100–400 mg every 4 weeks, initial dose 100 mg.
+M@16.5.2 Give a test dose of the depot and observe for 1 week before higher doses.
+M@16.5.2 Poor response to depot, or EPSE not settling on an anticholinergic: switch to risperidone 2 mg daily; 4 mg daily if poor response after 4 weeks (doctor prescribed).
 F@16.6 Mental state, risk, adherence, weight, BP, glucose, HIV and TB.
-E@16.5.2 Relapse, no response, pregnancy, children, elderly, high risk.
+E@16.5.2 Early relapse, no response or intolerance, pregnancy or breastfeeding, children and adolescents, elderly, suicide or violence risk, poor social support, other medical or psychiatric illness, epilepsy with psychosis.
 
 = phc-suicide | Suicide risk and self-harm | Emergency | 16.7 | em
 ~ self-harm; overdose | wants to die
@@ -77,16 +84,17 @@ E! Serious attempt, imminent risk or high suspicion.
 ~ tik; mandrax; cannabis | drug use
 > Most can be managed as outpatients; refer high-risk withdrawal.
 x substance-withdrawal
-M Severe anxiety or insomnia: diazepam 5–10 mg once or 12 hourly for 3–5 days.
-M! Seizure: diazepam 10 mg slow IV.
+M Severe anxiety, irritability or insomnia: diazepam 5–10 mg oral once or 12 hourly for 3–5 days (doctor prescribed).
+M! Seizure or sedation: diazepam 10 mg slow IV (doctor prescribed).
 M@16.9.3 Substance psychosis: calm setting; refer to hospital.
-E Seizure history, delirium tremens, pregnancy, over 60 or under 12, opioids, no support.
+E Past withdrawal seizures or epilepsy, past delirium tremens, severe alcohol dependence, significant polydrug use, cognitive impairment, pregnancy, over 60 or under 12, opioid use disorder, no support at home or homeless, failed community detox.
 
 = phc-alcohol-withdrawal | Alcohol withdrawal | Mental health | 16.9.4
 ~ detox; delirium tremens | shakes after stopping drinking
 > Thiamine and a tapering diazepam course.
 x alcohol-withdrawal
 M Thiamine 300 mg daily for 14 days.
-M Diazepam 10 mg, then 5 mg 6 hourly 3 days, 12 hourly 2 days, daily 2 days, stop.
+M Diazepam 10 mg now, then 5 mg 6 hourly 3 days, 12 hourly 2 days, daily 2 days, stop (doctor prescribed).
 A Look for infection.
 E Complicated withdrawal, seizures despite treatment, delirium.
+E@16.9.1 Also refer: severe dependence, past withdrawal seizures or epilepsy, past delirium tremens, under 12 or over 60, pregnancy, significant polydrug use, cognitive impairment, no support at home or homeless, failed community detox.

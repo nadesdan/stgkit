@@ -2,10 +2,14 @@
 ~ VDS; candidiasis; bacterial vaginosis; cervicitis | discharge; itch
 > Treatment depends on recent sexual activity; move to the pain chart if tender.
 x persistent-discharge
-A@12.1.1 Not sexually active in 3 months: red or curd-like discharge means candida, otherwise bacterial vaginosis.
+A@12.1.1 Not sexually active in 3 months: red, scratched or inflamed vulva, or curd-like discharge, means candida; otherwise bacterial vaginosis.
 M@12.1.1 Candida: clotrimazole pessary 500 mg once at night, or vaginal cream 12 hourly for 7 days.
 M@12.1.1 Not sexually active, no candida signs: metronidazole 2 g once.
+F@12.1.1 Not sexually active, bacterial vaginosis not better after 7 days: PV and speculum examination of the cervix.
+F@12.1.1 Then pain on moving the cervix: use the lower abdominal pain chart. Cervicitis: ceftriaxone 250 mg IM and azithromycin 1 g, both once. Neither: metronidazole 400 mg 12 hourly for 7 days.
+F@12.1.1 Still no response after 7 days, or candida not better after 7 days: refer.
 M@12.1.2 Sexually active, including pregnancy: ceftriaxone 250 mg IM, azithromycin 1 g and metronidazole 2 g, all once.
+M@12.1.2 Sexually active with red, scratched or inflamed vulva or curd-like discharge: also clotrimazole pessary 500 mg once at night, or vaginal cream 12 hourly for 7 days.
 M@12.1.2 Severe penicillin allergy: omit ceftriaxone, azithromycin 2 g once.
 F@12.1.2 Persisting: metronidazole 400 mg 12 hourly for 7 days; refer if no response in 7 days.
 A@12.1.2 Speculum examination in all; suspected STI in a child goes to hospital.
@@ -14,20 +18,25 @@ A@12.1.2 Speculum examination in all; suspected STI in a child goes to hospital.
 ~ PID; pelvic inflammatory disease; LAP | pelvic pain
 > Exclude surgical and pregnancy causes, then treat for pelvic infection.
 x pelvic-inflammatory-disease
-A! Refer: pregnancy, missed period, recent delivery or miscarriage, guarding, abnormal bleeding, mass, fever over 38.
+A! Refer: pregnancy, missed period, recent delivery, TOP or miscarriage, guarding, abnormal bleeding, mass, fever over 38.
 M! Severely ill: IV line, treat shock, ceftriaxone 1 g IV (not with lidocaine) and metronidazole 400 mg.
+A Urinalysis or symptoms fit a UTI and no cervical motion tenderness: treat as UTI.
 M Otherwise: ceftriaxone 250 mg IM once, azithromycin 1 g once, metronidazole 400 mg 12 hourly for 7 days.
+M Severe penicillin allergy (angioedema, anaphylaxis, bronchospasm): omit ceftriaxone; azithromycin 2 g once, with the metronidazole.
 M Ibuprofen 400 mg 8 hourly with food.
 E Refer urgently if pain not better in 48 to 72 hours.
+E Not improved after 7 days: refer.
 
 = phc-sti-male | Urethral discharge and scrotal swelling | STI | 12.3
 ~ MUS; urethritis; epididymo-orchitis | dysuria; discharge; painful testis
 > Ceftriaxone and azithromycin; exclude torsion.
 x persistent-discharge
 A! Testis rotated or raised, trauma or non-tender swelling: refer, urgently if torsion.
-M Ceftriaxone 250 mg IM once and azithromycin 1 g once.
+M Ceftriaxone 250 mg IM once (dissolved in 0.9 mL lidocaine 1%) and azithromycin 1 g once.
+M Severe penicillin allergy (angioedema, anaphylaxis, bronchospasm): omit ceftriaxone; azithromycin 2 g once.
 M Partner has vaginal discharge: add metronidazole 2 g once.
 M@12.4 Scrotal pain: ibuprofen 400 mg 8 hourly with food.
+F@12.4 Scrotal swelling: review after 7 days or earlier if needed; not improving, refer for surgical opinion.
 E Discharge persisting 7 days after ceftriaxone: refer.
 F Trace partners; offer HIV testing.
 
@@ -37,20 +46,28 @@ F Trace partners; offer HIV testing.
 x persistent-ulcer-bubo
 M Sexually active: doxycycline 100 mg 12 hourly for 14 days.
 M Pregnant: benzathine benzylpenicillin 2.4 MU IM once instead.
+M Pregnant, benzathine benzylpenicillin unavailable: amoxicillin 1 g 8 hourly and probenecid 250 mg 8 hourly, both for 14 days.
+M Pregnant and penicillin allergic: refer to confirm new syphilis and for possible penicillin desensitisation.
 M HIV positive or unknown: add aciclovir 400 mg 8 hourly for 7 days.
+M Not sexually active in the last 3 months: consider herpes, no doxycycline; aciclovir 400 mg 8 hourly for 7 days if HIV positive or unknown.
 F Review in 1 week; if not improving azithromycin 1 g; refer if no response.
-M@12.6 Bubo: azithromycin 1 g now, then 1 g weekly for 2 weeks; aspirate if fluctuant.
+A@12.6 Groin swelling: exclude hernia or femoral aneurysm before treating as bubo.
+M@12.6 Bubo: azithromycin 1 g now, then 1 g weekly for 2 weeks.
+M@12.6 Fluctuant bubo: aspirate pus in a sterile manner; repeat every 72 hours as needed.
+E@12.6 Bubo not improving after 14 days: refer.
 E Ulcer in the third trimester: refer.
 
 = phc-sti-balanitis | Balanitis, warts, molluscum and pubic lice | STI | 12.7
 ~ condylomata | sore glans; genital warts; itching
 > Local treatment, HIV testing and circumcision offer.
-M Balanitis: wash with water, clotrimazole cream 12 hourly for 7 days; test urine for glucose.
+M Balanitis: wash with water, no soap while inflamed; clotrimazole cream 12 hourly for 7 days.
+A Test urine for glucose; refer if positive.
 E Foreskin cannot be retracted, or treatment fails.
 A@12.12 Wet or atypical warts: RPR to exclude syphilis.
 E@12.12 Warts over 10 mm, numerous or inaccessible.
 M@12.11 Molluscum: tincture of iodine to the core.
 M@12.13 Pubic lice: benzyl benzoate 25% for 24 hours, repeat in 7 days.
+M@12.13 Eyelash or eyebrow lice: yellow (not white) petroleum jelly to the eyelid margins daily for 10 days; not in the eyes.
 E@12.13 Children with pubic or eyelash lice: exclude abuse.
 
 = phc-syphilis | Syphilis | STI | 12.8
@@ -60,16 +77,21 @@ A Early primary syphilis may have a negative RPR.
 A Cure or response: at least a fourfold fall in RPR; serofast titres are 1:8 or lower.
 M Early: benzathine benzylpenicillin 2.4 MU IM once (in 6 mL lidocaine 1%).
 M Late latent: the same weekly for 3 weeks.
-M Penicillin allergy: doxycycline 100 mg 12 hourly, 14 days early or 30 days late.
+M Penicillin allergy, or benzathine benzylpenicillin unavailable (not pregnant): doxycycline 100 mg 12 hourly, 14 days early or 30 days late.
 M Pregnant and allergic: refer for desensitisation.
-M Pregnant, penicillin unavailable: amoxicillin 1 g 8 hourly with probenecid 250 mg 8 hourly, 14 or 28 days (doctor).
+M Pregnant, benzathine benzylpenicillin unavailable: amoxicillin 1 g 8 hourly with probenecid 250 mg 8 hourly, 14 days early or 28 days late (doctor initiated).
 E Neurological, cardiovascular, gummatous or congenital syphilis.
 
 = phc-sti-partners | More than one STI syndrome and partner treatment | STI | 12.9
 ~ contact tracing; combined syndromes | partner of a person with an STI
 > Combine regimens; treat partners even without symptoms.
 M Discharge in either sex: partner gets ceftriaxone 250 mg IM and azithromycin 1 g.
+M Penicillin allergy: men and non-pregnant women avoid ceftriaxone and follow the relevant chart; pregnant or breastfeeding women: refer for desensitisation.
+M@12.10 Symptomatic partner: also treat their own syndrome if not covered above.
 M@12.10 Partner of vaginal discharge or pelvic pain: add metronidazole 2 g once.
 M@12.10 Partner of ulcer: doxycycline 100 mg 12 hourly for 14 days (pregnant: benzathine penicillin 2.4 MU).
 M@12.10 Partner of bubo: azithromycin 1 g once.
 M Add aciclovir for combined ulcer syndromes only if HIV positive or unknown.
+M Urethral discharge with scrotal swelling: follow the scrotal swelling chart. With balanitis: urethral discharge treatment plus clotrimazole cream 12 hourly for 7 days.
+M Ulcer with urethral discharge, scrotal swelling, vaginal discharge or pelvic pain: ceftriaxone 250 mg IM, azithromycin 1 g and aciclovir 400 mg 8 hourly for 7 days.
+M Ulcer with vaginal discharge: add metronidazole 2 g once. Ulcer with pelvic pain: add metronidazole 400 mg 12 hourly for 7 days.

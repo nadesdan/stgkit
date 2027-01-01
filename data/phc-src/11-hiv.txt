@@ -4,33 +4,41 @@
 x art-regimens
 A Everyone with HIV is eligible, whatever the CD4 count.
 M TDF + 3TC + DTG once daily.
+M DTG contraindicated or not tolerated: TDF + 3TC/FTC + EFV. EFV and DTG both contraindicated: TDF + 3TC/FTC + ATV/r.
 M DTG: magnesium or aluminium antacids 6 hours before or 2 hours after. Calcium and iron can go with DTG if taken with food.
 M Defer for TB: CD4 below 50 start within 2 weeks, otherwise at 8 weeks; TB meningitis 8 weeks.
 M Cryptococcal meningitis: start ART 4–6 weeks after antifungals.
 M eGFR below 50: no TDF; use ABC + 3TC + DTG (TAF if hepatitis B and eGFR 30–50).
 M On rifampicin: extra DTG 50 mg 12 hours after the TLD dose until 2 weeks after it stops.
 M Check HBsAg before ever stopping TDF.
+M Switch to TLD whatever the viral load: TDF/FTC/EFV, ABC or AZT with EFV or NVP, AZT/3TC/DTG, or ATV/r or LPV/r for under 2 years or with latest viral load below 1000.
+M On ATV/r or LPV/r over 2 years with 2 consecutive viral loads of 1000 or more: adherence over 80%, discuss with an HIV expert (resistance test) before switching; under 80%, switch to TLD.
 E Dolutegravir resistance: refer to an HIV expert. Hotline 0800 212 506.
 
 = phc-art-monitoring | ART monitoring and raised viral load | HIV | 11.1
 ~ viral load; VL; CD4 | follow-up on ART
 > Viral load at 3 and 10 months then yearly; act on anything above 50.
 x art-monitoring
-A Baseline: CD4, TB screen and sputum TB-NAAT, creatinine, Hb, HBsAg, cervical screen; CrAg if CD4 below 200.
-F Viral load at 3 and 10 months, then every 12 months.
+A Baseline: CD4 (below 200: CrAg and start cotrimoxazole; CrAg positive: LP even without symptoms), TB screen and sputum TB-NAAT, creatinine (no TDF if eGFR below 50), Hb, HBsAg, cervical screen.
+F Viral load at 3 and 10 months, then every 12 months if suppressed; breastfeeding women every 6 months from delivery.
 F Creatinine on TDF at months 3 and 10, then yearly.
+F On AZT: FBC at 1 and 3 months. On a PI: cholesterol and triglycerides at 3 months. CD4 at 10 months. ALT if hepatitis symptoms.
 M Viral load above 50: address adherence and interactions; repeat in 3 months.
-M On TLD over 2 years with two results of 1000 or more: discuss resistance testing.
+M Still above 50: reassess adherence; if on TLD under 2 years, viral load 50–999 or adherence poor, repeat at the next scheduled visit (in 6 months).
+M On TLD over 2 years with 2 consecutive viral loads of 1000 or more (or one plus CD4 below 200 or an opportunistic infection): discuss with an HIV expert; as a rule no resistance test, intensify adherence support.
 
 = phc-art-interactions | ART doses, side effects and interactions | HIV | 11.1
 ~ drug interactions; metformin with DTG; antiepileptics | side effects on ART
 > Common doses and the interactions that change them.
 x art-side-effects
 M DTG 50 mg daily; TDF 300 mg; 3TC 300 mg; ABC 600 mg; EFV 600 mg at night.
-M Magnesium or aluminium antacids: 6 hours before or 2 hours after DTG. Calcium or iron: with food.
-M Carbamazepine: DTG 50 mg 12 hourly.
-M With DTG keep metformin to 2 g a day or less.
+M TDF: avoid if eGFR below 50. 3TC: eGFR 10–30, 150 mg daily; eGFR below 10, 50 mg daily.
+M Magnesium or aluminium antacids: 6 hours before or 2 hours after DTG. Calcium or iron: with DTG and food; keep iron and calcium at least 4 hours apart.
+M DTG with carbamazepine, phenytoin or phenobarbital: avoid if possible (consider valproate or lamotrigine). With carbamazepine: DTG 50 mg 12 hourly.
+M With DTG: start metformin at a low dose and titrate, maximum 2 g a day; do not co-prescribe if eGFR below 30.
+M Rifampicin: DTG 50 mg 12 hourly until 2 weeks after rifampicin stops; LPV/r 800/200 mg 12 hourly (increase over 1–2 weeks) until 2 weeks after it stops; other PIs: replace rifampicin with rifabutin 150 mg daily (doctor prescribed).
 M Protease inhibitors: avoid carbamazepine, phenytoin, phenobarbital; atazanavir not with proton pump inhibitors.
+M Boosted PIs raise most statins, calcium channel blockers, most SSRIs and most benzodiazepines: avoid or use lower doses; check an interaction resource.
 A Watch: TDF kidney injury; ABC hypersensitivity in weeks 1–6; AZT anaemia; EFV neuropsychiatric effects.
 
 = phc-cotrimoxazole | Cotrimoxazole and TB prevention in HIV | HIV | 11.2.1
@@ -38,12 +46,13 @@ A Watch: TDF kidney injury; ABC hypersensitivity in weeks 1–6; AZT anaemia; EF
 > Cotrimoxazole if CD4 below 200 or stage 3–4; TB preventive therapy once TB is excluded.
 x hiv-prophylaxis
 M Cotrimoxazole 160/800 mg daily if CD4 below 200 or WHO stage 3–4.
-F Stop once CD4 above 200.
+F Stop once CD4 above 200; if CD4 was already above 200 when started (e.g. TB), continue for 6 months.
 M Rash with mucosal or systemic features: stop permanently and refer.
 A@11.2.2 No cough, weight loss, fever or night sweats before preventive therapy.
 M@11.2.2 Isoniazid 300 mg daily for 12 months with pyridoxine 25 mg daily.
 M@11.2.2 Not with active TB, neuropathy, liver disease, alcohol use disorder or past MDR-TB.
-M@11.2.2 Pregnant starting ART: CD4 above 200 defer until after delivery.
+M@11.2.2 Pregnant starting ART: CD4 above 200 defer until after delivery; CD4 200 or below offer isoniazid for 12 months after excluding TB.
+F@11.2.2 Warn about liver symptoms (nausea, vomiting, yellow eyes, brown urine, right upper abdominal pain); review monthly for the first 3 months.
 
 = phc-crypto | Cryptococcal antigen and meningitis | HIV | 11.3.4
 ~ CrAg; fluconazole | headache with low CD4
@@ -51,7 +60,8 @@ M@11.2.2 Pregnant starting ART: CD4 above 200 defer until after delivery.
 x tb-cryptococcal-meningitis cryptococcosis
 A CrAg if CD4 below 200 and not on ART; lumbar puncture if positive.
 M! LP delayed: fluconazole 1200 mg at once (child 12 mg/kg, maximum 800 mg).
-M CSF negative and no symptoms: fluconazole 1200 mg daily 14 days, 800 mg daily 8 weeks, then 200 mg daily at least 1 year.
+M CSF negative and no symptoms: fluconazole 1200 mg daily 14 days, 800 mg daily 8 weeks, then 200 mg daily for at least 1 year, provided CD4 rises above 200 on ART; if it does not, continue indefinitely.
+M Start ART: no symptoms and CSF negative, at once; cryptococcal meningitis, 4–6 weeks after starting antifungals.
 M Pregnancy under 20 weeks exposed to fluconazole: ultrasound.
 E! Refer positive CSF, symptoms or no LP available.
 
@@ -60,11 +70,14 @@ E! Refer positive CSF, symptoms or no LP available.
 > Common opportunistic problems and their first treatment.
 x hiv-opportunistic-other
 M Oesophageal candidiasis: fluconazole 200 mg daily for 14 days.
-M@11.3.5 Diarrhoea over 2 weeks: stool for parasites; loperamide 2 mg as needed, maximum 8 mg a day.
-M@11.3.5 Isospora: cotrimoxazole 320/1600 mg 12 hourly for 10 days, then 160/800 mg daily.
+M@11.3.5 Diarrhoea over 2 weeks: stool for parasites. Negative or Cryptosporidium: loperamide 2 mg as needed, maximum 8 mg a day; start ART.
+M@11.3.5 Isospora: cotrimoxazole 320/1600 mg 12 hourly for 10 days, then 160/800 mg daily until CD4 above 200 on ART; start ART.
 M@11.3.1 Small aphthous ulcers: tetracaine 0.5% every 6 hours.
 M@11.3.10 Chronic herpes ulcers: aciclovir 400 mg 8 hourly for 7 days.
-E Cannot swallow, relapses, blood in stool, or large ulcers.
+E Oesophageal thrush: cannot swallow, frequent relapses or poor response to fluconazole.
+E@11.3.5 Blood or mucus in stool.
+E@11.3.1 Major aphthous ulcers (over 1 cm).
+E@11.3.10 Herpes ulcers not responding or frequently recurring.
 M@11.3.12 Itchy papular eruption (exclude scabies): cetirizine 10 mg daily; hydrocortisone 1% twice daily for 7 days.
 
 = phc-zoster | Shingles | HIV | 11.3.11
@@ -74,7 +87,7 @@ x varicella-zoster zoster-ophthalmicus
 M Fresh vesicles: aciclovir 800 mg five times daily for 7 days.
 M Secondary infection: flucloxacillin 500 mg 6 hourly for 5 days.
 M Paracetamol; then tramadol 50–100 mg 6 hourly (doctor, maximum 400 mg a day).
-M Post-herpetic pain: amitriptyline 25 mg at night, up to 75 mg.
+M Post-herpetic pain, or pain not controlled by paracetamol and tramadol: amitriptyline 25 mg at night; if needed 50 mg after two weeks, then 75 mg after a further two weeks.
 E Eye involved, disseminated, meningitis features or uncontrolled pain.
 
 = phc-toxo-kidney | Toxoplasmosis and HIV kidney screening | HIV | 11.3.15
@@ -82,19 +95,21 @@ E Eye involved, disseminated, meningitis features or uncontrolled pain.
 > Toxoplasmosis is diagnosed at hospital; screen kidneys yearly.
 x toxoplasmosis kaposi-hiv-kidney
 M Toxoplasmosis: cotrimoxazole 320/1600 mg 12 hourly 4 weeks, then 160/800 mg 12 hourly 12 weeks.
-F Then 160/800 mg daily until CD4 above 200.
-A@11.4 Urine dipstick and creatinine at diagnosis, then yearly.
+F Then 160/800 mg daily until CD4 above 200 on ART; start ART.
+A@11.4 Urine dipstick and creatinine/eGFR at diagnosis, then yearly if normal; on tenofovir, creatinine/eGFR at month 3, month 10, then every 12 months.
 E@11.4 Persistent proteinuria 1+, haematuria twice, or eGFR below 60.
 
 = phc-hiv-infant | HIV-exposed infant | HIV | 11.5
 ~ vertical transmission; nevirapine; PCR | baby of a mother with HIV
 > Prophylaxis by maternal viral load; PCR at set times.
-A@11.5 PCR at birth, 10 weeks, 6 months and 6 weeks after breastfeeding ends.
+A@11.4 Tests (table on page 11.27): PCR at birth, 10 weeks and 6 months; 6 weeks after breastfeeding ends, PCR if under 18 months or rapid/ELISA if 18 months or older; rapid/ELISA for all at 18 months.
 M Mother's viral load below 50: nevirapine daily for 6 weeks.
-M Viral load 50 or more, or not yet known: add zidovudine twice daily for 6 weeks; nevirapine at least 12 weeks if breastfed.
+M Viral load 50 or more, or not yet known: add zidovudine twice daily for 6 weeks; nevirapine at least 12 weeks if breastfed, stopping only once mother's viral load is below 50 or 4 weeks after all breastfeeding ends.
+M Mother not breastfeeding and diagnosed over 72 hours after delivery, or breastfeeding stopped over 1 week ago: no prophylaxis; infant PCR now, start ART if positive.
 M Nevirapine 4 mg/kg daily; zidovudine 4 mg/kg 12 hourly (lower, banded doses for small newborns).
 M Exclusive breastfeeding for 6 months with maternal ART and viral load every 6 months.
 F Positive PCR: stop prophylaxis, repeat PCR and start ART.
+E Mother declines infant prophylaxis: refer.
 
 = phc-hiv-child | HIV in a child under 10 | HIV | 11.6
 ~ paediatric ART | child with HIV
@@ -102,9 +117,10 @@ F Positive PCR: stop prophylaxis, repeat PCR and start ART.
 A Record weight, height, development and TB screen.
 F Viral load at 3 months, 12 months, then yearly.
 M@11.7 Cotrimoxazole: all under 1 year from 6 weeks; 1–5 years if CD4 below 25%; older if below 200; or stage 3–4.
-M@11.7 Daily dose: 3–5.9 kg 2.5 mL, 6–13.9 kg 5 mL of 200/40 mg suspension; 14–24.9 kg one 400/80 mg tablet.
-F@11.7 Stop when over 1 year and immunity restored on two CD4 counts.
+M@11.7 Daily dose: 3–5.9 kg 2.5 mL, 6–13.9 kg 5 mL of 200/40 mg suspension; 14–24.9 kg one 400/80 mg tablet; 25 kg and over 800/160 mg (2 single-strength or 1 double-strength tablet).
+F@11.7 Stop if over 1 year and two CD4 counts at least 3–6 months apart on ART are above 25% (age 1–5 years) or above 200 (over 5 years).
 M Adjust ART doses at every visit using the dosing tables.
+M Do not change regimens without a paediatric expert. Fever, rash and gut upset on abacavir (hypersensitivity): consult an expert.
 M@11.8.1 Recurrent oral thrush: nystatin 0.5 mL after each feed, until 48 hours after it clears.
 M@11.8.2 Thrush and cannot swallow (oesophageal): fluconazole 6 mg/kg daily for 21 days.
 E@11.8.5 Measles or chickenpox: refer.
@@ -112,14 +128,20 @@ E@11.8.5 Measles or chickenpox: refer.
 = phc-prep | HIV pre-exposure prophylaxis (PrEP) | HIV | 11.11
 ~ lenacapavir; TDF FTC | HIV-negative at risk
 > Daily TDF/FTC or six-monthly lenacapavir after a negative test.
-A HIV-negative, 35 kg or more; defer if acute HIV symptoms.
-A Oral PrEP needs eGFR 60 or more; check HBsAg, pregnancy, RPR and STIs.
+A HIV-negative, 35 kg or more. Acute HIV symptoms: postpone until symptoms settle and a repeat rapid test after 4 weeks is negative; consider PEP.
+A Oral PrEP needs eGFR 60 or more and no nephrotoxic medicines (e.g. aminoglycosides); check HBsAg, pregnancy, RPR and STIs.
 M TDF 300 mg with FTC 200 mg daily; protective after 7 days.
 M Lenacapavir: 927 mg subcutaneously plus 600 mg by mouth day 1; 600 mg by mouth day 2; injection every 6 months.
+M Lenacapavir injection every 26 weeks (± 2 weeks); over 28 weeks since the last injection: restart with the day 1 and day 2 doses.
+M Stopping lenacapavir but still at risk: start oral PrEP within 28 weeks of the last injection.
 M No lenacapavir with creatinine clearance below 15 mL/minute, renal replacement therapy or severe liver impairment (Child-Pugh C).
 M Lenacapavir can strengthen ketamine (avoid) and erectile dysfunction medicines such as sildenafil (avoid).
-M Rifampicin: use oral PrEP; established on lenacapavir needs extra doses.
+M Lenacapavir with carbamazepine, phenobarbital or phenytoin: refer to a doctor to switch to lamotrigine, levetiracetam or valproate (valproate not for girls and women who may become pregnant).
+M Lenacapavir interactions can last up to 9 months after an injection.
+M Rifampicin, rifabutin or rifapentine: use oral PrEP during TB treatment and for two weeks after. Established on lenacapavir and starting rifampicin or rifabutin: extra lenacapavir doses.
 F HIV test at 1 month, then 3-monthly (oral) or 6-monthly (injection).
+F Creatinine yearly if diabetes or hypertension; if pregnant at 3 and 6 months.
+F Stop PrEP if eGFR below 60 on oral PrEP, or below 15 on lenacapavir.
 F Continue oral PrEP 7 days after the last exposure.
 E HBsAg positive.
 
