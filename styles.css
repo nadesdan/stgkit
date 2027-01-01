@@ -587,3 +587,32 @@ main:focus{outline:none}
 .calc label{overflow-wrap:anywhere}
 /* Words in a topic that name a calculator open it. */
 .calclink{color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:.15em;padding:.15em 0}
+
+/* Header: a larger name and guide picker, easier to read and tap. */
+.brand{font-size:1.45rem;letter-spacing:-.01em;line-height:1}
+.guidechip{font-size:1rem;min-height:44px;padding:0 .5rem;border-radius:10px;max-width:14rem}
+.guidechip{flex:1 1 9rem;width:9rem;min-width:8.5rem}
+@media (max-width:419px){.brand{font-size:1.3rem}.guidechip{font-size:.95rem;flex-basis:7.5rem;width:7.5rem;min-width:7.5rem;padding:0 .3rem}}
+
+/* Settings: grouped under headings, with a close button in the corner. */
+#settings{width:min(24rem,calc(100vw - 1.5rem));padding:0 1rem 1rem}
+#settings .sethead{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 -1rem;padding:.6rem .4rem .6rem 1rem;background:var(--card);border-bottom:1px solid var(--line)}
+#settings .sethead h2{margin:0;font-size:1.2rem}
+#settings .sethead form{margin:0}
+.xbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer}
+.xbtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.xbtn:hover{background:var(--bg)}
+#settings .setgroup{padding:.9rem 0;border-bottom:1px solid var(--line)}
+#settings .setgroup:last-of-type{border-bottom:0}
+#settings .setgroup h3{margin:0 0 .6rem;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+#settings .setgroup p{margin:.5rem 0}
+#settings .setgroup p:last-child{margin-bottom:0}
+#settings .sizerow{margin:0}
+#settings .sizebtns{display:inline-flex;align-items:center;gap:.4rem}
+#settings .sizebtns output{min-width:3rem;text-align:center;font-weight:600}
+#settings .szreset{margin:.1rem 0 .4rem}
+#settings .setlabel{margin:.2rem 0 .4rem;font-weight:600;color:var(--ink)}
+#settings .theme{margin:0}
+#settings .theme button{font-size:.9rem;min-height:44px}
+#settings .setdone{margin-top:.6rem}
+#settings .setdone .btn{width:100%}

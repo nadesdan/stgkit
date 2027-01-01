@@ -29,19 +29,26 @@
   <div id="searches" role="group" aria-label="Recent searches" hidden></div>
 </header>
 <dialog id="settings" aria-labelledby="settings-title">
-  <h2 id="settings-title">Settings</h2>
-  <div class="sizerow"><span>Text size</span><span><button class="btn" id="sz-minus" aria-label="Smaller text">A−</button> <output id="sz-val"></output> <button class="btn" id="sz-plus" aria-label="Larger text">A+</button></span></div>
-  <div class="guides theme" role="group" aria-label="Theme"><button data-theme-pick="system">Phone setting</button><button data-theme-pick="light">Light</button><button data-theme-pick="dark">Dark</button></div>
-  <p class="szreset"><button class="link" id="sz-reset">Reset text size</button></p>
-  <div id="install">
-    <h3>Add to home screen</h3>
+  <div class="sethead"><h2 id="settings-title">Settings</h2><form method="dialog"><button class="xbtn" aria-label="Close settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form></div>
+  <section class="setgroup" aria-labelledby="set-display">
+    <h3 id="set-display">Display</h3>
+    <div class="setrow sizerow"><span>Text size</span><span class="sizebtns"><button class="btn" id="sz-minus" aria-label="Smaller text">A−</button> <output id="sz-val"></output> <button class="btn" id="sz-plus" aria-label="Larger text">A+</button></span></div>
+    <p class="szreset"><button class="link" id="sz-reset">Reset text size</button></p>
+    <p class="setlabel" id="theme-label">Colours</p>
+    <div class="guides theme" role="group" aria-labelledby="theme-label"><button data-theme-pick="system">Phone setting</button><button data-theme-pick="light">Light</button><button data-theme-pick="dark">Dark</button></div>
+  </section>
+  <section class="setgroup" id="install" aria-labelledby="set-offline">
+    <h3 id="set-offline">Offline and home screen</h3>
     <p><button type="button" class="btn primary" hidden>Install STGkit</button></p>
-    <p class="muted">iPhone: in Safari, tap Share, then Add to Home Screen. Android: in Chrome, open the menu, then Add to Home screen or Install app.</p>
     <p class="muted">The app works offline after the first visit. Original guideline pages work offline once opened.</p>
-  </div>
-  <p class="muted" id="version" aria-live="polite"></p>
-  <p><a href="#/about" id="about-link">Sources, review status and about</a></p>
-  <form method="dialog"><button class="btn">Done</button></form>
+    <p class="muted">iPhone: in Safari, tap Share, then Add to Home Screen. Android: in Chrome, open the menu, then Add to Home screen or Install app.</p>
+  </section>
+  <section class="setgroup" aria-labelledby="set-about">
+    <h3 id="set-about">About</h3>
+    <p class="muted" id="version" aria-live="polite"></p>
+    <p><a href="#/about" id="about-link">Sources, review status and about</a></p>
+  </section>
+  <form method="dialog" class="setdone"><button class="btn primary">Done</button></form>
 </dialog>
 <dialog id="emergencies" aria-label="Emergencies">
   <h2>Emergencies</h2>
