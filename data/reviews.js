@@ -92,6 +92,8 @@ for (const [id, open] of Object.entries({
  "neuraxial-anticoagulants": "Page 12.14 restarts warfarin once the epidural catheter is out, and also checks INR daily while a catheter is in.",
  "leg-ulcers": "Page 4.11 prints \"avoid pressure elevation and compression\" for arterial insufficiency, which is ambiguous."
 })) REVIEWS[id] = { ...REVIEWS[id], open: [REVIEWS[id].open, open].filter(Boolean).join(' ') };
+// Sections that had no topic, added 1 January 2027 (register row 82).
+for (const id of ['phc-not-growing', 'icu-medicines-poisoning']) REVIEWS[id] = checked('2027-01-01', 'written on 1 January 2027 from the cited sections of the 21 December 2026 book, and every step checked against them', '');
 
 // Clinician sign-offs. Only a named person may be recorded here, only when they have said which topic they reviewed.
 // 'topic-id': { by: 'Dr Name Surname', date: 'YYYY-MM-DD', edition: '<edition text of the guide on that date>' }

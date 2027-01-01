@@ -64,6 +64,16 @@ export const EXCERPTS = {
   ],
   "bytes": 256856
  },
+ "icu-medicines-poisoning": {
+  "file": "excerpts/icu-medicines-poisoning.pdf",
+  "pages": [
+   711,
+   712,
+   744,
+   745
+  ],
+  "bytes": 228622
+ },
  "hbv-hcc-caregivers": {
   "file": "excerpts/hbv-hcc-caregivers.pdf",
   "pages": [

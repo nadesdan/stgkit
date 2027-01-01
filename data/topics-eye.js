@@ -56,14 +56,15 @@ export const EYE_TOPICS = [
     },
   }),
   topic('uveitis-cmv-retinitis', 'Uveitis and CMV retinitis', {
-    extra: ['posterior', 'cmv'],
-    abbreviations: ['CMV'], aliases: ['iritis', 'cytomegalovirus eye'],
+    extra: ['posterior', 'cmv', 'infectious'],
+    abbreviations: ['CMV', 'VDRL', 'PCR'], aliases: ['iritis', 'cytomegalovirus eye', 'infectious uveitis'],
     symptoms: ['photophobia', 'floaters', 'visual loss in HIV'],
     keywords: ['atropine', 'dexamethasone', 'prednisone', 'valganciclovir', 'methotrexate'],
     summary: 'Exclude infection; refer all.',
     sections: {
-      assessment: [u('CD4 under 100 with floaters or visual loss: CMV retinitis (loss is permanent).', 'cmv'), s('Screen for TB, syphilis, toxoplasma, herpes.')],
+      assessment: [u('CD4 under 100 with floaters or visual loss: CMV retinitis (loss is permanent).', 'cmv'), s('Investigate for infection, guided by the history and signs: chest X-ray for TB, VDRL for syphilis, and PCR for toxoplasma, HSV or HZV, and bartonella (cat-scratch).', 'infectious')],
       management: [
+        s('Infectious uveitis: treat the eye as for the systemic infection. Once the infection is treated, residual inflammation can be treated with adjuvant anti-inflammatory therapy.', 'infectious'),
         u('Limited CMV retinitis: valganciclovir 900 mg 12-hourly 3 weeks, then daily until CD4 above 100 (at least 3 months); FBC weekly during induction, then monthly; avoid zidovudine; start ART at 2 weeks.', 'cmv'),
         s('Anterior uveitis: atropine 1% 12-hourly and dexamethasone 0.1% 4–6-hourly drops.'),
         s('Posterior or panuveitis (non-infective): atropine 1% drops 12-hourly plus prednisone 1 mg/kg daily (maximum 80 mg). Flare: 1 week, then taper over 3–6 weeks. Chronic: no longer than 1 month, then taper every 1–2 weeks. Specialist methotrexate with folic acid.', 'posterior'),

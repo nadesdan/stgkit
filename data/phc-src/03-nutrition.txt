@@ -37,6 +37,21 @@ E No weight gain, oedema, danger signs or developmental delay.
 E MAM: refer all children except those whose problem is too little food (refer those to a social worker, if available); also no response or severe malnutrition.
 E@3.2.1.2 Uncomplicated SAM: refer if supplements or follow-up are impossible.
 
+= phc-not-growing | Not growing well (growth faltering) | Nutrition and blood | 3.2.3
+~ failure to thrive; growth faltering; poor weight gain | weight loss; flat growth curve
+> Find the cause, counsel on feeding, give a multivitamin, deworm and vitamin A, follow up monthly.
+A Poor weight gain (flat curve or weight loss) on the Road to Health booklet, or low weight for age with WHZ above -2.
+A A premature baby growing parallel to or better than the z-score line is not in this group.
+A Causes: too little food, malabsorption, chronic disease, TB or HIV. Assess feeding and the child, test for HIV and TB, exclude anaemia.
+M Counsel on feeding; give supplements unless there is a correctable cause; bring immunisations up to date.
+M 0–6 months: breastfeed only, at least 8 times in 24 hours. 6–12 months: keep breastfeeding, start iron-rich foods at 6 months, 2 meals a day at 6–8 months rising to 5 small meals by 12 months; add margarine, fat or oil to porridge.
+M 12 months–2 years: keep breastfeeding (if not, 2 cups of full cream milk a day), protein daily, fruit or vegetables twice a day. 2–5 years: family food 3 times a day and 2 snacks.
+M Multivitamin daily.
+M Worms: mebendazole 100 mg 12 hourly for 3 days at 1–2 years, 500 mg once at over 2–5 years; or albendazole 200 mg once at 1–2 years, 400 mg once from 2 years. Neither treats tapeworm.
+M Vitamin A 6 monthly: 100 000 units at 6–11 months, 200 000 units at 12 months–5 years.
+F Follow up monthly; once responding, every two months. Refer for social assistance if needed.
+E No response, severe malnutrition, or any child whose problem is not too little food. Too little food: refer to a social worker if available.
+
 = phc-obesity | Overweight and obesity | Nutrition and blood | 3.3
 ~ BMI | weight gain
 > Diet, activity and screening for risk.
