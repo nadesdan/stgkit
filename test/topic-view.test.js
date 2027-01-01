@@ -4,7 +4,7 @@ import { ALL_TOPICS, findTopic } from '../data/guides.js';
 import { STEP_MARKS } from '../data/step-marks.js';
 import { doseParts, stepText, urgentHtml, sectionsHtml } from '../js/topic-view.js';
 
-// Each medicine or sentence starts its own line, so it counts as a new word.
+// Each medicine or sentence is its own span, so it counts as a new word.
 const words = (html) => html.replace(/<span class="rx/g, ' $&').replace(/<[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 // The words and numbers of a step. A dose line may move a route behind its amount and drop a comma, so order and punctuation are left out.
 const tokens = (s) => s.toLowerCase().split(/\s+/).map((x) => x.replace(/^[,.;:]+|[,.;:]+$/g, '')).filter(Boolean).sort().join(' ');

@@ -23,21 +23,25 @@ export function doseParts(words) {
 
 const aside = (html) => html.replace(/\([^()]*\)/g, '<span class="aside">$&</span>');
 
-// A step that names a medicine and its amount starts each medicine and each sentence on its own line.
+// A step that names a medicine and its amount reads as running text, with the medicine and dose set in bold.
 export function stepText(st) {
   const rows = doseLines(st.t);
   if (!rows) return hl(st.t);
-  // A name is capitalised where it opens a line, not where it continues one.
-  const cap = (s, pre) => (!pre || headsOwnLine(pre) || /^(or|and|with|plus|then)$/i.test(pre) ? s[0].toUpperCase() + s.slice(1) : s);
+  // The step reads as running text; only a new sentence starts a new line.
+  const ends = (r) => /[.!?]["')]?\s*$/.test(r.text || r.m || r.d || '');
+  const cls = (i) => (i && ends(rows[i - 1]) ? ' new' : '');
+  // Running text, so a name keeps the guideline's case unless it starts a sentence.
+  const opens = (i, pre) => !pre && (i === 0 || ends(rows[i - 1]));
+  const cap = (s, i, pre) => (opens(i, pre) ? s[0].toUpperCase() + s.slice(1) : s);
   const ownLine = (pre) => headsOwnLine(pre) && !isStepLabel(pre);
-  return `<span class="doses">${rows.map((r) => {
-    if (r.text) return `<span class="rx">${hl(r.text)}</span>`;
+  return `<span class="doses">${rows.map((r, i) => {
+    if (r.text) return `<span class="rx${cls(i)}">${hl(r.text)}</span>`;
     const { parts, rest } = doseParts(r.m);
     const pre = r.pre ? `<span class="when${ownLine(r.pre) ? '' : ' inline'}">${markTrailingJoin(hl(r.pre))} </span>` : '';
     const shown = parts.map((p) => (p[0] === '(' ? ` <span class="aside">${hl(p)}</span>` : ` <span class="part">${esc(p)}</span>`)).join('');
     // No space before punctuation or a unit that continues the dose, such as "/% burn".
-    return `<span class="rx med">${pre}<b class="name">${esc(cap(r.n, r.pre))}</b> <span class="how"><b class="amt">${esc(r.d)}</b>${shown}${!rest || /^[,.;:)/]/.test(rest) ? '' : ' '}${aside(hl(rest.trimStart()))}</span></span>`;
-  }).join('')}</span>`;
+    return `<span class="rx med${cls(i)}">${pre}<b class="name">${esc(cap(r.n, i, r.pre))}</b> <span class="how"><b class="amt">${esc(r.d)}</b>${shown}${!rest || /^[,.;:)/]/.test(rest) ? '' : ' '}${aside(hl(rest.trimStart()))}</span></span>`;
+  }).join(' ')}</span>`;
 }
 
 const list = (id, steps) => `<ul class="plain">${steps.map((st) => `<li class="${markOf(id, st)}">${stepText(st)}</li>`).join('')}</ul>`;

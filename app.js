@@ -11,6 +11,7 @@ import { toolWords, findTools } from './js/tool-search.js';
 import { splitResult } from './js/calc-result.js';
 import { newCase, openCase, addStep, goToStep, touchCase, caseLapsed, leaveTopic, step } from './js/flow-case.js';
 import { TOOL_LINKS, KID_TOOL_LINKS, PHC_TOOL_LINKS, FLOW_TOOLS } from './data/tool-links.js';
+import { findCalcMentions } from './js/calc-mentions.js';
 import { kidCalcs, PAEDS_GROUP, DOSE_GROUP, PHC_GROUP, PAEDS_DOSE_GROUP, PHC_DOSE_GROUP, DOSE_LINKS } from './js/kid-calc.js';
 import { parseHandover } from './js/handover.js';
 import { esc, hl, stepText, urgentHtml, sectionsHtml } from './js/topic-view.js';
@@ -866,6 +867,39 @@ function toolLinksHtml(id) {
   return toolButtons(Object.keys(links).filter((k) => links[k].includes(id)));
 }
 
+// Words in the topic that name a calculator ("SOFA calculator in Tools") open that calculator.
+function linkCalcMentions(root, topic) {
+  const links = { ...TOOL_LINKS, ...KID_TOOL_LINKS, ...PHC_TOOL_LINKS, ...DOSE_LINKS };
+  const linked = Object.keys(links).filter((k) => links[k].includes(topic.id));
+  const g = guideOf(topic);
+  const pool = Object.keys(g === 'adult' ? calcs : g === 'paeds' ? kidCalcs : allCalcs);
+  const names = Object.fromEntries(Object.entries(allCalcs).map(([k, c]) => [k, [c.title, SHORT[k]].filter(Boolean)]));
+  const skip = 'a, button, summary, h1, h2, h3, .toollinks';
+  const blocks = new Set();
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n; (n = walk.nextNode());) if (/calculator|converter/i.test(n.data) && !n.parentElement.closest(skip)) blocks.add(n.parentElement.closest('li, p, td, figcaption, dd') || n.parentElement);
+  for (const block of blocks) {
+    // The block's text, with each text node's place in it, so a link can run across highlighted words.
+    const nodes = []; let text = '';
+    const inner = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+    for (let n; (n = inner.nextNode());) if (!n.parentElement.closest(skip)) { nodes.push([n, text.length]); text += n.data; }
+    const at = (i, end) => { const hit = nodes.findLast(([n, o]) => (end ? o < i : o <= i) && i <= o + n.data.length); return hit && [hit[0], i - hit[1]]; };
+    for (const { start, end, key } of findCalcMentions(text, { linked, pool, names, topicId: topic.id }).reverse()) {
+      const a = at(start, false), b = at(end, true);
+      if (!a || !b) continue;
+      const range = document.createRange();
+      range.setStart(...a); range.setEnd(...b);
+      const link = document.createElement('a');
+      link.className = 'calclink'; link.href = `#/tools?open=${key}`;
+      link.setAttribute('aria-label', `Open calculator: ${SHORT[key] || allCalcs[key].title}`);
+      link.append(range.extractContents());
+      range.insertNode(link);
+      // A highlighted word split at its edge leaves an empty copy behind.
+      for (const side of [link.previousSibling, link.nextSibling]) if (side?.nodeType === 1 && !side.textContent) side.remove();
+    }
+  }
+}
+
 function viewTopic(topic, query) {
   pushRecent(topic.id);
   const ho = parseHandover(query, location.href.split('#')[0]);
@@ -890,6 +924,7 @@ function viewTopic(topic, query) {
     b.setAttribute('aria-expanded', String(on));
     $app.querySelector(`#p-${b.dataset.sec}`).hidden = !on;
   };
+  linkCalcMentions($app, topic);
   $app.querySelector('#mark').onclick = () => { toggleMark(topic.id); viewTopic(topic, query); };
   bindReport(topic);
 }

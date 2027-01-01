@@ -1,4 +1,4 @@
-:root{--bg:#f6f8f9;--card:#fff;--surface:#fff;--ink:#14212b;--mute:#5a6b77;--line:#d9e1e6;--brand:#0b5c6b;--brand-ink:#fff;--urgent:#b3261e;--urgent-bg:#fdecea;--ok:#1b6e3c;--warn:#8a5a00;--warn-bg:#fff4dc;--r:12px}
+:root{--bg:#f6f8f9;--card:#fff;--surface:#fff;--ink:#14212b;--mute:#5a6b77;--line:#d9e1e6;--brand:#0b5c6b;--brand-ink:#fff;--urgent:#b3261e;--urgent-bg:#fdecea;--ok:#1b6e3c;--warn:#8a5a00;--warn-bg:#fff4dc;--band:#e6eff2;--r:12px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font:1rem/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);padding-bottom:env(safe-area-inset-bottom)}
@@ -114,7 +114,7 @@ details.orig[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.6r
 
 /* dark mode (ward at night) */
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0f171d;--card:#16222a;--surface:#16222a;--ink:#e6eef2;--mute:#9db0bb;--line:#2b3b45;--brand:#4fb3c6;--brand-ink:#06242b;--urgent:#ff8a80;--urgent-bg:#3a1714;--ok:#6fd49a;--warn:#f0c36a;--warn-bg:#2f2610}
+  :root{--bg:#0f171d;--card:#16222a;--surface:#16222a;--ink:#e6eef2;--mute:#9db0bb;--line:#2b3b45;--brand:#4fb3c6;--brand-ink:#06242b;--urgent:#ff8a80;--urgent-bg:#3a1714;--ok:#6fd49a;--warn:#f0c36a;--warn-bg:#2f2610;--band:#223641}
   .top,.top nav{color:#06242b}
   .brand,.top nav a{color:#06242b}
   .top nav a[aria-current=page]{background:rgba(0,0,0,.18)}
@@ -257,11 +257,10 @@ details.orig[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.6r
 .caution img{display:block;width:100%;height:auto;background:#fff;border-radius:6px;margin:.3rem 0}
 
 .doses{display:inline}
-.rx{display:block;margin:0 0 .3rem}
-.rx+.rx>.when:not(.inline){margin-top:.7rem}
-.rx:last-child{display:inline}
-.when{display:block}
-.when.inline{display:inline}
+.rx{display:inline}
+/* A new sentence starts a new line; inside a sentence, medicine, dose and words run on and wrap as text. */
+.rx.new::before{content:"";display:block;height:.3rem}
+.when{display:inline}
 mark.dose,.amt{color:var(--brand)}
 .join{display:inline-block;font-size:.72em;font-weight:800;line-height:1.5;text-transform:uppercase;letter-spacing:.04em;padding:0 .4em;border-radius:6px;background:var(--warn-bg);color:var(--warn);border:1px solid currentColor}
 mark.dose,.amt{white-space:nowrap}
@@ -503,6 +502,17 @@ main:focus{outline:none}
 #results .grp button::before{color:var(--mute);font-size:.8rem}
 #results .grp .n{font-size:.8rem;color:var(--mute)}
 #results>li:last-child,#results>.grp:last-child button{border-bottom:0}
+/* Chapter headings read as headings: a shaded band, heavier and larger text, a brand-coloured marker.
+   The topics under an open chapter are indented and lighter, so they read as its contents. */
+#results .grp button{min-height:48px;padding:.45rem .8rem;background:var(--band);font-size:1.05rem;font-weight:700;border-bottom:1px solid var(--line)}
+#results .grp button::before{content:'';flex:none;width:0;height:0;border-style:solid;border-width:.36rem 0 .36rem .5rem;border-color:transparent transparent transparent var(--brand);margin:0 .15rem 0 .1rem;transition:transform .15s}
+#results .grp button[aria-expanded=true]::before{content:'';transform:rotate(90deg)}
+#results .grp button[aria-expanded=true]{box-shadow:inset 4px 0 0 var(--brand)}
+#results .grp .n{flex:none;min-width:1.9rem;padding:.05rem .45rem;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mute);font-size:.8rem;font-weight:600;text-align:center}
+#results .grp~.item{padding-left:1.1rem}
+#results .grp~.item .rt strong{font-weight:400}
+#results .grp+.grp button{border-top:0}
+@media (prefers-reduced-motion:reduce){#results .grp button::before{transition:none}}
 #results .empty{padding:1rem .8rem}
 #results :focus-visible{outline-offset:-3px}
 
@@ -548,9 +558,7 @@ main:focus{outline:none}
 .acc .body{padding:0 .9rem .5rem}
 .acc .fig{border:0;padding:0 0 .5rem;margin:0}
 /* name and dose share a line where they fit; route, frequency and duration are set apart by thin rules */
-.rx.med,.rx.med:last-child{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.45rem;margin:.1rem 0 .3rem}
-.rx.med>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
-.rx.med .when:not(.inline){flex:1 0 100%}
+.rx.med{overflow-wrap:anywhere}
 .part{font-weight:600}
 .part::before{content:"";display:inline-block;width:1px;height:.85em;margin:0 .45em 0 .2em;background:var(--mute);opacity:.6;vertical-align:-.05em}
 .toollinks{gap:.4rem;margin:.6rem 0}
@@ -573,3 +581,9 @@ main:focus{outline:none}
   .tabs a{padding:.55rem .55rem}
   .fig mark.dose,.plain mark.dose,.plain .amt{white-space:normal}
 }
+
+/* A drop-down sits under its label at full width, so a long label is never covered by it. */
+.calc label.pick,#toolpop .calc label.pick{display:flex;flex-direction:column;align-items:stretch;gap:.3rem;margin:.75rem 0}
+.calc label{overflow-wrap:anywhere}
+/* Words in a topic that name a calculator open it. */
+.calclink{color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:.15em;padding:.15em 0}
