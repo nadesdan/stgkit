@@ -95,6 +95,36 @@ for (const [id, open] of Object.entries({
 // Sections that had no topic, added 1 January 2027 (register row 82).
 for (const id of ['phc-not-growing', 'icu-medicines-poisoning']) REVIEWS[id] = checked('2027-01-01', 'written on 1 January 2027 from the cited sections of the 21 December 2026 book, and every step checked against them', '');
 
+// Points from the "For a doctor to check" list in PROGRESS.md, added 1 January 2027 so that each one shows on its
+// topic page until a doctor decides it. Each says what the STG prints; none is a decision.
+for (const [id, open] of Object.entries({
+  'surgical-prophylaxis': 'The surgical prophylaxis table (chapter 11) lists "Craniotomy procedures" under plastic and reconstructive surgery, which looks wrong; that row is left out of the app.',
+  lupus: 'Section 13.6 prints prednisone 2 mg/kg daily as the starting dose and a warfarin target INR of 3 to 4 for antiphospholipid syndrome; both are higher than usual and are shown as written.',
+  'perioperative-pain': 'Section 12.4 prints a total maximum of 10 mg IV morphine; shown as written.',
+  'abnormal-uterine-bleeding': 'Section 5.2 prints norethisterone 15 mg 8-hourly on days 5 to 26, which is very high; that dose is left out of the app until it is confirmed.',
+  'antenatal-problems': 'Section 6.1 gives ferrous sulfate twice daily for iron prophylaxis in pregnancy, and section 2.1.1 gives it daily.',
+  eclampsia: 'Section 6.4.2 gives an IM magnesium maintenance regimen with no IM loading dose, only 4 g IV.',
+  'opioid-withdrawal': 'Section 15.8.2 prints tramadol 200 mg 12-hourly for 14 days, a high dose; shown as written.',
+  'acute-pancreatitis': 'Section 1.1.6 prints a total maximum of 10 mg morphine, which seems low for ongoing pain; shown as written.',
+  'icu-sepsis': 'Table 23.6 (SOFA) prints 10 to 11 for 2 points on the coma scale (12 is missing; the app uses 10 to 12), and the bilirubin column unit label looks swapped.',
+  'icu-antibiotics': 'Table 23.7 lists extended-infusion meropenem as 6-hourly.',
+  'icu-analgesia-sedation': 'The fentanyl and ketamine rows in table 23.2 are garbled, and their very-low-dose note is left out of the app.',
+  'pulmonary-embolism': 'Section 2.8.2 gives the warfarin-to-rivaroxaban INR threshold with a unit (mmol/L); the app writes it without a unit.',
+  'cardiac-drug-inh-poisoning': 'Section 19.11 calls high-dose insulin therapy a mainstay but prints no dose.',
+  'organophosphate-pesticide': 'Section 19.18.2 prints the atropine infusion sentence garbled ("10 to %"); the app uses the worked example, 10 to 20% an hour.',
+  'diabetes-type2': 'Sections 8.5.1 and 7.1.1 give different maximum metformin doses with eGFR below 60.',
+  ckd: 'Sections 8.5.1 and 7.1.1 give different maximum metformin doses with eGFR below 60.',
+  hypernatraemia: 'Section 7.2.4 has a garbled caution ("each increase in TBW of 1 mmol raises sodium 1 mmol/L"); it is left out of the app.',
+  hypocalcaemia: 'Section 8.10 gives calcium gluconate "15 mg/kg = weight × 1.7 mL", which only works if 15 mg/kg means elemental calcium.',
+  'art-monitoring': 'Table 10.2 writes the dolutegravir creatinine rise as under 30 mmol/L, probably meaning µmol/L.',
+  'tick-bite-fever': 'In pregnancy the STG gives doxycycline for 2 days before azithromycin.',
+  'shock-cardiogenic-neurogenic': 'The dobutamine table in 20.12.3 labels a row 2 mcg/kg/min but gives the values for 2.5 mcg/kg/min.',
+  burns: 'The STG does not say when the first 8 hours of fluid start: from the burn or from arrival.',
+  hypertension: 'The STG flowchart (Figure 3.2) and its text differ on when to start two medicines, and severe hypertension is written as both 180/110 and 180/100.',
+  'infective-endocarditis': 'Where ceftriaxone belongs in the treatment of enterococcal endocarditis is unclear in the STG.',
+  'bradycardia-heart-block': 'The STG gives morphine 10 to 15 mg IM before pacing and adrenaline 0.5 mg IV for heart block; both look high and are shown as written.',
+})) REVIEWS[id] = { ...REVIEWS[id], open: [REVIEWS[id]?.open, open].filter(Boolean).join(' ') };
+
 // Clinician sign-offs. Only a named person may be recorded here, only when they have said which topic they reviewed.
 // 'topic-id': { by: 'Dr Name Surname', date: 'YYYY-MM-DD', edition: '<edition text of the guide on that date>' }
 export const SIGNOFFS = {};
