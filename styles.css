@@ -584,3 +584,9 @@ main:focus{outline:none}
   .tabs a{padding:.55rem .55rem}
   .fig mark.dose,.plain mark.dose,.plain .amt{white-space:normal}
 }
+
+/* A drop-down sits under its label at full width, so a long label is never covered by it. */
+.calc label.pick,#toolpop .calc label.pick{display:flex;flex-direction:column;align-items:stretch;gap:.3rem;margin:.75rem 0}
+.calc label{overflow-wrap:anywhere}
+/* Words in a topic that name a calculator open it. */
+.calclink{color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:.15em;padding:.15em 0}
