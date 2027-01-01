@@ -917,6 +917,7 @@ function viewTopic(topic, query) {
     ${headerHtml(topic, 'summary')}
     <p class="muted lead">${hl(topic.summary)}</p>
     ${cautionsHtml(topic.id)}
+    ${openHtml(topic)}
     ${urgentHtml(topic)}
     ${toolLinksHtml(topic.id)}
     ${sectionsHtml(topic, (topic.figures || []).map(figureHtml).join(''))}
@@ -1196,6 +1197,12 @@ function patientBox() {
   el.repaint = paint;
   paint();
   return el;
+}
+
+// A point where the guideline is unclear, contradicts itself or is silent, shown on the page until a doctor decides it.
+function openHtml(topic) {
+  const { open } = reviewState(topic, GUIDES[guideOf(topic)].edition);
+  return open ? `<div class="openq" role="note" aria-label="Open question"><h2>Waiting for a doctor's decision</h2><p>${esc(open)}</p><p class="muted">Check the printed guideline page before acting on this point.</p></div>` : '';
 }
 
 function reviewHtml(topic) {

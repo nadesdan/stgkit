@@ -35,6 +35,7 @@ Emergencies, respiratory, infections, endocrine, neurology, renal, then the rest
 - Chapter 2 Blood: `data/topics-blood.js` (9 topics), calculators ivIron, enoxaparin; specialty Haematology; 125 tests pass; browser-checked at 375 px. Next: critical care ch 23, then 1, 15, 5, 6, 4, 12, 13, 17, 18, 21, 24, 25, 26.
 
 ## For a doctor to check
+Each point below now shows on its topic page as "Waiting for a doctor's decision" and is listed in `docs/DECISIONS.md` (1 January 2027).
 - Surgical prophylaxis table (ch 11): the plastic and reconstructive surgery row lists 'Craniotomy procedures', which looks wrong; left out of the app.
 - Lupus (13.6): prednisone 2 mg/kg daily initial dose is higher than usual; antiphospholipid warfarin target INR 3 to 4 is higher than usual. Reproduced as written.
 - Perioperative morphine (12.4): total maximum 10 mg IV; reproduced as written.

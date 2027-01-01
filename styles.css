@@ -616,3 +616,10 @@ main:focus{outline:none}
 #settings .theme button{font-size:.9rem;min-height:44px}
 #settings .setdone{margin-top:.6rem}
 #settings .setdone .btn{width:100%}
+
+/* An open question on a topic: amber, between the cautions and the urgent actions. */
+.openq{border:1px solid var(--line);border-left:5px solid #c98a00;border-radius:var(--r);background:var(--warn-bg);padding:.5rem .9rem;margin:.6rem 0}
+.openq h2{margin:0 0 .2rem;font-size:.95rem;color:var(--warn)}
+.openq p{margin:.2rem 0}
+.openq .muted{font-size:.85rem}
+@media print{.openq{border:1px solid #000;background:none}}
