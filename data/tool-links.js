@@ -57,3 +57,18 @@ export const PHC_TOOL_LINKS = {
   phcSeizure: ['phc-status-epilepticus'],
   phcBurns: ['phc-burns'],
 };
+
+// Calculators offered at the end of a guided flow, by ending. Only where that ending itself gives the dose or the sum,
+// so a calculator never appears where its medicine is not advised.
+export const FLOW_TOOLS = {
+  h_shock: ['dobutamine'],
+  h_cpap: ['gtn'],
+  t_ccf: ['gtn'],
+  pe_warf: ['enoxaparin'],
+  p_wait: ['nac'],
+  p_treat: ['nac'],
+  p_late: ['nac'],
+  o_op: ['atropineOp'],
+  st_early: ['alteplase'],
+  d_not: ['osmolality'],
+};
