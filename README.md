@@ -38,6 +38,9 @@ Run `npm run check:updates` to see whether NDoH has published anything since the
 2. Reviewer records name and date in a review log (add `review:{by,date}` to the topic). See `REVIEW-CHECKLIST.md`.
 3. Run `npm run check:links:strict` and `npm test`; both must pass before release.
 
+## Versions
+`npm run build:sw` names the version after a hash of the app's files, writes it to `js/version.js` (cached with the app) and writes `version.json` (git-ignored, never cached) with the version, build time and commit. Settings and About show the version on the device and ask the site's `version.json` whether a newer one is out, with a button to load it. So run `npm run build:sw` last before `vercel --prod`, as the release steps already do.
+
 ## Layout
 `js/` pure engines (flow, search, calculators, handover) · `data/` topics, flows, doses, figures, sources, EML · `apc/` separate demo app · `test/` · `tools/` build scripts · `excerpts/` whole-page guideline excerpts
 

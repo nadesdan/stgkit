@@ -1,6 +1,7 @@
 guidelines/
 .tokensave/
 node_modules/
+version.json
 
 .vercel
 .env*

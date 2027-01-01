@@ -8,8 +8,3 @@ export function initInstall(box) {
   addEventListener('appinstalled', () => { box.hidden = true; });
   button.onclick = async () => { if (!prompt) return; await prompt.prompt(); prompt = null; button.hidden = true; };
 }
-
-/** The offline cache carries the build name. */
-export async function buildName() {
-  try { return (await caches.keys()).find((k) => /^ahc-[0-9a-f]+$/.test(k)) || ''; } catch { return ''; }
-}
