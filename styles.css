@@ -1,4 +1,4 @@
-:root{--bg:#f6f8f9;--card:#fff;--surface:#fff;--ink:#14212b;--mute:#5a6b77;--line:#d9e1e6;--brand:#0b5c6b;--brand-ink:#fff;--urgent:#b3261e;--urgent-bg:#fdecea;--ok:#1b6e3c;--warn:#8a5a00;--warn-bg:#fff4dc;--r:12px}
+:root{--bg:#f6f8f9;--card:#fff;--surface:#fff;--ink:#14212b;--mute:#5a6b77;--line:#d9e1e6;--brand:#0b5c6b;--brand-ink:#fff;--urgent:#b3261e;--urgent-bg:#fdecea;--ok:#1b6e3c;--warn:#8a5a00;--warn-bg:#fff4dc;--band:#e6eff2;--r:12px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font:1rem/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);padding-bottom:env(safe-area-inset-bottom)}
@@ -114,7 +114,7 @@ details.orig[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.6r
 
 /* dark mode (ward at night) */
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0f171d;--card:#16222a;--surface:#16222a;--ink:#e6eef2;--mute:#9db0bb;--line:#2b3b45;--brand:#4fb3c6;--brand-ink:#06242b;--urgent:#ff8a80;--urgent-bg:#3a1714;--ok:#6fd49a;--warn:#f0c36a;--warn-bg:#2f2610}
+  :root{--bg:#0f171d;--card:#16222a;--surface:#16222a;--ink:#e6eef2;--mute:#9db0bb;--line:#2b3b45;--brand:#4fb3c6;--brand-ink:#06242b;--urgent:#ff8a80;--urgent-bg:#3a1714;--ok:#6fd49a;--warn:#f0c36a;--warn-bg:#2f2610;--band:#223641}
   .top,.top nav{color:#06242b}
   .brand,.top nav a{color:#06242b}
   .top nav a[aria-current=page]{background:rgba(0,0,0,.18)}
@@ -503,6 +503,17 @@ main:focus{outline:none}
 #results .grp button::before{color:var(--mute);font-size:.8rem}
 #results .grp .n{font-size:.8rem;color:var(--mute)}
 #results>li:last-child,#results>.grp:last-child button{border-bottom:0}
+/* Chapter headings read as headings: a shaded band, heavier and larger text, a brand-coloured marker.
+   The topics under an open chapter are indented and lighter, so they read as its contents. */
+#results .grp button{min-height:48px;padding:.45rem .8rem;background:var(--band);font-size:1.05rem;font-weight:700;border-bottom:1px solid var(--line)}
+#results .grp button::before{content:'';flex:none;width:0;height:0;border-style:solid;border-width:.36rem 0 .36rem .5rem;border-color:transparent transparent transparent var(--brand);margin:0 .15rem 0 .1rem;transition:transform .15s}
+#results .grp button[aria-expanded=true]::before{content:'';transform:rotate(90deg)}
+#results .grp button[aria-expanded=true]{box-shadow:inset 4px 0 0 var(--brand)}
+#results .grp .n{flex:none;min-width:1.9rem;padding:.05rem .45rem;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mute);font-size:.8rem;font-weight:600;text-align:center}
+#results .grp~.item{padding-left:1.1rem}
+#results .grp~.item .rt strong{font-weight:400}
+#results .grp+.grp button{border-top:0}
+@media (prefers-reduced-motion:reduce){#results .grp button::before{transition:none}}
 #results .empty{padding:1rem .8rem}
 #results :focus-visible{outline-offset:-3px}
 
