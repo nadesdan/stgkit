@@ -41,12 +41,12 @@ export const EXTRA_TOPICS = [
     summary: 'Confirm and refer.',
     sections: {
       assessment: [
-        s('Testosterone: morning (08:00–09:00) total level; exclude alcohol, B12 lack, uraemia, HIV.'),
+        s('Testosterone: morning (08:00–09:00) total level with LH, FSH and prolactin; repeat if borderline low; do not test during serious illness.'),
         s('Paget: isolated high alkaline phosphatase and typical X-ray.', 'paget'),
       ],
       management: [s('Paget: ibuprofen for arthritic pain; avoid high calcium diet when immobile.', 'paget')],
       escalation: [s('Refer all osteomalacia or rickets.', 'osteomalacia'), s('Refer all Paget disease.', 'paget')],
-      followup: [s('Night bone pain: think fracture or sarcoma.', 'paget')],
+      followup: [s('Paget bone pain is often worse at night; tell it apart from arthritic pain in joints near deformed bone (e.g. hip, knee) and from fracture or osteosarcoma pain.', 'paget')],
     },
   }),
   topic('mers', 'MERS coronavirus', 'Infectious disease', 'Infections', {
@@ -56,7 +56,12 @@ export const EXTRA_TOPICS = [
     summary: 'Isolate, notify, discuss with NICD.',
     sections: {
       assessment: [u('Fever, cough, breathlessness; may progress to ARDS and kidney failure. Notifiable.')],
-      management: [u('Isolate at all times; hand hygiene; safe disposal.')],
+      management: [
+        u('Isolate at all times; hand hygiene; safe disposal.'),
+        u('Standard plus droplet precautions; airborne precautions for aerosol-generating procedures.'),
+        s('Disinfect with chloroxylenol, benzalkonium chloride or cetrimide; chlorhexidine is ineffective.'),
+        s('Treatment is supportive; no antivirals or vaccines.'),
+      ],
       escalation: [u('Discuss all suspected cases and contacts with the virologist or infectious disease specialist or NICD before any transfer.')],
       followup: [s('Record and follow up contacts; check current national guidance.')],
     },

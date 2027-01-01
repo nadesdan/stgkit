@@ -3,7 +3,8 @@
 > Short course of analgesia; look for fever or systemic illness.
 A No swelling or heat; in children with flitting pain think rheumatic fever.
 M Heat, exercise once better, weight loss.
-M Paracetamol (child 10–15 mg/kg 6 hourly), methyl salicylate ointment.
+M Paracetamol: adult 500 mg–1 g 4–6 hourly as needed (maximum 4 g in 24 hours); child 10–15 mg/kg 6 hourly. Methyl salicylate ointment.
+M Treat for 1 week (maximum 2 weeks) if no new signs develop.
 E Child with pain 1 week, adult over 2 weeks, severe, recurrent, fever or several joints.
 
 = phc-rheumatoid | Rheumatoid arthritis | Joints | 14.2
@@ -11,10 +12,11 @@ E Child with pain 1 week, adult over 2 weeks, severe, recurrent, fever or severa
 > Refer early for disease-modifying treatment.
 x rheumatoid-arthritis
 A Stiffness over 30 minutes, joint swelling, tender squeeze of hands or feet.
-M While waiting (doctor initiated): ibuprofen 400 mg 8 hourly.
+M While waiting (doctor initiated): ibuprofen 400 mg 8 hourly with or after a meal, for no longer than 3–6 months; relatively contraindicated if eGFR below 60.
+M No NSAID in pregnancy or breastfeeding.
 M NSAIDs contraindicated: prednisone 7.5 mg daily for up to 2 weeks.
 M Over 65, ulcer history, warfarin, aspirin or steroids: add lansoprazole 30 mg.
-E Refer all; urgently for severe disease outside the joints.
+E Refer all early, and known patients with flares; urgently for severe disease outside the joints.
 
 = phc-septic-arthritis | Septic arthritis | Emergency | 14.3 | em
 ~ joint infection | hot swollen joint; fever
@@ -32,9 +34,10 @@ E! All patients.
 > NSAID early; allopurinol once the attack settles if indicated.
 x gout
 M Ibuprofen 400 mg 8 hourly for the attack; avoid aspirin.
+M No NSAID in pregnancy or breastfeeding.
 M NSAID unsuitable: prednisone 40 mg daily for 5 days (doctor prescribed).
 M@14.4.2 Urate lowering if 2 or more attacks a year, tophi, urate stones or nephropathy.
-M@14.4.2 After about 3 weeks: allopurinol 100 mg daily, up 100 mg monthly to urate below 0.35.
+M@14.4.2 After about 3 weeks: allopurinol 100 mg daily (doctor initiated), up 100 mg monthly to urate below 0.35 mmol/L; give doses above 300 mg in divided doses.
 M@14.4.2 Elderly or renal impairment: start 50 mg.
 E Kidney disease, doubt, secondary gout or no response.
 
@@ -43,7 +46,9 @@ E Kidney disease, doubt, secondary gout or no response.
 > Weight loss, exercise, paracetamol; short NSAID course if inflamed.
 x osteoarthritis-spondylo
 M Weight loss, exercise, walking stick, physiotherapy.
-M Paracetamol; once responding 500 mg 6–8 hourly.
-M Inflamed: ibuprofen 400 mg 8 hourly for 7 days (aspirin first, 30 minutes before).
-M High risk: add lansoprazole 30 mg.
-E Uncertain, intractable, suspected infection, or for joint replacement.
+M Paracetamol 500 mg–1 g 4–6 hourly as needed (maximum 4 g in 24 hours); once responding 500 mg 6–8 hourly.
+M No response to paracetamol and inflamed: add ibuprofen 400 mg 8 hourly with or after a meal, as needed for 7 days; use with caution in heart, gut or kidney disease.
+M On aspirin for heart risk: take aspirin 30 minutes before the first morning dose of ibuprofen.
+M No NSAID in pregnancy or breastfeeding.
+M Over 65, past peptic ulcer, or on warfarin, aspirin or corticosteroids: add lansoprazole 30 mg daily.
+E Uncertain diagnosis, intractable pain, recurrent episodes of pain with inflammation, suspected infection, or for joint replacement.

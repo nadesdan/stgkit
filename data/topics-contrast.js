@@ -21,7 +21,7 @@ export const CONTRAST_TOPICS = [
         s('High risk on metformin: omit for 48 hours after, and monitor creatinine.'),
       ],
       escalation: [u('Cardiopulmonary collapse: resuscitate.')],
-      followup: [s('Injury: creatinine up 25–50% or by more than 25 micromol/L.')],
+      followup: [s('Contrast kidney injury: creatinine up 25% or 50% from before contrast (definitions vary), or by more than 25 micromol/L.')],
     },
   }),
 ];

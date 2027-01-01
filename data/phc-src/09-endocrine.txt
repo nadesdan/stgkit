@@ -11,6 +11,8 @@ x diabetes-type1
 A Every visit: glucose, weight, BP. Yearly HbA1c before the hospital appointment.
 A HbA1c target below 7.0% for most; below 6.5% if young and low risk; below 7.5% if elderly or high risk.
 M Basal-bolus preferred: 0.6 units/kg a day, 40–50% as basal, rest split before meals.
+M Twice-daily premixed insulin: an option if unable to monitor glucose often (needs at least daily monitoring).
+M Insulin needs fall as kidney disease progresses.
 M Intermediate insulin at bedtime, not later than 22h00; short-acting 30 minutes before meals.
 M No oral anti-diabetic medicines. Rotate injection sites.
 F Basal-bolus: check glucose 3-4 times daily.
@@ -22,11 +24,12 @@ E All patients.
 x diabetes-type2
 A Diagnose: symptoms with random glucose 11.1 mmol/L or more, or fasting 7.0 or more. Without symptoms, 2 tests on separate days.
 A Every visit: glucose, weight, BP. Yearly: creatinine and eGFR, urine protein, HbA1c, eyes, feet.
-A HbA1c target below 7.0% for most; below 6.5% young low risk; below 7.5% elderly or high risk. BP 140/90 or lower.
+A HbA1c target below 7.0% for most; below 6.5% young low risk; below 7.5% elderly or high risk. BP between 120/70 and 140/90.
 M Metformin 500 mg daily with meals, titrate to a maximum of 850 mg 8 hourly.
-M Metformin: eGFR 30–45 maximum 1 g a day; below 30 stop. Not with severe liver disease or uncontrolled heart failure.
+M Metformin: eGFR 30–45 maximum 1 g a day; below 30 stop. Not with severe liver disease, uncontrolled heart failure or significant respiratory compromise.
 M Step 2: glimepiride daily with breakfast, up by 1 mg weekly (usual 4 mg, maximum 8 mg); preferred in the elderly.
-M Or glibenclamide 2.5 mg, maximum 15 mg; avoid in the elderly. No sulphonylurea if eGFR below 60.
+M Or glibenclamide 2.5 mg daily with breakfast, maximum 15 mg daily; from 7.5 mg a day divide into 2 doses, larger in the morning; avoid in the elderly.
+M No sulphonylurea if eGFR below 60, in pregnancy or with severe liver impairment.
 M Step 3 (doctor): bedtime insulin 10 units, up by 2–4 units weekly; or biphasic 0.3 units/kg a day, two thirds before breakfast. Stop sulphonylurea, keep metformin.
 E! Same day: acidotic breathing, dehydration, vomiting with abdominal pain, ketonuria over 1+, glucose over 25, gangrene, sudden visual loss, serious infection.
 E Non-urgent: pregnancy, failure on insulin, eGFR below 30, heart or cerebrovascular disease, refractory hypertension, worsening vision.
@@ -87,6 +90,7 @@ E Non-urgent: claudication or ulcer not responding.
 > Screen yearly; ACE inhibitor, BP and glucose control.
 x ckd
 A Yearly dipstix; if negative, albumin to creatinine ratio. Above 3 mg/mmol is nephropathy.
+A Yearly serum creatinine and eGFR.
 M Enalapril 5 mg 12 hourly, up to 20 mg a day; potassium at baseline, within 1 month and yearly.
 M BP below 140/90, HbA1c below 7.5%, protein below 0.8 g/kg a day, stop smoking.
 E Specialist when eGFR below 30 or symptomatic.
@@ -95,7 +99,9 @@ E Specialist when eGFR below 30 or symptomatic.
 ~ statin in diabetes | high triglycerides
 > Statin by age, duration and complications.
 x dyslipidaemia
-M Statin (e.g. simvastatin 10 mg at night) if over 40, diabetes over 10 years, cardiovascular disease, eGFR below 60, or type 1 with microalbuminuria.
+M Statin (e.g. simvastatin 10 mg at night): type 2 diabetes if over 40, diabetes over 10 years, cardiovascular disease or eGFR below 60; type 1 with microalbuminuria.
+M Under 40 years: risk assess as for dyslipidaemia.
+M Statin on protease inhibitors or amlodipine: see Section 4.1 (prevention of ischaemic heart disease).
 E Refer random cholesterol above 7.5 or fasting triglycerides above 10 mmol/L.
 
 = phc-hypothyroidism | Hypothyroidism, adult | Endocrine | 9.6.3

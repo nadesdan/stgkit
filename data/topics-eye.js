@@ -14,8 +14,8 @@ export const EYE_TOPICS = [
       assessment: [u('Severe pain, hazy cornea, fixed semi-dilated pupil, hard eye.')],
       management: [
         u('Acetazolamide 500 mg now, then 250 mg 6-hourly, plus timolol 0.25–0.5% 12-hourly; treat pain and nausea.'),
-        u('Failing that (short term): mannitol 20% 1.5–2 g/kg over 30–60 minutes, or oral glycerol 1 g/kg.'),
-        s('Open-angle: timolol or betaxolol drops; latanoprost if contraindicated or insufficient; then brimonidine, pilocarpine.', 'open'),
+        u('Failing that (short term): mannitol 20% 1.5–2 g/kg IV over 30–60 minutes, or oral glycerol 50% solution 1 g/kg as a single dose.'),
+        s('Open-angle: timolol or betaxolol drops; latanoprost if beta-blocker contraindicated or insufficient; then brimonidine; pilocarpine only with a specialist if no response.', 'open'),
       ],
       escalation: [u('Refer immediately to ophthalmology.')],
       followup: [s('All glaucoma is managed through an eye unit.', 'open')],
@@ -30,7 +30,7 @@ export const EYE_TOPICS = [
     sections: {
       assessment: [u('After eye surgery, penetrating injury or bacteraemia with pain and vision loss: endophthalmitis; blood or eye cultures.')],
       management: [
-        u('Endophthalmitis: refer at once. Specialist: intravitreal ceftazidime 2.25 mg and vancomycin 1 mg (plus ceftriaxone 2 g daily if blood-borne).'),
+        u('Endophthalmitis: refer at once. Specialist: intravitreal ceftazidime 2.25 mg and vancomycin 1 mg in separate syringes (plus ceftriaxone 2 g IV daily for 7 days if blood-borne).'),
         u('Penetrating injury prophylaxis or soft tissue spread: ciprofloxacin 750 mg 12-hourly 7 days.'),
         u('Bacterial ulcer: ciprofloxacin 0.3% drops hourly for 3 days, then 3–4-hourly; fungal: natamycin 5% (specialist).', 'ulcer'),
         s('Herpes simplex: aciclovir 400 mg five times daily 10–14 days. No steroid drops on a dendritic ulcer.', 'hsv'),
@@ -64,11 +64,11 @@ export const EYE_TOPICS = [
     sections: {
       assessment: [u('CD4 under 100 with floaters or visual loss: CMV retinitis (loss is permanent).', 'cmv'), s('Screen for TB, syphilis, toxoplasma, herpes.')],
       management: [
-        u('CMV: valganciclovir 900 mg 12-hourly 3 weeks, then daily until CD4 above 100 (at least 3 months); weekly FBC; start ART at 2 weeks.', 'cmv'),
+        u('Limited CMV retinitis: valganciclovir 900 mg 12-hourly 3 weeks, then daily until CD4 above 100 (at least 3 months); FBC weekly during induction, then monthly; avoid zidovudine; start ART at 2 weeks.', 'cmv'),
         s('Anterior uveitis: atropine 1% 12-hourly and dexamethasone 0.1% 4–6-hourly drops.'),
-        s('Posterior or panuveitis (non-infective): prednisone 1 mg/kg (maximum 80 mg) with taper; specialist methotrexate with folic acid.', 'posterior'),
+        s('Posterior or panuveitis (non-infective): atropine 1% drops 12-hourly plus prednisone 1 mg/kg daily (maximum 80 mg). Flare: 1 week, then taper over 3–6 weeks. Chronic: no longer than 1 month, then taper every 1–2 weeks. Specialist methotrexate with folic acid.', 'posterior'),
       ],
-      escalation: [u('All to ophthalmology.')],
+      escalation: [u('All to ophthalmology.'), s('Extensive or widespread CMV infection: infectious disease specialist.', 'cmv')],
       followup: [s('Monitor steroid harms.', 'posterior')],
     },
   }),

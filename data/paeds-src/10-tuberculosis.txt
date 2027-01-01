@@ -3,13 +3,14 @@
 > Investigate mother and baby; four drugs for 2 months, two for 4.
 x phc-tb-newborn
 A! Unwell TB-exposed neonate: refer or investigate urgently.
-M Rifampicin, isoniazid, pyrazinamide plus ethionamide (preferred) or ethambutol 2 months; then rifampicin, isoniazid 4 months.
+M Drug-susceptible pulmonary or extrapulmonary TB, not TBM, CNS or miliary TB: rifampicin, isoniazid, pyrazinamide plus ethionamide (preferred) or ethambutol 2 months; then rifampicin, isoniazid 4 months.
+M TBM, CNS or miliary TB: different regimen and doses; see TB meningitis and miliary TB.
 M Daily RHZ 75/50/150 tablets for 2 months, then the same number of RH 75/50 for 4 months. 3 to under 6 kg: half if under 3 months old, 1 if older. 6 to under 10 kg: 1 if under 6 months old, 2 if older.
 M Ethionamide 250 mg in 8 mL, daily: 2 mL at 3 to under 5 kg, 4 mL at 5 to under 8 kg, 6 mL at 8 to under 10 kg.
 M Or ethambutol 400 mg in 8 mL, daily: 3 to under 6 kg, 1 mL if under 3 months old, 2 mL if older; 6 to under 10 kg, 3 mL if under 6 months old, 4 mL if older.
-M Pyridoxine 6.25 mg daily if under 6 kg and breastfed, malnourished or HIV.
+M Pyridoxine once daily for 6 months for all breastfed, malnourished or HIV infants: 6.25 mg if under 6 kg. No dose is printed here for 6 kg or more; ask a doctor.
 M Dolutegravir with rifampicin: give 12 hourly until 2 weeks after.
-M Disease excluded: preventive therapy; repeat BCG after treatment if started before 6 weeks.
+M Disease excluded: preventive therapy. Started TPT or treatment in the first 6 weeks: repeat BCG one day after finishing; with HIV only if on ART, clinically well and CD4 over 25%.
 A Under 3 kg: get expert advice. Do not separate from mother.
 E No response or drug-resistant source.
 
@@ -24,12 +25,16 @@ M With the RHZ, ethambutol 400 mg in 8 mL, daily: 3 to under 6 kg, 1 mL if under
 M From 25 kg, RHZE 150/75/400/275 then RH 150/75: 2 tablets at 25 to under 30 kg, 3 at 30 to under 40 kg, 4 at 40 to under 65 kg, 5 from 65 kg.
 A Under 3 kg: get expert advice.
 M Non-severe pulmonary, cervical node or simple effusion: 2 months intensive, 2 continuation.
-M Severe or most extrapulmonary: 6 months. Bone and joint: 12 months.
-A Short course excluded: under 3 months, previous TB, cavities, smear positive, severe malnutrition, danger signs.
-M Pyridoxine daily: 6.25 mg (under 6 kg), 12.5 mg (under 5 years), 25 mg (older), if at risk.
+M Severe pulmonary or most extrapulmonary: 6 months. Bone and joint: 12 months. Not for TB meningitis or miliary TB: separate regimen with ethionamide for 6–9 months.
+A Short course excluded: under 3 months; 15 years or older, or 8 years or older without chest X-ray; previous TB; extrapulmonary TB other than cervical node or simple effusion (e.g. meningitis, miliary, disseminated, bone or joint).
+A Also excluded: new HIV, on ART under 3 months or VL 1000 or more in the last 3 months; danger signs, severe malnutrition or persistent wheeze; airway compression, complicated effusion, 1 lobe or more, cavities or miliary pattern; smear-positive sputum.
+M Pyridoxine daily while on isoniazid if breastfed, over 8 years, HIV, malnourished or neuropathy: 6.25 mg (under 6 kg), 12.5 mg (6 kg or more and under 5 years), 25 mg (5 years or older).
+M! On dolutegravir-based ART: give dolutegravir twice daily (12 hourly) by weight band while on rifampicin and until 2 weeks after stopping it.
 M Airway compression or pericarditis: consider prednisone 2 mg/kg daily 4 weeks (max 60 mg), taper 2.
 F Short course: reassess at months 1 and 4; extend to 6 if not resolved.
-F Jaundice, tender liver or new vomiting: stop TB medicines and refer urgently.
+F Jaundice, tender liver or new vomiting: stop TB medicines and other liver-toxic medicines (e.g. ART, co-trimoxazole) at once; refer urgently.
+E! Rash with fever, blistering, mucosal involvement or hepatitis: stop all medicines; discuss or refer urgently.
+E! Change in vision on ethambutol: stop ethambutol; urgent ophthalmology referral.
 E Poor response, adverse reactions or resistant source.
 
 = paed-tbm | TB meningitis and miliary TB | Emergency | 10.1.2.2 | em
@@ -54,21 +59,31 @@ E Resistance, complications, non-communicating hydrocephalus.
 > Rifampicin resistance needs reflex testing and a programme regimen.
 x phc-tb-rr phc-tb-inh-resistant tuberculosis-resistant
 A Suspect with a resistant contact or failure despite adherence.
-M@10.2.1 Isoniazid resistance only: rifampicin, isoniazid, pyrazinamide, ethambutol plus levofloxacin 15–20 mg/kg, at least 6 months.
+M@10.2.1 Isoniazid resistance only, fluoroquinolone-susceptible: rifampicin, isoniazid, pyrazinamide, ethambutol plus levofloxacin daily, doses by weight band (Table 9), at least 6 months.
+M@10.2.1 Same, but isoniazid contraindicated: rifampicin 10–20 mg/kg, ethambutol 15–25 mg/kg, pyrazinamide 30–40 mg/kg, levofloxacin 15–20 mg/kg daily.
+A@10.2.1 Isoniazid resistance found over 28 days after starting RHZE: repeat NAAT for rifampicin resistance.
+M@10.2.1 Pyridoxine daily for 6 months if breastfed, over 8 years, HIV, malnourished or neuropathy: under 6 kg 6.25 mg; 6 kg or more and under 5 years 12.5 mg; 5 years or older 25 mg.
+E@10.2.1 Isoniazid-resistant TBM, miliary or bone/joint TB: discuss with an expert.
 M@10.2.2 Rifampicin resistance: at least 4 effective drugs (5 if severe), all oral.
 M@10.2.2 Follow the national resistant TB guide for regimens and doses.
-A@10.1.2.3 Previous TB: send NAAT with sensitivity; not eligible for short course.
+A@10.1.2.3 Previous TB: send NAAT plus culture with drug susceptibility testing; check the source contact's susceptibility; not eligible for short course.
 E@10.2.2 Bedaquiline, clofazimine or linezolid resistance: expert.
 
 = paed-tb-preventive | TB preventive therapy | Tuberculosis | 10.3
 ~ TPT; contact tracing | child living with TB case
 > Exclude disease first; 3RH if HIV negative, 6H if HIV.
 x phc-tb-preventive-child
-A Give to well contacts under 5 years or with HIV, whatever the skin test.
+A Give to well contacts under 5 years or with HIV, with a normal chest X-ray, whatever the skin test.
 A! Never give preventive therapy to a child with active TB.
-M@10.3.1 HIV negative under 25 kg: rifampicin/isoniazid daily for 3 months.
+M@10.3.1 HIV negative, or HIV-exposed not on nevirapine, under 25 kg: rifampicin/isoniazid 75/50 mg daily for 3 months; under 3 kg get expert advice.
 M@10.3.1 HIV or on nevirapine: isoniazid 10 mg/kg daily for 6 months (maximum 300 mg).
+M@10.3.1 With rifampicin/isoniazid: pyridoxine daily for 3 months if breastfed, malnourished or neuropathy: under 6 kg 6.25 mg; 6 kg or more and under 5 years 12.5 mg.
+M@10.3.1 With isoniazid: pyridoxine daily for 6 months if breastfed, malnourished, HIV or neuropathy: under 6 kg 6.25 mg; 6 kg or more and under 5 years 12.5 mg; 5 years or older 25 mg.
 M@10.3.2 Isoniazid-resistant source: rifampicin 15 mg/kg (under 10 years) or 10 mg/kg for 4 months.
-M@10.3.2 Rifampicin-resistant source: levofloxacin 15–20 mg/kg daily for 6 months (maximum 1000 mg).
-F Repeat after each new exposure.
+M@10.3.2 HIV on dolutegravir with rifampicin TPT: give dolutegravir twice daily (12 hourly) by weight band until 2 weeks after stopping rifampicin.
+M@10.3.2 Rifampicin-monoresistant source, confirmed isoniazid-susceptible on culture: isoniazid 10 mg/kg daily for 6 months (maximum 300 mg).
+M@10.3.2 Rifampicin-resistant source, fluoroquinolone-susceptible: levofloxacin 15–20 mg/kg daily for 6 months (maximum 1000 mg).
+M@10.3.2 Or, only if susceptible to high-dose isoniazid: isoniazid 15–20 mg/kg daily for 6 months (maximum 600 mg).
+M@10.3.2 Isoniazid TPT after resistant exposure: pyridoxine for 6 months as with isoniazid above; not needed with levofloxacin.
+F Repeat after each new exposure; new exposure during TPT: continue at least as long as the source remains infectious.
 E@10.3.2 Pre-XDR or XDR source.

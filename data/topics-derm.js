@@ -35,7 +35,7 @@ export const DERM_TOPICS = [
       assessment: [u('Recurrent boils: check glucose and HIV.'), s('Necrosis or pain out of proportion: think necrotising fasciitis (see cellulitis).')],
       management: [
         u('Large fluctuant abscess: incision and drainage (needle aspiration is not enough). Surgeon for perirectal, anterior or lateral neck, central face, or near nerves or vessels.'),
-        s('Facial, tender nodes, fever or wide cellulitis: cefazolin 1 g 8-hourly then flucloxacillin 500 mg 6-hourly, 5–10 days (allergy: clindamycin).'),
+        s('Facial, tender nodes, fever or wide cellulitis: cefazolin 1 g IV 8-hourly, then when improving flucloxacillin 500 mg oral 6-hourly, 5–10 days in all. Severe penicillin allergy: clindamycin 600 mg IV 8-hourly, then when improving 450 mg oral 8-hourly.'),
         s('Small boils: warm compresses.'),
         s('Impetigo: soak off crusts; flucloxacillin 500 mg 6-hourly 5 days (allergy: azithromycin 500 mg 3 days).', 'impetigo'),
       ],
@@ -56,7 +56,7 @@ export const DERM_TOPICS = [
       management: [
         s('Wash with aqueous cream; emulsifying ointment daily; avoid irritants.'),
         s('Mild: hydrocortisone 1% 12-hourly.'),
-        s('Moderate or severe: betamethasone 0.1% daily for 7 days, then weakest steroid that holds remission, twice weekly.'),
+        s('Moderate or severe: betamethasone 0.1% daily for 7 days (sparingly on face, neck and flexures), then weakest steroid that holds remission, twice weekly.'),
         s('Infected: flucloxacillin 500 mg 6-hourly 5 days (allergy: clindamycin 450 mg 8-hourly). Itch: chlorphenamine 4 mg at night.'),
       ],
       escalation: [s('Refer severe or unresponsive; prednisone 0.5 mg/kg up to 2 weeks only on specialist initiation.')],
@@ -92,7 +92,7 @@ export const DERM_TOPICS = [
       management: [
         s('Chronic urticaria: cetirizine 10 mg daily until quiet; avoid opioids, NSAIDs, alcohol and oral steroids.'),
         s('Papular urticaria: betamethasone 0.1% daily 5 days; control insects; exclude scabies.', 'papular'),
-        s('Psoriasis plaques: coal tar 5% at night; flares betamethasone 0.1% 12-hourly, then step down.', 'psoriasis'),
+        s('Psoriasis plaques: coal tar 5% at night (not on face, flexures or genitalia); flares betamethasone 0.1% 12-hourly, step down to hydrocortisone 1%, then stop.', 'psoriasis'),
         s('Scalp: coal tar shampoo; flares betamethasone lotion daily.', 'psoriasis'),
       ],
       escalation: [s('Refer severe or joint disease, or poor response.', 'psoriasis')],
@@ -112,7 +112,7 @@ export const DERM_TOPICS = [
         s('Pityriasis versicolor: selenium sulfide 2.5% weekly overnight, 3 weeks.'),
         s('Immunocompromised and extensive: fluconazole 200 mg weekly 6 weeks; nails 6 months.'),
         s('Anogenital warts: podophyllotoxin 0.5% 12-hourly for 3 days, up to 4 weekly courses. Not in pregnancy.', 'warts'),
-        s('Acne needing contraception: cyproterone 2 mg with ethinylestradiol 35 mcg daily (not if breast cancer or thrombosis history).', 'acne'),
+        s('Inflammatory acne needing contraception: cyproterone 2 mg with ethinylestradiol 35 mcg daily (not if personal or family history of breast cancer or venous thrombosis).', 'acne'),
       ],
       escalation: [s('Discuss severe acne with dermatology.', 'acne'), s('Refer systemic or unresponsive fungal infection.')],
       followup: [s('Prevent re-exposure.')],

@@ -17,9 +17,9 @@ E Neonatal high care after successful resuscitation.
 A! Pathological: first 24 hours, rise over 85 micromol/L a day, conjugated 30 or more or over 20% of total, ill baby, pale stools.
 A Prolonged: over 14 days term or 21 days preterm; check thyroid, urine, syphilis, galactosaemia.
 M@19.2.1.1 Phototherapy by the chart for age in hours and gestation; cover eyes; lights no higher than 45 cm.
-M@19.2.1.1 Stop when 50 micromol/L below the starting line; recheck about 6 hourly.
-M!@19.2.1.1 Rh or ABO haemolysis rising fast: immunoglobulin 500 mg/kg over 1 hour (with specialist).
-M@19.2.1.1 Rh-negative mother: anti-D 100 mcg within 72 hours.
+M@19.2.1.1 Stop when more than 50 micromol/L below the starting line and the cause is found and treated; recheck about 6 hourly after stopping.
+M!@19.2.1.1 Confirmed Rh or ABO haemolysis, direct Coombs positive, bilirubin rising over 17 micromol/L/hour on intensive phototherapy or near exchange level: immunoglobulin IV 500 mg/kg over 1 hour (with specialist); may repeat once after 6–8 hours.
+M@19.2.1.1 Rh incompatibility (mother Rh-negative, baby Rh-positive): mother gets anti-D IM 100 mcg as soon as possible, within 72 hours of birth.
 E@19.2.1.2 Conjugated over 20% of total beyond 2 weeks; biliary atresia surgery before 60 days.
 E@19.2.1.3 Exchange level, unexplained, or not improving.
 
@@ -43,9 +43,9 @@ M Keep temperature 36.5–37.5; kangaroo care when stable.
 M Fluids mL/kg a day: 70 (day 1), 90, 110, 130, then 150.
 M Vitamin K 0.5–1 mg IM at birth; immunise by chronological age.
 M Elemental iron 2–4 mg/kg a day from week 3, with vitamin D and A.
-M@19.9 Underweight for age: heel prick glucose at least 2 hourly.
+M@19.9 Underweight for gestational age (below 10th centile): heel prick glucose at least 2 hourly.
 F Discharge when well, feeding, warm and usually over 1.8 kg.
-E Eye and hearing checks if under 1.5 kg, under 32 weeks, or long oxygen.
+E Eye and hearing checks if under 1.5 kg, under 32 weeks, prolonged respiratory support or oxygen, recurrent apnoea or unstable course.
 
 = paed-nec | Necrotising enterocolitis | Emergency | 19.3.1 | em
 ~ NEC | distended abdomen; bloody stools; feed intolerance
@@ -63,7 +63,7 @@ E All confirmed cases; perforation or deterioration.
 M Fluids 80% of maintenance; haemoglobin 13 or more.
 M Failure: furosemide 1 mg/kg a day.
 M Under 14 days old: ibuprofen 10 mg/kg then two doses of 5 mg/kg 24 hours apart.
-M Or paracetamol 15 mg/kg 6 hourly for 5 days.
+M Or, e.g. if ibuprofen contraindicated: paracetamol oral 15 mg/kg 6 hourly for 5 days; not in liver failure.
 A No ibuprofen if platelets under 50 000, bleeding, renal impairment, high bilirubin or duct-dependent heart disease.
 E Complications, failed closure, symptomatic term babies.
 
@@ -71,9 +71,9 @@ E Complications, failed closure, symptomatic term babies.
 ~ apnoea of prematurity; caffeine | baby stops breathing
 > Look for a cause; caffeine for preterm apnoea.
 A Pause over 20 seconds, or shorter with cyanosis or heart rate under 100.
-M Stimulate; prone; CPAP 4–6 cm water; saturation 90–95%.
+M Stimulate; prone if preterm; CPAP 4–6 cm water (not for central apnoea, except apnoea of prematurity); saturation 90–95%.
 M Preterm only: caffeine citrate 20 mg/kg load, then 5 mg/kg a day.
-M No caffeine: aminophylline 8 mg/kg then 1.5–3 mg/kg 8 hourly.
+M No caffeine: aminophylline 8 mg/kg load (IV over 30 minutes), then 1.5–3 mg/kg 8 hourly from 8 hours after the load; keep blood levels 10–12 mcg/mL.
 F Continue until apnoea free for 7 days.
 E Recurrent life-threatening episodes.
 
@@ -84,8 +84,9 @@ x paed-resp-distress
 M Fluids 75% of requirement; tube feed.
 M Furosemide 1–3 mg/kg a day, with or without spironolactone 1–3 mg/kg daily.
 M Inotrope: dobutamine 2.5–15 mcg/kg/minute.
-M! Pulmonary oedema: oxygen, furosemide 1–3 mg/kg IV; then morphine 0.1 mg/kg; ventilate.
-M Captopril 0.2 mg/kg 8–12 hourly only with paediatric advice and no outflow obstruction.
+M! Pulmonary oedema: oxygen 100%, furosemide 1–3 mg/kg IV now; if no response, morphine 0.1 mg/kg IV; ventilate; titrate oxygen to saturation 90–94%.
+M Captopril 0.2 mg/kg 8–12 hourly, 1 hour before feeds (max 1 mg/kg a dose), only with paediatric advice and no outflow obstruction.
+M No ACE inhibitor in renal failure, bilateral renal artery stenosis or a single kidney. Stop potassium supplements and check potassium.
 E All, after stabilising.
 
 = paed-cyanotic-newborn | Cyanotic heart disease in the newborn | Emergency | 19.4.2 | em
@@ -164,17 +165,17 @@ E Persistent, recurrent, or needing over 12 mg/kg/minute.
 = paed-neonatal-hypocalcaemia | Neonatal hypocalcaemia | Neonatal | 19.7.1
 ~ low calcium | jittery; seizures
 > Total under 1.8 or ionised under 0.7 mmol/L.
-M Calcium gluconate 10% 100–200 mg/kg 6–8 hourly; correct magnesium first.
+M Symptomatic: calcium gluconate 10% IV 100–200 mg/kg 6–8 hourly; correct low magnesium first with magnesium sulphate 50% IV 0.25 mL/kg.
 M! With seizures: 100–200 mg/kg over 10 minutes, diluted 1:1, ECG monitoring; repeat in 15 minutes.
-M! Never mix with bicarbonate or phosphate; no calcium chloride.
+M! Never mix with bicarbonate or phosphate; no calcium chloride. Extravasation causes tissue necrosis; not intra-arterial or via a UVC near the heart or in the liver.
 E Persisting or recurrent.
 
 = paed-newborn-bleeding | Vitamin K deficiency bleeding | Neonatal | 19.8.1
 ~ haemorrhagic disease of newborn | bleeding baby; melaena
 > Vitamin K and plasma; prevent with a birth dose.
 M! Vitamin K1 1 mg IM; plasma 20 mL/kg over 1 hour.
-M Anaemic: red cells 10 mL/kg.
-M Prevention at birth: 1 mg term, 0.5 mg preterm.
+M Anaemic (haematocrit under 40% or Hb under 13 g/dL): packed red cells IV 10 mL/kg over 1 hour; may repeat if needed.
+M Prevention at birth: vitamin K1 IM, 1 mg term, 0.5 mg preterm; oral vitamin K not recommended.
 E Deterioration or intracranial bleeding.
 
 = paed-nas | Neonatal abstinence syndrome | Neonatal | 19.10
@@ -182,6 +183,7 @@ E Deterioration or intracranial bleeding.
 > Score for 72 hours; replace the same drug group.
 A Observe at least 72 hours; breastfeeding is not contraindicated.
 M Opioid: morphine 40 mcg/kg 4 hourly, increase to control (max 100 mcg/kg).
-M Non-opioid or seizures: phenobarbital 20 mg/kg load, then 4 mg/kg daily in 2 doses.
+M Non-opioid or seizures: phenobarbital 20 mg/kg oral load, then from 24 hours later 4 mg/kg daily in 2 doses.
+M Seizures: investigate fully; in opioid withdrawal also morphine 100 mcg/kg stat, oral or IV.
 F Wean morphine dose by 10–20% every 24–48 hours; observe 48 hours after stopping.
 E Repeated seizures.

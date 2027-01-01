@@ -2,7 +2,7 @@
 ~ colic; acute abdomen | tummy pain
 > Exclude a surgical abdomen; analgesia and refer if serious.
 A History, pregnancy, fever, jaundice, guarding, mass.
-M Colic or surgical abdomen: morphine 5–10 mg IM (doctor prescribed).
+M Renal or biliary colic, or acute surgical abdomen: morphine 5–10 mg IM (doctor prescribed); may repeat after 4–6 hours until referred.
 M Adult cramps: hyoscine butylbromide 10 mg 6 hourly, up to 3 days.
 E! Acute abdomen, severe pain, mass, or blood without diarrhoea.
 
@@ -24,18 +24,18 @@ x dyspepsia-ulcer
 A Consider acute coronary syndrome.
 M Stop NSAIDs and smoking; small meals; raise the upper body.
 M Pantoprazole 40 mg daily for up to 14 days.
-E Weight loss, anaemia, vomiting, haematemesis, dysphagia or mass.
-E No response in 7 days, or recurrence, especially over 50.
+E Weight loss, anaemia, persistent vomiting, haematemesis, dysphagia or palpable abdominal mass.
+E No response in 7 days, or recurrence after the 14-day course, especially over 50, previous gastric surgery or family history of gastric cancer.
 M@2.3 Infant reflux: no medicine; keep upright after feeds.
-E@2.3 Infant: poor growth, breathing symptoms or abnormal posturing.
+E@2.3 Infant: poor growth, breathing symptoms, abnormal posturing, suspected cow's milk allergy, or overweight or obese.
 
 = phc-vomiting | Nausea and vomiting | Gut | 2.4
 ~ emesis | vomiting
 > Hydrate, exclude pregnancy and serious causes.
 A Exclude pregnancy, liver, kidney and medicine causes.
-M No anti-emetics in children; small frequent fluids.
+M No anti-emetics in children; small frequent fluids. Neonates and infants: do not stop feeds for more than 1 hour; restart in smaller, more frequent feeds.
 M Adults: metoclopramide 10 mg IM, IV or oral 8 hourly.
-E! Dehydration, shock, severe pain, obstruction, blood, diabetes, jaundice, or infant vomiting everything.
+E! Severe dehydration, shock, sepsis, severe pain, tenderness with guarding, obstruction, fresh or digested blood or melaena, wasting, diabetes, jaundice, or infant with projectile vomiting or vomiting everything.
 
 = phc-anal | Anal fissure, haemorrhoids and perianal abscess | Gut | 2.5.1
 ~ piles | painful defaecation; rectal bleeding
@@ -43,6 +43,7 @@ E! Dehydration, shock, severe pain, obstruction, blood, diabetes, jaundice, or i
 M Lactulose 10–20 mL daily (child 0.5 mL/kg).
 M Bismuth subgallate ointment 2–4 times daily and lidocaine 2% before and after stool.
 A@2.5.2 Older patient with piles: consider cancer.
+E Fissure: severe pain, recurrent episodes, poor response or persistent anal bleeding.
 E@2.5.2 Thrombosed or irreducible piles, children, persistent bleeding.
 E@2.5.3 Perianal abscess: surgical drainage.
 
@@ -50,7 +51,7 @@ E@2.5.3 Perianal abscess: surgical drainage.
 ~ hard stool | not passing stool
 > Fibre and fluid; lactulose or senna; watch for a change in habit.
 A Rectal examination in adults; a change in bowel habit may be cancer.
-M Child over 12 months: lactulose 0.5 mL/kg daily.
+M Child over 12 months: lactulose 0.5 mL/kg once daily; 12 hourly if poor response.
 M Over 15 years: sennosides 13.5 mg at night (up to 4 tablets), or lactulose 10–20 mL once or twice daily.
 E Recent change, impaction, unclear cause or poor response.
 
@@ -74,17 +75,18 @@ M Continue breastfeeding; small meals at least 6 times a day.
 M Vitamin A: 100 000 IU at 6–11 months, 200 000 IU at 12 months to 5 years.
 M Zinc 10 mg daily for 14 days.
 F Review at 5 days.
-E Under 2 months, dehydration, weight loss or still present at review.
+E Under 2 months, dehydration, malnutrition or weight loss, or still present at review.
 
 = phc-diarrhoea-adult | Diarrhoea, adult | Gut | 2.9.3
 ~ giardiasis; ORS | loose stool
 > Rehydrate; loperamide if no blood; treat giardia if chronic.
 x infective-diarrhoea
 M ORS or sugar and salt solution: half a measure salt, 8 measures sugar in 1 litre.
-M Acute without blood: loperamide 4 mg, then 2 mg after each stool; maximum 16 mg a day (less under 54 kg).
+M Acute without blood: loperamide 4 mg, then 2 mg after each loose stool. Daily maximum: 34–39 kg 10 mg; 40–46 kg 12 mg; 47–53 kg 14 mg; 54 kg or more 16 mg.
 A@2.9.4 Over 4 weeks: HIV test and stool for ova and parasites.
-M@2.9.4 Giardiasis: metronidazole 2 g daily for 3 days.
+M@2.9.4 Giardiasis: metronidazole 2 g daily for 3 days; avoid alcohol.
 E Surgical abdomen or dehydration not corrected.
+E@2.9.4 Chronic diarrhoea: refer HIV-negative patients with no pathogen found and significant diarrhoea.
 
 = phc-cholera | Cholera | Gut | 2.7
 ~ Vibrio cholerae | rice-water stool; severe watery diarrhoea
@@ -102,19 +104,23 @@ E Refer severely ill patients, and according to provincial and local policy.
 ~ shigella | bloody diarrhoea
 > Rehydrate; ciprofloxacin; infants get ceftriaxone and referral.
 x infective-diarrhoea
+M Adults: ORS or sugar and salt solution; severe dehydration: sodium chloride 0.9% IV or Ringer's lactate IV. Children: treat dehydration as in acute diarrhoea in children.
 M Adults: ciprofloxacin 500 mg 12 hourly for 3 days.
 M Child 12 months or more: ciprofloxacin 15 mg/kg 12 hourly for 3 days.
-M! Under 12 months: ceftriaxone 100 mg/kg once and refer.
+M! Under 12 months: ceftriaxone 100 mg/kg IM or IV once (IM: no more than 1 g per injection site) and refer; write the dose and route in the referral letter.
 M! Ceftriaxone in a jaundiced or premature newborn: sources conflict. Get neonatal specialist advice first; see Sick or small newborn.
+M Never give calcium-containing fluids, such as Ringer's lactate, together with ceftriaxone. Up to 28 days old: none for 48 hours after it. Older: one after the other, flushing the line well between them.
 M@2.10 No response in 3 days: manage as amoebic dysentery or refer.
 E Severe illness, abdominal signs, malnutrition or dehydration in a child.
+E Blood in urine (visible or on dipstick) or bloody mucus without diarrhoea. Check urine output to exclude haemolytic uraemic syndrome.
+E@2.10 Abdominal distension or intussusception.
 
 = phc-worms | Worm infestations | Gut | 2.11
 ~ deworming; tapeworm; pinworm; roundworm | itchy anus; worms in stool
 > Albendazole or mebendazole by worm and age.
 M@2.11.1 Tapeworm: albendazole 400 mg daily for 3 days (200 mg at 1–2 years).
 M@2.11.2 Pinworm: mebendazole 100 mg once, repeat in 2 weeks.
-M@2.11.2 Other worms: albendazole 400 mg once (200 mg at 1–2 years), or mebendazole 500 mg once.
+M@2.11.2 Other worms: albendazole 400 mg once (200 mg at 1–2 years), or mebendazole 500 mg once (1–2 years: 100 mg 12 hourly for 3 days).
 M@2.11.2 Deworm children aged 1–5 every 6 months.
 E Obstruction, abdominal pain or persistent vomiting.
 
@@ -123,5 +129,5 @@ E Obstruction, abdominal pain or persistent vomiting.
 > Treat IBS by symptom; refer all suspected typhoid.
 x typhoid
 M Irritable bowel: treat spasm, constipation or diarrhoea short term.
-E Blood, weight loss, age over 50 or features of inflammatory bowel disease.
+E Blood or mucus in stool, weight loss, age over 50 or features of inflammatory bowel disease.
 E!@2.13 Typhoid (notifiable): rehydrate and refer all urgently.

@@ -17,7 +17,7 @@ export const ENDO_TOPICS = [
       ],
       management: [
         u('Hydrocortisone 100 mg IV 6-hourly; change to oral once stable.'),
-        u('Sodium chloride 0.9% guided by BP (deficit often several litres); monitor glucose often and give dextrose 50% boluses if needed.'),
+        u('Sodium chloride 0.9% guided by BP (deficit often several litres); monitor glucose often and give dextrose 50% boluses if needed. Beware of fluid overload with sodium chloride 0.9%/dextrose 5%.'),
         s('Maintenance: hydrocortisone 10 mg morning and 5 mg night, up to 20 mg and 10 mg; or prednisone 5 mg daily, up to 7.5 mg.'),
         s('Mineralocorticoid symptoms (potassium, postural drop): fludrocortisone 50–100 mcg daily, titrated with a specialist.'),
         u('Severe stress (acute illness, surgery, trauma): hydrocortisone 100 mg IV 6-hourly.'),
@@ -56,10 +56,12 @@ export const ENDO_TOPICS = [
         s('TSH and free T4 (free T3 if T4 is normal with low TSH), TSH receptor antibodies. Unclear cause: uptake scan.'),
       ],
       management: [
+        u('Thyrotoxicosis with heart failure or another acute life-threatening illness: manage as thyroid crisis.'),
         s('Graves: carbimazole 20–40 mg daily, titrated to T4, for 12–18 months (over 12 with a specialist).', 'graves'),
         s('Atenolol 50 mg daily (up to 100 mg) for symptoms until T4 normalises.', 'graves'),
         u('Infection or sore throat on carbimazole: stop it and do a white count with differential (agranulocytosis).', 'graves'),
         s('Toxic nodular goitre: radioactive iodine is first choice; surgery for obstruction or large nodules.', 'nodule'),
+        s('Single toxic nodule: atenolol 50 mg daily (up to 100 mg) for 2–4 weeks for symptoms.', 'nodule'),
         s('Thyroiditis (toxic phase up to 3 months): atenolol; painful subacute: ibuprofen 400 mg 8-hourly and prednisone 40 mg with specialist advice.', 'thyroiditis'),
       ],
       escalation: [s('Consult in all cases; refer for eye disease, pregnancy, or radioiodine or surgery.')],
@@ -100,10 +102,11 @@ export const ENDO_TOPICS = [
       management: [
         s('Metformin 500 mg twice daily with meals, up to 850 mg 8-hourly.'),
         s('Metformin and eGFR: 45–60 standard dose, check 3–6 monthly; 30–45 maximum 1 g daily; below 30 stop. Also avoid in uncontrolled heart failure, severe liver or lung disease, around surgery. Note: the kidney chapter (7.1.1) instead limits it to 500 mg 12-hourly below 60.'),
-        s('Add glimepiride 1 mg daily, titrated weekly by 1 mg (maximum 8 mg), or glibenclamide 2.5 mg before breakfast up to 15 mg (avoid if elderly or eGFR below 60).'),
+        s('Add glimepiride 1 mg daily, up by 1 mg weekly to 6 mg (usual 4 mg, maximum 8 mg daily), or glibenclamide 2.5 mg 30 minutes before breakfast up to 15 mg, split in two (larger dose in the morning) from 7.5 mg (avoid if elderly or eGFR below 60).'),
         s('Add basal insulin: 10 units (or 0.3 units/kg) in the evening before 22:00, increasing by 2–4 units every 3–7 days to fasting target. Keep metformin.'),
-        s('Premixed substitution: 0.3 units/kg a day, two thirds before breakfast and one third before supper, increasing 4 units weekly; stop sulphonylurea.'),
-        s('Urine ACR above 2.5 (men) or 3.5 (women): enalapril 5 mg 12-hourly up to 20 mg 12-hourly.'),
+        s('Kidney impairment: insulin needs fall; check glucose at least daily and reduce the dose to avoid hypoglycaemia.'),
+        s('Premixed substitution (with a specialist): 0.3 units/kg a day, two thirds 30 minutes before breakfast and one third 30 minutes before supper, increasing 4 units weekly; stop sulphonylurea.'),
+        s('Urine ACR above 2.5 mg/mmol (men) or 3.5 mg/mmol (women): enalapril 5 mg 12-hourly up to 20 mg 12-hourly.'),
       ],
       escalation: [s('Refer: targets not met, complications not manageable on site (eyes), recurrent severe hypoglycaemia.', 'general')],
       followup: [s('HbA1c 6-monthly if at target, 3-monthly otherwise. Watch sulphonylurea dose with rifampicin, and when rifampicin stops.')],
@@ -120,7 +123,7 @@ export const ENDO_TOPICS = [
       management: [
         s('Start 0.6 units/kg a day: 40–50% intermediate at bedtime (not after 22:00), the rest short-acting split equally before meals.'),
         s('Short-acting: onset 30 minutes, peak 2–5 hours, lasts 5–8. Intermediate: onset 1–3 hours, peak 6–12, lasts 16–24.'),
-        s('Twice-daily premix only if frequent monitoring is not possible; control is seldom optimal.'),
+        s('Twice-daily premix only if frequent monitoring is not possible, with at least daily glucose checks; control is seldom optimal.'),
         u('Recurrent hypoglycaemia: give a glucagon kit and train the patient and family.'),
       ],
       escalation: [s('Oral agents are not used in type 1 diabetes.')],
@@ -140,7 +143,7 @@ export const ENDO_TOPICS = [
       ],
       management: [
         u('Superficial ulcer with extensive infection: debride; amoxicillin/clavulanic acid 875/125 mg 12-hourly for 10 days or longer.'),
-        u('Severe infection: amoxicillin/clavulanic acid 1.2 g IV 8-hourly. Severe penicillin allergy: clindamycin 150–450 mg 8-hourly plus gentamicin 6 mg/kg IV daily.'),
+        u('Severe infection: amoxicillin/clavulanic acid 1.2 g IV 8-hourly. Severe penicillin allergy: clindamycin 150–450 mg oral 8-hourly plus gentamicin 6 mg/kg IV daily.'),
         s('Non-weight-bearing is essential; stop smoking; control glucose; weekly debridement; absorbent non-occlusive dressings; no topical antibiotics.'),
         s('Gastroparesis: metoclopramide 10 mg 8-hourly before meals. Neuropathic pain: see the pain chapter.', 'neuropathy'),
       ],
@@ -157,7 +160,7 @@ export const ENDO_TOPICS = [
     sections: {
       assessment: [
         s('Look for secondary causes (alcohol, hypothyroidism) and other risk factors.'),
-        s('Treat: established vascular disease; type 2 diabetes over 40 or over 10 years; type 1 with microalbuminuria; diabetes with eGFR below 60; 10-year risk 20% or more.'),
+        s('Treat: established vascular disease; type 2 diabetes over 40; any diabetes for over 10 years; type 1 with microalbuminuria; diabetes with eGFR below 60; 10-year risk 20% or more.'),
       ],
       management: [
         s('Primary prevention: simvastatin 10 mg at night. Secondary: 40 mg. On amlodipine: 10–20 mg. On a protease inhibitor: atorvastatin 10 mg.'),
@@ -245,6 +248,7 @@ export const ENDO_TOPICS = [
         s('Diabetes insipidus, acute: rehydrate; desmopressin 2–4 mcg IV or SC daily (or nasal 10–40 mcg), adjusted to hydration and sodium.', 'di'),
         s('Maintenance: desmopressin nasal 10–40 mcg daily or oral 0.1–0.8 mg daily (maximum 1.2 mg).', 'di'),
         s('Men with hypogonadism from pituitary disease: testosterone cypionate 200–300 mg IM every 3–4 weeks.', 'hypopit'),
+        s('Page 8.28 refers to Section 8.3 (androgen deficiency, page 8.4), which prints: screen for prostate cancer and do baseline tests first; monitor haematocrit and stop if 54% or more; every 2–4 weeks. Ask a doctor which interval applies.', 'hypopit'),
       ],
       escalation: [s('Refer all new pituitary disease; acromegaly to a centre with endocrinology and neurosurgery.', 'acromegaly')],
       followup: [s('Medical alert bracelet for hypopituitarism.', 'hypopit')],
@@ -258,7 +262,7 @@ export const ENDO_TOPICS = [
     summary: 'Screen and refer. Phaeochromocytoma: alpha-blocker first, never beta-blocker alone.',
     sections: {
       assessment: [
-        s('Phaeochromocytoma: young or paroxysmal hypertension, headache, sweating, tachycardia, family syndrome or adrenal mass. Acidified 24-hour urine metanephrines at least twice normal.'),
+        s('Phaeochromocytoma: young or paroxysmal hypertension, headache, sweating, tachycardia, family syndrome or adrenal mass. 24-hour urine acidified with HCl for normetanephrine and VMA, at least twice normal; at least 2 samples, ideally during a paroxysm.'),
         s('Aldosteronism: resistant hypertension or low potassium; aldosterone/renin ratio. Stop ACE inhibitors, ARBs and diuretics 2 weeks before, spironolactone 6 weeks.', 'aldo'),
         s('Cushing: dexamethasone 1 mg at 23:00, cortisol at 8:00 next morning; refer if above 50 nmol/L. Check BP, glucose and potassium.', 'cushing'),
       ],

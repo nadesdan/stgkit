@@ -4,12 +4,13 @@
 x cardiovascular-risk dyslipidaemia
 A Statin regardless of cholesterol: atherosclerotic disease, type 2 diabetes over 40, diabetes over 10 years, or diabetes with eGFR below 60.
 A Others: 10-year risk. Below 10%: reassess in 5 years. 10–20%: reassess yearly. 20% or more: statin.
+A Whatever the risk, check random total cholesterol if: CV event under 55 (men) or under 65 (women); early CV disease in male relatives under 55 or female relatives under 65; skin or tendon xanthomata in patient or first-degree relative; family history of familial hyperlipidaemia.
 M Lifestyle: weight, alcohol no more than 2 drinks a day for men and 1 for women, healthy diet, 150 minutes exercise a week, stop smoking.
 M Primary prevention: simvastatin 10 mg at night.
-M Secondary prevention: rosuvastatin 10 mg daily; muscle pain: 5 mg or simvastatin 10 mg.
+M Secondary prevention: rosuvastatin 10 mg daily. Muscle pain: reduce to 5 mg daily; if still not tolerated, simvastatin 10 mg at night, or consult a specialist.
 M On a protease inhibitor: atorvastatin 10 mg (primary) or rosuvastatin 10 mg (secondary). Simvastatin is contraindicated. Consider a switch to dolutegravir.
 M No statins in pregnancy or breastfeeding without specialist advice.
-E Refer random cholesterol above 7.5 mmol/L, tendon or skin xanthomata, or statin intolerance.
+E Refer random cholesterol above 7.5 mmol/L after excluding secondary causes (uncontrolled diabetes, hypothyroidism, protease inhibitor use); tendon or skin xanthomata (not xanthelasma around the eyes); statins not tolerated despite a lower dose.
 
 = phc-angina | Stable angina | Cardiovascular | 4.2
 ~ ischaemic heart disease | chest pain on exertion
@@ -19,9 +20,11 @@ A Retrosternal pain under 15 minutes on exertion, relieved by rest.
 M Aspirin 150 mg daily (treatment is doctor initiated).
 M Isosorbide dinitrate 5 mg under the tongue, repeat at 5-minute intervals for 3 or 4 doses.
 M Step 1: atenolol 50 to 100 mg daily, to a resting heart rate about 60.
+M Beta-blocker not tolerated or contraindicated: consider a long-acting calcium channel blocker.
 M Step 2: add amlodipine 5 mg daily.
 M Step 3: add isosorbide mononitrate 10–20 mg or dinitrate 20–30 mg twice daily, at 8:00 and 14:00.
 M Statin: rosuvastatin 10 mg daily.
+M Muscle pain on the statin: reduce to rosuvastatin 5 mg daily, or a low-intensity statin such as simvastatin 10 mg at night, or refer.
 E Refer if diagnosis in doubt or medical treatment fails.
 
 = phc-acs-nstemi | Unstable angina and NSTEMI | Emergency | 4.3 | em
@@ -64,10 +67,13 @@ A Effort breathlessness, orthopnoea, night breathlessness, oedema, raised JVP, b
 M Salt below 2 to 3 g a day, weigh regularly, exercise within symptoms.
 M Mild overload, normal kidneys: hydrochlorothiazide 25 to 50 mg daily.
 M More overload or abnormal kidneys: furosemide 40 mg daily (doctor initiated); above 80 mg a day give 12 hourly.
-M Step 1: enalapril 2.5 mg 12 hourly, up to 10 mg twice daily. Not in pregnancy, bilateral renal artery stenosis, aortic stenosis or past angioedema.
-M Step 2: carvedilol 3.125 mg twice daily, doubling two-weekly to 25 mg (50 mg if over 85 kg). Not atenolol. Not with asthma, heart block or severe overload.
-M Step 3: spironolactone 25 mg daily. Not if eGFR below 30; check potassium within one month.
+M Use a lower diuretic dose with an ACE inhibitor. No routine potassium supplements with diuretics; only short term for a documented low potassium.
+M Step 1: enalapril 2.5 mg 12 hourly, up to 10 mg twice daily. Not in pregnancy, cardiogenic shock, renal artery stenosis (both sides, or to a dominant or single kidney), aortic stenosis, hypertrophic obstructive cardiomyopathy or past angioedema.
+M Step 2 (doctor initiated): carvedilol 3.125 mg twice daily, doubling the daily dose two-weekly to at most 25 mg twice daily (over 85 kg: at most 50 mg twice daily). Not atenolol.
+M No carvedilol with asthma, bradycardia, heart block, hypotension, severe fluid overload or cardiogenic shock.
+M Step 3 (doctor initiated): spironolactone 25 mg daily, only if potassium and kidney function can be monitored. Not if eGFR below 30; no potassium supplements or NSAIDs; check potassium within one month.
 E Urgent: prosthetic valve, suspected endocarditis, fainting. Refer symptoms despite these steps for digoxin.
+E A doctor assesses every patient to start or change treatment. Non-urgent referral: initial assessment and starting treatment, or poor response.
 
 = phc-heart-failure-child | Heart failure, child | Emergency | 4.6.2 | em
 ~ paediatric cardiac failure | fast breathing; sweating with feeds
@@ -84,7 +90,10 @@ x hypertension
 A 140/90 or more on 3 occasions at least 2 days apart. Mild 140–159/90–99, moderate 160–179/100–109, severe 180/110 or more.
 A Baseline: creatinine and eGFR, urine protein, BMI, waist; potassium if on ACE inhibitor or eGFR below 30.
 M Mild without risk factors: lifestyle for 3 months first. Mild with risk factors: start Step 2.
-M Moderate: confirm within 2 weeks and start Step 2. Severe: confirm within 1 hour and start Step 3.
+M Moderate: confirm within 2 weeks and start Step 2. Severe: confirm within 1 hour.
+M Severe without symptoms: start Step 3, review within a week, refer to a doctor if above 160/100 after 4 weeks.
+E! Severe with symptoms (e.g. severe headache, breathlessness, oedema) or signs of organ damage: hypertensive urgency or emergency, refer to hospital.
+E! Acute stroke: do not treat the raised BP at primary care; refer urgently.
 M Step 2: hydrochlorothiazide 12.5 mg daily.
 M Step 3: add amlodipine 5 mg or enalapril 10 mg daily.
 M Step 4: raise that to amlodipine 10 mg or enalapril 20 mg.
@@ -92,9 +101,13 @@ M Steps 5 and 6: three drugs (hydrochlorothiazide, enalapril, amlodipine) up to 
 M Step 7: hydrochlorothiazide 25 mg daily and add spironolactone 25 mg daily (doctor initiated).
 M! Spironolactone can cause severe hyperkalaemia: use only if potassium and renal function can be monitored. Check potassium within one month, then as needed.
 M! No spironolactone if eGFR below 30 or with potassium supplements; avoid NSAIDs. Potassium checks are essential with an ACE inhibitor, other potassium-sparing medicines or in the elderly.
-M Over 80 or frail: consider one drug. Elderly without other disease: treat above 160/90, lower slowly.
+M Over 80, frail, or low-risk mild (grade 1): consider one drug; monitor for postural hypotension. Elderly without other disease: treat above 160/90, lower slowly.
 M Pregnancy: methyldopa; no ACE inhibitor, thiazide or spironolactone.
-E Refer: under 30 years, pregnancy, organ damage, uncontrolled on 4 medicines, eGFR below 30, serious side effects.
+M Compelling indications: angina, beta-blocker or long-acting CCB; prior MI, beta-blocker and ACE inhibitor; heart failure, ACE inhibitor and carvedilol or spironolactone (loop diuretic if significant overload); LVH on ECG, ACE inhibitor; after stroke, hydrochlorothiazide and ACE inhibitor; diabetes or CKD, ACE inhibitor usually with a diuretic; isolated systolic, hydrochlorothiazide or long-acting CCB; pregnancy, methyldopa.
+M No ACE inhibitor either with renal artery stenosis (both sides, or a single kidney), aortic stenosis, past angioedema or high potassium, or with eGFR below 30 unless a specialist advises the dose.
+M No hydrochlorothiazide with gout, severe liver disease or eGFR below 30. No calcium channel blocker with untreated heart failure.
+M Hydrochlorothiazide: caution with a personal or family history of skin cancer; advise all on sun avoidance and sun protection. Teach all on an ACE inhibitor the symptoms of angioedema.
+E Refer: under 30 years, pregnancy, organ damage (e.g. oedema, breathlessness, proteinuria, angina), hypertensive urgency or emergency, not controlled on 4 medicines with no doctor available or not controlled on Step 7, eGFR below 30, serious side effects.
 F Monthly until controlled, then every 3 to 6 months. Check adherence before escalating.
 F Potassium every 6 months on spironolactone or if eGFR below 30.
 
@@ -114,6 +127,7 @@ M@4.7.1 Acute stroke: do not treat the BP at primary care; refer urgently.
 > At or above the 95th centile on 3 occasions; refer.
 A Use a cuff bladder encircling at least 80% of the upper arm.
 A 95th centile (boys): age 1 103/56, age 5 112/72, age 10 119/80, age 12 123/81.
+A 95th centile (girls): age 1 104/58, age 5 110/72, age 10 119/78, age 12 123/80.
 E Refer all above the 95th centile.
 
 = phc-rheumatic-fever | Acute rheumatic fever | Cardiovascular | 4.9
@@ -124,7 +138,8 @@ A Shifting arthritis, carditis, nodules, erythema marginatum or chorea. Notifiab
 M Eradication: phenoxymethylpenicillin 12 hourly for 10 days, 250 mg (18 months–11 years) or 500 mg (older).
 M Or benzathine benzylpenicillin IM once: 600 000 IU below 30 kg, 1.2 MU from 30 kg.
 M Severe penicillin allergy: azithromycin 10 mg/kg (over 35 kg 500 mg) daily for 3 days.
-F Prophylaxis: benzathine benzylpenicillin every 21 to 28 days, or phenoxymethylpenicillin 12 hourly (child 125 mg, adult 250 mg).
+F Prophylaxis: benzathine benzylpenicillin IM every 21 to 28 days (600 000 IU below 30 kg, 1.2 MU from 30 kg), or phenoxymethylpenicillin 12 hourly (child 125 mg, adult 250 mg).
+F Prophylaxis with severe penicillin allergy: azithromycin 10 mg/kg/day 3 times weekly (under 11 years), or 250 mg daily (11 years and over, and adults).
 F No lasting valve disease: 10 years or to age 21, whichever is longer. Valve disease: lifelong.
 M No IM injections if on warfarin.
 E Refer all for diagnosis and management.
@@ -135,4 +150,4 @@ E Refer all for diagnosis and management.
 x infective-endocarditis rheumatic-heart-disease
 M Dental extraction without anaesthetic: amoxicillin 50 mg/kg (maximum 2 g) 1 hour before, repeated 6 hours later.
 M Severe penicillin allergy, or anaesthetic needed: refer.
-E Refer pathological murmurs, new or worsening cardiac symptoms, or persistent fever.
+E Refer pathological murmurs, murmurs not on a chronic management plan, new or worsening cardiac symptoms, a new illness such as persistent fever, and all valve disease for antibiotic advice before any invasive procedure.

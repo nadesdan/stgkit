@@ -37,7 +37,7 @@ export const STI_TOPICS = [
       management: [
         s('Syphilis on PCR after doxycycline at primary care: benzathine penicillin 2.4 MU once.'),
         s('Herpes 4 or more recurrences a year: aciclovir 400 mg 12-hourly, review yearly.'),
-        s('Bubo: doxycycline 100 mg 12-hourly 21 days; aspirate fluctuant nodes (review every 72 hours).', 'bubo'),
+        s('Bubo: doxycycline 100 mg 12-hourly 21 days (confirmed LGV may need longer than 21 days); aspirate fluctuant nodes (review every 72 hours); follow up until complete resolution.', 'bubo'),
       ],
       escalation: [s('Persisting ulcer with inconclusive tests: biopsy to exclude cancer.')],
       followup: [s('Return in 2 weeks.')],

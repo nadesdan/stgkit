@@ -1,14 +1,15 @@
 = phc-ckd | Chronic kidney disease | Kidney and urology | 8.1
 ~ CKD; eGFR; proteinuria | swelling; abnormal creatinine
-> Screen yearly, protect the kidneys with an ACE inhibitor, refer from stage 3b or with proteinuria.
+> Screen yearly, protect the kidneys with an ACE inhibitor, refer eGFR below 60 for initial assessment, and refer significant proteinuria.
 x ckd
 A Kidney damage for more than 3 months; yearly creatinine for those at risk.
-M Limit salt; avoid NSAIDs, aminoglycosides and (when impaired) tenofovir.
-M Proteinuria: enalapril 5 mg 12 hourly, up to 10 mg 12 hourly; check potassium and creatinine.
+M Limit salt; avoid nephrotoxic drugs such as NSAIDs, tenofovir and aminoglycosides.
+M Adult proteinuria: potassium at baseline; enalapril 5 mg 12 hourly, up to 10 mg 12 hourly. Recheck creatinine and potassium at 1–2 weeks if eGFR below 60, at 4 weeks if above 60.
+M No enalapril with high potassium, bilateral renal artery stenosis, pregnancy or known allergy.
 M Creatinine up more than 20% on enalapril: stop and refer.
-M BP target below 140/90. eGFR below 60: replace sulphonylurea with insulin; below 30 stop metformin.
-M Overload: furosemide 20–80 mg daily (child 1 mg/kg IV); no IV fluids.
-E All children; eGFR below 60 for assessment, urgently plan below 30; haematuria, heavy proteinuria, uncontrolled BP.
+M BP target below 140/90. eGFR below 60: replace sulphonylurea with insulin; below 30 replace metformin with insulin.
+M Overload: treat and refer. Adult furosemide 20–80 mg daily, up to 160 mg daily in divided doses; raise the dose if no urine within 1–2 hours. Child 1 mg/kg IV. No IV fluids.
+E All children; eGFR below 60 for assessment, urgently plan below 30; haematuria, heavy proteinuria, uncontrolled BP or fluid overload, hyperlipidaemia, proteinuria not reduced on an ACE inhibitor, ACE inhibitor contraindicated or not tolerated.
 
 = phc-aki | Acute kidney injury and nephritic or nephrotic syndrome | Kidney and urology | 8.2 | em
 ~ renal failure; glomerulonephritis | low urine output; puffiness; dark urine
@@ -29,14 +30,16 @@ E@8.3 Persistent haematuria, proteinuria over 1 g a day, nephritic or nephrotic 
 x cystitis-recurrent-uti
 A Upper infection: fever 38 or more, flank pain, vomiting, sepsis.
 A Culture if complicated, recurrent or upper; test urine in any child with unexplained fever.
-M Simple cystitis: gentamicin 160 mg IM once (not with kidney disease or pregnancy); else fosfomycin 3 g once.
+M Simple cystitis (adult): gentamicin 160 mg IM once (not with kidney disease or pregnancy); else fosfomycin 3 g once; if fosfomycin unavailable, nitrofurantoin 100 mg 6 hourly for 5 days.
 M Complicated cystitis (including men): ciprofloxacin 500 mg 12 hourly for 7 days.
 M Pregnancy: fosfomycin 3 g once, or nitrofurantoin 100 mg 6 hourly for 5 days.
-M Child up to 35 kg: amoxicillin/clavulanate 45 mg/kg amoxicillin 12 hourly for 7 days (maximum 1.5 g a dose).
+M Child up to 35 kg not needing urgent referral: amoxicillin/clavulanate 45 mg/kg amoxicillin 12 hourly for 7 days (maximum 1.5 g a dose).
 M Pyelonephritis, well woman of reproductive age: ciprofloxacin 500 mg 12 hourly for 7–10 days.
-M! Awaiting transfer: ceftriaxone 1 g (child 80 mg/kg).
-E! Pyelonephritis in men, pregnancy, older women, diabetes or sepsis; infant 3 months or younger.
-E Child after treatment, no response, recurrence (more than 3 a year in women).
+M! Awaiting transfer, child: IV fluids for hydration; ceftriaxone 80 mg/kg IM once, maximum 1 g.
+M! Awaiting transfer, adult: ceftriaxone 1 g IM or IV once; IV fluids where indicated. Write the dose, route and time in the referral letter.
+M Never give calcium-containing fluids, such as Ringer's lactate, together with ceftriaxone. Up to 28 days old: none for 48 hours after it. Older: one after the other, flushing the giving set well with sodium chloride 0.9% before and after.
+E! Urgent: pyelonephritis with vomiting, sepsis or diabetes; pyelonephritis in men, pregnancy or women beyond reproductive age; child 3 months or older who looks ill; any UTI at 3 months or younger.
+E Non-urgent: proven UTI in a child after treatment, no response, more than 3 a year in women, more than once ever in men, recurrent UTI in a child.
 
 = phc-prostate | Prostatitis, enlarged prostate and prostate cancer | Kidney and urology | 8.5
 ~ BPH; urinary retention | poor stream; pelvic pain
@@ -44,7 +47,9 @@ E Child after treatment, no response, recurrence (more than 3 a year in women).
 x prostate-bladder
 M Prostatitis with urethritis: ceftriaxone 250 mg IM and azithromycin 1 g.
 M Otherwise: ciprofloxacin 500 mg 12 hourly for 14 days.
+E Prostatitis: refer if no response, urinary retention, high fever, or chronic or relapsing.
 M!@8.7 Retention: urethral catheter and transfer.
+M@8.7 Enlarged prostate: stop medicines that block urine outflow, e.g. tricyclic antidepressants, antipsychotics (neuroleptics).
 E@8.7 All suspected benign enlargement.
 E@8.8 Hard or nodular prostate, bone pain: refer.
 
@@ -53,9 +58,9 @@ E@8.8 Hard or nodular prostate, bone pain: refer.
 > Exclude bilharzia and infection; analgesia for colic.
 x haematuria renal-calculi
 A Blood on dipstick alone is not infection; think bilharzia, stones, anticoagulants.
-E Not due to infection or bilharzia, or not resolving.
-M@8.11 Colic: hydrate; morphine 5–10 mg IM (doctor prescribed).
-E@8.11 Refer first stone under 19, pregnancy, polycystic disease; recurrent or bilateral stones.
+E Refer: not due to infection or bilharzia, not responding to treatment, or suspected glomerular disease (proteinuria, red cell casts, dysmorphic red cells). Not resolving quickly after treatment: investigate within 48 hours.
+M@8.11 Adult colic: hydrate; morphine 5–10 mg IM (doctor prescribed), may repeat after 4–6 hours.
+E@8.11 Refer even after one stone: under 19, pregnant (refer postpartum), morbidly obese, polycystic kidney disease; also inherited metabolic kidney disorders, a first episode with stones in both kidneys, or 3 or more episodes in 2–3 years.
 
 = phc-enuresis | Bedwetting and erectile dysfunction | Kidney and urology | 8.9
 ~ enuresis; impotence | wetting the bed

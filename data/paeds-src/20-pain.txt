@@ -4,6 +4,7 @@
 x phc-acute-pain
 A NIPS up to 2 months; FLACC after; self-report over 5 years.
 A FLACC or number scale: 1–3 mild, 4–7 moderate, 8–10 severe.
+A NIPS (maximum 7): 0–2 no pain, 3–4 moderate, over 4 severe.
 M Comfort measures always; sucrose for procedures up to 18 months.
 M Avoid IM injections.
 
@@ -12,21 +13,27 @@ M Avoid IM injections.
 > Paracetamol, NSAID, opioid by severity.
 x acute-medical-pain phc-acute-pain
 M Paracetamol 15 mg/kg 6 hourly, at most 4 g a day (3 months to 12 years).
+M Paracetamol: consider a lower dose in chronically sick or malnourished children; avoid prolonged use.
 M Ibuprofen, over 3 months: 5–10 mg/kg 6–8 hourly (max 40 mg/kg a day); no aspirin.
-M Oral morphine over 12 months: 0.2–0.4 mg/kg 4–6 hourly; 1–12 months 0.1 mg/kg.
-M IV morphine 1–12 years: 0.1–0.2 mg/kg bolus, 20–30 mcg/kg/hour.
-M! Opioid sedation: naloxone 10 mcg/kg, repeat every 2 minutes, 4 doses.
+M Oral morphine over 12 months: 0.2–0.4 mg/kg 4–6 hourly; 1–12 months 0.1 mg/kg 4–6 hourly; under 1 month 0.05 mg/kg 6 hourly.
+M Neonates, and liver or kidney dysfunction: dose may need changing; consult a specialist.
+M IV morphine 1–12 years: 0.1–0.2 mg/kg 4 hourly bolus, given slowly over 3–5 minutes; infusion 20–30 mcg/kg/hour.
+M IV morphine under 1 year: neonate 0.025–0.05 mg/kg bolus, 5–10 mcg/kg/hour; 1–6 months 0.05 mg/kg, 10–30 mcg/kg/hour; 6 months–1 year 0.05–0.2 mg/kg, 20–30 mcg/kg/hour.
+M! Opioid sedation or breathing depression: stop the opioid, rouse the child, give oxygen.
+M! Significant sedation (rousable only with deep stimulation, or not at all): naloxone 10 mcg/kg slowly (over 2 minutes) IV/IM/SC; repeat every 2 minutes IV, or every 15 minutes IM/SC, up to 4 doses.
+M! No IV access: naloxone intranasal 1 mg per nostril (not per kg); repeat after 3–5 minutes if needed.
 M Lactulose with opioids; wean if over 5–7 days.
-F Observe closely for 15 minutes after the first opioid dose.
+F Continuous saturation and close watch for 15 minutes after the first opioid dose; then every 30 minutes for the first hour; then 4 hourly.
+F Naloxone must be immediately available.
 
 = paed-special-pain | Neuropathic, burn, chronic and cancer pain | Pain | 20.1.1.1
 ~ neurological impairment; cancer | persistent pain
 > Adjuvants and a team approach.
 x chronic-pain phc-chronic-pain
-M Neuropathic: amitriptyline 0.1–1 mg/kg (max 25 mg), start low.
+M Neuropathic: amitriptyline oral 0.1–1 mg/kg 8 hourly (max 25 mg a dose), start low.
 M Pain episodes with neurological impairment: clonidine 1–3 mcg/kg 6–8 hourly.
 M Ketamine infusion 0.2–0.3 mg/kg/hour for high opioid needs.
-M@20.1.1.3 Cancer: no NSAID with low platelets or kidney disease.
+M@20.1.1.3 Cancer: no NSAID with low platelets, kidney dysfunction or dyspepsia.
 E@20.1.1.2 Resistant chronic pain.
 E@20.1.1.3 All cancer pain.
 
@@ -35,7 +42,8 @@ E@20.1.1.3 All cancer pain.
 > Trained team, monitoring, analgesia plus sedative.
 x paed-sedation
 A! Be able to manage the airway; refer high-risk children.
-M Intranasal fentanyl 1–2 mcg/kg.
+M Intranasal fentanyl 1–2 mcg/kg; never as the only agent: combine with paracetamol ± NSAID.
+M Fentanyl with other respiratory depressants (e.g. midazolam): use lower doses and titrate to effect.
 M Ketamine IV 0.25–1 mg/kg; intranasal 5 mg/kg.
 M Midazolam oral 0.25–0.5 mg/kg; no analgesia on its own.
 E Raised pressure, difficult airway, severe illness: anaesthetist.

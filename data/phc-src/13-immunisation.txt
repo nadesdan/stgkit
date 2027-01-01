@@ -1,12 +1,12 @@
 = phc-epi-schedule | Childhood immunisation schedule | Immunisation | 13.2
 ~ EPI; vaccines | baby due for shots
-> Birth to 12 years, with the October 2026 BCG guidance.
+> Birth to 12 years, with the current BCG guidance.
 M Birth: OPV and BCG (all newborns, including HIV-exposed).
 M 6 weeks: OPV, rotavirus, hexavalent, PCV. 10 weeks: hexavalent.
 M 14 weeks: rotavirus, hexavalent, PCV.
 M 6 months: measles/rubella (alone). 9 months: PCV. 12 months: measles/rubella.
 M 18 months: hexavalent. 6 years and 12 years: Tdap.
-A@13.1 Check the booklet at every visit; mild illness, prematurity and egg allergy are not contraindications.
+A@13.1 Check the booklet at every visit; minor illness (no systemic illness, temperature below 38.5°C), prematurity and egg allergy are not contraindications.
 
 = phc-epi-catchup | Catch-up immunisation | Immunisation | 13.2
 ~ missed vaccines | defaulted immunisation
@@ -14,8 +14,12 @@ A@13.1 Check the booklet at every visit; mild illness, prematurity and egg aller
 M BCG: one dose under 10 years.
 M OPV: only if under 6 months for the first dose.
 M Rotavirus: not after 24 weeks (20–24 weeks one dose).
-M Hexavalent up to 5 years: three doses 4 weeks apart, fourth 12 months later.
+M Hexavalent up to 5 years: three doses 4 weeks apart, fourth 12 months later (not before 18 months of age).
+M PCV under 6 months: first dose, second 4 weeks later, third at 9 months of age.
+M PCV 6–24 months: first dose, second 4 weeks later, third 8 weeks after that.
 M PCV 2–6 years: one dose.
+M Measles/rubella under 11 months: first dose, second at 12 months of age. 11 months or older: second 4 weeks later.
+M Tdap over 6 years: first dose, then again at 12 years of age.
 M@13.1 Unsure whether given: give it.
 
 = phc-bcg | BCG vaccination | Immunisation | 13.3
@@ -23,7 +27,10 @@ M@13.1 Unsure whether given: give it.
 > All newborns get BCG; repeat after TB treatment or prevention started in the first 6 weeks.
 M 0.05 mL intradermal, right upper arm.
 M Repeat after TPT or TB treatment started before 6 weeks of age.
-M HIV: repeat or catch-up only if on ART, well and CD4 above 25% (over 5 years: above 200).
+M Catch-up BCG for any child under 10 who missed it at birth; no BCG over 10 years.
+M HIV: repeat dose only if on ART, clinically well and CD4 above 25%.
+M HIV catch-up: only if on ART, clinically well and CD4 above 25% (5 years or under) or above 200 (over 5 years).
+M HIV, not yet eligible: delay BCG; start or continue TPT until eligible. Check CD4 when TPT or TB treatment ends; do not wait for the annual CD4.
 M Timing after treatment: 24 hours (standard), 5 days (rifapentine), 2 months (bedaquiline or clofazimine).
 E Large nodes or draining sinus: report and refer. Immune deficiency: expert review first.
 
@@ -32,21 +39,24 @@ E Large nodes or draining sinus: report and refer. Immune deficiency: expert rev
 > Boost tetanus after injury; flu vaccine for risk groups.
 x adult-vaccination
 M Injury: tetanus booster 0.5 mL unless given in the last 5 years.
-M HPV: one dose to Grade 5 girls 9 years and over; not in pregnancy.
+M HPV: one dose to Grade 5 girls 9 years and over; not in pregnancy, febrile illness (38.5°C or more) or previous anaphylaxis to the vaccine.
 M Health workers: hepatitis B 1 mL now, then after 1 and 6 months.
-M Influenza yearly: over 65, chronic heart or lung disease, diabetes, HIV, pregnancy, health workers.
-M@13.3 Pregnancy: Tdap at 26–34 weeks in every pregnancy.
+M Influenza yearly: over 65, chronic heart or lung disease (including hypertension, stroke, asthma, COPD), diabetes, malignancy, HIV, pregnancy up to 6 weeks postpartum, health workers.
+M Influenza vaccine: not under 6 months of age.
+M@13.3 Pregnancy: Tdap at 26–34 weeks in every pregnancy; if missed, give at any time, including just after birth.
 
 = phc-cold-chain | Cold chain and vaccine vials | Immunisation | 13.4
 ~ vaccine fridge | storage temperature
 > 2–8 degrees; never freeze T vaccines.
 M Record fridge temperature twice daily; no vaccines in the door.
-M Hexavalent, PCV, rotavirus, Tdap, TT and HPV must not freeze.
-M@13.5 Reconstituted BCG and measles/rubella: discard after 6 hours.
-M@13.5 Opened OPV, TT, hepatitis B: up to a month if dated and kept cold.
+M Hexavalent, PCV, rotavirus, Tdap, TT, HPV, hepatitis B and diluents must not freeze; do not use frozen vaccine (shake test if freezing suspected).
+M@13.5 Reconstituted BCG and measles/rubella: discard at the end of the session or after 6 hours, whichever is first.
+M@13.5 Opened OPV, TT, hepatitis B: up to a month if in date, dated when opened, kept at 2–8°C, septum never submerged, and all doses drawn aseptically.
 
 = phc-aefi | Adverse events after immunisation | Immunisation | 13.6
 ~ AEFI | reaction after vaccine
 > Report every event; treat anaphylaxis at once.
-M!@13.1 Anaphylaxis: manage as in section 21.2.10; keep an emergency tray ready.
+M!@13.1 Anaphylaxis: manage as in section 21.2.10.
+M@13.5 Keep a fully equipped emergency tray at the immunisation point.
+M@21.2.10 Observe for 15 minutes after a vaccine; 30 minutes if known severe allergies.
 M Report to the EPI coordinator and AEFI@health.gov.za; SAHPRA 012 501 0311.

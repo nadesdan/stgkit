@@ -14,8 +14,8 @@ A! No suxamethonium after burns, polytrauma or acute denervation: the page print
 = paed-icu-sedation | ICU analgesia and sedation | Intensive care | 23.2
 ~ COMFORT-B; midazolam infusion | agitated ventilated child
 > Analgesia first, scored sedation.
-M Morphine infusion 20–80 mcg/kg/hour.
-M Midazolam 50–200 mcg/kg/hour.
+M Morphine infusion 20–80 mcg/kg/hour; significant vasodilator; adjust dose in renal failure.
+M Midazolam 50–200 mcg/kg/hour; significant vasodilator; adjust dose in renal failure.
 M Propofol no longer than 48 hours.
 F Sedation score 4–8 hourly.
 
@@ -23,9 +23,13 @@ F Sedation score 4–8 hourly.
 ~ TPN; maintenance fluid | cannot feed
 > Enteral first; fluids are drugs.
 A TPN only when gut cannot be used, over 5–7 days.
+M PN only under a medical specialist and dietician.
+M PN preferably by central line, especially TPN over 7 days; peripheral only for partial PN expected under 7 days, osmolarity under 800 mOsm/L (no lipid) or 1000 mOsm/L (with lipid).
+M PN through a dedicated catheter or lumen: no medicines, blood or blood sampling through it.
+M Do not use a PN bag beyond 24 hours after starting it.
 F Glucose 12 hourly, keep 4.0–10 mmol/L.
 M@23.5 Bolus 10–20 mL/kg isotonic crystalloid.
-M@23.5 Maintenance isotonic with dextrose; critically ill 80% of 4/2/1 rule.
+M@23.5 Maintenance isotonic with dextrose; critically ill 80% of 4/2/1 rule; head injury, raised ADH or post-op 60–80%.
 
 = paed-icu-sodium | Sodium disorders in ICU | Intensive care | 23.6.1
 ~ hyponatraemia; hypernatraemia; SIADH | confusion; seizures
@@ -51,17 +55,21 @@ M! K under 2.5: IV 1–2 mmol/kg over 4 hours, specialist first.
 = paed-icu-mg-ca-phos | Magnesium, calcium and phosphate in ICU | Intensive care | 23.6.3
 ~ torsades; hypocalcaemia; hypophosphataemia | tetany; arrhythmia
 > Replace and monitor.
-M Magnesium sulfate 25–50 mg/kg IV.
+M Magnesium sulfate 25–50 mg/kg IV; no faster than 1 g per 7 minutes.
 M! Torsades: 50 mg/kg over 2–5 minutes.
-M@23.6.4 Low calcium: check magnesium; calcium gluconate 10% 0.5 mL/kg.
-M@23.6.5 Severe low phosphate: potassium phosphate 0.15–0.6 mmol/kg over 6 hours.
+M@23.6.4 Low calcium: check magnesium; calcium gluconate 10% IV (the section prints 0.5 mL/kg in one place and 0.6 mL/kg, max 10 mL, in another; ask a doctor which applies).
+M@23.6.4 Calcium gluconate: mix 1:4 with sterile water, IV slowly over 10 minutes; never IM or SC, never with bicarbonate or phosphate fluids.
+M@23.6.5 Severe low phosphate: potassium phosphate IV; the page prints 0.15–0.6 mmol/kg/day over 6 hours, repeated 6 hourly until phosphate over 0.6 mmol/L; ask a doctor which total applies.
+M@23.6.5 Dilute potassium phosphate 1:4 in 0.9% sodium chloride; potassium (2 mmol/mL) usually limits the rate.
 
 = paed-icu-glucose | Glucose control in ICU | Intensive care | 23.6.6
 ~ hyperglycaemia; hypoglycaemia | abnormal glucose
 > Target 4–10 mmol/L.
 x paed-hypoglycaemia
-M! Under 3.5: peripheral 10% dextrose 5 mL/kg.
-M Over 10 twice: insulin 0.05 units/kg once.
+M!@23.6.7 Under 3.5: 10% dextrose 5 mL/kg by peripheral line, or 25% dextrose 2 mL/kg by central line; repeat until 4.0 or more.
+M Over 10 on 2 readings 60 minutes apart, or once with glycosuria: IV short-acting insulin 0.05 units/kg once.
+F On insulin: glucose hourly until under 10 mmol/L.
+E Second insulin dose needed within 4 hours: seek paediatric endocrinologist advice.
 A No tight control or routine insulin infusion.
 
 = paed-tbi | Traumatic brain injury: neuroprotection | Emergency | 23.7 | em
@@ -88,16 +96,19 @@ A Hydrocortisone benefit in septic shock is unclear.
 ~ enoxaparin; heparin; warfarin | swollen limb; central line clot
 > Prophylaxis in organ failure with central line.
 x vte-treatment paed-vte
-M Prophylaxis enoxaparin 0.5 mg/kg 12 hourly (over 2 months).
+M Prophylaxis enoxaparin SC 12 hourly: 0.5 mg/kg (over 2 months), 0.75 mg/kg (under 2 months).
+F Prophylaxis anti-Xa target 0.2–0.4 U/mL, 3–4 hours after dose (non-heparinised syringe).
 M@23.9.2 Treatment 1 mg/kg 12 hourly (over 2 months); 1.5 mg/kg younger.
 M@23.9.2 Provoked 3 months; unprovoked or recurrent 6 months.
+M@23.9.2 Start with LMWH or unfractionated heparin for 5–10 days, then warfarin or LMWH.
+M@23.9.2 Warfarin must follow heparin; stop heparin once INR 2.0–3.0 for 2 consecutive days.
 A Avoid enoxaparin in kidney failure.
 
 = paed-icu-drugs | ICU infusion doses | Intensive care | 23.10
 ~ amiodarone; labetalol; salbutamol infusion | dosing lookup
 > Check dilution and compatibility.
-M Amiodarone 5 mg/kg (max 300 mg).
+M Amiodarone IV 5 mg/kg (max 300 mg): VT/VF bolus over 3 minutes; other arrhythmias over 20–60 minutes. 5% dextrose only, not saline.
 M Furosemide infusion 0.05–0.2 mg/kg/hour.
 M Salbutamol infusion 1–2 mcg/kg/minute.
 M Labetalol infusion 0.25–3 mg/kg/hour.
-M Lidocaine 1 mg/kg bolus.
+M Lidocaine 1 mg/kg bolus (max 100 mg a dose); may repeat every 5–10 minutes to a total max of 3 mg/kg or 300 mg.

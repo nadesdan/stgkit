@@ -3,13 +3,17 @@
 > Step up from paracetamol to NSAID, tramadol, then morphine.
 x acute-medical-pain
 A@20.1 Score pain: 0–10 scale, faces scale, or R-FLACC for children unable to say.
-M Mild: paracetamol (child 15 mg/kg 6 hourly); ibuprofen 400 mg 8 hourly if inflamed.
-M Moderate: add tramadol 50–100 mg 6 hourly, max 400 mg a day (doctor prescribed).
-M Severe: oral morphine 5 mg (max 0.2 mg/kg) 4 hourly; elderly 2.5–5 mg.
+M Mild: paracetamol, adult 500 mg–1 g 4–6 hourly (max 4 g in 24 hours), child 15 mg/kg 6 hourly; adult with inflammation: ibuprofen 400 mg 8 hourly with or after a meal.
+M Moderate: add ibuprofen, adult 400 mg 8 hourly, child 5–10 mg/kg 8 hourly, with or after a meal; stop if no effect after 2–3 days.
+M Child with no response to paracetamol and ibuprofen: refer.
+M Adult, still inadequate: add tramadol 50–100 mg 6 hourly, max 400 mg a day (doctor prescribed).
+M Severe: oral morphine 5 mg (max 0.2 mg/kg) 4 hourly (doctor prescribed); elderly or frail 2.5–5 mg (max 0.1 mg/kg) 4 hourly.
 M Or morphine IV 3–5 mg then 1–2 mg a minute to a total of 10 mg.
-M Child severe: oral morphine 0.2–0.4 mg/kg 4–6 hourly from 12 months.
+M Child severe (doctor prescribed, then refer): oral morphine starting dose 0–1 month 0.05 mg/kg 6 hourly; 1–11 months 0.1 mg/kg 4–6 hourly; 12 months and over 0.2–0.4 mg/kg 4–6 hourly.
 M GFR 10–50: 75% of morphine dose; below 10: 50%.
 M No morphine in severe head injury, acute asthma or uncontrolled hypothyroidism.
+M Morphine can cause respiratory depression (reversed by naloxone); monitor breathing and BP.
+M Morphine with extreme care: recent alcohol or other CNS depressants, advanced COPD or other respiratory disease, hypovolaemia or shock, advanced liver disease, the elderly.
 E All children with severe pain, unknown cause, or no response.
 
 = phc-chronic-pain | Chronic non-cancer pain | Pain and palliative | 20.3
@@ -18,7 +22,7 @@ E All children with severe pain, unknown cause, or no response.
 x chronic-pain neuropathic-pain
 A Screen for depression and anxiety.
 M Paracetamol and/or ibuprofen given regularly; physiotherapy.
-M Moderate: add tramadol 50–100 mg 6 hourly (doctor prescribed).
+M Adults, moderate: add tramadol 50–100 mg 6 hourly (doctor prescribed), max 400 mg a day.
 M Amitriptyline 10 mg at night, up to 75 mg (doctor initiated).
 E Strong opioids needed, difficult conditions, all children.
 
@@ -26,10 +30,13 @@ E Strong opioids needed, difficult conditions, all children.
 ~ palliative analgesia; morphine | severe persistent pain
 > Regular analgesia up the ladder; move up if uncontrolled in 2 days.
 x cancer-pain
-M Step 1 paracetamol and/or ibuprofen; step 2 add tramadol.
-M Step 3: replace tramadol with oral morphine 5–10 mg 4 hourly; elderly 2.5–5 mg.
+M Adults: step 1 paracetamol and/or ibuprofen; step 2 add tramadol 50–100 mg 6 hourly (doctor prescribed), max 400 mg a day.
+M Tramadol with amitriptyline or other antidepressants: use with caution, risk of over-sedation.
+M Step 3: replace tramadol with oral morphine 5–10 mg 4 hourly (doctor prescribed); elderly or severe liver impairment 2.5–5 mg.
+M Children (lower morphine doses, no tramadol step): step 1 paracetamol 10–15 mg/kg 6 hourly and/or ibuprofen 5–10 mg/kg 8 hourly; step 2 add oral morphine 0.2–0.4 mg/kg 4–6 hourly (doctor prescribed).
 M Once stable: long-acting morphine 10–20 mg 12 hourly. No maximum dose; titrate.
-M@20.5 Breakthrough: extra dose equal to the 4-hourly dose; add a sixth of the day's extras to each dose.
-M Lactulose 10–20 mL daily for constipation; metoclopramide 10 mg 8 hourly for nausea.
-M Amitriptyline 10–75 mg at night as adjuvant.
+M@20.5 Breakthrough: extra dose equal to the regular 4-hourly dose; still give the next regular dose on time.
+M@20.5 Next day: add up the previous 24 hours' breakthrough doses, divide by 6 and add that to each 4-hourly dose.
+M Adults: lactulose 10–20 mL daily for constipation (12 hourly if poor response); metoclopramide 10 mg 8 hourly as needed for nausea, max 0.5 mg/kg a day.
+M Adults: amitriptyline 10 mg at night as adjuvant (doctor initiated), titrate to max 75 mg at night.
 E@20.5 Uncontrolled pain or severe distress.

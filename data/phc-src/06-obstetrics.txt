@@ -27,10 +27,12 @@ A On request up to 12 weeks 0 days; later only on legal grounds.
 A@6.3.1 Confirm pregnancy and gestation; check HIV, Hb and Rh.
 M@6.3.1 Mifepristone 200 mg once, then 24 to 48 hours later misoprostol 800 mcg sublingual.
 M@6.3.1 No expulsion in 4 hours: further misoprostol 400 mcg. Over 9 weeks take misoprostol at the facility.
+M@6.3.1 No bleeding after the second misoprostol dose: return to the facility as soon as possible (possible incomplete TOP or ectopic pregnancy).
 M@6.3.1 Aspiration: misoprostol 400 mcg vaginally 3 hours before.
-M@6.3.1 Start contraception before the woman leaves.
+M@6.3.1 Start contraception before the woman leaves; any method can be given at the procedure, except an IUCD at a medical TOP.
 F@6.3.1 Review in 7 days; persisting bleeding needs urgent ultrasound.
 E@6.3.1 Over 12 weeks, uncertain dates, ectopic signs, significant disease or sepsis.
+E@6.3.1 Large fibroids. Medical TOP from 9 weeks 1 day to 12 weeks without MVA and emergency resuscitation equipment on site: refer for supervised medical TOP.
 
 = phc-antenatal-supplements | Antenatal supplements | Pregnancy and gynaecology | 6.4.1
 ~ folate; iron; calcium; aspirin | booking visit
@@ -38,7 +40,7 @@ E@6.3.1 Over 12 weeks, uncertain dates, ectopic signs, significant disease or se
 M Folic acid 5 mg daily before conception and in the first trimester; throughout if high risk.
 M Ferrous sulfate 170 mg 12 hourly, or ferrous fumarate 200 mg daily.
 M Calcium 1 g daily, 4 hours apart from iron.
-M At risk of pre-eclampsia: aspirin 150 mg at night from 6 weeks (before 16) until 36 weeks.
+M Risk of pre-eclampsia (previous pre-eclampsia, chronic hypertension, diabetes, antiphospholipid syndrome or SLE): aspirin 150 mg at bedtime, not on an empty stomach, from 6 weeks (preferably before 16) until 36 weeks.
 M Valproate is contraindicated in pregnancy and women who may become pregnant.
 
 = phc-pre-eclampsia | High blood pressure and pre-eclampsia | Pregnancy and gynaecology | 6.4.2 | em
@@ -78,14 +80,17 @@ x antenatal-problems
 A Anaemia is Hb below 11; check at booking, 28 to 32 weeks and about 36 weeks.
 M Hb below 10: ferrous sulfate 170 mg or fumarate 200 mg 12 hourly, for 3 months after Hb is normal.
 E! Same day: Hb below 6, or 6 to 7.9 with symptoms.
-E Within a week: 6 to 7.9 without symptoms. Below 10 at 36 weeks: transfer.
+E Within a week: 6 to 7.9 without symptoms, or 8 to 9.9 not improved after one month of treatment. Below 10 at 36 weeks or more: transfer.
+F Hb should rise by at least 1.5 g/dL in 2 weeks. No tea within 2 hours of iron tablets; do not take them with milk.
 
 = phc-syphilis-pregnancy | Syphilis in pregnancy | Pregnancy and gynaecology | 6.4.4
 ~ congenital syphilis | positive test in pregnancy
 > Test at booking and about 32 weeks; penicillin; check the baby.
 x pregnancy-infections
-A Test at booking; repeat about 32 weeks. Treat while waiting for the RPR.
-M@12.8 Treat with benzathine benzylpenicillin; allergy needs desensitisation.
+A Test at booking; if booked in the first trimester and negative, repeat about 32 weeks. Treat while waiting for the RPR.
+M Pregnant woman: benzathine benzylpenicillin 2.4 MU IM weekly for 3 weeks (reconstitute with 6 mL lidocaine 1% without adrenaline).
+F RPR 3 months after the last injection: expect a fourfold (2 dilution) fall if the first titre was 1:8 or more.
+E Severe penicillin allergy: refer for in-patient desensitisation.
 M Well baby of a mother not fully treated more than 1 month before delivery: benzathine penicillin 50 000 units/kg IM once, never IV.
 E Baby: refer if mother untreated, under 3 doses, treated within 4 weeks, or baby has signs.
 
@@ -94,10 +99,12 @@ E Baby: refer if mother untreated, under 3 doses, treated within 4 weeks, or bab
 > Culture urine; pyelonephritis gets ceftriaxone and referral.
 x pregnancy-infections
 M@6.4.5.1 Cystitis: send urine culture and treat as for urinary infection while waiting.
+E@6.4.5.1 Cystitis: refer if no response to treatment or resistant organism on culture.
 A@6.4.5.2 Pyelonephritis: fever 38 or more, loin tenderness, vomiting, shock.
 M!@6.4.5.2 Pyelonephritis: ceftriaxone 1 g IV (no calcium fluids), fluids.
 E!@6.4.5.2 Refer all pyelonephritis.
 E@6.4.6 Flu-like illness suggesting listeriosis: refer all.
+M!@6.4.6 Listeriosis is notifiable. During outbreaks, with signs of meningitis give pre-referral treatment as for acute meningitis.
 
 = phc-preterm | Preterm labour and ruptured membranes | Pregnancy and gynaecology | 6.4.7 | em
 ~ PTL; PPROM; PROM | contractions before 37 weeks; water breaking
@@ -116,19 +123,22 @@ E!@6.4.7.1 Under 26 weeks refer without tocolysis; refer all before 34 weeks.
 > Partogram, pain relief, oxytocin after birth.
 M Chart progress on the partogram.
 M Pain: morphine 0.1 mg/kg IM (maximum 10 mg) 4 hourly, or nitrous oxide with oxygen.
-M! Fetal distress: left lateral, salbutamol 250 mcg IV over 2 minutes (not in heart disease), refer.
+M! Fetal distress: left lateral; salbutamol 1 mL (0.5 mg/mL) in 9 mL water for injection (50 mcg/mL), give 5 mL (250 mcg) IV over at least 2 minutes; monitor pulse, stop if above 120; not in heart disease; refer.
 M Third stage: exclude twins, oxytocin 10 units IM, clamp cord after 1 minute, controlled cord traction.
-M Rh negative mother, baby positive or unknown: anti-D 100 mcg IM within 72 hours.
+M Rh negative mother without anti-Rh antibodies, baby Rh positive or unknown: anti-D 100 mcg IM, preferably within 72 hours, up to 7 days after delivery.
 E! Prolonged labour, fetal distress, haemorrhage, retained placenta.
 
 = phc-newborn | Routine newborn care | Pregnancy and gynaecology | 6.6.1
 ~ vitamin K; Apgar | baby just born
 > Dry, warm, breastfeed; vitamin K, eye ointment and birth vaccines.
-M Dry, skin to skin, clamp cord after 1 minute, breastfeed early.
+A Identify babies at risk: birth weight below 2.5 kg; mother diabetic, HIV positive, on TB treatment, or syphilis positive (untreated, partly treated or treated under 1 month before delivery); suspected chorioamnionitis (membranes ruptured over 18 hours, offensive liquor); mother group O or Rh negative; neurological or congenital problem; not breastfed; hospital stay over 3 days; social problem.
+M Dry thoroughly. Crying and breathing well: skin to skin, clamp cord after 1 minute, breastfeed early.
+M! Not crying: clear airway and stimulate. Not breathing well: clamp and cut the cord and start resuscitation.
 M Vitamin K 1 mg IM and chloramphenicol 1% eye ointment.
 M BCG and oral polio before going home.
 M@6.6.5 Mother with hepatitis B: immunoglobulin 0.5 mL and vaccine 0.5 mL within 12 hours.
 E Needed resuscitation, Apgar below 8 at 5 minutes, or weight below 2.0 kg.
+E! Give immediate care and refer to a neonatal unit: grunting or chest indrawing, central cyanosis, fast breathing, abnormal tone (floppy or stiff), less than normal movements, major congenital abnormality, head circumference over 39 cm or birth weight below 2.0 kg.
 
 = phc-neonatal-resus | Newborn resuscitation | Emergency | 6.6.2 | em
 ~ birth asphyxia | baby not breathing
@@ -168,11 +178,12 @@ E! Urgent: all cases.
 
 = phc-postpartum-infection | Puerperal sepsis and mastitis | Pregnancy and gynaecology | 6.7.2
 ~ breast abscess; cracked nipples | fever after birth; painful breast
-> Sepsis is referred after antibiotics; keep breastfeeding with mastitis.
+> Sepsis is referred after antibiotics; keep breastfeeding with mastitis unless there is a breast abscess.
 x postpartum-fever
-A! Fever 38 or more with offensive lochia or pain.
-M! Sepsis: ceftriaxone 1 g IV and metronidazole 400 mg, then refer.
-M@6.7.4 Mastitis: flucloxacillin 500 mg 6 hourly for 5 days (allergy azithromycin 500 mg daily 3 days).
+A! Fever 38 or more after birth (usually from 2 days), often with offensive lochia and/or abdominal pain, within the first 10 days.
+M! Sepsis: ceftriaxone 1 g IV and metronidazole 400 mg oral, each as a single dose, then refer.
+M Never give calcium-containing fluids, such as Ringer's lactate, together with ceftriaxone.
+M@6.7.4 Mastitis: flucloxacillin 500 mg 6 hourly for 5 days (severe penicillin allergy: azithromycin 500 mg daily for 3 days).
 M@6.7.3 Cracked nipples: correct attachment, zinc and castor oil ointment.
 E@6.7.4 Abscess or no improvement in 2 days.
 
@@ -180,12 +191,13 @@ E@6.7.4 Abscess or no improvement in 2 days.
 ~ PMTCT; vertical transmission | positive test in pregnancy
 > Same-day TLD unless TB symptoms; viral load at booking, 3 months and delivery.
 x art-regimens
-A Negative: retest at every visit, in labour and while breastfeeding.
-M Start TDF 300 mg, 3TC 300 mg, DTG 50 mg daily the same day; investigate TB symptoms first.
+A Negative: retest at every routine visit, in labour, at the 6-week EPI visit and 3 monthly while breastfeeding.
+M Start TDF 300 mg, 3TC 300 mg, DTG 50 mg daily the same day; investigate TB symptoms first; if TB treatment is started, defer ART for 2 weeks.
+A CD4 below 200: serum CrAg. CrAg positive: LP for all (unless contraindicated), consult an infectious disease expert and refer.
 M Creatinine above 85: replace TDF with abacavir 600 mg (doctor).
 M On ART: continue and do a viral load.
 M Diagnosed in labour: nevirapine 200 mg once and start TLD.
-M Cotrimoxazole 160/800 mg daily if CD4 200 or less or stage 3 or 4.
+M Cotrimoxazole 160/800 mg daily if CD4 200 or less or stage 3 or 4, until CD4 above 200.
 E Creatinine above 85, ALT above 100, or CrAg positive without LP, symptomatic or in the first trimester.
 
 = phc-perinatal-mental | Mental health in pregnancy and after birth | Pregnancy and gynaecology | 6.9
@@ -196,6 +208,7 @@ M@6.9.1 Do not stop psychiatric medicine in a stable patient.
 M@6.9.1 Moderate to severe depression or anxiety: an SSRI is usually needed.
 A!@6.9.2 Psychosis: emergency; exclude delirium from puerperal sepsis.
 E!@6.9.2 Suicide risk, psychosis or risk to the infant: admit. All bipolar and psychotic patients: refer.
+E@6.9.1 Refer severe depression with severely impaired functioning, or poor response to psychological and supportive care or to a first-line SSRI.
 
 = phc-ectopic | Ectopic pregnancy | Emergency | 6.10 | em
 ~ tubal pregnancy | pain and missed period; collapse
@@ -212,15 +225,17 @@ x abnormal-uterine-bleeding menstrual-fertility
 A@6.11.1 Exclude pregnancy, cervical cancer and fibroids.
 M@6.11.1 Combined oral contraceptive for 3 to 6 months; ibuprofen 400 mg 8 hourly for 2 to 3 days.
 M@6.11.1 Anaemia: iron.
-E@6.11.2 Postmenopausal bleeding: refer all.
+E@6.11.2 Postmenopausal bleeding: refer all; if profuse, stabilise before referral.
 E@6.11.1 Girl under 12 before puberty, no improvement or severe anaemia.
-M@6.12 Period pain: ibuprofen; add the combined pill if needed.
+M@6.12 Period pain: ibuprofen 400 mg 8 hourly as needed for 2 to 3 days; add the combined pill if still problematic and pregnancy is not planned. Treat pelvic infection if present.
+E@6.12 Period pain: refer if poor response or an organic cause (e.g. fibroids) is suspected.
 
 = phc-menopause | Menopausal hormone therapy | Pregnancy and gynaecology | 6.13
 ~ HRT; HT | hot flushes
 > Short-term for severe symptoms after checking contraindications.
 x menopause-incontinence
-A Not with breast or endometrial cancer, coronary disease, thrombosis, liver disease, undiagnosed bleeding or age 60 or more.
+A Not with current, past or suspected breast cancer, other estrogen-dependent cancer (e.g. endometrial), untreated endometrial hyperplasia, coronary heart disease, previous idiopathic or current venous thromboembolism, thrombophilia, active liver disease, porphyria cutanea tarda, undiagnosed genital bleeding, or age 60 or more.
 M Doctor initiated; lowest effective dose, no longer than 5 years, review yearly.
+M Before starting: breast and gynaecological examination and cervical screening.
 M With a uterus add a progestogen; without one estrogen alone.
-E Menopause before 40, bleeding, or need beyond 5 years.
+E Menopause before 40, postmenopausal bleeding, severe osteoporosis, estrogen contraindicated, poorly tolerated or ineffective, or HT still needed after 5 years or at age 65 or more.

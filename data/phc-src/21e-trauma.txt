@@ -40,4 +40,4 @@ M Firm bandage or temporary splint.
 M Paracetamol 500 mg to 1 g 4 to 6 hourly, maximum 4 g a day (child 10 to 15 mg/kg 6 hourly).
 M Over 12 years: add ibuprofen 200 to 400 mg 8 hourly with food.
 A In children consider non-accidental injury.
-E Refer severe or progressive pain or swelling, deformity, bony tenderness, marked limitation, no response, recurrence or bleeding disorder.
+E Refer severe or progressive pain or swelling, extensive bruising, deformity, bony tenderness, marked limitation, suspected serious injury, no response, recurrence or bleeding disorder.

@@ -36,9 +36,10 @@ E Urgent if not settling; refer all.
 ~ VSD; PDA; ASD; Fallot | murmur; sweating with feeds; cyanosis
 > Refer all; treat overcirculation with diuretic.
 x phc-heart-failure-child
-M@4.2.3 Left-to-right shunt: furosemide 1 mg/kg 8–12 hourly with potassium; add spironolactone 1 mg/kg 12 hourly.
+M@4.2.3 Left-to-right shunt: furosemide oral 1 mg/kg 8–12 hourly with potassium chloride 25–50 mg/kg 8–12 hourly.
+M@4.2.3 If needed add spironolactone 1 mg/kg 12 hourly, and then stop the potassium.
 M@4.2.3 Captopril only with cardiologist.
-M@4.2.2 Tetralogy: iron 1 mg/kg 8 hourly, folic acid, propranolol 0.5–1 mg/kg 6 hourly.
+M@4.2.2 Tetralogy: iron 1 mg/kg 8 hourly, folic acid 2.5–5 mg a day, propranolol 0.5–1 mg/kg 6 hourly (max 5 mg/kg a day).
 A No ACE inhibitor in obstructive lesions.
 E@4.2.3 All.
 
@@ -50,7 +51,8 @@ A! Suspect in any child with heart disease and fever; 3 cultures before antibiot
 M No culture result: benzylpenicillin 50 000 units/kg and cloxacillin 50 mg/kg 6 hourly 4–6 weeks.
 M Plus gentamicin 3 mg/kg a day for 2 weeks.
 M Dental prophylaxis if high risk: amoxicillin 50 mg/kg (max 2 g) 1 hour before.
-M Penicillin allergy: azithromycin 10 mg/kg.
+M Penicillin allergy: azithromycin oral 10 mg/kg ½–1 hour before the procedure.
+M Cannot take oral: ampicillin IV 50 mg/kg (max 2 g) ½ hour before the procedure.
 E All suspected.
 
 = paed-rheumatic-fever | Acute rheumatic fever | Cardiovascular | 4.4
@@ -59,7 +61,8 @@ E All suspected.
 x phc-rheumatic-fever rheumatic-heart-disease
 A Streptococcal evidence plus 2 major, or 1 major and 2 minor; chorea alone suffices.
 M Benzathine penicillin once: 600 000 IU (under 30 kg) or 1.2 million units.
-M Arthritis: ibuprofen 10 mg/kg 8 hourly; no anti-inflammatory for carditis alone.
+M Anti-inflammatory only once the diagnosis is definite; meanwhile paracetamol for joint pain.
+M Severe arthritis: ibuprofen 10 mg/kg 8 hourly until it resolves; no anti-inflammatory for carditis alone.
 F Prophylaxis every 3–4 weeks, or phenoxymethylpenicillin 250 mg 12 hourly.
 F To age 21 without valve disease, 35 with.
 E All for echocardiography.
@@ -100,8 +103,10 @@ A No ACE inhibitor if obstructive lesion.
 ~ chronic cardiac failure | poor feeding; sweating
 > Diuretic, then ACE inhibitor, then spironolactone.
 x phc-heart-failure-child chronic-heart-failure
-M Furosemide 1–2 mg/kg 12 hourly.
-M Captopril to 3–5 mg/kg a day (max 4 under 1 year), or enalapril 0.2–1 mg/kg a day.
+M Furosemide oral 1–2 mg/kg 12 hourly; give potassium supplements unless also on spironolactone.
+M Captopril: start 0.5–1 mg/kg a day in 3 doses (8 hourly) for 24–48 hours; increase by 0.5 mg/kg a day every 24–48 hours to 3–5 mg/kg a day (max 4 mg/kg a day under 1 year).
+M Or enalapril 0.2–1 mg/kg a day in 1 or 2 doses: start low, increase by 0.2 mg/kg a day every 1–2 days.
+M No ACE inhibitor with bilateral renal artery stenosis, coarctation, aortic stenosis or mitral stenosis.
 M Still symptomatic: spironolactone 1–3 mg/kg daily.
 F Monitor potassium and urea.
 E Unknown cause or deterioration.
@@ -126,15 +131,19 @@ x phc-hypertension-child
 A@4.11 95th percentile for age, sex, height; over 13 years over 130/90.
 A@4.11 Cuff bladder at least 80% around the arm.
 M Medicines for stage 2, or stage 1 with risk factors.
-M Enalapril 0.04 mg/kg 12 hourly; under 10 kg captopril 0.1 mg/kg 8 hourly.
-M Others: amlodipine 0.1–0.2 mg/kg daily (maximum 10 mg), atenolol 0.5–1 mg/kg, hydrochlorothiazide 0.5–1 mg/kg.
+M Enalapril from 0.04 mg/kg 12 hourly (max 0.3 mg/kg a dose, up to 40 mg a day); under 10 kg captopril from 0.1 mg/kg 8 hourly (max 2 mg/kg a dose).
+M No ACE inhibitor with bilateral renal artery stenosis, coarctation, aortic stenosis or mitral stenosis.
+M Others: amlodipine 0.1–0.2 mg/kg daily (maximum 10 mg), atenolol 0.5–1 mg/kg once daily (max 2 mg/kg a day), hydrochlorothiazide 0.5–1 mg/kg once daily.
+M No beta-blocker in severe heart failure or asthma.
 E All for diagnosis.
 
 = paed-prosthetic-valve | Prosthetic heart valve and warfarin | Cardiovascular | 4.12
 ~ INR; anticoagulation | mechanical valve
-> INR 2–3; watch interactions.
+> INR 2–3 (target 2.5; mitral valve closer to 3); watch interactions.
 x anticoagulant-poisoning
 M Warfarin 0.1 mg/kg a day, plus aspirin 1 mg/kg if low bleeding risk.
+M INR under 1.5: check adherence; if non-adherent resume previous dose, otherwise raise 20% and review in 3–7 days.
 M INR 1.5–1.9: raise 10%. INR 3.1–4: consider one dose off, reduce 10%.
+M INR 4.1–4.5: reduce 20%.
 M INR over 4.5: stop, check daily, restart 20% lower.
 A Rifampicin and carbamazepine lower effect; metronidazole and macrolides raise it.

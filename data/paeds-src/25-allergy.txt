@@ -5,7 +5,7 @@ x paed-anaphylaxis
 A Immediate within 1 hour; delayed 6 hours or more.
 A@25.2.3 Stop suspected drug; watch the airway.
 M@25.2.3 Angioedema alone: chlorphenamine 0.1 mg/kg 6 hourly and prednisone 1–2 mg/kg for 1 week.
-M@25.3 Mild rash: chlorphenamine.
+M@25.3 Mild rash without systemic or mucosal involvement: chlorphenamine oral 0.1 mg/kg 6 hourly.
 E@25.3 Stevens-Johnson syndrome.
 
 = paed-penicillin-sulfa-allergy | Penicillin and sulfonamide allergy | Allergy | 25.4.1
@@ -14,5 +14,7 @@ E@25.3 Stevens-Johnson syndrome.
 M Mild infection: azithromycin 10 mg/kg daily for 3 days.
 M Severe: third generation cephalosporin if no immediate reaction.
 A Carbapenems may be used without testing.
-M@25.4.2 PJP prophylaxis: dapsone 2 mg/kg daily (max 100 mg).
+M@25.4.2 PJP prophylaxis after mild co-trimoxazole reaction (e.g. rash): dapsone 2 mg/kg daily (max 100 mg).
+M!@25.4.2 Avoid dapsone after anaphylaxis, SJS/TEN or rash with systemic involvement.
+E Severe immediate reaction: consult a specialist for alternative antibiotics.
 E Desensitisation: specialist only.

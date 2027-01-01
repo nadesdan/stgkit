@@ -72,7 +72,7 @@ M! Mother: re-suppress urgently, or start ART if newly diagnosed.
 A! Immediate infant PCR in all.
 M! Breastfed in the last week: zidovudine twice daily 6 weeks, nevirapine at least 12 weeks.
 M Continue nevirapine until maternal viral load is under 50; PCR 6 weeks after it stops.
-M Not breastfed for over a week: no prophylaxis; routine tests at 10 weeks, 6 months, after breastfeeding, 18 months.
+M Not breastfed for over a week: no prophylaxis; PCR at 10 weeks, 6 months and 6 weeks after breastfeeding stops; rapid test at 18 months; test any time unwell.
 M! Any positive PCR: confirm, stop prophylaxis, start ART and co-trimoxazole.
 
 = paed-chart-art-neonate-term | Flow chart: newborn ART, 2 kg or more and 35 weeks or more | HIV | 9.92
@@ -80,13 +80,14 @@ M! Any positive PCR: confirm, stop prophylaxis, start ART and co-trimoxazole.
 > Zidovudine, lamivudine, nevirapine until 4 weeks and 3 kg.
 x paed-hiv-neonate paed-chart-art-neonate-preterm
 M! Birth to under 4 weeks: zidovudine + lamivudine + nevirapine.
-M! 2 to under 3 kg, each dose twice daily: zidovudine 10 mg (1 mL), lamivudine 5 mg (0.5 mL), nevirapine 15 mg (1.5 mL).
-M! 3 to under 4 kg: zidovudine 15 mg, lamivudine 8 mg, nevirapine 20 mg, twice daily.
-M! 4 to under 5 kg: zidovudine 20 mg, lamivudine 10 mg, nevirapine 30 mg, twice daily.
+M! Dose by weight at birth. 2 to under 3 kg at birth, each dose twice daily: zidovudine 10 mg (1 mL), lamivudine 5 mg (0.5 mL), nevirapine 15 mg (1.5 mL).
+M! 3 to under 4 kg at birth: zidovudine 15 mg, lamivudine 8 mg, nevirapine 20 mg, twice daily.
+M! 4 to under 5 kg at birth: zidovudine 20 mg, lamivudine 10 mg, nevirapine 30 mg, twice daily.
 A Baseline: confirmatory PCR or viral load, CD4, FBC; resistance test if mother failing TLD2 or a protease inhibitor.
 F Review after 1 week, then every 1–2 weeks.
+F Confirmatory PCR indeterminate or negative: follow the Guideline for Family-Centered Transmission Prevention of Communicable Infections.
 M 4 weeks old and 3 kg or more: switch to abacavir + lamivudine + dolutegravir.
-M 4 weeks old but under 3 kg: zidovudine 12 mg/kg, lamivudine 4 mg/kg, nevirapine 6 mg/kg, twice daily.
+M 4 weeks old but under 3 kg: look for and manage the cause of poor weight gain; continue zidovudine 12 mg/kg, lamivudine 4 mg/kg, nevirapine 6 mg/kg, twice daily, until 3 kg.
 
 = paed-chart-art-neonate-preterm | Flow chart: newborn ART, under 2 kg or under 35 weeks | HIV | 9.93
 ~ preterm ART doses | HIV-positive preterm baby
@@ -105,7 +106,7 @@ F Adjust doses for weight; switch to abacavir + lamivudine + dolutegravir at 4 w
 ~ first line ART | new child with HIV
 > Regimen changes at 3 kg and again at 30 kg and 10 years.
 x paed-hiv-child
-M Neonates (from 2 kg, under 4 weeks): zidovudine + lamivudine + nevirapine.
+M Neonates (from 2 kg, under 4 weeks): zidovudine + lamivudine + nevirapine; severe anaemia: get advice from an expert or a helpline.
 M From 4 weeks and 3 kg, under 10 years: abacavir + lamivudine + dolutegravir.
 M 10 years and 30 kg: tenofovir + lamivudine + dolutegravir after checking kidney function.
 A No viral load needed before these changes.
@@ -126,20 +127,23 @@ A Under 10 years or under 30 kg: use the child protease inhibitor chart.
 ~ lopinavir switch | child on lopinavir/ritonavir
 > Under 10 years or 30 kg and never on dolutegravir.
 x paed-chart-art-switch
-M On a protease inhibitor under 2 years: switch to abacavir + lamivudine + dolutegravir.
-M 2 years or more with viral load under 1000: switch.
-A Two viral loads 1000 or more and adherence under 80%: tablets, switch.
+A@9.1.3 Page 9.20 says under 10 years and under 30 kg; this chart says under 10 years or under 30 kg. Ask a doctor which applies.
+M On a protease inhibitor for less than 2 years, any viral load: switch to abacavir + lamivudine + dolutegravir.
+M On a protease inhibitor 2 years or more with viral load under 1000: switch.
+A Two viral loads 1000 or more, taken 2 or more years after starting the protease inhibitor, and adherence under 80%: on tablets, switch.
 M Same on solution or pellets: consider 4-in-1 capsules; repeat viral load in 2–3 months.
+M@9.1.3 Pages disagree when 4-in-1 capsules are not available: page 9.20 says do a resistance test; the chart footnote says switch to abacavir + lamivudine + dolutegravir. Page 9.20 also repeats the load at 3 months. Ask a doctor.
 A Repeat under 1000: switch to dolutegravir.
-E Adherence over 80%, or repeat 1000 or more: HIV expert.
+E Adherence over 80%, or repeat 1000 or more: discuss with an HIV expert, who authorises and interprets a resistance test.
+M@9.1.3 Resistance test with no mutations or only M184V: switch to abacavir + lamivudine + dolutegravir; M184V plus other mutations: discuss with an expert.
 F Viral load over 50 before the change: repeat 3 months after.
 
 = paed-chart-art-failure | Flow chart: virological failure on TLD | HIV | 9.97
-~ TLD resistance | viral load 1000 or more on TLD
+~ TLD resistance | two viral loads 1000 or more on TLD
 > Adherence first; resistance testing is rarely needed.
 x paed-chart-art-vl
 A On TLD under 2 years, or adherence under 80%: repeat viral load in 6 months and fix adherence.
-A At least 2 years, adherence over 80%, never failed before (TLD1): resistance test not usually indicated.
+A On TLD at least 2 years, both raised loads taken 2 or more years after starting, adherence over 80% proven objectively (refills, visits or drug levels; not self-report), never failed before (TLD1): resistance test not usually indicated.
 E Previous regimen failed (TLD2): HIV expert for resistance test and individual regimen.
 E TLD1 with doubtful history, perinatal infection or interacting drugs: discuss.
 M CD4 every 6 months; under 200: discuss; consider co-trimoxazole.
@@ -153,8 +157,10 @@ A Viral load under 50: routine monitoring.
 A 50 or more: adherence, infections, wrong dose, drug interactions, resistance (over 2 years on ART).
 M Enhanced adherence support; condoms and contraception.
 F Repeat in 3 months.
-A Still over 50, on TLD under 2 years, or poor adherence or 50–999 persisting: repeat in 6 months.
-E On TLD 2 years or more with two loads 1000 or more and good adherence, or one with CD4 under 200 or opportunistic infection: failure chart.
+A Repeat still over 50: reassess the causes (ABCDE) and adherence.
+A On TLD under 2 years, or poor adherence or 50–999 persisting: repeat at the next routine load (in 6 months).
+E Drug interactions (e.g. rifampicin, carbamazepine, phenytoin): discuss with an expert; a resistance test may be authorised before 2 years.
+E On TLD 2 years or more, adherence over 80% by objective measure (refills, clinic visits or drug levels; not self-report), and two loads 1000 or more taken 2 or more years after starting TLD, or one load 1000 or more with CD4 under 200 or an opportunistic infection: failure chart.
 
 = paed-chart-tb-newborn | Flow chart: newborn exposed to TB | Tuberculosis | 10.90
 ~ TB exposure at birth | mother with TB
@@ -163,9 +169,9 @@ x paed-tb-perinatal paed-tb-preventive
 A! Assess for TB disease (chest X-ray if available); BCG at discharge.
 E! Looks like TB: phone an expert, investigate or refer.
 M Disease confirmed or clinical: treat; ART or prophylaxis if indicated; monthly follow-up; repeat BCG after.
-A Mother infectious if under 2 months of treatment, not improving, or not converted.
+A Mother infectious if under 2 months of treatment, not improving, or smear/culture not converted or unknown at birth.
 M Not infectious: no preventive therapy.
-M Infectious, drug-susceptible or unknown: baby on nevirapine, dolutegravir or lopinavir: 6H; otherwise 3RH.
+M Infectious, drug-susceptible or unknown: baby on nevirapine, dolutegravir, lopinavir/ritonavir or any other drug that interacts with rifampicin: 6H; otherwise 3RH.
 E Drug-resistant mother: expert.
 F Check weight, doses, side effects and symptoms; repeat BCG when done.
 
@@ -213,9 +219,12 @@ A 6–11: reversible FEV1 over 12%, peak flow improving over 15%, or variability
 A@15.4.2 The chapter text now says 20% or more, and over 13%; the chart has not been updated.
 M Under 6: step 1 salbutamol as needed; step 2 beclometasone 100 mcg daily; step 3 12 hourly; step 4 refer.
 M 6–11: budesonide/formoterol 80/4.5 mcg as needed (steps 1–2), plus daily (step 3), 12 hourly (step 4).
-F Score 1 each: day symptoms over twice a week, night waking, reliever over twice a week, limited activity.
+M@15.4.2 Budesonide/formoterol: no more than 8 inhalations a day, maintenance and reliever together.
+M@15.4.2 On HIV protease inhibitors: budesonide interacts; use a beclometasone-based regimen instead.
+F Score 1 each: day symptoms over twice a week, any night waking, SABA-only reliever over twice a week (no point if the reliever is used with ICS), any limited activity.
 F 0 well controlled; 1–2 partly; 3–4 uncontrolled.
-F Step down after more than 3 months of control with no attack in a year.
+F Step down if well controlled over 3 months, no attack in the past year and fewer than 2 risk factors for attacks.
+F@15.4.2 The chapter text says consider stepping down after 2–3 months of good control.
 F Before stepping up check adherence, technique, exposures, other illness and medicines.
 
 = paed-chart-sodium-low | Flow chart: working out low sodium | Intensive care | 23.90

@@ -3,10 +3,10 @@
 > Supportive; steroids if complicated; watch the kidneys.
 x paed-glomerulonephritis
 A Platelets normal or raised.
-M Paracetamol 15 mg/kg 6 hourly or ibuprofen 10 mg/kg.
-M Complicated: prednisone 1–2 mg/kg daily 10 days, then taper over 2 weeks.
+M Paracetamol 15 mg/kg 6 hourly as required, or ibuprofen 10 mg/kg 6 hourly, 8 hourly once pain improves.
+M Severe pain, severe extrarenal symptoms or renal disease: prednisone 1–2 mg/kg once each morning for 10 days, then reduce over 2 weeks.
 F Urine and BP every 1–2 weeks for 2 months, then monthly for a year.
-E Persistent proteinuria, hypertension or abdominal pain.
+E Persistent proteinuria or microscopic haematuria, hypertension, worsening renal function, or persistent abdominal pain.
 
 = paed-jia | Juvenile idiopathic arthritis | Rheumatology | 12.2
 ~ JIA; chronic arthritis | swollen joints over 6 weeks; daily fever
@@ -14,7 +14,8 @@ E Persistent proteinuria, hypertension or abdominal pain.
 x rheumatoid-arthritis phc-rheumatoid
 A Over 6 weeks, onset before 16; one joint: consider TB.
 M Ibuprofen 10 mg/kg 6–8 hourly.
-M Methotrexate 10–15 mg/m2 weekly (max 25 mg) with folic acid (specialist).
+M Methotrexate 10–15 mg/m2 oral once weekly on an empty stomach (max 25 mg/week) (specialist), plus folic acid oral 5 mg weekly the day after.
+F Methotrexate: FBC, ALT or AST and creatinine before; then FBC and ALT or AST 3 monthly, creatinine 6 monthly.
 M! Critically ill systemic disease: methylprednisolone 30 mg/kg (max 1 g) daily 3 days.
 F Slit lamp examination for uveitis.
 E All; urgent if systemic disease uncontrolled.
@@ -36,8 +37,10 @@ E All, for echocardiography.
 x lupus
 A Normal urine does not exclude kidney disease.
 M Chloroquine base 5 mg/kg Monday to Friday (max 200 mg); eye checks 6 monthly.
-M Prednisone 2 mg/kg a day (max 60 mg), taper to 0.5 by 2 months.
-M! Major organ: methylprednisolone 30 mg/kg (max 1 g) 3 days plus cyclophosphamide.
+M Vitamin D and calcium supplements.
+M Prednisone 2 mg/kg a day (max 60 mg), reduce to 0.5 mg/kg once daily by 2 months.
+M! Major organ (lupus nephritis class III or IV, neuropsychiatric lupus): methylprednisolone IV 30 mg/kg a day (max 1 g) for 3 days, then prednisone oral 2 mg/kg a day.
+M! Plus cyclophosphamide 500–750 mg/m2 IV over 2 hours, monthly for 6 months; pre-hydrate, extra fluids for 24 hours after, monitor vital signs.
 E All.
 
 = paed-takayasu | Takayasu arteritis | Rheumatology | 12.5

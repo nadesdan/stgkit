@@ -3,15 +3,16 @@
 > PCR under 18 months; antibody test from 18 months.
 x phc-hiv-child phc-hiv-infant
 A Exposed infants: PCR at birth, 10 weeks and 6 months.
-A Test 6 weeks after breastfeeding stops; everyone at 18 months.
+A Test 6 weeks after breastfeeding stops (rapid or ELISA test if 18 months or older); rapid test for all at 18 months, except those known positive on ART.
 A Positive PCR: repeat, and start ART without waiting.
+A Positive rapid test from 18 months: confirm with PCR at 18–24 months, or with a second rapid test of a different make (preferably a new sample) if over 24 months.
 A! Symptoms: test even after a negative result.
 
 = paed-hiv-exposed | HIV-exposed infant: prophylaxis | HIV | 9.1.1
 ~ PMTCT; nevirapine; zidovudine | newborn of mother with HIV
 > Dual drugs if maternal viral load is 50 or more, or unknown.
 x phc-hiv-infant phc-hiv-pregnancy
-M! High risk: zidovudine twice daily 6 weeks plus nevirapine daily 12 weeks (formula fed: 6 weeks).
+M! High risk: zidovudine twice daily 6 weeks plus nevirapine daily for at least 12 weeks; breastfed: stop nevirapine only once mother's VL is under 50 or 4 weeks after all breastfeeding stops (formula fed from birth: nevirapine 6 weeks).
 M Low risk (viral load under 50): nevirapine daily 6 weeks.
 M Birth, 2–2.49 kg: nevirapine 10 mg daily, zidovudine 10 mg twice daily; 2.5 kg and over: 15 mg each. Preterm: see tables.
 M No oral intake: IV zidovudine 3 mg/kg 12 hourly (1.5 under 35 weeks).
@@ -31,10 +32,13 @@ E Discuss with an expert.
 > ART for all; follow weight bands and viral load.
 x phc-hiv-child
 M Start ART whatever the CD4 or stage.
-M Cotrimoxazole daily: 3–5.9 kg 2.5 mL, 6–13.9 kg 5 mL, 14–24.9 kg 10 mL.
-M@9.1.3.1 Abacavir 8 mg/kg and lamivudine 4 mg/kg twice daily; dolutegravir by weight band.
+M Cotrimoxazole once daily (suspension 200/40 mg per 5 mL): 3–5.9 kg 2.5 mL, 6–13.9 kg 5 mL, 14–24.9 kg 10 mL; 25 kg and over: 800/160 mg (1 double-strength tablet).
+M Stop cotrimoxazole once over 1 year and reconstituted on ART: CD4 over 25% (1–5 years) or over 200 (over 5 years) on two tests 3–6 months apart.
+M! Birth to under 4 weeks or under 3 kg: neonatal regimen AZT + 3TC + NVP (see 9.1.1); ask an expert.
+M@9.1.3.1 From 28 days and 3 kg: abacavir 8 mg/kg and lamivudine 4 mg/kg twice daily (10 kg and over: 16 and 8 mg/kg once daily); dolutegravir by weight band once daily.
+M@9.1.3.1 On rifampicin: give the dolutegravir weight-band dose twice daily (12 hourly).
 A@9.1.3.1 Dispersible and film-coated dolutegravir are not interchangeable.
-F Viral load at 3 and 12 months, then yearly; adjust doses for weight.
+F Viral load at 3 and 12 months, then yearly; if not suppressed, address adherence and check 3–6 monthly. Adjust doses for weight every visit.
 F@9.1.3.2 Failure: check adherence first; do not switch without expert advice.
 E@9.1.3.2 Very ill or complicated.
 
@@ -42,19 +46,22 @@ E@9.1.3.2 Very ill or complicated.
 ~ toxicity | rash; anaemia; hepatitis
 > Do not stop ART without expert advice.
 x phc-hiv-infections
-A Zidovudine: anaemia. Nevirapine: rash, liver. Efavirenz: sleep and mood effects.
-A! Abacavir hypersensitivity: stop, never re-challenge.
-E! Hb under 7, enzymes 10 times normal, or blistering rash.
+A Zidovudine: anaemia. Nevirapine: rash, liver; do not increase the dose until a rash resolves. Efavirenz: sleep and mood effects; give at night.
+A! Suspected abacavir hypersensitivity: discuss with an expert; if abacavir is stopped, never re-challenge.
+E! Consult an expert and/or stop: Hb under 7 g/dL or cardiac failure; neutrophils 0.399 x 10^9/L or less; liver enzymes 10 times upper limit or more; triglycerides 8.47 mmol/L or more; cholesterol 12.93 mmol/L or more; severe rash (blisters, ulcers, exfoliation, Stevens-Johnson, erythema multiforme, moist desquamation, or rash with raised ALT or AST).
 
 = paed-hiv-tb | TB with HIV | HIV | 9.2
 ~ co-infection | cough; HIV and TB drugs
 > Prevent after contact; adjust ART with rifampicin.
 x paed-tb-preventive
-M Contact without disease: isoniazid 10 mg/kg daily (max 300) 6 months.
-M With rifampicin: dolutegravir twice daily; boost lopinavir/ritonavir; no atazanavir.
+M Contact without disease: isoniazid oral 10 mg/kg once daily (max 300 mg) for 6 months; repeat the course after any new exposure.
+M With rifampicin: dolutegravir twice daily; lopinavir/ritonavir: extra ritonavir per the dosing table; efavirenz, abacavir and lamivudine unchanged.
+M@10.1.2 Continue twice-daily dolutegravir until 2 weeks after rifampicin stops.
+M! Do not double-dose lopinavir/ritonavir solution in young children; no ritonavir powder: ask an expert.
+M@9.1.3.1 No atazanavir/ritonavir with rifampicin; ask an expert.
 M TB meningitis: start ART at 4 weeks.
 M Add pyridoxine.
-E Drug-resistant contact.
+E MDR-TB or XDR-TB source case, or source failed standard TB treatment: expert opinion.
 
 = paed-iris | Immune reconstitution syndrome | HIV | 9.3
 ~ IRIS | worse after starting ART
@@ -67,6 +74,6 @@ M Severe: prednisone 1.5 mg/kg daily 2 weeks, then 0.75 mg/kg 2 weeks.
 ~ transition; contraception | teenager with HIV
 > Disclose, support adherence, add contraception.
 x phc-hiv-infections
-M From 10 years and 30 kg: adult regimens; TLD needs eGFR over 80 and no proteinuria.
-A No implant with efavirenz.
+M From 10 years and 30 kg: adult regimens. Check creatinine, eGFR and urine dipstick: eGFR over 80 mL/min and no proteinuria, switch to TLD; otherwise ask an expert before switching.
+A No progestogen implant with efavirenz. On enzyme inducers (rifampicin, efavirenz, carbamazepine, phenobarbital, phenytoin): add non-hormonal contraception during and for 28 days after.
 M Condoms with any other method.

@@ -149,7 +149,7 @@ export const CASES = {
   ],
   cap: [
     [['yes'], 'cap_severe', /Ceftriaxone 2 g/],
-    [['unsure'], 'cap_severe', /Ceftriaxone 2 g/],
+    [['unsure'], 'cap_unsure', /Call a senior now/, /eftriaxone|moxifloxacin/],
     [['pending'], 'cap_pending', /urea[\s\S]*Ceftriaxone 2 g/],
     [['no', 'older'], 'cap_older', /Ceftriaxone 2 g/],
     [['no', 'unsure'], 'cap_older', /Ceftriaxone 2 g/],
@@ -164,7 +164,7 @@ export const CASES = {
   pyelo: [
     [['yes'], 'p_sepsis', /cultures[\s\S]*gentamicin/],
     [['unsure'], 'p_sepsis', /ultrasound/],
-    [['no', 'yes'], 'p_obs', /ultrasound/],
+    [['no', 'yes'], 'p_obs', /ultrasound[\s\S]*Pregnancy: urgent referral; do not give gentamicin/],
     [['no', 'unsure'], 'p_obs', /ultrasound/],
     [['no', 'no', 'yes'], 'p_iv', /Pregnancy: urgent referral; do not give gentamicin/],
     [['no', 'no', 'unsure'], 'p_iv', /Pregnancy/],
@@ -234,8 +234,8 @@ export const CASES = {
     [['no', 'unsure'], 'pe_bp', /Measure BP now/, /nifedipine|agnesium/],
     [['unsure'], 'pe_fit_unsure', /senior help[\s\S]*airway/, /\d g\b/],
     [['no', 'yes', 'yes'], 'pe_nif', /nifedipine 10 mg swallowed/],
-    [['no', 'yes', 'no'], 'pe_lab', /labetalol 200 mg/],
-    [['no', 'yes', 'unsure'], 'pe_lab', /labetalol 200 mg/],
+    [['no', 'yes', 'no'], 'pe_lab', /labetalol IV infusion[\s\S]*add 200 mg/],
+    [['no', 'yes', 'unsure'], 'pe_lab', /labetalol IV infusion[\s\S]*add 200 mg/],
     [['no', 'no', 'yes'], 'pe_severe', /magnesium/],
     [['no', 'no', 'unsure'], 'pe_check', /platelets[\s\S]*answer again[\s\S]*specialist/, /4 g/],
     [['no', 'no', 'no'], 'pe_std', /methyldopa/, /agnesium/],

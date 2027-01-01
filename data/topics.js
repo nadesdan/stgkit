@@ -634,10 +634,10 @@ export const TOPICS = [
       management: [
         u('Prompt antibiotics improve outcomes: ceftriaxone 2 g IV 12-hourly for 10 days until sensitivities are available.'),
         s('Adjunctive corticosteroids are not recommended (no benefit shown in low- and middle-income trials).'),
-        s('Analgesia: paracetamol 500 mg–1 g 4–6-hourly (maximum 4 g/day), and/or ibuprofen 400 mg 8-hourly with meals; severe pain tramadol 50–100 mg 4–6-hourly.'),
+        s('Analgesia: paracetamol 500 mg–1 g 4–6-hourly (maximum 15 mg/kg a dose, 4 g/day), and/or ibuprofen 400 mg 8-hourly with meals; severe pain tramadol 50–100 mg 4–6-hourly (maximum 400 mg/day).'),
         s('Confirmed meningococcal disease: benzylpenicillin 20–24 MU IV daily in 4–6 divided doses for one week, then ciprofloxacin 500 mg once to clear carriage (not needed if ceftriaxone was given before referral). Severe penicillin allergy: meropenem 2 g IV 8-hourly for 7 days.'),
         s('Pneumococcus: penicillin-sensitive, benzylpenicillin 20–24 MU daily for 10 days; resistant, ceftriaxone 2 g 12-hourly for at least 10 days. H. influenzae: ceftriaxone for 10 days. Severe penicillin allergy: meropenem 2 g 8-hourly for 10 days.'),
-        s('Listeria (not covered by ceftriaxone): ampicillin 3 g IV 6-hourly for 21 days plus gentamicin 5 mg/kg daily for 7 days.'),
+        s('Listeria (not covered by ceftriaxone): ampicillin 3 g IV 6-hourly for 21 days plus gentamicin 5 mg/kg IV daily for 7 days (longer if poor response). Severe penicillin allergy: consult a specialist.'),
         s('Contacts: ciprofloxacin 500 mg once for close household contacts and health workers who resuscitated before appropriate treatment.'),
       ],
       escalation: [
@@ -696,7 +696,7 @@ export const TOPICS = [
         s('Non-severe: cefalexin 500 mg 6-hourly or flucloxacillin 500 mg 6-hourly for 5 days. Severe penicillin allergy: azithromycin 500 mg daily for 3 days.'),
         s('Severe: cefazolin 1 g IV 8-hourly; change to flucloxacillin 500 mg 6-hourly orally when improving. Severe penicillin allergy: clindamycin 600 mg IV 8-hourly, then 450 mg orally 8-hourly. IV is preferred when erythema is spreading rapidly.'),
         s('Extend treatment beyond 5 days if not improved. Elevate the limb and hydrate.'),
-        s('Pain: ibuprofen 400 mg 8-hourly with meals, or paracetamol 500 mg–1 g 4–6-hourly (maximum 4 g/day).'),
+        s('Pain: ibuprofen 400 mg 8-hourly with meals, or paracetamol 500 mg–1 g 4–6-hourly (maximum 15 mg/kg a dose and 4 g/day).'),
       ],
       escalation: [
         u('Urgent: refer for debridement if necrotising fasciitis is suspected.'),
@@ -728,6 +728,7 @@ export const TOPICS = [
         u('Over 8 hours: start N-acetylcysteine if a toxic dose was taken or there are signs of toxicity.'),
         s('N-acetylcysteine IV: 200 mg/kg in 500 mL dextrose 5% over 4 hours; then 100 mg/kg in 1000 mL dextrose 5% over 16 hours; further doses as the second infusion. Oral if IV unavailable: 140 mg/kg then 70 mg/kg 4-hourly up to 17 doses (do not give with charcoal).'),
         s('Activated charcoal if the patient presents within 1–2 hours.'),
+        u('Activated charcoal 50 g in 100 mL water, only if the airway is protected (fully awake and cooperative, or intubated).', 'self'),
         s('Anaphylactoid reactions occur: give the loading dose in a monitored area; if stable slow the infusion under antihistamine cover; stop if bronchospasm.'),
         s('Continue the infusion if: level above the treatment line; level below the line but abnormal ALT; measurable level or abnormal ALT more than 24 hours after ingestion.'),
       ],
