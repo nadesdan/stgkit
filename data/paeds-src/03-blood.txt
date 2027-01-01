@@ -12,6 +12,7 @@ M Plasma 15 mL/kg; cryoprecipitate 1 unit per 10 kg.
 x anaemia-other febrile-neutropenia
 M Transfuse for symptoms, usually Hb under 7; leucodepleted products.
 M Active bleeding: platelets 20 mL/kg over 15–30 minutes.
+M If transplant is possible: single-donor apheresis platelets, preferably group specific.
 M! Fever: cultures, then ceftriaxone 50 mg/kg twice daily plus gentamicin 6 mg/kg daily.
 M After 48 hours: piperacillin-tazobactam 100 mg/kg 8 hourly.
 E All suspected.
@@ -21,28 +22,34 @@ E All suspected.
 > Investigate before transfusing.
 x anaemia-other
 A Take Coombs and haemolysis tests before transfusion.
-M Warm autoimmune: prednisone 2 mg/kg a day at least 4 weeks (specialist).
-M Chronic haemolysis: folic acid daily.
-M After splenectomy: phenoxymethylpenicillin 12 hourly (125 mg under 5, 250 mg over).
-M@3.2.1 Thalassaemia major: regular transfusion.
+M Warm autoimmune (specialist): prednisone oral 2 mg/kg a day until response, for at least 4 weeks, then taper slowly over several weeks watching for relapse.
+M Chronic haemolysis, all patients indefinitely: folic acid oral 2.5 mg daily (birth to 6 months), 5 mg daily (over 5 kg and/or 6 months to 5 years).
+A! G6PD deficiency: avoid medicines that cause haemolysis (e.g. aspirin, sulphonamides, primaquine); give a list at discharge.
+M After splenectomy: phenoxymethylpenicillin oral 12 hourly (125 mg under 5, 250 mg over) until at least 18 years; annual influenza vaccine.
+M 2 weeks before splenectomy: PCV-13 (then PPV-23 8 weeks later), Hib booster and meningococcal conjugate vaccine; boosters after surgery.
+M@3.2.1 Thalassaemia major: regular transfusion to keep Hb 9.5–14 g/dL; refer for chelation once ferritin over 1000 ng/mL.
+M Recurrent transfusions (e.g. thalassaemia): ferritin 3 monthly; discuss with the referral centre if over 1000 ng/mL.
 E All, with paediatrician.
 
 = paed-sickle-cell | Sickle cell disease | Blood | 3.2.2
 ~ vaso-occlusive crisis; sequestration | painful hands and feet; bone pain
 > Fluids and analgesia; antibiotic for any fever.
 x sickle-cell
-M! Sequestration or aplastic crisis: red cells 15 mL/kg.
+M! Sequestration or aplastic crisis: packed red cells IV 15 mL/kg; do not transfuse above Hb 13 g/dL.
+M! Hypoxic: oxygen by face mask.
 M! Temperature 38 or more: ceftriaxone 50–80 mg/kg daily.
 M Pain: paracetamol 15 mg/kg 6 hourly and ibuprofen 10 mg/kg 8 hourly.
-M Hydroxyurea 15 mg/kg, up to 35 mg/kg a day.
-F Penicillin prophylaxis indefinitely, plus vaccines.
+M Hydroxyurea oral 15 mg/kg; increase by 5 mg/kg every 12 weeks, maximum 35 mg/kg daily.
+F Phenoxymethylpenicillin oral 12 hourly, indefinitely: under 5 years 125 mg, over 5 years 250 mg.
+F Routine vaccines plus pneumococcal catch-up, pneumococcal polysaccharide at 2 years, annual influenza, Hib booster and meningococcal conjugate vaccine.
 E! Stroke, acute chest syndrome, severe crisis.
 
 = paed-megaloblastic | Megaloblastic anaemia | Blood | 3.3
 ~ folate; vitamin B12 | pallor; high MCV
 > Replace folate or B12; exclude leukaemia.
 x phc-anaemia
-M Folate deficiency: folic acid 5 mg daily.
+M Folate deficiency: folic acid oral 5 mg daily until Hb is normal for age.
+M Transfuse red cells only for symptomatic anaemia; try to wait until all investigations are done.
 M B12: 100 mcg IM monthly, with folate.
 E All except clear dietary folate deficiency.
 
@@ -50,11 +57,13 @@ E All except clear dietary folate deficiency.
 ~ microcytic anaemia | pallor; pica; tiredness
 > Iron 3 mg/kg twice daily; deworm.
 x phc-anaemia anaemia-iron
-M Elemental iron 3 mg/kg 12 hourly with meals.
+M Elemental iron oral 3 mg/kg 12 hourly with meals; follow up monthly.
+M Acute severe infection: delay starting iron until the infection resolves.
 M Iron is very toxic in overdose: keep it out of children's reach.
 F Expect Hb up 2 g/dL in 3 weeks; continue 3–4 weeks after normal.
 M Deworm: mebendazole 500 mg once over 2 years; 100 mg 12 hourly 3 days at 1–2 years.
 M Preterm: iron 2 mg/kg daily from day 15 to 1 year.
+M Preterm, day 15 to 1 year: also multivitamin drops 0.3 mL daily (formula fed) or 0.6 mL daily (breastfed).
 M@3.5 Chronic disease: treat cause; defer iron until controlled.
 E No response.
 
@@ -88,8 +97,10 @@ E All suspected.
 > Mostly self-limiting.
 x thrombocytopenia-dic
 A Big spleen, nodes or bone pain argue against it; marrow before steroids.
-M Active bleeding: prednisone 4 mg/kg daily for 4 days.
-M! Life-threatening: methylprednisolone 30 mg/kg (max 1 g) daily 3 days, then platelets 5–10 mL/kg.
+A! Avoid NSAIDs and aspirin; no platelet transfusion unless a bleed is life-threatening.
+M Active bleeding: prednisone 4 mg/kg daily for 4 days, then stop without tapering.
+M! Life-threatening: methylprednisolone IV 30 mg/kg (max 1 g) over 30–60 minutes daily 3 days, then platelets 5–10 mL/kg.
+M! Methylprednisolone: beware arrhythmias and hypertension; check BP daily.
 M@3.13.1 With HIV: same, and start ART.
 E Atypical, severe bleeding or not resolved by 6–12 months.
 
@@ -110,6 +121,11 @@ E! HUS: transfer early.
 > Image, anticoagulate, overlap with warfarin.
 x pulmonary-embolism paed-prosthetic-valve
 M Enoxaparin 1 mg/kg 12 hourly.
-M Or heparin bolus 75–100 units/kg, then 20 units/kg/hour (term neonate 28).
+M Or unfractionated heparin IV, bolus over 10 minutes then infusion: children 75–100 units/kg, then 20 units/kg/hour; term neonates 75–100 units/kg, then 28 units/kg/hour.
+M Preterm neonates: heparin bolus 25–50 units/kg, then 15 units/kg/hour.
+M Heparin: check PTT 4 hours after the bolus; aim 60–85 seconds; adjust the infusion by the nomogram on page 3.26.
+M Page 3.25 also prints a PTT target of 2–3 times baseline, and page 3.26 '2.5–3.5 times the control'; ask a doctor which applies.
 M Warfarin 0.1 mg/kg daily from day 1; INR 2–3 for 3–6 months.
+M Stop heparin once INR is therapeutic on warfarin.
+M Warfarin 3–6 months applies if no severe thrombophilia; inherited thrombophilia may need lifelong treatment. Beware of drug interactions.
 E All.

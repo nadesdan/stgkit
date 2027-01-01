@@ -3,14 +3,15 @@
 > Classify severity; antibiotics for all pneumonia.
 x phc-pneumonia-child community-acquired-pneumonia
 A Fast breathing: 60 or more under 2 months, 50 at 2–12 months, 40 at 1–5 years, 25 at 5–12 years.
-A! Severe: under 2 months with danger sign, indrawing or rate over 60; indrawing if HIV, immunocompromised or malnourished.
+A! Severe: under 2 months with danger sign, indrawing or rate over 60; indrawing if HIV-exposed, HIV-infected, immunocompromised or malnourished.
+A! Danger signs, 2 months–5 years (listed as their own category): cannot drink, convulsions, abnormal sleepiness or persistent vomiting.
 M! Oxygen 1–2 L a minute if saturation under 90% or moderate to severe distress, aim 90–94%.
 M Non-severe: amoxicillin 45 mg/kg 12 hourly for 5 days.
 M! Severe: amoxicillin/clavulanate IV 25 mg/kg (amoxicillin) 8 hourly; then oral 45 mg/kg 12 hourly, 10 days total.
 M! Clavulanate: page 15.3 also says at most 10 mg/kg a day. With the 1.2 g vial (1 g amoxicillin, 200 mg clavulanate) the IV dose gives 15. Check with a pharmacist or senior.
 M Poor response: piperacillin/tazobactam 100 mg/kg 8 hourly plus amikacin 15 mg/kg daily.
 M MRSA: vancomycin 15 mg/kg 6 hourly over 1 hour for 14 days.
-M Atypical: azithromycin 5 mg/kg daily for 5 days.
+M Atypical: azithromycin oral 5 mg/kg daily for 5 days; severely ill: azithromycin IV 10 mg/kg daily for 2 days, then oral 5 mg/kg daily for 3 days.
 M Wheeze: salbutamol 100–200 mcg by spacer. Paracetamol 15 mg/kg 6 hourly.
 M! Tension pneumothorax: needle then drain; empyema: chest drain.
 E Not better 48–72 hours on second line, or ICU if saturation not held or tiring.
@@ -19,10 +20,14 @@ E Not better 48–72 hours on second line, or ICU if saturation not held or tiri
 ~ nosocomial; aspiration | pneumonia not typical
 > Match cover to the setting.
 M Viral: supportive; oxygen if saturation under 90% or moderate to severe distress, aim 90–94%; no routine antivirals.
-M@15.1.1.2 Anaerobic: amoxicillin/clavulanate 25 mg/kg 8 hourly for at least 7 days.
+M@15.1.1.2 Anaerobic: amoxicillin/clavulanate IV 25 mg/kg (amoxicillin) 8 hourly for at least 7 days; adjust to culture.
 M@15.1.1.2 Clavulanate with the IV dose: the chapter also says at most 10 mg/kg a day. With the 1.2 g vial (1 g amoxicillin, 200 mg clavulanate) it gives 15. Check with a pharmacist or senior.
-M@15.1.1.4 Hospital-acquired (after 48–72 hours): piperacillin/tazobactam 100 mg/kg 8 hourly plus amikacin 15 mg/kg daily.
+M@15.1.1.4 Hospital-acquired (after 48–72 hours): sepsis screen with blood cultures; choose antibiotics by local susceptibility.
+M@15.1.1.4 No local data: piperacillin/tazobactam IV 100 mg/kg 8 hourly plus amikacin IV 15 mg/kg daily.
+M@15.1.1.4 MRSA: vancomycin IV 15 mg/kg 6 hourly over 1 hour.
 A@15.1.1.5 Recurrent: exclude HIV, TB, foreign body and structural disease.
+M@15.1.1.5 Recurrent: oxygen if saturation under 90%; transfuse if Hb under 7 g/dL.
+M@15.1.1.5 Recurrent: amoxicillin/clavulanate IV 25 mg/kg (amoxicillin) 8 hourly; adjust to culture (same clavulanate caution as above).
 E@15.1.1.5 Underlying chronic disease or deterioration.
 
 = paed-pneumonia-hiv | Pneumonia in HIV-exposed or infected child | Respiratory | 15.1.1.3
@@ -43,7 +48,7 @@ E No response; CMV under 6 months for hearing follow-up.
 x phc-bronchiolitis
 A Severe: cyanosis or saturation under 90%, cannot feed, drowsy or convulsing, very severe indrawing.
 M Admit moderate, severe, or with risk factors (under 3 months, preterm, heart or lung disease).
-M Oxygen 1–2 L a minute if saturation under 90% or moderate to severe distress, aim 90–94%; clear nose; avoid over-hydration.
+M Humidified oxygen 1–2 L a minute if saturation under 90% or moderate to severe distress, aim 90–94%; avoid over-hydration.
 M Antibiotic only for bacterial co-infection: amoxicillin 45 mg/kg 12 hourly for 5 days.
 E Discuss severe cases with a paediatrician.
 
@@ -51,21 +56,26 @@ E Discuss severe cases with a paediatrician.
 ~ empyema; lung abscess | dull chest; persistent fever
 > Drain pus; long antibiotics.
 x lung-abscess-empyema
-M Drain effusions that are not small; chest drain for pus.
-M Empyema: amoxicillin/clavulanate IV 25 mg/kg 8 hourly or cefazolin 25 mg/kg 8 hourly.
+M Small effusions: treat conservatively. Drain others (chest drain, preferably valved, or needle aspiration); chest drain for pus.
+M Transudates: drain only if breathing is significantly compromised. Send fluid for protein, glucose, cytology, microscopy and culture.
+M Empyema: amoxicillin/clavulanate IV 25 mg/kg (amoxicillin) 8 hourly or cefazolin IV 25 mg/kg 8 hourly.
+M Good response: change to cephalexin oral 6.25–12.5 mg/kg 6 hourly or amoxicillin/clavulanate oral 45 mg/kg (amoxicillin) 12 hourly.
+M Pathogens cultured in blood from sanctuary sites (e.g. bone, heart valves): treat by sensitivity for 21–42 days.
 M Clavulanate with the IV dose: the chapter also says at most 10 mg/kg a day. With the 1.2 g vial (1 g amoxicillin, 200 mg clavulanate) it gives 15. Check with a pharmacist or senior.
 M Straw-coloured or blood-stained effusion: start TB treatment.
-M@15.3.2 Lung abscess: amoxicillin/clavulanate for at least 14 days; physiotherapy.
+M@15.3.2 Lung abscess: exclude an inhaled foreign body; physiotherapy and postural drainage.
+M@15.3.2 Amoxicillin/clavulanate IV 25 mg/kg (amoxicillin) 8 hourly; on good response oral 45 mg/kg 12 hourly; at least 14 days in all.
 E No response; abscess with no known cause.
 
 = paed-bronchiectasis | Bronchiectasis | Respiratory | 15.3.1
 ~ chronic lung disease | chronic wet cough; clubbing
 > Clear secretions, treat exacerbations, find the cause.
 x bronchiectasis
-M Physiotherapy and postural drainage; nutrition; yearly influenza vaccine.
-M Exacerbation: amoxicillin/clavulanate IV 25 mg/kg 8 hourly, then oral 45 mg/kg 12 hourly, 10 days total.
+M Physiotherapy and postural drainage; nutrition; yearly influenza vaccine; pneumococcal conjugate vaccine, 2 extra doses 8 weeks apart.
+M Exacerbation (not cystic fibrosis): amoxicillin/clavulanate IV 25 mg/kg 8 hourly, then oral 45 mg/kg 12 hourly, 10 days total.
+M Cystic fibrosis: these regimens do not apply; seek specialist advice.
 M Clavulanate with the IV dose: the chapter also says at most 10 mg/kg a day. With the 1.2 g vial (1 g amoxicillin, 200 mg clavulanate) it gives 15. Check with a pharmacist or senior.
-M Prophylaxis: azithromycin 5 mg/kg 3 days a week for 3 months, repeat after 6 months.
+M Prophylaxis: azithromycin oral 5 mg/kg on 3 alternate days a week for 3 months, repeat after 6 months.
 E All patients.
 
 = paed-asthma-acute | Acute asthma, 11 years and under | Emergency | 15.4.1 | em

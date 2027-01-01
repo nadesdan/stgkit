@@ -17,7 +17,9 @@ F Restraint briefly; check every 10–20 minutes.
 A SSRIs: watch for suicidal thoughts, mania, serotonin syndrome.
 A Antipsychotics: weight, glucose, lipids, prolactin; stop all if neuroleptic malignant syndrome.
 A Stimulants: BP, pulse, height, weight, tics.
-A! Avoid valproate in girls likely to reach childbearing age without effective contraception.
+A! Avoid valproate in girls likely to stay on it into childbearing years, unless other treatment is ineffective or effective contraception is in place.
+A! If valproate is used in such a girl, complete the SAHPRA 'Acknowledgement of Risk' form.
+A Valproate: check liver function and ammonia before starting, then 6 monthly.
 
 = paed-enuresis | Enuresis and encopresis | Mental health | 14.2.1
 ~ bedwetting; soiling | wets the bed
@@ -25,7 +27,8 @@ A! Avoid valproate in girls likely to reach childbearing age without effective c
 x phc-enuresis
 A From age 5; check urine, constipation, diabetes.
 M Star chart, no punishment; alarm is most effective long term.
-M After 6 months: desmopressin 200–400 mcg at night for 3 months (specialist).
+M After 6 months: desmopressin oral 200–400 mcg at night for 3 months (specialist).
+M Desmopressin can cause fluid retention, hyponatraemia and cerebral oedema.
 M@14.2.2 Soiling: treat constipation; timed toileting with rewards.
 E Over 7 years persisting, or suspected disease.
 
@@ -36,7 +39,8 @@ A Symptoms before 12, over 6 months, in 2 settings.
 A Under 6: refer.
 M Methylphenidate from about 0.5 mg/kg a day, usual 1, max 2 (60 mg).
 M Not with hyperthyroidism, glaucoma or MAO inhibitor.
-F BP, pulse, height, weight monthly for 2 months, then 3 monthly.
+M Caution with hypertension, anxiety, agitation, epilepsy or tics; heart abnormality needs ECG and cardiology assessment first.
+F BP, pulse, height, weight before and after each dose change; monthly for 2 months, 3 monthly for the first year, then 6 monthly.
 E No response after 8 weeks, comorbidity, HIV.
 
 = paed-depression | Depression in children and adolescents | Mental health | 14.4.1
@@ -45,8 +49,10 @@ E No response after 8 weeks, comorbidity, HIV.
 x phc-depression phc-suicide depression
 A! Assess suicide risk every time.
 M Psychological therapy first for mild to moderate.
-M No response 4–6 weeks: fluoxetine 0.5 mg/kg (usual 20 mg).
-M Alternative or HIV: citalopram 0.4 mg/kg.
+M No response to therapy after 4–6 weeks, or worsening: add fluoxetine oral 0.5 mg/kg/day (range 20–40 mg daily, usual 20 mg); keep therapy going.
+M Once in remission, continue the medicine for at least another 6–12 months.
+A! Family history of bipolar disorder: watch for a switch to mania.
+M Poor response to fluoxetine after 4–6 weeks, marked anxiety, or HIV: citalopram oral 0.4 mg/kg/day (range 5–40 mg daily, usual 10–20 mg).
 A No tricyclics.
 E 12 and under, psychosis, comorbidity, no response.
 
@@ -54,9 +60,13 @@ E 12 and under, psychosis, comorbidity, no response.
 ~ mania; DMDD | elated; no sleep; rages
 > Urgent psychiatry for mania.
 x bipolar phc-bipolar
-E! Mania or suicidal thoughts: refer immediately.
-M Risperidone 5–12 years 0.01 mg/kg a day; 13–17 start 0.5 mg (max 3).
-M Lithium 20 mg/kg a day (12–17 years); level 0.6–0.8.
+E! Mania or suicidal thoughts: refer to a psychiatrist immediately; sedate before transfer (section 14.1).
+M With a psychiatrist, while awaiting admission: risperidone oral, 5–12 years (under 50 kg) start 0.01 mg/kg/day, maintenance 0.02–0.04 mg/kg/day.
+M Risperidone 13–17 years: start 0.5 mg daily, maximum 3 mg daily.
+M Lithium carbonate oral (12–17 years): start 20 mg/kg/day in 2–3 doses; level after 5 days, aim 0.6–0.8 mmol/L.
+M! Lithium has a narrow therapeutic margin: risk of toxicity.
+A Before lithium: FBC, U&E, CMP, TSH, BHCG and ECG.
+F Lithium: levels 1–3 monthly; TSH and creatinine 6–12 monthly; contraception if sexually active.
 A Valproate teratogenic: avoid in girls.
 E@14.4.3 Mood dysregulation with comorbidity: psychiatry.
 
@@ -65,7 +75,8 @@ E@14.4.3 Mood dysregulation with comorbidity: psychiatry.
 > Therapy first; fluoxetine or citalopram.
 x phc-anxiety anxiety-trauma-insomnia
 M Cognitive behavioural therapy.
-M Fluoxetine 0.5 mg/kg a day, or citalopram 0.4 mg/kg.
+M Fluoxetine oral 0.5 mg/kg a day (range 20–40 mg daily).
+M Poor response to fluoxetine after 4–6 weeks: citalopram oral 0.4 mg/kg a day (range 5–40 mg daily).
 M@14.6 OCD: continue 6 months after symptoms resolve.
 A@14.7 No immediate debriefing after trauma.
 E 12 and under, or no response.
@@ -73,7 +84,8 @@ E 12 and under, or no response.
 = paed-eating-disorders | Eating disorders | Mental health | 14.8
 ~ anorexia; bulimia; pica | weight loss; vomiting after meals
 > Medical safety, suicide risk, refer.
-A@14.8.3 FBC, electrolytes, TSH, ECG, suicide risk.
+A@14.8.3 Full examination; FBC, U&E, CMP, TSH; ECG; suicide risk.
+M@14.8.3 Support medical complications, including dietician referral.
 M@14.8.3 Family-based therapy for adolescents.
 M@14.8.1 Pica: check iron and zinc.
 E@14.8.4 Paediatrician for medical complications, and psychiatry.
@@ -92,8 +104,9 @@ M Risperidone adolescents: at most 3 mg daily.
 = paed-tics-autism | Tics, autism and behaviour in intellectual disability | Mental health | 14.10
 ~ Tourette; ASD | tics; aggression; self-injury
 > Education and behaviour support first.
-M Disabling tics: risperidone 0.25 mg (under 20 kg) or 0.5 mg a day.
-M@14.12 Autism: no medicine for core symptoms; risperidone 0.01 mg/kg for severe aggression.
+M Disabling tics: risperidone oral, start 0.25 mg a day (under 20 kg) or 0.5 mg a day (over 20 kg); usual 1 mg a day, range 0.25–3 mg.
+M@14.12 Autism: no medicine for core symptoms.
+M@14.12 Irritability, severe aggression or self-injury, 5–12 years (under 50 kg): risperidone oral, start 0.01 mg/kg/day, maintenance 0.02–0.04 mg/kg/day.
 A@14.14 Look for pain, infection, seizures, abuse behind new behaviour.
 E@14.14 Severe aggression or self-injury.
 
@@ -102,8 +115,14 @@ E@14.14 Severe aggression or self-injury.
 > Stabilise medically, then rehabilitation.
 x phc-substance substance-withdrawal
 E! Under 6 years: casualty immediately.
-M@14.13.3 Mild withdrawal: diazepam 2–10 mg a day (6–14 years), taper 3–5 days.
+M@14.13.3 Mild withdrawal: diazepam oral, 6–14 years 2–10 mg a day in 2–3 doses, over 14 years up to 20 mg a day in 2–3 doses; taper over 3–5 days.
+E@14.13.3 More severe withdrawal: local casualty for medical stabilisation.
 M@14.13.3.1 Alcohol: thiamine 0.5–1 mg/kg daily 14 days.
+M@14.13.3.1 Ensure adequate hydration; over-hydration is a common error.
+E@14.13.3.1 Alcohol withdrawal: refer if under 6 years, convulsions, psychosis or intellectual impairment, suicidal ideation, heart disease or pregnancy, poor social support, or past withdrawal delirium.
 M!@14.13.3.2 Delirium: thiamine before glucose; diazepam IV.
-M@14.13.3.5 Benzodiazepines: reduce diazepam by 2.5 mg every 2 weeks.
+M!@14.13.3.2 Adolescents (young children: doses with a specialist): thiamine IV 500 mg 8 hourly in 100 mL saline over 30 minutes for 3 days, then 250 mg 8 hourly.
+M!@14.13.3.2 Adolescents: diazepam slow IV 10 mg (not IM); repeat after 5–10 minutes if needed.
+M@14.13.3.2 Large benzodiazepine doses: cardiac monitoring and oximetry.
+M@14.13.3.5 Benzodiazepines: switch to an equivalent diazepam dose, then reduce by 2.5 mg every 2 weeks; if symptoms return, increase a little and reduce more slowly.
 E All for rehabilitation.

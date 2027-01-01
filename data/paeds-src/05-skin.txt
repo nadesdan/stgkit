@@ -2,8 +2,10 @@
 ~ SSSS; epidermolysis bullosa | blisters; scalded-looking skin
 > Antistaphylococcal antibiotic for scalded skin; refer hereditary blisters.
 x phc-severe-drug-rash
-M Scalded skin: cloxacillin 50 mg/kg 6 hourly 5 days, or cephalexin 25 mg/kg 6 hourly 7 days.
-M Penicillin allergy: clindamycin 6 mg/kg 6 hourly 10 days.
+M Scalded skin: cloxacillin IV 50 mg/kg 6 hourly 5 days, or cephalexin oral 25 mg/kg 6 hourly 7 days.
+M Cloxacillin in neonates: week 1–2 of age give 12 hourly; week 2–4 give 8 hourly.
+M Penicillin allergy: clindamycin oral 6 mg/kg 6 hourly 10 days.
+E Scalded skin: recalcitrant cases.
 E@5.1.1 Epidermolysis bullosa: all.
 E@5.1.3 Chronic bullous disease: all.
 
@@ -35,8 +37,9 @@ A Systemic corticosteroids not recommended.
 x phc-urticaria
 M Stop the cause.
 M From 2 years: cetirizine 5 mg (2–6), 10 mg (6–12).
-M Under 2: chlorphenamine 0.1 mg/kg at night.
-M@5.3.7 Urticaria: add betamethasone 0.1% cream.
+M Under 2: chlorphenamine oral 0.1 mg/kg as a single dose at night (max 4 mg).
+M Oral route not possible: promethazine IV 0.1 mg/kg 8–12 hourly (max 25 mg).
+M@5.3.7 Urticaria: add betamethasone 0.1% topical twice daily as required.
 E Organ involvement.
 E@5.3.7 Recurrent or chronic urticaria.
 
@@ -47,16 +50,16 @@ x phc-acne
 M Mild: benzoyl peroxide 5% each morning.
 M Comedonal: tretinoin 0.05% at night.
 M Inflammatory: doxycycline 100 mg daily, max 3 months, with retinoid.
-A! Tretinoin is teratogenic.
+A! Tretinoin is teratogenic: do not use where pregnancy is possible; if used, ensure adequate contraception. The risk also applies to males.
 E Failure, severe or scarring, distress.
 
 = paed-cellulitis | Cellulitis and erysipelas | Skin | 5.3.3
 ~ skin infection | red hot swelling
 > Cloxacillin if severe, oral otherwise.
 x phc-cellulitis
-M Severe: cloxacillin 50 mg/kg 6 hourly 5 days.
+M Severe: cloxacillin IV 50 mg/kg 6 hourly 5 days.
 M Non-severe: cephalexin or flucloxacillin 25 mg/kg 6 hourly 7 days.
-M Penicillin allergy: clindamycin 6 mg/kg 6 hourly.
+M Penicillin allergy: clindamycin oral 6 mg/kg 6 hourly for 10 days.
 E! Necrotising fasciitis: urgent.
 
 = paed-eczema | Atopic eczema | Skin | 5.3.4
@@ -66,14 +69,14 @@ x phc-eczema
 M Emulsifying ointment; aqueous cream as soap.
 M Face: hydrocortisone 1% 12 hourly. Body: betamethasone 0.1% daily 7 days.
 M Bacterial infection: cephalexin 25 mg/kg 6 hourly.
-M Herpes: aciclovir 250 mg/m2 8 hourly 7 days.
+M Herpes: aciclovir 250 mg/m2 by mouth 8 hourly for 7 days.
 E Resistant, or food allergy.
 
 = paed-candida-psoriasis | Skin candidiasis and psoriasis | Skin | 5.3.5
 ~ thrush; plaques | red patches; scaling
 > Imidazole for candida; topical steroid for psoriasis.
 x phc-psoriasis phc-fungal-skin
-M Candida: clotrimazole 1% 8 hourly 14 days; else fluconazole 3–6 mg/kg a day.
+M Candida: clotrimazole 1% 8 hourly 14 days; if no response, fluconazole oral 3–6 mg/kg a day for 14 days.
 M@5.3.6 Psoriasis face: hydrocortisone 1%; body: betamethasone 0.1% 12 hourly.
 M@5.3.6 Severe pustular: prednisone 1–2 mg/kg daily 7 days (specialist).
 E@5.3.6 Severe or resistant.
@@ -82,13 +85,17 @@ E@5.3.6 Severe or resistant.
 ~ papular pruritic eruption; Kaposi | itchy papules; purple lesions
 > ART treats most; refer Kaposi.
 x phc-viral-skin
-M Papular eruption: calamine, chlorphenamine, betamethasone 0.1% 12 hourly 3 days.
+M Papular eruption: calamine as needed; chlorphenamine oral 0.1 mg/kg 6 hourly; betamethasone 0.1% 12 hourly 3 days.
+M Then, until itch settles: face hydrocortisone 1% 12 hourly; body betamethasone 0.1% 12 hourly.
 E@5.5.2.2 Suspected Kaposi sarcoma: all.
-M@5.5.2.3 Common warts: salicylic acid 25% nightly.
-M@5.5.2.3 Genital warts: podophyllin 20%; refer to STI clinic.
+M@5.5.2.3 Common warts: salicylic acid 25% ointment under plaster nightly.
+M@5.5.2.3 Genital warts: podophyllin 20% under plaster nightly; refer to STI clinic.
+M@5.5.2.3 Protect surrounding skin with petroleum jelly; repeat until the wart falls off.
 
 = paed-haemangioma | Infantile haemangioma | Skin | 5.5.4
 ~ strawberry mark | red birthmark
 > Most are diagnosed clinically; know which to refer.
 E Airway, eye or function threatened, ulcerated, or more than 5.
-E Large segmental lesion on face or neck.
+E Large segmental lesion on face, neck or vital organ (for echocardiogram).
+E Diagnostic uncertainty, or failure to respond to therapy.
+E Propranolol pre-treatment evaluation shows heart or lung abnormalities.

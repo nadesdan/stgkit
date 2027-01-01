@@ -3,7 +3,7 @@
 > One dose within 60 minutes before incision.
 x paed-endocarditis
 M! Cefazolin 30 mg/kg (max 2 g).
-M Add metronidazole 7.5 mg/kg (max 500 mg) for oropharyngeal, biliary, bowel and pelvic surgery.
+M Add metronidazole 7.5 mg/kg (max 500 mg) for oropharyngeal, biliary, colorectal/appendix and pelvic surgery.
 M Repeat only if over 4 hours (cefazolin) or 8 hours (metronidazole).
-M Beta-lactam anaphylaxis: clindamycin 6 mg/kg, plus gentamicin 6 mg/kg for the contaminated sites.
-M Eye: chloramphenicol 0.5% drops. Grommets: ofloxacin drops after.
+M Beta-lactam anaphylaxis, urticaria or angioedema: clindamycin IV 6 mg/kg; add gentamicin IV 6 mg/kg for oropharyngeal, biliary, nephro-urological, colorectal/appendix and pelvic surgery.
+M Eye: chloramphenicol 0.5% drops, 1 drop every 5–15 minutes, 5 doses in the hour before. Grommets: ofloxacin 1 drop in the ear after.

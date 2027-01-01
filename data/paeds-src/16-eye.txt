@@ -4,8 +4,11 @@
 x phc-red-eye
 A Vesicles near the eye suggest herpes.
 M Bacterial: tobramycin or chloramphenicol drops 4–6 hourly, ointment at night.
-M@16.3 Herpes: aciclovir eye ointment 5 times a day 10 days, or oral 20 mg/kg 5 times a day.
-E! Within 24 hours: reduced vision, cloudy cornea, irregular pupil, proptosis, severe pain.
+M@16.3 Herpes: pad the eye; aciclovir eye ointment 5 times a day for 10 days, or oral 20 mg/kg 5 times a day for 10 days.
+M@16.3 Painful ciliary spasm: atropine eye drops 1 drop 12 hourly.
+E!@16.3 Herpes, within 24 hours: lesion not clean or whitish areas in the ulcer bed, staining not smaller after 24 hours of treatment, recurrence, or disciform keratitis.
+E! Within 24 hours: reduced vision; cloudy cornea, corneal opacity or staining ulcer; hypopyon or hyphaema; cloudy anterior chamber; irregular or dilated pupil; poor view of retina or poor red reflex; proptosis; restricted eye movements; severe pain.
+E Non-urgent: unilateral red eye for more than 1 day, or no improvement after 5 days of treatment.
 E@16.4 CMV retinitis: all to ophthalmology.
 
 = paed-eye-injury | Chemical burn and eye injury | Emergency | 16.5 | em
@@ -25,7 +28,9 @@ E! Epithelial loss, cloudy cornea or blanching.
 x phc-vision
 E! White pupil: urgent.
 E!@16.9 Large cloudy eye or photophobia in infancy: urgent.
-E!@16.11 New squint: urgent.
+E!@16.11 Acute-onset squint: urgent.
+E!@16.11 Incomitant (paralytic) squint: within 24 hours.
+E@16.11 Refer all squints: within 1 week if complications (amblyopia, diplopia); concomitant squint within 1 month.
 E!@16.12 Sudden visual loss: urgent.
 A@16.8 Screen: under 1250 g, 30 weeks or less, or 1250–1500 g at high risk.
 A@16.8 Screen at 4–6 weeks old or 31–33 weeks corrected, whichever later.
@@ -64,7 +69,7 @@ M Dexamethasone 0.15 mg/kg 8 hourly, 3 doses before extubation.
 x phc-epistaxis
 M Squeeze the soft nose 10 minutes.
 M Then oxymetazoline 0.025% drops; then anterior pack.
-M Hb under 8 and bleeding: red cells 10–15 mL/kg.
+M Symptomatic anaemia with Hb under 8 g/dL or haematocrit under 25% and ongoing bleeding, or a disorder likely to cause severe re-bleeding: packed red cells IV 10–15 mL/kg over 2–4 hours.
 E Uncontrolled or recurrent.
 
 = paed-mastoiditis | Mastoiditis | Emergency | 17.5 | em
@@ -82,8 +87,11 @@ E! Urgent ENT.
 > Amoxicillin for acute; no antibiotic for effusion.
 x phc-otitis-media phc-otitis-externa
 M Acute: amoxicillin 45 mg/kg 12 hourly 10 days (max 1.5 g).
+M Poor response, or amoxicillin in the last 30 days: amoxicillin/clavulanic acid (14:1) 45 mg/kg of amoxicillin 12 hourly for 10 days (max 1.5 g amoxicillin a dose).
+E Acute otitis media persisting despite antibiotics, severe toxicity, or spread beyond the middle ear: ENT.
 M@17.8 Effusion: no antibiotic; review at 12 weeks.
-M@17.9 Chronic discharge: dry mop, then ciprofloxacin drops 8 hourly.
+M@17.9 Chronic discharge: dry mop for 4 weeks; ciprofloxacin ear drops 2 drops 8 hourly after dry mopping.
+E@17.9 Elective ENT: suspected cholesteatoma, persistent perforation, or no improvement after 4 weeks.
 E@17.8 Effusion over 3 months or speech delay.
 E!@17.9 Suspected intracranial spread.
 
@@ -91,7 +99,10 @@ E!@17.9 Suspected intracranial spread.
 ~ hay fever; sinus infection | blocked or runny nose
 > Nasal steroid for allergy; amoxicillin for bacterial sinusitis.
 x phc-allergic-rhinitis phc-sinusitis
-M Allergy: fluticasone 1 spray each nostril daily.
-M@17.11 Bacterial: amoxicillin 45 mg/kg 12 hourly 10 days.
-M!@17.12 Complicated: ceftriaxone 100 mg/kg daily, 14 days total.
+M Allergy affecting quality of life: fluticasone 50 mcg, 1 spray each nostril daily (over 12 years: 2 sprays each nostril daily).
+M Flare with sneezing, itch or runny nose: cetirizine oral at night, 3–12 years 5 mg, over 12 years 10 mg.
+M@17.11 Bacterial: amoxicillin 45 mg/kg 12 hourly 10 days (max 1.5 g 12 hourly).
+M@17.11 Poor response, or amoxicillin in the last 30 days: amoxicillin/clavulanic acid (14:1) 45 mg/kg of amoxicillin 12 hourly for 5–10 days (max 1.5 g amoxicillin a dose).
+M!@17.12 Complicated: ceftriaxone IV 100 mg/kg daily; reassess with culture results or if no improvement in 48–72 hours.
+M@17.12 Once responding and able to take oral: amoxicillin/clavulanic acid (14:1) 45 mg/kg of amoxicillin 12 hourly (max 1.5 g); 14 days of treatment in total.
 E!@17.12 Spread to orbit or brain.

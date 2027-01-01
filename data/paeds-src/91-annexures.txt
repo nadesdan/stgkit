@@ -23,6 +23,7 @@ F Asthma Control Test at each visit: 19 or more suggests adequate control.
 x paed-chart-asthma-chronic
 M Under 1 year: 150–250 mL spacer with mask and valve.
 M 1–5 years: mask needed, valve highly recommended.
+M Page A3.2 says a mask must be used under 3 years and removed once the child can use the mouthpiece; the table says mask for 1–5 years. Ask a doctor which applies.
 M 6–11 years: mouthpiece may be used, valve still highly recommended. From 12 years: mouthpiece, valve preferred.
 M Tidal breathing needs a valve. Prime a new spacer with two doses.
 M One puff at a time; shake first; at least 30 seconds between puffs.
@@ -30,4 +31,4 @@ M Tidal breathing: at least 6 breaths per puff.
 M Single breath: breathe in slowly, hold 10 seconds.
 M Dry powder (over 6 years): do not shake; breathe in fast and hard.
 M Nebuliser: fill about 4 mL, oxygen 6–8 L a minute, mouthpiece if possible.
-F Rinse mouth after inhaled steroid; reteach when the device changes.
+F Rinse mouth after inhaled steroid; when the device changes, reteach and check the dose (doses differ between devices).

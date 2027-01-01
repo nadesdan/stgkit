@@ -3,9 +3,10 @@
 > Check electrolytes and glucose urgently; do not assign sex early.
 x paed-adrenal-crisis
 A!@7.1 Urgent electrolytes, gas and glucose; 17-hydroxyprogesterone after day 3.
-M Hydrocortisone 0.5 mg/kg a day in three doses (specialist).
-M Fludrocortisone 5 mcg/kg daily; salt 1–2 g a day if salt-losing.
-E All; urgent for adrenal hyperplasia.
+M Hydrocortisone oral 0.5 mg/kg a day in three doses (specialist): ½ on waking (as early as possible), ¼ at midday, ¼ at 16h00.
+M Fludrocortisone oral 5 mcg/kg once daily (range 50–200 mcg a day).
+M Salt-losing: sodium chloride oral 1–2 g a day, divided and given with feeds.
+E!@7.1 All; urgent for congenital adrenal hyperplasia. Salt-losing crisis: stabilise first (see acute adrenal insufficiency), then refer.
 
 = paed-adrenal-crisis | Acute adrenal insufficiency | Emergency | 7.3 | em
 ~ Addisonian crisis | shock; low glucose; low sodium
@@ -22,8 +23,11 @@ E All after stabilising.
 > Refer all.
 x pituitary-disorders
 A Serum osmolality over 300 with urine under 300.
-M Central: desmopressin nasal 10 mcg a day, or oral 50–300 mcg a day (specialist).
-M Nephrogenic: hydrochlorothiazide 0.5–1 mg/kg 12 hourly.
+M Central (specialist initiated), older children: desmopressin oral 50–300 mcg a day given 8 hourly; max 1200 mcg a day.
+M Central, younger children: desmopressin nasal spray 10 mcg a day (0.1 mL) to start; max 30 mcg a day, once or twice daily.
+M Start low; use the lowest dose that works. Oral and nasal doses differ.
+M! Allow a phase of breakthrough urination before each next dose, to avoid water intoxication.
+M Nephrogenic (no response to desmopressin): treat the cause; hydrochlorothiazide oral 0.5–1 mg/kg 12 hourly and ibuprofen oral 5 mg/kg 12 hourly.
 E All.
 
 = paed-diabetes | Type 1 diabetes | Endocrine | 7.5.1
@@ -32,8 +36,11 @@ E All.
 x phc-diabetes-type1-child diabetes-type1
 A Symptoms with glucose 11.1 or more, or fasting 7 or more.
 M Basal-bolus: 40% at night, 20% before each meal.
+M Change insulin only once a pattern is seen, not after a single abnormal reading; usually by no more than 10% of the daily dose at a time.
+M Consider lowering the dose if more than 30% of a week's readings are below target.
 M Targets: before meals 4–8, after 5–10; HbA1c 6.5–7.5%.
-F HbA1c 3 monthly; yearly thyroid; eye, kidney and lipid screens.
+F HbA1c 3 monthly; yearly thyroid; coeliac screen at diagnosis and 3 years after.
+F Yearly lipids, urine albumin, eyes and nerves from 5 years after diagnosis (2 years if pubertal).
 E Supervision by experienced paediatrician.
 M@7.5.3 Puberty: 1–1.4 units/kg a day.
 
@@ -53,9 +60,11 @@ E Refer for initiation of therapy.
 ~ intercurrent illness | vomiting diabetic child
 > Never omit insulin.
 x paed-dka
-A! Glucose over 14 with ketones: urgent care.
+A! Glucose over 14 mmol/L with blood ketone (beta-hydroxybutyrate) 1.5 mmol/L or more, or urine ketones over 1+: urgent medical care.
 M No ketones: glucose 14–22 add 5% of daily dose; over 22 add 10%.
-M Check glucose and ketones 2 hourly; glucose under 10 give sugary fluid.
+M Check glucose and ketones 2 hourly; repeat extra insulin every 2–4 hours if needed.
+M Extra sugar-free fluids; if glucose under 10 and intake is poor, give sugar-containing fluid.
+M Vomiting: IV fluids may be needed to avoid hypoglycaemia.
 E Persistent vomiting, rising glucose, confusion or heavy ketones.
 
 = paed-dka | Diabetic ketoacidosis | Emergency | 7.5.2.2 | em
@@ -96,10 +105,15 @@ F Check every 15 minutes; keep 6–8.
 ~ microalbuminuria; cholesterol | screening
 > ACE inhibitor for persistent albuminuria; lifestyle first for lipids.
 x phc-diabetic-nephropathy dyslipidaemia
-M Persistent albuminuria: enalapril 0.1 mg/kg a day.
-A@7.5.2.5 Screen at risk children from 8 years.
+A Persistent albuminuria: raised albumin:creatinine ratio on 3 spot urines over 3–6 months (males over 2.5, females over 3.5 mg/mmol).
+A Screen for albuminuria from 5 years after diagnosis (prepubertal) or 2 years after (pubertal).
+M Persistent albuminuria: exclude non-diabetic nephropathy; enalapril 0.1 mg/kg/dose oral as a single dose or two divided doses; max 0.5 mg/kg or 40 mg a day.
+A@7.5.2.5 Lipids: family history of premature heart disease or dyslipidaemia, screen from 8 years (earlier if homozygous familial hypercholesterolaemia suspected).
+A@7.5.2.5 Also screen children with diabetes, nephrotic syndrome, liver disease or obesity.
 M@7.5.2.5 Statin only from 8 years after 6–12 months of lifestyle change.
-E@7.5.2.5 LDL over 4.9, or over 4.1 with 2 risk factors.
+E@7.5.2.5 For statin: LDL above 4.9 mmol/L, or above 4.1 mmol/L with 2 or more risk factors, after lifestyle change.
+E@7.5.2.5 Risk factors: diabetes, male sex, smoking, hypertension, BMI 95th percentile or more, HDL under 1 mmol/L, renal disease.
+E@7.5.2.5 Also refer homozygous familial hypercholesterolaemia, under 10 years not responding to lifestyle, or poor response to statins.
 
 = paed-hypoglycaemia | Hypoglycaemia beyond the newborn period | Emergency | 7.6 | em
 ~ low sugar | seizure; drowsy
@@ -116,8 +130,9 @@ E Unexplained or persistent.
 ~ growth failure; precocious puberty | short child; early or late puberty
 > Plot growth; refer on clear criteria.
 x phc-malnutrition
-E Height Z-score below -3, or well below target height.
-E Growth velocity under 25th percentile.
+E Height Z-score below -3, or height 10 cm or more below target height.
+E Growth failure: height falls further below Z-score -2 over 1 year, or growth velocity under 25th percentile.
+E Short child with a normal or high BMI (suspected endocrine cause); dysmorphic child with no known syndrome; untreated chronic disease.
 E@7.16 Puberty before 8 (girls) or 9 (boys), or late.
 E@7.17 Suspected polycystic ovary syndrome.
 
@@ -125,9 +140,9 @@ E@7.17 Suspected polycystic ovary syndrome.
 ~ hypocalcaemia; hypokalaemia; tetany | cramps; spasm; weakness
 > Replace with ECG monitoring.
 x hypocalcaemia hypokalaemia
-M! Calcium gluconate 10% 1–2 mL/kg over 5–10 minutes (max 10 mL).
+M! Calcium gluconate 10% IV 1–2 mL/kg over 5–10 minutes, 6–8 hourly (max 10 mL).
 M Low magnesium: magnesium sulfate 50% 0.2 mL/kg 12–24 hourly.
-M Vitamin D deficiency: 5000 IU a day from 6 months to 12 years.
+M Vitamin D deficiency: vitamin D oral, under 6 months 2500 IU a day; 6 months–12 years 5000 IU a day; 12–18 years 10 000 IU a day.
 M!@7.10 Potassium: IV under 1 mmol/kg/hour, max 40 mmol/L, never a bolus.
 M@7.10 Less urgent: oral potassium chloride 2–6 mmol/kg a day.
 E Chronic hypocalcaemia.
@@ -137,8 +152,8 @@ E Chronic hypocalcaemia.
 > Newborns: start within 3 weeks.
 x phc-hypothyroidism-child hypothyroidism
 A Screen all newborns; TSH then free T4.
-M Newborn: levothyroxine 10–15 mcg/kg daily.
-M@7.13 Older: 5–6 mcg/kg (1–5 years), 4–5 (6–12), 2–3 over 12.
+M Newborn: levothyroxine oral 10–15 mcg/kg once daily on an empty stomach; continue indefinitely.
+M@7.13 Acquired: levothyroxine oral once daily on an empty stomach: 8–10 mcg/kg (1–6 months), 6–8 (6–12 months), 5–6 (1–5 years), 4–5 (6–12 years), 2–3 over 12 years.
 F TSH 6 weeks after a dose change.
 E All, without delaying treatment.
 
@@ -147,8 +162,8 @@ E All, without delaying treatment.
 > Carbimazole plus beta-blocker; refer.
 x hyperthyroidism
 M Carbimazole 0.5 mg/kg daily.
-M Atenolol 1–2 mg/kg daily; under 10 kg propranolol 0.2–0.5 mg/kg.
-M@7.11 Hypopituitary hypoglycaemia: hydrocortisone 2–3 mg/kg.
+M Atenolol 1–2 mg/kg daily; under 10 kg propranolol oral 0.2–0.5 mg/kg 6–12 hourly (max 1.5 mg/kg a dose).
+M@7.11 Hypopituitary hypoglycaemia: hydrocortisone IV 2–3 mg/kg.
 E All.
 
 = paed-obesity | Obesity | Endocrine | 7.15
