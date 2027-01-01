@@ -894,6 +894,8 @@ function linkCalcMentions(root, topic) {
       link.setAttribute('aria-label', `Open calculator: ${SHORT[key] || allCalcs[key].title}`);
       link.append(range.extractContents());
       range.insertNode(link);
+      // A highlighted word split at its edge leaves an empty copy behind.
+      for (const side of [link.previousSibling, link.nextSibling]) if (side?.nodeType === 1 && !side.textContent) side.remove();
     }
   }
 }
