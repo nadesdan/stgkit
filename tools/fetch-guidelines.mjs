@@ -25,7 +25,9 @@ if (prev.url !== consolidated || !existsSync(pdf) || process.argv.includes('--fo
   const res = await fetch(consolidated);
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${consolidated}`);
   writeFileSync(pdf, Buffer.from(await res.arrayBuffer()));
-  execFileSync('pdftotext', ['-layout', pdf, resolve(out, 'ahl.txt')]);
+  try { execFileSync('pdftotext', ['-layout', pdf, resolve(out, 'ahl.txt')]); } catch (e) {
+    throw new Error(`pdftotext failed (${e.code || e.message}). It must be on PATH (Poppler). guidelines/index.json was not changed.`);
+  }
 }
 const text = readFileSync(resolve(out, 'ahl.txt'), 'utf8').split('\f');
 

@@ -24,6 +24,12 @@ out['opioid-withdrawal'].main = { n: '15.8.2', from: 539, to: 541 };
 out['surgical-prophylaxis'].main = { n: '11', from: 401, to: 405 };
 out['otitis-media'].main = { n: '17.4', from: 588, to: 589 };
 out['paracetamol-overdose'].self = { n: '19', from: 625, to: 625 };
+const missing = ['A5', 'A6', 'A7', 'A8', 'A9'].filter((n) => !idx.some((x) => x.n === n));
+if (missing.length) {
+  console.error(`guidelines/index.json has no entry for ${missing.join(', ')}: it was made by an older fetch-guidelines.mjs, or its last run failed.`);
+  console.error('Run node tools/fetch-guidelines.mjs and check that it ends with a line starting OK; then run this again.');
+  process.exit(1);
+}
 const appx = (n) => idx.find((x) => x.n === n).pdfPage;
 for (const [topic, n, next] of [['peak-flow-asthma-monitoring', 'A5', 'A6'], ['inhaler-spacer-devices', 'A6', 'A7'], ['cv-risk-assessment-tools', 'A7', 'A8'], ['statin-ics-comparative-doses', 'A8', 'A9']]) out[topic].main = { n, from: appx(n), to: appx(next) - 1 };
 const { newerRanges } = await import('./newer-chapters.mjs');
