@@ -54,6 +54,7 @@ export const MSK_TOPICS = [
         s('Chloroquine 150 mg base 5 days a week (eye checks); sulfasalazine 500 mg rising to 1 g 12-hourly. Add another after 3 months if poor response.'),
         s('Bridge or flare: prednisone 40 mg daily 2 weeks, taper to 7.5 mg, stop by 3–6 months.'),
         s('Pain: paracetamol, ibuprofen (PPI if high risk), amitriptyline 10–25 mg at night.'),
+        s('No NSAID in pregnancy or breastfeeding.'),
       ],
       escalation: [u('Specialist for diagnosis and uncontrolled disease.')],
       followup: [s('Swollen and tender joint count with ESR or CRP.')],
@@ -70,6 +71,7 @@ export const MSK_TOPICS = [
       management: [
         s('Weight loss, exercise, walking stick, physiotherapy.'),
         s('Paracetamol; add ibuprofen 400 mg 8-hourly, with lansoprazole 30 mg if over 65, ulcer history, warfarin, aspirin or steroids.'),
+        s('No NSAID in pregnancy or breastfeeding.'),
         s('Adjunct: amitriptyline 10–25 mg at night (maximum 75 mg).'),
         s('Reactive arthritis with urethritis: ceftriaxone 250 mg IM and azithromycin 1 g once.', 'reactive'),
       ],

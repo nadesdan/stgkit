@@ -135,6 +135,7 @@ export const OBS_TOPICS = [
       ],
       management: [
         s('Fasting below 7: diet and exercise, review at 2 weeks. 7 or more or not responding: metformin 500 mg daily, 12-hourly after a week, up to 850 mg 8-hourly.'),
+        s('Metformin: not with liver or kidney impairment. Not tolerated: change to insulin.'),
         s('Targets: before meals below 5.3; 1 hour below 7.8 or 2 hours below 6.4.'),
         s('Insulin: 0.1 units/kg/day (a third intermediate at bedtime, rest split before meals); or biphasic 0.5 units/kg/day (Tools calculator).'),
         u('Labour: 20 units short-acting insulin and 20 mmol KCl in 1 L dextrose 5% at 50 mL/h; stop insulin below 4; 100 mL/h above 7; glucose hourly.'),

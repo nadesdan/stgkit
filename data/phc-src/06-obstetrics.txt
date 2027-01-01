@@ -172,6 +172,7 @@ E! Urgent: all cases.
 x postpartum-fever
 A! Fever 38 or more with offensive lochia or pain.
 M! Sepsis: ceftriaxone 1 g IV and metronidazole 400 mg, then refer.
+M Never give calcium-containing fluids, such as Ringer's lactate, together with ceftriaxone.
 M@6.7.4 Mastitis: flucloxacillin 500 mg 6 hourly for 5 days (allergy azithromycin 500 mg daily 3 days).
 M@6.7.3 Cracked nipples: correct attachment, zinc and castor oil ointment.
 E@6.7.4 Abscess or no improvement in 2 days.

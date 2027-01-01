@@ -120,10 +120,10 @@ Adult STG: 16.6 Pneumonia, community acquired, p. 16.23
 | Fictional answers | Ending |
 |---|---|
 | CURB-65 score: 3 or more | Severe pneumonia |
-| CURB-65 score: Unsure / cannot assess yet | Severe pneumonia |
+| CURB-65 score: Unsure / cannot assess yet | Severity not known yet |
 | CURB-65 score: 2, urea not available yet | Score 2 without urea: treat as severe for now |
-| CURB-65 score: 0 or 1, or 2 with urea known; Age and comorbidity: Yes: over 65 or comorbidity | Over 65, comorbidity or uncertain |
-| CURB-65 score: 0 or 1, or 2 with urea known; Age and comorbidity: Unsure | Over 65, comorbidity or uncertain |
+| CURB-65 score: 0 or 1, or 2 with urea known; Age and comorbidity: Yes: 65 or over, or comorbidity | 65 or over, comorbidity or uncertain |
+| CURB-65 score: 0 or 1, or 2 with urea known; Age and comorbidity: Unsure | 65 or over, comorbidity or uncertain |
 | CURB-65 score: 0 or 1, or 2 with urea known; Age and comorbidity: No: under 65 and healthy | Under 65, no comorbidity, not severe |
 
 ## Bacterial meningitis

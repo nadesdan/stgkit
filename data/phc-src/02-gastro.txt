@@ -106,6 +106,7 @@ M Adults: ciprofloxacin 500 mg 12 hourly for 3 days.
 M Child 12 months or more: ciprofloxacin 15 mg/kg 12 hourly for 3 days.
 M! Under 12 months: ceftriaxone 100 mg/kg once and refer.
 M! Ceftriaxone in a jaundiced or premature newborn: sources conflict. Get neonatal specialist advice first; see Sick or small newborn.
+M Never give calcium-containing fluids, such as Ringer's lactate, together with ceftriaxone. Up to 28 days old: none for 48 hours after it. Older: one after the other, flushing the line well between them.
 M@2.10 No response in 3 days: manage as amoebic dysentery or refer.
 E Severe illness, abdominal signs, malnutrition or dehydration in a child.
 

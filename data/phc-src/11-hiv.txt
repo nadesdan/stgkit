@@ -4,6 +4,7 @@
 x art-regimens
 A Everyone with HIV is eligible, whatever the CD4 count.
 M TDF + 3TC + DTG once daily.
+M DTG: magnesium or aluminium antacids 6 hours before or 2 hours after. Calcium and iron can go with DTG if taken with food.
 M Defer for TB: CD4 below 50 start within 2 weeks, otherwise at 8 weeks; TB meningitis 8 weeks.
 M Cryptococcal meningitis: start ART 4–6 weeks after antifungals.
 M eGFR below 50: no TDF; use ABC + 3TC + DTG (TAF if hepatitis B and eGFR 30–50).
@@ -115,6 +116,8 @@ A HIV-negative, 35 kg or more; defer if acute HIV symptoms.
 A Oral PrEP needs eGFR 60 or more; check HBsAg, pregnancy, RPR and STIs.
 M TDF 300 mg with FTC 200 mg daily; protective after 7 days.
 M Lenacapavir: 927 mg subcutaneously plus 600 mg by mouth day 1; 600 mg by mouth day 2; injection every 6 months.
+M No lenacapavir with creatinine clearance below 15 mL/minute, renal replacement therapy or severe liver impairment (Child-Pugh C).
+M Lenacapavir can strengthen ketamine (avoid) and erectile dysfunction medicines such as sildenafil (avoid).
 M Rifampicin: use oral PrEP; established on lenacapavir needs extra doses.
 F HIV test at 1 month, then 3-monthly (oral) or 6-monthly (injection).
 F Continue oral PrEP 7 days after the last exposure.

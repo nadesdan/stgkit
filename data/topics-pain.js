@@ -35,6 +35,7 @@ export const PAIN_TOPICS = [
       management: [
         s('Activity, physiotherapy, occupational therapy, mental health care.'),
         s('Paracetamol and/or ibuprofen 400 mg 8-hourly (avoid long term; add lansoprazole if high risk).'),
+        s('No NSAID in pregnancy or breastfeeding.'),
         s('Tramadol 50–100 mg 6-hourly (maximum 400 mg a day); review at 2 weeks then 4-weekly, stop if no benefit.'),
         s('Morphine only with agreed plan; slow-release usually no more than 60 mg 12-hourly.'),
         u('Tramadol: breathing depression, seizures, serotonin syndrome; avoid with sedatives or addiction risk.'),
