@@ -1,5 +1,5 @@
 import { GUIDES, ALL_TOPICS, ALL_EXCERPTS as EXCERPTS, guideOf, findTopic as byId, topicsIn, isEmergency, linkedTopics } from './data/guides.js';
-import { CONTENT_CHECK, orderedSteps } from './data/topics.js';
+import { CONTENT_CHECK, orderedSteps, SECTION_LABELS } from './data/topics.js';
 import { FLOWS, flowForTopic } from './data/flows.js';
 import { FIGURES } from './data/figures.js';
 import { TOOL_TABLES } from './data/tool-tables.js';
@@ -77,7 +77,8 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('click', (e) => {
   const b = e.target.closest('#share');
-  if (b) shareTopic(b.dataset.id, b.dataset.title);
+  const topic = b && byId(b.dataset.id);
+  if (topic) shareTopic(topic, { labels: SECTION_LABELS, source: `${GUIDES[guideOf(topic)].edition.title}, ${GUIDES[guideOf(topic)].edition.edition}, ${Object.values(topic.sources)[0].section}` });
 });
 
 const $app = document.getElementById('app');
