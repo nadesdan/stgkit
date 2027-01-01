@@ -1,4 +1,4 @@
-// DRAFT Sections found missing in a comparison with another STG app (appendices V, VI, VII and VIII; STG 12.2.2, 12.5, 5.14.2, 23.11.1, 24.1.5). Paraphrased with AI assistance, NOT clinically reviewed.
+// DRAFT Sections found missing in a comparison with another STG app (appendices V, VI, VII and VIII; STG 12.2.2, 12.5, 5.14.2, 23.11.1, 23.1.1, 23.9, 24.1.5). Paraphrased with AI assistance, NOT clinically reviewed.
 const u = (t, src) => ({ t, urgent: true, ...(src && { src }) });
 const s = (t, src) => ({ t, ...(src && { src }) });
 const topic = (id, title, specialty, chapter, rest) => ({ id, title, specialty, chapter, sources: Object.fromEntries(['main', ...(rest.extra || [])].map((k) => [k, { section: title }])), reference: true, routine: true, ...rest });
@@ -115,6 +115,32 @@ export const APPX_TOPICS = [
       management: [
         s('Important patient safety issues in critical care: proper patient identification; timely response to critical tests; appropriate and safe use of clinical alarms; improved staff communication; appropriate and safe use of medicines; infection prevention and control.'),
         s('Report every patient safety incident on the South African National Patient Safety Incident Reporting and Learning (NPSIRL) system and act on it as the system requires.'),
+      ],
+    },
+  }),
+  topic('icu-medicines-poisoning', 'Medicines and suspected poisoning in critical care', 'Critical care', 'Adult critical care', {
+    extra: ['tox'],
+    abbreviations: ['PK', 'PD', 'TDM'], aliases: ['drug dosing in critical illness', 'pharmacokinetics in ICU', 'toxicology in ICU'],
+    symptoms: ['altered level of consciousness'],
+    keywords: ['loading dose', 'therapeutic drug monitoring', 'renal replacement therapy', 'toxicology screen', 'brain death'],
+    summary: 'Critical illness changes how medicines behave: load, adjust to organ function, titrate and use drug levels. Think of poisoning in anyone with an altered level of consciousness.',
+    sections: {
+      assessment: [
+        s('Consider poisoning in every patient with an altered level of consciousness. A thorough collateral history and a toxicology screen may help.', 'tox'),
+        s('Toxicology screens, where available, vary in reliability: read them with a full clinical assessment, and consider whether a positive result is from sedatives or analgesics given in hospital.', 'tox'),
+        s('A patient may fit one toxidrome, or give a history of one toxin, and still have taken more than one.', 'tox'),
+      ],
+      management: [
+        s('Critical illness changes absorption, protein binding, volume of distribution, kidney and liver clearance and receptor binding, so doses can miss the target and adverse reactions and medication errors are more likely.'),
+        s('Give a loading dose where a timely effect is needed, especially for medicines with a long half-life (e.g. phenytoin, beta-lactam antimicrobials, vancomycin). Adjust maintenance doses to the extent and trend of organ dysfunction and to the indication.'),
+        s('Titrate medicines with a rapid onset, or whose effect shows in monitored vital signs, against clinical response.'),
+        s('Use therapeutic drug monitoring where possible to guide doses.'),
+        s('On renal replacement therapy, tailor doses to the changed volume of distribution and clearance.'),
+        s('Polypharmacy may cause harm through drug interactions or toxicity.'),
+      ],
+      escalation: [
+        u('Be cautious diagnosing brain death or neurological futility until poisoning has been excluded (Section 23.12).', 'tox'),
+        s('Specific toxins: Chapter 19, Poisonings.', 'tox'),
       ],
     },
   }),
