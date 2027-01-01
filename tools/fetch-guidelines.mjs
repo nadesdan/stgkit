@@ -23,7 +23,7 @@ const pdf = resolve(out, 'ahl.pdf');
 const toText = (from, to) => {
   try { return execFileSync('pdftotext', ['-layout', from, to]); } catch (e) { if (e.code !== 'ENOENT') throw e; }
   for (const py of ['python', 'python3', 'py']) {
-    try { return execFileSync(py, ['-I', resolve(root, 'tools/pdf-text.py'), from, to], { stdio: 'inherit' }); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+    try { return execFileSync(py, ['-P', resolve(root, 'tools/pdf-text.py'), from, to], { stdio: 'inherit' }); } catch (e) { if (e.code !== 'ENOENT') throw e; }
   }
   throw new Error('Neither pdftotext nor Python was found. guidelines/index.json was not changed.');
 };

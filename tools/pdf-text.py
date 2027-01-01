@@ -1,7 +1,11 @@
 """Write a PDF's text page by page, separated by form feeds, in the layout that fetch-guidelines.mjs reads.
 Used when pdftotext is not installed. Tested to give the same guidelines/index.json as pdftotext -layout on the 21 December 2026 book.
-Run: python -I tools/pdf-text.py guidelines/ahl.pdf guidelines/ahl.txt"""
-import sys, pymupdf
+Run: python -P tools/pdf-text.py guidelines/ahl.pdf guidelines/ahl.txt"""
+import sys
+try:
+    import pymupdf
+except ImportError:  # older PyMuPDF installs only provide the fitz name
+    import fitz as pymupdf
 
 doc = pymupdf.open(sys.argv[1])
 pages = []
