@@ -9,6 +9,7 @@ import { PAEDS_TOPICS } from '../data/paeds.js';
 import { PHC_TOOL_LINKS } from '../data/tool-links.js';
 import { ALL_TOPICS } from '../data/guides.js';
 import { TOOL_TABLES } from '../data/tool-tables.js';
+import { pdfSkip } from './pdfs.js';
 
 const table = (id) => KID_DOSES.find((t) => t.id === id);
 
@@ -39,7 +40,7 @@ test('a weight in a gap or below the table gets no dose', () => {
   assert.match(kidCalcs.kidDose.run({ drug: 'paracetamol', kg: 3 }), /No band/);
 });
 
-test('every dose row has a page and the original is on disk', () => {
+test('every dose row has a page and the original is on disk', pdfSkip, () => {
   for (const t of KID_DOSES) for (const r of t.rows) assert.ok(r.page && r.dose, `${t.id} ${r.band}`);
   assert.ok(existsSync('excerpts/dosing/appendix-4.pdf'));
 });
