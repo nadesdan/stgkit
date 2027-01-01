@@ -592,7 +592,7 @@ main:focus{outline:none}
 .brand{font-size:1.45rem;letter-spacing:-.01em;line-height:1}
 .guidechip{font-size:1rem;min-height:44px;padding:0 .5rem;border-radius:10px;max-width:14rem}
 .guidechip{flex:1 1 9rem;width:9rem;min-width:8.5rem}
-@media (max-width:379px){.brand{font-size:1.25rem}.guidechip{font-size:.92rem;min-width:7rem}}
+@media (max-width:419px){.brand{font-size:1.3rem}.guidechip{font-size:.95rem;flex-basis:7.5rem;width:7.5rem;min-width:7.5rem;padding:0 .3rem}}
 
 /* Settings: grouped under headings, with a close button in the corner. */
 #settings{width:min(24rem,calc(100vw - 1.5rem));padding:0 1rem 1rem}
