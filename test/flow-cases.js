@@ -304,6 +304,50 @@ export const CASES = {
     [['no', 'no'], 'ad_workup', /cortisol/, /100 mg IV/],
     [['no', 'unsure'], 'ad_workup', /cortisol/, /100 mg IV/],
   ],
+  // Paediatric and primary care flows (data/flows-child.js), 1 January 2027.
+  paed_asthma: [
+    [{ lt: 'yes' }, 'ast_lt', /ipratropium 0\.5 mg every 15 minutes[\s\S]*Pages disagree[\s\S]*magnesium/],
+    [{ lt: 'no', sev: 'yes' }, 'ast_sev', /ipratropium 0\.25 mg[\s\S]*Prednisone 1 mg\/kg/, /every 15 minutes/],
+    [{ lt: 'no', sev: 'no' }, 'ast_mild', /200–400 mcg by spacer/, /ipratropium|magnesium/],
+    [{ lt: 'unsure' }, 'ast_check', /Call a senior/, /salbutamol/],
+    [{ lt: 'no', sev: 'unsure' }, 'ast_check', /Call a senior/, /salbutamol/],
+  ],
+  paed_se: [
+    [{ dur: 'no' }, 'se_watch', /lasting 5 minutes/, /lorazepam|midazolam/],
+    [{ dur: 'yes', route: 'iv', doses: 'none' }, 'se_first', /IV: lorazepam 0\.1 mg\/kg[\s\S]*Repeat the benzodiazepine once/, /buccal|phenytoin/],
+    [{ dur: 'unsure', route: 'not_iv', doses: 'one' }, 'se_first', /buccal midazolam/, /IV: lorazepam|phenytoin/],
+    [{ dur: 'yes', route: 'iv', doses: 'two', pois: 'no' }, 'se_second', /phenytoin 20 mg\/kg[\s\S]*Then the other agent/, /no phenytoin/],
+    [{ dur: 'yes', route: 'iv', doses: 'two', pois: 'yes' }, 'se_second', /no phenytoin[\s\S]*phenobarbital/],
+    [{ dur: 'yes', route: 'not_iv', doses: 'two', pois: 'unsure' }, 'se_second', /no phenytoin[\s\S]*choose phenobarbital[\s\S]*IM phenobarbital/, /over 20 minutes with ECG/],
+    [{ dur: 'yes', route: 'iv', doses: 'unknown' }, 'se_check', /Find out every benzodiazepine dose/, /lorazepam|midazolam/],
+  ],
+  paed_shock: [
+    [{ signs: 'no' }, 'shock_no', /Cold peripheries/, /mL\/kg/],
+    [{ signs: 'unsure' }, 'shock_check', /Check peripheries/, /mL\/kg rapidly/],
+    [{ signs: 'yes', type: 'hypo' }, 'shock_hypo', /20 mL\/kg rapidly/, /10 mL\/kg boluses/],
+    [{ signs: 'yes', type: 'septic' }, 'shock_septic', /antibiotics at once[\s\S]*10 mL\/kg boluses/, /20 mL\/kg rapidly/],
+    [{ signs: 'yes', type: 'malnut' }, 'shock_malnut', /10 mL\/kg over 20 minutes/, /20 mL\/kg rapidly/],
+    [{ signs: 'yes', type: 'blood' }, 'shock_blood', /packed cells/i],
+    [{ signs: 'yes', type: 'cardio' }, 'shock_cardio', /dobutamine 5–15/i, /mL\/kg rapidly/],
+    [{ signs: 'yes', type: 'unsure' }, 'shock_unsure', /Decide it with a senior/, /mL\/kg rapidly|mL\/kg over/],
+  ],
+  paed_croup: [
+    [{ grade: 'g1', mh1: 'no' }, 'croup_mild', /Prednisone 2 mg\/kg/, /adrenaline|intubate/],
+    [{ grade: 'g1', mh1: 'yes' }, 'croup_mild', /No steroids if measles/, /Prednisone 2 mg\/kg/],
+    [{ grade: 'g1', mh1: 'unsure' }, 'croup_mild', /Check for measles or herpes/, /Prednisone 2 mg\/kg/],
+    [{ grade: 'g2', mh23: 'no' }, 'croup_g23', /adrenaline 1:1000 2 mL[\s\S]*Prednisone 2 mg\/kg/],
+    [{ grade: 'g3', mh23: 'yes' }, 'croup_g23', /adrenaline 1:1000 2 mL[\s\S]*No steroids/, /Prednisone 2 mg\/kg/],
+    [{ grade: 'g2', mh23: 'unsure' }, 'croup_g23', /Check for measles or herpes/, /Prednisone 2 mg\/kg/],
+    [{ grade: 'g4' }, 'croup_g4', /intubate/i, /Prednisone/],
+    [{ grade: 'unsure' }, 'croup_check', /Grade the stridor now/, /Prednisone|adrenaline/],
+  ],
+  phc_asthma: [
+    [{ lt: 'yes' }, 'pa_lt', /salbutamol 10 mg with ipratropium[\s\S]*hydrocortisone 100 mg/],
+    [{ lt: 'no', sev: 'yes' }, 'pa_sev', /salbutamol 5 mg nebulised every 20 minutes[\s\S]*ipratropium 0\.5 mg every 4 hours/, /salbutamol 10 mg/],
+    [{ lt: 'no', sev: 'no' }, 'pa_mild', /4–10 puffs/, /ipratropium|hydrocortisone/],
+    [{ lt: 'unsure' }, 'pa_check', /Call for help now/, /salbutamol/],
+    [{ lt: 'no', sev: 'unsure' }, 'pa_check', /Call for help now/, /salbutamol/],
+  ],
 };
 
 /** A list of answers in order, as the answers keyed by question that `walk` takes. */
