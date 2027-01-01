@@ -19,13 +19,22 @@ if (!consolidated) throw new Error('Consolidated Adult Hospital PDF link not fou
 const errata = [...new Set(links.filter((u) => /Adult-Hospital|AHL|Primary-Healthcare-Adult-Hospital|Primary-Healthcare-and-Adult-Hospital/i.test(u) && /errat/i.test(u)))];
 
 const pdf = resolve(out, 'ahl.pdf');
+// pdftotext -layout if installed; otherwise PyMuPDF via tools/pdf-text.py, which gives the same index.
+const toText = (from, to) => {
+  try { return execFileSync('pdftotext', ['-layout', from, to]); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  for (const py of ['python', 'python3', 'py']) {
+    try { return execFileSync(py, ['-I', resolve(root, 'tools/pdf-text.py'), from, to], { stdio: 'inherit' }); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  }
+  throw new Error('Neither pdftotext nor Python was found. guidelines/index.json was not changed.');
+};
 const manifestPath = resolve(out, 'manifest.json');
 const prev = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
-if (prev.url !== consolidated || !existsSync(pdf) || process.argv.includes('--force')) {
+const txt = resolve(out, 'ahl.txt');
+if (prev.url !== consolidated || !existsSync(pdf) || !existsSync(txt) || process.argv.includes('--force')) {
   const res = await fetch(consolidated);
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${consolidated}`);
   writeFileSync(pdf, Buffer.from(await res.arrayBuffer()));
-  execFileSync('pdftotext', ['-layout', pdf, resolve(out, 'ahl.txt')]);
+  toText(pdf, txt);
 }
 const text = readFileSync(resolve(out, 'ahl.txt'), 'utf8').split('\f');
 
