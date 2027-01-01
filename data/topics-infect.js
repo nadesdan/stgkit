@@ -41,7 +41,7 @@ export const INFECT_TOPICS = [
         s('Resistant organisms are more likely after IV antibiotics in the last 90 days and with VAP. Neutropenic: follow febrile neutropenia.'),
       ],
       management: [
-        u('Piperacillin/tazobactam 4.5 g IV 8-hourly plus amikacin 15 mg/kg IV daily (level monitoring); or cefepime 2 g IV 12-hourly alone.'),
+        u('Piperacillin/tazobactam 4.5 g IV 8-hourly plus amikacin 15 mg/kg IV daily (level monitoring); or cefepime 2 g IV 12-hourly alone (adjust for kidney function: see Appendix II).'),
         u('High local resistance to those: imipenem/cilastatin 1000/1000 mg IV 8-hourly, or meropenem 2 g IV 8-hourly, alone.'),
         s('Choose by local susceptibility, de-escalate when culture is back, treat for 7 days.'),
       ],
@@ -80,7 +80,7 @@ export const INFECT_TOPICS = [
     summary: 'Artesunate IV at 0, 12 and 24 hours, then daily; finish with artemether/lumefantrine. Notify.',
     sections: {
       assessment: [
-        u('Severe if any of: prostration, reduced consciousness, convulsions, kidney dysfunction, repeated vomiting or severe diarrhoea, Hb below 6 g/dL, bleeding, haemoglobinuria, jaundice, acidosis (bicarbonate below 15), hypoglycaemia, shock, ARDS, parasitaemia 5%.'),
+        u('Severe if any of: prostration, reduced consciousness, convulsions, kidney dysfunction, repeated vomiting or severe diarrhoea, Hb below 6 g/dL, bleeding, haemoglobinuria, jaundice, acidosis (bicarbonate below 15), hypoglycaemia, shock, ARDS, parasitaemia 5% or more.'),
         s('Think of added bacteraemia, especially with neutrophilia.'),
       ],
       management: [
@@ -217,9 +217,11 @@ export const INFECT_TOPICS = [
       ],
       management: [
         u('Oxygen to SpO2 90% or more (pregnant 94%): nasal cannula 1–5 L/min, mask 6–10 L/min, reservoir mask 10–15 L/min. Consider awake prone positioning.'),
-        u('Needing oxygen: dexamethasone 6 mg IV daily for up to 10 days or until discharge. Pregnancy: follow the pregnancy advice in this section.'),
+        u('Not pregnant, needing oxygen: dexamethasone 6 mg IV daily for up to 10 days or until discharge.'),
+        u('Pregnant, needing oxygen: if steroids are also needed for fetal lung maturity, follow preterm labour. If not: dexamethasone 6 mg IV daily; if concerned about fetal steroid exposure, prednisone 40 mg oral daily or hydrocortisone 80 mg IV 12-hourly. Each for up to 10 days or until discharge.'),
         u('All admitted without contraindication: enoxaparin 40 mg SC daily (20 mg if eGFR below 30), or unfractionated heparin 5000 units 12-hourly.'),
         u('D-dimer above 1.5 mg/L or needing a non-rebreather or more: consider therapeutic anticoagulation, enoxaparin 1 mg/kg 12-hourly or 1.5 mg/kg daily (eGFR below 30: 1 mg/kg daily).'),
+        u('Morbid obesity: dose LMWH with a specialist. Morbid obesity with eGFR below 30: unfractionated heparin with PTT kept at 1.5–2.5 × control (PTT 4 hours after the SC dose).'),
         s('No antibiotics unless there is clear coinfection.'),
       ],
       escalation: [u('Failing on maximal mask oxygen: consider high-flow oxygen, CPAP or ventilation.')],

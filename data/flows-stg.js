@@ -152,7 +152,7 @@ const list = [
       ['paraquat', 'Paraquat', 'o_paraquat'],
       ['unsure', 'Unsure', 'o_unsure'],
     ]),
-    o_op: O(true, 'Organophosphate', 'Atropine until secretions dry.', 'Staff protection', 'Atropine 2 mg', 'Then infuse', 'Agitation', 'Refer if ventilation'),
+    o_op: O(true, 'Organophosphate', 'Atropine until secretions dry.', 'Staff protection', 'Atropine 2 mg', 'Then infuse', 'Severe agitation', 'Refer if ventilation'),
     o_amitraz: O(true, 'Amitraz', 'Supportive care.', 'Staff protection', 'Amitraz: supportive', { t: 'Seizures: a benzodiazepine, not phenytoin. Mechanical ventilation may be needed.' }, { t: 'Poisons Information Helpline 0861 555 777 (24 hours).', urgent: true, from: 'poisoning-approach' }),
     o_paraquat: O(true, 'Paraquat', 'Limit oxygen.', 'Staff protection', 'Paraquat: oxygen', { t: 'Mechanical ventilation may be needed.' }, { t: 'Poisons Information Helpline 0861 555 777 (24 hours).', urgent: true, from: 'poisoning-approach' }),
     o_unsure: O(true, 'Agent unclear', 'Protect staff, support, call the helpline.', 'Staff protection', au('Wet chest, wheeze or slow pulse: get senior help now and do not wait for the name. The STG gives atropine for these in organophosphate poisoning, and for severe bradycardia with amitraz.'), 'Organophosphate: bronchorrhoea', 'Amitraz: coma', { t: 'Poisons Information Helpline 0861 555 777 (24 hours).', urgent: true, from: 'poisoning-approach' }),

@@ -197,7 +197,8 @@ export const CARDIO_TOPICS = [
     summary: 'Target below 140/90. Stepwise: hydrochlorothiazide, then amlodipine or enalapril, then both, then spironolactone.',
     sections: {
       assessment: [
-        u('SBP 180 or more and/or DBP 110 or more: severe, treat immediately. Look for symptoms and acute organ damage (see Hypertensive emergency).'),
+        u('SBP 180 or more and/or DBP 110 or more: severe. Look for symptoms and acute organ damage (see Hypertensive emergency).'),
+        u('Severe but no symptoms or acute organ damage: keep in the facility and repeat BP after 1 hour of rest. Still as high: start two oral medicines together, low-dose hydrochlorothiazide plus amlodipine or enalapril; follow up closely.'),
         s('Office grades: normal below 130/85; high-normal 130–139/85–89; mild 140–159/90–99; moderate 160–179/100–109; severe from 180/110.'),
         s('Organ damage: LV hypertrophy, retinopathy, albuminuria, raised creatinine or eGFR under 60.'),
         s('At presentation: urine test strip, creatinine and eGFR, random cholesterol, ECG, HbA1c if diabetic. Weight and waist circumference.'),
@@ -207,7 +208,7 @@ export const CARDIO_TOPICS = [
         s('140–159/90–99 with 3 or more risk factors, organ damage or associated disease: start medicine now.'),
         s('160–179/100–109: start two medicines now.'),
         s('The STG flowchart (Figure 3.2) and its text differ on when to start two medicines: check the original pages.'),
-        s('Step 1: hydrochlorothiazide 12.5 mg daily.'),
+        s('Step 1: hydrochlorothiazide 12.5 mg daily. Caution in gout and with a personal or family history of skin cancer; less effective in impaired kidney function. Advise sun protection.'),
         s('Step 2, after one month: add amlodipine 5 mg daily or enalapril 10 mg daily. ACE-inhibitor cough: losartan 50 mg daily (specialist initiated).'),
         s('Then raise one medicine each month to maximum: amlodipine 10 mg daily; enalapril 20 mg daily, or if on losartan 100 mg daily; hydrochlorothiazide 25 mg daily.'),
         s('Then add whichever of ACE-inhibitor or calcium channel blocker is not yet used; then spironolactone 25–50 mg daily; refractory: add atenolol 50 mg daily.'),

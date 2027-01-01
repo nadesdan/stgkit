@@ -17,11 +17,11 @@ export const RENAL_TOPICS = [
         s('Dipstick 1+ or more: repeat on a midstream specimen; if persistent, spot protein-creatinine ratio (significant above 0.015 g/mmol). Dipstick negative: ACR.'),
       ],
       management: [
-        s('Proteinuria: enalapril 5 mg 12-hourly up to 20 mg 12-hourly. Check creatinine and potassium at 2 weeks (eGFR below 60) or 4 weeks.'),
+        s('Proteinuria: check potassium before starting; enalapril 5 mg 12-hourly up to 20 mg 12-hourly. Check creatinine and potassium at 2 weeks (eGFR below 60) or 4 weeks, and monitor potassium on treatment.'),
         s('Creatinine up more than 20% from baseline: stop the ACE inhibitor and consult.'),
-        s('Cough on ACE inhibitor: losartan 50–100 mg daily (specialist initiated).'),
+        s('Cough on ACE inhibitor: losartan 50 mg daily, up to 100 mg if tolerated (specialist initiated). An ARB can still cause angioedema.'),
         s('BP target below 140/90; below 130/80 with confirmed CKD and/or diabetes.'),
-        s('Fluid overload with eGFR below 60: furosemide 40 mg a day in divided doses (08:00 and 14:00), titrated to a maximum of 500 mg.'),
+        s('Fluid overload with eGFR below 60: furosemide 40 mg a day in divided doses (08:00 and 14:00), titrated to a maximum of 500 mg. Ineffective if anuric on dialysis.'),
         s('Diabetes with eGFR below 60: insulin is safer; stop glibenclamide; metformin at most 500 mg 12-hourly; stop metformin below 30.'),
         s('Salt restriction, exercise, BMI below 25; avoid NSAIDs, aminoglycosides and contrast.'),
       ],
@@ -44,9 +44,9 @@ export const RENAL_TOPICS = [
         s('On dialysis: check iron before and during erythropoietin; withhold iron if transferrin saturation is 40% or more.'),
       ],
       management: [
-        s('High phosphate and/or low calcium (stage 3–5, not on dialysis): elemental calcium 500 mg 8-hourly with meals, up to about 1 g.'),
+        s('High phosphate and/or low calcium (stage 3–5, not on dialysis), calcium × phosphate below 4.4: elemental calcium 500 mg 8-hourly with meals, up to about 1 g 8-hourly with meals if phosphate stays high.'),
         s('Calcium × phosphate above 4.4: aluminium hydroxide 300 mg/5 mL, 10 mL 8-hourly with meals for 2 weeks only, then calcium carbonate. Specialist use never beyond 3 months.'),
-        s('Low calcium with low or normal phosphate: take calcium between meals.'),
+        s('Low calcium with low or normal phosphate: elemental calcium (calcium carbonate) 500 mg 8-hourly two hours after meals, up to about 1 g 8-hourly between meals.'),
         s('PTH above twice normal (specialist): calciferol 50000 IU weekly or calcitriol 0.25–4 mcg daily.'),
         s('Iron sucrose 200 mg in 200 mL saline over 30 minutes (oral iron if IV not possible).'),
         s('Haemodialysis: erythropoietin 40–50 IU/kg IV or SC 2–3 times weekly, reviewed 4-weekly, increase by 25 IU/kg if needed.'),
@@ -54,7 +54,7 @@ export const RENAL_TOPICS = [
         s('Peritoneal dialysis: monthly methoxy polyethylene glycol-epoetin beta (specialist). Previous weekly epoetin below 8000 units: 120 mcg; 8000–16000: 200; above 16000: 360.'),
       ],
       escalation: [s('Poor response: look for iron deficiency, blood loss, infection or inflammation (HIV, TB), poor dialysis adequacy or water quality.')],
-      followup: [s('After starting monthly ESA, check haemoglobin monthly for 3–6 months; interrupt if above 13 g/dL and restart at about half dose below 13.')],
+      followup: [s('After starting monthly ESA, check haemoglobin monthly for at least the first 3–6 months.'), s('Review at one month: Hb rise under 1 g/dL, increase by 30–50 mcg; rise over 2 g/dL or Hb above 12 g/dL, decrease by 30–50 mcg.'), s('Hb above 13 g/dL: interrupt until below 13, then restart at about half the previous dose.')],
     },
   }),
   topic('glomerular-nephrotic', 'Glomerulonephritis and nephrotic syndrome', {
@@ -135,7 +135,7 @@ export const RENAL_TOPICS = [
         u('Below 120 with mild to moderate symptoms, or chronic: sodium chloride 5%, 30 mL IV over 15 minutes.'),
         u('Total rise no more than 8 mmol/L in the first 24 hours (osmotic demyelination, often irreversible).'),
         s('Above 120, dehydrated: sodium chloride 0.9% 1 L 8-hourly.'),
-        s('Fluid overload: furosemide 40 mg twice daily, increased as needed; restrict water and salt.'),
+        s('Fluid overload: furosemide 40 mg oral twice daily, increased as needed; restrict water and salt.'),
       ],
       escalation: [u('Consult a specialist before IV sodium chloride when there is no overload, and to calculate infusion rates.')],
       followup: [s('Monitor sodium frequently and treat the cause.')],
@@ -175,7 +175,8 @@ export const RENAL_TOPICS = [
       assessment: [
         s('Confirm haemoglobin on centrifuged urine; exclude menstruation.'),
         s('Normal-shaped red cells: urinary tract. Dysmorphic cells: glomerular.'),
-        s('Painless: bleeding disorder, malignancy, structural disease; urine cytology, auramine and TB culture; long-term analgesic use.'),
+        s('Painless: bleeding disorder, malignancy, structural disease; urine cytology, auramine and TB culture.'),
+        s('Excessive long-term analgesic use suggests analgesic nephropathy: refer for consideration of kidney biopsy.'),
       ],
       management: [
         s('Leucocytes or nitrites with symptoms: treat as UTI. Colic: pyelonephritis or stone.'),
@@ -219,7 +220,7 @@ export const RENAL_TOPICS = [
         s('Sudden colicky flank pain, restless, haematuria on dipstick.'),
       ],
       management: [
-        u('Ibuprofen 400 mg 8-hourly (not with kidney impairment); vomiting: diclofenac 75 mg IM once.'),
+        u('Ibuprofen 400 mg 8-hourly with meals; vomiting: diclofenac 75 mg IM once. Avoid NSAIDs if kidney impairment is present or suspected.'),
         u('And/or tramadol 50–100 mg 6-hourly (maximum 400 mg a day), or morphine IV up to 10 mg total.'),
         s('Vomiting: metoclopramide 10 mg IM 8-hourly. Hydrate; hyoscine is not supported by evidence.'),
       ],
