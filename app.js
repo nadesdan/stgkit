@@ -16,7 +16,8 @@ import { kidCalcs, PAEDS_GROUP, DOSE_GROUP, PHC_GROUP, PAEDS_DOSE_GROUP, PHC_DOS
 import { parseHandover } from './js/handover.js';
 import { esc, hl, stepText, urgentHtml, sectionsHtml } from './js/topic-view.js';
 import { initOffline } from './js/offline.js';
-import { initInstall, buildName } from './js/install.js';
+import { initInstall } from './js/install.js';
+import { showVersion } from './js/version-check.js';
 import { calcs, CALC_GROUPS } from './js/calc.js';
 import { getSize, setSize, stepSize } from './js/prefs.js';
 import { reportText, mailtoHref, FEEDBACK_EMAIL } from './js/report.js';
@@ -57,7 +58,7 @@ if (!accepted()) warning.showModal();
 const settings = document.getElementById('settings');
 const showSize = (v) => { document.getElementById('sz-val').textContent = v + '%'; };
 const sz = (d) => { const v = setSize(stepSize(getSize(), d)); applySize(v); showSize(v); };
-document.getElementById('open-settings').onclick = () => { showSize(getSize()); settings.showModal(); };
+document.getElementById('open-settings').onclick = () => { showSize(getSize()); settings.showModal(); showVersion(document.getElementById('version')); };
 document.getElementById('sz-minus').onclick = () => sz(-1);
 const emergencies = document.getElementById('emergencies');
 document.getElementById('open-emergencies').onclick = () => {
@@ -1306,7 +1307,7 @@ function viewAbout() {
     <div class="banner urgent"><h2>Review status</h2><ul>${Object.entries(STATES).map(([k, label]) => `<li>${esc(label)}: ${states.filter((s) => s === k).length} of ${TOPICS.length} topics</li>`).join('')}<li>Comparisons with the source were made by AI. They are not clinical review. Each topic shows its own state at the foot of the page.</li><li>${unver} of ${rows.length} source rows are author notes not found in the STG text (shown as unverified).</li></ul></div>
     <h2>Official guideline</h2>${officialLinks(EDITION)}<h2>Guideline edition</h2><p>${esc(editionStatus(EDITION.updated).text)}</p><p>${esc(EDITION.title)}<br>${esc(EDITION.edition)}<br>Updates / errata recorded: ${EDITION.updates.length || 'none yet'}</p>
     <h2>Medicines list</h2><p>The Medicines section comes from the Department of Health consolidated EML spreadsheet (V3.0, 30 September 2026): <a href="${EML_PAGE}" target="_blank" rel="noopener">${EML_PAGE.replace('https://', '')}</a>. It lists which medicines are approved in the public sector, not how to use them. Each line shows its spreadsheet row number.</p><p class="muted" id="build"></p><h2>Reuse permissions</h2><ul>${REUSE.filter((r) => !r.item.includes("APC")).map((r) => `<li><strong>${esc(r.item)}</strong>: ${esc(r.status)}. ${esc(r.note)}</li>`).join('')}</ul>`;
-  buildName().then((v) => { const el = document.getElementById('build'); if (el && v) el.textContent = `App version ${v}. Updates load by themselves when you are online.`; });
+  showVersion(document.getElementById('build'));
 }
 
 // A reloaded page comes back with its search, guide and scroll position.
