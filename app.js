@@ -18,6 +18,7 @@ import { esc, hl, stepText, urgentHtml, sectionsHtml } from './js/topic-view.js'
 import { initOffline } from './js/offline.js';
 import { initInstall } from './js/install.js';
 import { showVersion } from './js/version-check.js';
+import { shareTopic } from './js/share.js';
 import { calcs, CALC_GROUPS } from './js/calc.js';
 import { getSize, setSize, stepSize } from './js/prefs.js';
 import { reportText, mailtoHref, FEEDBACK_EMAIL } from './js/report.js';
@@ -73,6 +74,10 @@ document.getElementById('sz-reset').onclick = () => { const v = setSize(100); ap
 document.addEventListener('click', (e) => {
   if (!e.target.closest('#print')) return;
   window.print();
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('#share');
+  if (b) shareTopic(b.dataset.id, b.dataset.title);
 });
 
 const $app = document.getElementById('app');
@@ -841,7 +846,7 @@ function viewGuideline(topic, q) {
 function headerHtml(topic, active) {
   const flow = flowForTopic(topic.id);
   const saved = getMarks().includes(topic.id);
-  return `<div class="titlerow"><div><p class="muted crumb"><span><a href="#/">Home</a> › ${esc(topic.specialty)}</span></p><h1>${esc(topic.title)}</h1></div><span class="titlebtns"><button class="icb" id="print" aria-label="Print or save as PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-8h16v8h-3M7 14h10v7H7z"/></svg></button><button class="icb" id="mark" aria-pressed="${saved}" aria-label="${saved ? 'Remove from saved' : 'Save topic'}">${saved ? '★' : '☆'}</button></span></div>
+  return `<div class="titlerow"><div><p class="muted crumb"><span><a href="#/">Home</a> › ${esc(topic.specialty)}</span></p><h1>${esc(topic.title)}</h1></div><span class="titlebtns"><button class="icb" id="share" data-id="${esc(topic.id)}" data-title="${esc(topic.title)}" aria-label="Share this topic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button><button class="icb" id="print" aria-label="Print or save as PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-8h16v8h-3M7 14h10v7H7z"/></svg></button><button class="icb" id="mark" aria-pressed="${saved}" aria-label="${saved ? 'Remove from saved' : 'Save topic'}">${saved ? '★' : '☆'}</button></span></div>
     ${reviewHtml(topic)}
     <nav class="tabs" aria-label="Topic views"><a href="#/topic/${topic.id}" ${active === 'summary' ? 'aria-current="page"' : ''}>Summary</a>${flow ? `<a href="#/topic/${topic.id}/flow" ${active === 'flow' ? 'aria-current="page"' : ''}>Guided flow</a>` : ''}<a href="#/topic/${topic.id}/guideline" ${active === 'guideline' ? 'aria-current="page"' : ''}>Guideline</a></nav>`;
 }
