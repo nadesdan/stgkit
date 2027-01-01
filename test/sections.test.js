@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { SECTIONS, CHAPTERS } from '../data/sections.js';
 import { searchSections, sectionFile } from '../js/sections.js';
+import { pdfSkip } from './pdfs.js';
 
-test('every section points inside its chapter file', () => {
+test('every section points inside its chapter file', pdfSkip, () => {
   for (const s of SECTIONS) {
     const c = CHAPTERS[s.n.split('.')[0]];
     assert.ok(c && s.pdf >= c.from && s.pdf <= c.to, s.n);

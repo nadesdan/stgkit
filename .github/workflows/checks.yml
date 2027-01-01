@@ -1,0 +1,39 @@
+name: Checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests (the checks that open guideline PDFs are left out; they run on the release computer)
+        run: npm test
+        env:
+          STGKIT_NO_PDFS: '1'
+      - name: Strict link check
+        run: npm run check:links:strict
+  phone:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright for the check only (not added to the app)
+        run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Start the app
+        run: (PORT=5173 node tools/serve.mjs &) && sleep 2
+      - name: Screenshots at phone width and the too-wide check
+        run: node tools/phone-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phone-shots
+          path: phone-shots/
+          retention-days: 14

@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { PHC_TOPICS, PHC_EXCERPTS } from '../data/phc.js';
 import { ALL_TOPICS, GUIDES, findTopic, linkedTopics, guideOf } from '../data/guides.js';
 import { search } from '../js/search.js';
+import { pdfSkip } from './pdfs.js';
 
 const steps = (t) => Object.values(t.sections).flat();
 
@@ -21,7 +22,7 @@ test('every primary care step has a source with a page', () => {
   }
 });
 
-test('every primary care topic has its original pages on disk', () => {
+test('every primary care topic has its original pages on disk', pdfSkip, () => {
   for (const t of PHC_TOPICS) assert.ok(existsSync(PHC_EXCERPTS[t.id]?.file), t.id);
 });
 

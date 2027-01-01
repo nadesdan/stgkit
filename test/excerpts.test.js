@@ -4,8 +4,9 @@ import { existsSync, statSync, readFileSync } from 'node:fs';
 import { TOPICS } from '../data/topics.js';
 import { EXCERPTS } from '../data/excerpts.js';
 import { CITATIONS } from '../data/citations.js';
+import { pdfSkip } from './pdfs.js';
 
-test('every topic has an excerpt file covering its cited pages', () => {
+test('every topic has an excerpt file covering its cited pages', pdfSkip, () => {
   for (const t of TOPICS) {
     const e = EXCERPTS[t.id];
     assert.ok(e, `no excerpt for ${t.id}`);
