@@ -20,8 +20,10 @@ E Refractory, or no high care bed.
 x phc-febrile-seizure
 A 6 months to 6 years; simple: generalised, under 15 minutes, once.
 A! Lumbar puncture if meningitic; consider if under 18 months or already on antibiotics.
+A! Complex seizure or persistent lethargy: may need neuroimaging first; lumbar puncture only once raised intracranial pressure is reliably excluded clinically.
 M Paracetamol 15 mg/kg 6 hourly for comfort; it does not prevent seizures.
 M No tepid sponging or fans; no routine anticonvulsant.
+M! Seizure lasting 5 minutes or longer: treat as status epilepticus (13.2).
 F Teach first aid; 30–40% recur.
 E Recurrent complex seizures or developmental delay.
 
@@ -31,24 +33,27 @@ E Recurrent complex seizures or developmental delay.
 x phc-epilepsy-child epilepsy
 A Two unprovoked seizures over 24 hours apart, or one with high recurrence risk.
 A New focal seizures: neuroimaging.
-M Focal: lamotrigine first; then carbamazepine or levetiracetam.
-M Generalised tonic-clonic: lamotrigine or levetiracetam.
+M Focal: lamotrigine first; then carbamazepine or levetiracetam (avoid carbamazepine on ART and in girls who may need treatment at child-bearing age).
+M Generalised tonic-clonic: lamotrigine if low risk; levetiracetam if high risk (frequent seizures, past admission for seizures, or past status).
 M Absence: valproate in boys; lamotrigine in girls who will continue past 10.
-M! Girls with child-bearing potential: avoid valproate; annual risk form if used.
+M! Girls with child-bearing potential: avoid valproate. Anyone on valproate: annual risk acknowledgement form.
 M On ART: avoid carbamazepine, phenytoin, phenobarbital.
 F Change doses at 2 weekly intervals.
 E! Infantile spasms: emergency referral.
-E Myoclonic, mixed, regression, or uncontrolled on two medicines.
+E Myoclonic, mixed, complex or syndromic, regression, uncontrolled on two medicines, or focal seizures with no local imaging.
 
 = paed-asm-doses | Antiseizure medicine doses | Neurology | 13.4.1
 ~ lamotrigine; levetiracetam; valproate; carbamazepine | dosing
 > Start low and increase slowly.
 x paed-epilepsy
 M Lamotrigine alone: start 0.2 mg/kg, increase 2 weekly to 1–5 mg/kg. Rash can be Stevens-Johnson.
+M Page 13.25 prints lamotrigine as "starting daily dose: 0.2 mg/kg/dose", then 1–5 mg/kg/dose 12–24 hourly; ask a doctor whether this is per dose or per day.
+M! Lamotrigine add-on is specialist-started and doses differ (Table 3). With valproate: 0.15 mg/kg daily weeks 1–2, 0.3 mg/kg daily weeks 3–4, then up to 1–5 mg/kg, max 200 mg a day.
 M Levetiracetam 6 months–4 years: 10 mg/kg twice daily, up to 25 mg/kg.
-M Levetiracetam 4–12 years: 10 mg/kg twice daily, up to 30 mg/kg. Under 6 months: 7 up to 21 mg/kg.
-M Carbamazepine 5 mg/kg a day; usual 10–20 mg/kg a day.
-M Valproate: usual 20–30 mg/kg a day, max 40; check liver under 2 years.
+M Levetiracetam 4–12 years: 10 mg/kg twice daily, up to 30 mg/kg. 1 month to under 6 months: 7 mg/kg twice daily, up to 21 mg/kg.
+M Carbamazepine 5 mg/kg a day, 8–12 hourly; increase by 2 mg/kg a day every 2 weeks; usual 10–20, max 20 mg/kg a day. Worsens myoclonic and absence seizures; avoid on ART and in girls likely to need treatment at child-bearing age.
+M Valproate: start 5 mg/kg 8–12 hourly, increase by 5 mg/kg weekly over 4 weeks to 15–20 mg/kg a day; usual 20–30, max 40 mg/kg a day; check liver (at least ALT) first under 2 years.
+M! Girls: move off valproate by about 10 years. Anyone on valproate: annual risk acknowledgement form.
 M Phenobarbital 3–5 mg/kg at night; change by 2 years of age.
 
 = paed-epilepsy-syndromes | Epilepsy syndromes and infantile spasms | Neurology | 13.4.1.1
@@ -63,20 +68,20 @@ E! All suspected syndromes.
 ~ tension headache | recurrent headache
 > Exclude red flags first.
 x phc-headache headache
-A! Red flags: under 3 years, wakes child, morning vomiting, progressive, focal signs.
+A! Red flags: under 3 years, wakes child, morning vomiting, progressive, change in pattern (worst headache ever), ataxia, focal signs, altered consciousness.
 M Paracetamol 15 mg/kg 6 hourly; migraine: ibuprofen 10 mg/kg 6 hourly.
-M Vomiting: metoclopramide 0.1 mg/kg IM/IV once, or ondansetron 0.1–0.2 mg/kg.
-M Frequent: propranolol 0.5–3 mg/kg a day (not in asthma or heart block).
+M Vomiting: metoclopramide 0.1 mg/kg IM/IV once, or ondansetron oral 0.1–0.2 mg/kg 12 hourly.
+M Frequent: propranolol 0.5–3 mg/kg a day in 2–3 doses; treat 6 months, then review. Not in asthma or heart block; avoid in diabetes and depression.
 E Secondary cause or poor response.
 
 = paed-neurocysticercosis | Neurocysticercosis | Neurology | 13.6
 ~ pork tapeworm | seizures; headache
-> Albendazole with steroid cover for live cysts.
+> Albendazole for active cysts; steroid cover in massive infestation.
 x neurocysticercosis
 A Calcified or single dying lesion: no antihelminth.
 M Albendazole 7.5 mg/kg 12 hourly for 7 days (max 400 mg).
-M Dexamethasone 0.15 mg/kg 6 hourly from 24 hours before, then prednisone 1 mg/kg a day.
-M Anticonvulsant 6–12 months after lesions resolve.
+M Massive infestation: dexamethasone IM 0.15 mg/kg 6 hourly from 24 hours before albendazole, then prednisone oral 1 mg/kg a day for the albendazole course, then taper and stop.
+M Anticonvulsant for 6–12 months after lesions resolve on imaging; recurrent seizures: continue until seizure-free for 2 years.
 E Hydrocephalus or intractable epilepsy.
 
 = paed-gbs | Guillain-Barré syndrome | Emergency | 13.7.1 | em
@@ -95,14 +100,14 @@ E Bulbar or breathing weakness, or losing walking.
 x weakness-cord-myasthenia
 M Pyridostigmine 1–5 mg/kg a day in 4–6 doses (specialist).
 M!@13.7.2.1 Crisis: ICU, ventilation; immunoglobulin with neurologist.
-M@13.7.3 Duchenne at motor plateau: prednisone 0.75 mg/kg daily (neurologist).
+M@13.7.3 Duchenne at motor plateau: prednisone 0.75 mg/kg daily, max 30–40 mg (neurologist).
 E All.
 
 = paed-adem-chorea | Disseminated encephalomyelitis and Sydenham chorea | Neurology | 13.9
 ~ ADEM; St Vitus | restless jerks; encephalopathy
 > Refer all.
 x paed-encephalitis
-M Chorea: haloperidol 0.025 mg/kg a day, up to 0.05.
+M Chorea: haloperidol oral 0.025 mg/kg a day in 2–3 doses; increase slowly to 0.05 mg/kg a day.
 M Streptococcus: amoxicillin 45 mg/kg 12 hourly for 10 days.
 F Then benzathine penicillin 1.2 million units every 28 days until 21.
 E All.
@@ -132,7 +137,7 @@ E Neurosurgery as needed.
 ~ CP; spasticity | delayed milestones; stiffness
 > Team care; look for the complications.
 x phc-cp-spinal
-A Not sitting by 8 months or walking by 18; no loss of skills.
+A Not sitting by 8 months, not walking by 18 months, or hand preference before 12 months (all corrected for gestational age); no loss of skills.
 M Screen hearing, vision, speech, swallow and growth.
 M Look for pain, epilepsy, reflux, constipation, hips.
 E Medicines for spasticity or dystonia.

@@ -14,7 +14,7 @@ export const APPX_TOPICS = [
         s('Percent predicted peak flow: take the best of 3 readings, find the predicted value for the patient\'s sex, age and height on the nomogram, divide observed by predicted and multiply by 100 (for example 200 / 440 = 45%).'),
         s('Bronchodilator reversibility: best of 3 peak flows before; salbutamol 400 mcg by metered dose inhaler and spacer without a mask; wait 15 minutes; repeat peak flow. (Post minus pre) divided by pre, times 100. An improvement above 20% strongly suggests asthma (for example 300 to 400 is 33%).'),
         s('Peak flow variability: measure 4 times a day. For each day take (highest minus lowest) divided by the mean of the 4 readings, times 100; average over two weeks. Variability above 10% in adults and above 12% in children strongly supports asthma.'),
-        s('Asthma Control Test: a validated questionnaire the patient completes before each visit; a score of 19 suggests adequate control.'),
+        s('Asthma Control Test: a validated questionnaire the patient completes before each visit; a score of 19 or more suggests adequate control.'),
       ],
       management: [
         s('Use these results with Section 16.1: Asthma, acute and Section 16.2: Asthma, chronic persistent.'),
@@ -41,7 +41,7 @@ export const APPX_TOPICS = [
         s('Spacer with a face mask: hold it firmly over the mouth and nose, press once, keep it on for at least six breaths, wait at least 30 seconds between puffs. Wash the face afterwards.'),
         s('Dry powder inhaler (adults and children over 6 years): no shaking; load the dose; breathe out away from the device; breathe in quickly and forcefully to full inhalation; hold the breath 5 to 10 seconds; wait at least 30 seconds between puffs.'),
         s('Rinse the mouth with water after inhaled corticosteroids.'),
-        s('Jet nebuliser: at least 4 mL in the cup, oxygen at 6 to 8 L/min. Breathe slowly and deeply through the mouth until all the medicine is used, use a mouthpiece rather than a face mask where possible, keep the calm patient upright; avoid rapid forceful breathing (including crying), nebulising while asleep, and a loose face mask or holding the nebuliser near a child\'s nose and mouth.'),
+        s('Jet nebuliser: at least 4 mL in the cup, held upright, oxygen at 6 to 8 L/min. Patient calm and relaxed; breathe slowly and deeply through the mouth until all the medicine is used; use a mouthpiece rather than a face mask where possible; avoid rapid forceful breathing (including crying), nebulising while asleep, and a loose face mask or holding the nebuliser near a child\'s nose and mouth.'),
       ],
     },
   }),
@@ -54,12 +54,12 @@ export const APPX_TOPICS = [
       assessment: [
         s('Non-laboratory (BMI-based) screening: measure BMI (weight in kg divided by height in metres squared) and blood pressure; use the patient\'s sex, age, BMI, systolic blood pressure and smoking status to find the colour block on the chart.'),
         s('Colour codes for the 10-year risk of heart attack or stroke: under 5% (less than 1 in 20); 5–10% (between 1 in 10 and 1 in 20); 10–20% (between 1 in 5 and 1 in 10); over 20% (more than 1 in 5). Explain the risk to the patient.'),
-        s('Laboratory-based screening: Framingham score. Add the points for age, total cholesterol, HDL cholesterol, smoking, diabetes and systolic blood pressure (treated or untreated) in Section A, then read the 10-year risk in Section B.'),
-        s('A 10-year risk of heart attack above 20% equals 15 points for men and 18 points for women. Score every patient individually; many combinations add up to the same total.'),
+        s('Laboratory-based screening (only for people without cardiovascular disease or a genetic disorder such as familial hypercholesterolaemia): Framingham score. Add the points for age, total cholesterol, HDL cholesterol, smoking, diabetes and systolic blood pressure (treated or untreated) in Section A, then read the 10-year risk in Section B.'),
+        s('A 10-year risk of heart attack above 20% is 15 points or more for men and 18 points or more for women. Score every patient individually; many combinations add up to the same total.'),
         s('Type 2 diabetics over 40 years of age qualify for statin therapy whatever their risk score.'),
       ],
       management: [
-        s('Manage the risk as in Section 4.1: Prevention of heart disease and atherosclerosis.'),
+        s('Manage the risk as in Section 3.1: Ischaemic heart disease and atherosclerosis, prevention (the appendix prints "4.1", which is Acne in this book).'),
       ],
     },
   }),

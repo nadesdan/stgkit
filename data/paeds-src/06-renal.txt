@@ -3,13 +3,14 @@
 > Fluid and salt restriction, penicillin, control BP.
 x glomerular-nephrotic paed-hypertensive-emergency
 A Haematuria, oedema, oliguria, raised BP; low C3.
-M Fluid: insensible loss 25 mL/kg a day plus urine output.
+M Fluid: older children 25 mL/kg a day (insensible loss) plus the previous day's urine output.
+M! Pulmonary oedema with oliguria or anuria: give no fluid. Anuric: never a potassium-containing fluid.
 M Phenoxymethylpenicillin 50 mg/kg a day in 4 doses, 10 days.
 M! Hypertensive emergency: furosemide 1–2 mg/kg IV (5 if oliguric) plus labetalol.
-M Urgency: propranolol 1–2 mg/kg 6 hourly; add amlodipine 0.2 mg/kg.
-M Overload: furosemide 2 mg/kg slowly (max 8 mg/kg a day).
+M Urgency: propranolol oral 1–2 mg/kg 6 hourly (max 8 mg/kg a day); BP not controlled: add amlodipine 0.2 mg/kg (max 5 mg), may repeat at 6 hours, then once daily.
+M Overload: furosemide 2 mg/kg slow IV (max 5 mg/kg a dose, 8 mg/kg a day).
 E! Anuria, uncontrolled BP, worsening failure.
-E Haematuria over 4 weeks or low complement over 6.
+E Visible (macroscopic) haematuria over 4 weeks, persistent proteinuria, or low complement over 6 weeks.
 
 = paed-uti | Urinary tract infection | Renal | 6.2
 ~ pyelonephritis | fever; dysuria; frequency
@@ -17,10 +18,12 @@ E Haematuria over 4 weeks or low complement over 6.
 x phc-uti
 A Exclude in any fever without a source; bag urine only to screen.
 M Complicated: 7 days (10–14 days for infant pyelonephritis or sepsis).
-M Oral: amoxicillin/clavulanic acid 45 mg/kg amoxicillin 12 hourly (14:1, maximum 1.5 g amoxicillin a dose).
+M Oral if over 3 months, not acutely ill and not vomiting: amoxicillin/clavulanic acid 45 mg/kg amoxicillin 12 hourly (14:1, maximum 1.5 g amoxicillin a dose).
+M Neonates and acutely ill infants: IV first, until temperature is normal and feeds are tolerated.
 M! IV: amoxicillin/clavulanic acid 25 mg/kg 8 hourly, or cefotaxime 50 mg/kg 8 hourly.
+M No better after 24 hours of IV amoxicillin/clavulanic acid: treat by culture and consult a specialist.
 M! Clavulanate: page 6.7 warns against more than 15 mg/kg a day, which the 1.2 g vial (1 g amoxicillin, 200 mg clavulanate) reaches at this dose. Chapter 15 allows 10. Check with a pharmacist or senior.
-A No long-term prophylaxis routinely.
+A No long-term prophylaxis routinely; under 2 years with grade III or more reflux: consult nephrologist and microbiologist.
 E Poor response, obstruction, renal failure, recurrence.
 
 = paed-nephrotic | Nephrotic syndrome | Renal | 6.3
@@ -29,9 +32,10 @@ E Poor response, obstruction, renal failure, recurrence.
 x glomerular-nephrotic
 A Heavy proteinuria, albumin under 25 g/L.
 A! Exclude hypovolaemia before furosemide; shock: saline 10 mL/kg.
-M Oedema: furosemide 1 mg/kg 12 hourly with potassium.
-M Prednisone 2 mg/kg daily (max 60 mg) for 4 weeks, then alternate-day taper over 16 weeks.
-M Relapse: until urine clear 3 days, then taper 8 weeks.
+M Oedema with hypervolaemia: furosemide oral 1 mg/kg 12 hourly plus potassium chloride oral 75–225 mg/kg a day in divided doses; monitor potassium.
+M Prednisone 2 mg/kg each morning (max 60 mg) for 4 weeks; in remission: alternate-morning taper over 16 weeks (2, 1.5, 1, 0.5 mg/kg, 4 weeks each).
+M No remission at 4 weeks: high dose for 4 more weeks (8 weeks in all); still none: steroid-resistant, refer for kidney biopsy.
+M Relapse: prednisone 2 mg/kg daily for at least 1 week and until urine clear 3 mornings, then alternate-morning taper over 8 weeks.
 M! Peritonitis: ceftriaxone 50 mg/kg 12 hourly 5 days.
 A No live vaccines on steroids.
 E Atypical, congenital, steroid-resistant.
@@ -67,8 +71,10 @@ E! Persisting: urgent dialysis.
 x phc-ckd ckd
 A Over 3 months of abnormality; stage by estimated clearance.
 M Do not limit protein; restrict salt, phosphate and potassium as needed.
-M Bicarbonate under 18: sodium bicarbonate 1 mmol/kg 2–3 times a day.
-M Enalapril 0.1 mg/kg daily for heavy proteinuria (nephrologist).
-M Hb under 8 despite haematinics: erythropoietin (nephrologist).
+M! Avoid nephrotoxins (NSAIDs, aminoglycosides, vancomycin, amphotericin B, radiocontrast); adjust doses of renally excreted medicines.
+M Bicarbonate under 18: sodium bicarbonate oral 1 mmol/kg 2–3 times a day after meals; adjust to response.
+M Persistent nephrotic-range proteinuria and GFR over 30: enalapril 0.1 mg/kg daily (nephrologist), increasing to 0.5 mg/kg/day.
+M Enalapril: check potassium, bicarbonate and renal function within 7 days; creatinine doubled: check hydration, stop diuretics, halve the dose; no better or potassium stays over 5.5: stop.
+M Hb under 8 despite iron, folic acid and B12: erythropoietin (nephrologist), once BP is controlled; avoid transfusion if possible.
 E All.
 E@6.7 Bladder dysfunction: all.

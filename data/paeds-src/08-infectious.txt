@@ -6,6 +6,8 @@ M Most worms: mebendazole 100 mg 12 hourly for 3 days (1–2 years) or 500 mg on
 M Pinworm: mebendazole 100 mg once, repeat after 2 weeks.
 M Tapeworm: albendazole 200 mg (1–2 years) or 400 mg daily for 3 days.
 M@8.4 Hydatid: albendazole 15 mg/kg a day (max 400 mg 12 hourly) with fatty food.
+M@8.4 Hydatid duration: 3–6 months by imaging response if inoperable; or 14–28 days before and 28 days after PAIR or surgery.
+F@8.4 Hydatid on albendazole: LFT and FBC monthly.
 A!@8.4 Never aspirate a hydatid cyst to diagnose it.
 M@8.2 Amoebiasis: metronidazole 15 mg/kg 8 hourly for 7 days (10 if severe).
 E@8.4 Liver cysts; obstruction or larval migration complications.
@@ -15,7 +17,7 @@ E@8.4 Liver cysts; obstruction or larval migration complications.
 > Praziquantel; steroids first if acute.
 x phc-bilharzia schistosomiasis
 M Praziquantel 40 mg/kg once or split in 2 doses the same day.
-M Acute illness: prednisone 0.5–1 mg/kg daily for 5 days, then praziquantel.
+M Acute illness: prednisone 0.5–1 mg/kg daily for 5 days; start praziquantel once acute symptoms have resolved.
 F Given within 6 weeks of exposure: repeat in 4–6 weeks.
 E Complications despite treatment.
 
@@ -26,16 +28,21 @@ x phc-oral-thrush phc-nappy-rash
 M Oral: nystatin 1 mL 4 hourly; if no response miconazole gel 8 hourly.
 M Oesophageal: fluconazole 6 mg/kg once, then 3 mg/kg daily for 3 weeks.
 M Vulvovaginitis: fluconazole 12 mg/kg once (max 150 mg).
-M! Systemic: amphotericin B 1 mg/kg daily over 4 hours, with saline 15 mL/kg and potassium preload.
+M! Systemic: amphotericin B deoxycholate IV 1 mg/kg once daily over 4 hours, in 5% dextrose only; no bacterial filter.
+M! Prehydrate before amphotericin: sodium chloride 0.9% IV 15 mL/kg with potassium chloride 20 mmol/L over 2–4 hours.
+M Systemic duration: at least 2 weeks after first negative culture (no repeat culture: at least 3 weeks after improvement); max cumulative 30–35 mg/kg over 4–8 weeks.
 F Potassium and magnesium at least 3 times a week.
 E No response, azole resistance, renal or liver failure.
 
 = paed-cmv | Cytomegalovirus infection | Infections | 8.7
 ~ CMV; congenital infection | deafness; microcephaly
 > Treat only symptomatic congenital or immunocompromised disease.
-M Congenital: valganciclovir 16 mg/kg 12 hourly for 6 months.
-M Immunocompromised organ disease: ganciclovir 5 mg/kg 12 hourly, then valganciclovir.
-F Monitor blood count and liver enzymes.
+M Symptomatic congenital: valganciclovir oral 16 mg/kg 12 hourly for 6 months.
+M Symptomatic congenital, oral not tolerated: ganciclovir IV 5 mg/kg over 1 hour 12 hourly until oral is tolerated.
+M Immunocompromised pneumonia, biopsy-proven GI or CNS disease (specialist initiated): ganciclovir IV 5 mg/kg over 1 hour 12 hourly for 7 days.
+M Then valganciclovir oral 16 mg/kg 12 hourly for 5 weeks.
+M Maintenance only for CNS disease with good response: valganciclovir 16 mg/kg daily until CD4 over 15% (under 6 years) or over 100 cells/mm3 (over 6 years) for over 6 months on ART.
+F Monitor FBC with differential and AST/ALT weekly at first, then monthly.
 F Congenital: hearing test at baseline and yearly for 5 years.
 E Severe or disseminated disease.
 
@@ -55,12 +62,15 @@ E! All.
 ~ falciparum | fever after travel
 > Test urgently; artemether/lumefantrine.
 x phc-malaria phc-malaria-prophylaxis
-M Over 5 kg: artemether/lumefantrine at 0 and 8 hours, then 12 hourly for 2 days (6 doses).
-M Tablets per dose: 1 (5–15 kg), 2 (15–25), 3 (25–35), 4 (over 35).
-M Under 5 kg: quinine 10 mg/kg 8 hourly, adding clindamycin 10 mg/kg 12 hourly.
+M Over 5 kg, clearly uncomplicated: artemether/lumefantrine 20/120 mg with fatty food or milk at 0 and 8 hours, then 12 hourly for 2 days (6 doses).
+M Start in hospital if possible; directly observe first doses and watch 1 hour for vomiting.
+M Tablets per dose: 1 (5–15 kg), 2 (over 15–25 kg), 3 (over 25–35 kg), 4 (over 35 kg).
+M Under 5 kg: quinine oral 10 mg/kg 8 hourly for 7–10 days; 2–3 days after starting, add clindamycin oral 10 mg/kg 12 hourly for 7 days.
+M Vomiting but no other sign of severe malaria: artesunate IM or IV 3 mg/kg (under 20 kg) or 2.4 mg/kg (20 kg or more) at 0, 12 and 24 hours, then daily until oral treatment tolerated.
 M@8.9.3 Non-falciparum: chloroquine 10 mg base/kg, then 5 mg/kg at 6, 24 and 48 hours.
-M!@8.9.3 Primaquine for vivax or ovale only after excluding G6PD deficiency.
-M@8.9.4 Prophylaxis over 8 years: doxycycline 2.2 mg/kg daily.
+M!@8.9.3 Vivax or ovale: primaquine oral 0.25 mg base/kg daily for 14 days (section 21 approval), only after excluding G6PD deficiency.
+M@8.9.3 Continue chloroquine once weekly until primaquine is obtained.
+M@8.9.4 Prophylaxis over 8 years: doxycycline 2.2 mg/kg daily (max 100 mg), from 2 days before travel, during travel and for 4 weeks after leaving the area.
 
 = paed-malaria-severe | Severe malaria | Emergency | 8.9.2 | em
 ~ cerebral malaria | convulsions; coma; vomiting everything
@@ -78,9 +88,10 @@ E! All severe cases.
 > Notify on suspicion; vitamin A; isolate.
 x phc-measles
 M Vitamin A daily for 2 days: 50 000 (under 6 months), 100 000 (6–12), 200 000 units (older).
-M Secondary pneumonia: amoxicillin/clavulanate 25 mg/kg 8 hourly IV.
+M Secondary pneumonia: amoxicillin/clavulanate IV 25 mg/kg 8 hourly; when improving, oral 45 mg/kg (amoxicillin component) 12 hourly (max 1.5 g); 5–7 days in total.
 M Conjunctivitis: chloramphenicol ointment 6 hourly for 5 days.
-M Contacts: vaccinate within 72 hours; later or under 6 months, immunoglobulin 0.25 mL/kg.
+M Contacts over 6 months, unvaccinated: vaccinate within 72 hours of exposure.
+M Contacts 3–6 days after exposure, or under 6 months: immunoglobulin IM 0.25 mL/kg (immunodeficient: 0.5 mL/kg).
 M Admit under 6 months, immunocompromised, malnourished or complicated.
 E Corneal ulcer, reduced consciousness, ICU need.
 
@@ -101,10 +112,15 @@ E Complications or shunt infection, after starting antibiotics.
 ~ cryptococcus | headache in HIV
 > Amphotericin plus flucytosine, then fluconazole.
 x cryptococcosis
-M Week 1: amphotericin B 1 mg/kg daily plus flucytosine 100 mg/kg a day in 4 doses.
+M Week 1: amphotericin B deoxycholate IV 1 mg/kg daily in 5% dextrose over 4 hours (no bacterial filter), plus flucytosine 100 mg/kg a day in 4 doses.
+M Prehydrate before amphotericin: sodium chloride 0.9% IV 15 mL/kg with potassium chloride 20 mmol/L over 2–4 hours.
+F Amphotericin: potassium and magnesium at least 3 times a week; adjust dosing interval in renal impairment.
 M Week 2: fluconazole 12 mg/kg daily (max 800 mg).
-M Consolidation 8 weeks fluconazole 12 mg/kg, then 6 mg/kg maintenance.
-M! Pressure over 25 cm water: daily lumbar puncture, remove 10–20 mL.
+M Consolidation: fluconazole oral 12 mg/kg daily (max 800 mg) for 8 weeks.
+M Then maintenance fluconazole oral 6 mg/kg daily (max 400 mg).
+M Stop maintenance on ART when CD4 over 25% (under 6 years) or over 200 (over 6 years) for at least 6 months; adolescents CD4 100–200 cells/mm3 for 6 months. Restart if it drops.
+M! Opening pressure over 25 cm water (lying on side): daily lumbar puncture removing 10–20 mL, with closing pressure, until below 25 cm water.
+E! Pressure persistently high or over 40 cm water: refer for neurosurgery.
 E No response or IRIS.
 
 = paed-encephalitis | Viral encephalitis | Emergency | 8.13 | em
@@ -122,7 +138,7 @@ E Deterioration or loss of consciousness.
 ~ whooping cough; polio; AFP | coughing bouts; apnoea; sudden weakness
 > Both notifiable; azithromycin for pertussis.
 M Azithromycin 10 mg/kg daily for 5 days (under 6 months).
-M From 6 months: 10 mg/kg day 1, then 5 mg/kg days 2–5.
+M From 6 months: 10 mg/kg (max 500 mg) day 1, then 5 mg/kg daily (max 250 mg) days 2–5.
 M Give contacts the same course.
 M@8.18 Flaccid paralysis: notify; two stool samples 24–48 hours apart.
 E Seizures, encephalopathy or ICU need.
@@ -156,7 +172,7 @@ E! All.
 > Treat clinically; azithromycin, doxycycline first if severe.
 x phc-tick-bite tick-bite-fever
 M Mild: azithromycin 10 mg/kg daily for 3 days.
-M Severe under 50 kg: doxycycline 4 mg/kg day 1, 2 mg/kg day 2 (in 2 doses), then azithromycin.
+M Severe: doxycycline oral, under 50 kg 4 mg/kg on the first day then 2 mg/kg on the second day (each day in 2 doses); over 50 kg 100 mg 12 hourly for 2 days. Then azithromycin 10 mg/kg daily for 3 days.
 A Do not request serology.
 E Complications or no response.
 
@@ -166,8 +182,11 @@ E Complications or no response.
 x phc-ibs-typhoid typhoid
 M Typhoid: ceftriaxone 100 mg/kg daily (maximum 2 g a dose) for 10 days (14 if severe).
 M Step down: ciprofloxacin 15 mg/kg 12 hourly for 7–10 days.
-F Three stool samples after treatment.
+F Three stool samples: 1 week after treatment ends, then every 48 hours.
+F Any sample positive: retreat and repeat stool samples 1 week later.
 M@8.24 Non-typhoid gastroenteritis: no antibiotic unless under 3 months or severely immunocompromised.
+M@8.24 Invasive, under 1 month: cefotaxime IV/IM 50 mg/kg 12 hourly, or 8 hourly from 14 days (under 32 weeks) or from 8 days (32 weeks or more).
+M@8.24 Invasive, over 1 month: ceftriaxone IV 100 mg/kg once daily (max 4 g a day).
 M@8.24 Invasive: bacteraemia 10–14 days, osteomyelitis 4–6 weeks, meningitis 4 weeks.
 E Complications or chronic carriage.
 
@@ -175,9 +194,11 @@ E Complications or chronic carriage.
 ~ varicella; zoster | itchy vesicles
 > Aciclovir for complicated, neonatal and immunocompromised cases.
 x phc-chickenpox phc-shingles varicella-zoster
-M Aciclovir 20 mg/kg 6 hourly for 7 days (max 800 mg).
+M Aciclovir oral 20 mg/kg 6 hourly for 7 days (max 800 mg a dose).
 M Severe or no oral: IV 8 hourly, 20 mg/kg (under 12) or 10 mg/kg.
-M Newborn of mother with rash 5 days before to 2 days after birth: immunoglobulin 1 mL within 96 hours.
+M Newborn of mother with varicella 5 days before to 2 days after birth: varicella-zoster immunoglobulin IM 1 mL (100 units) within 96 hours of exposure.
+M If immunoglobulin not available: aciclovir oral 20 mg/kg 6 hourly for 10 days.
+F Prophylaxis may not prevent disease in newborns.
 M Exposed immunocompromised: aciclovir 20 mg/kg 8 hourly for 10 days from week 2.
 M Itch: calamine; secondary infection: cefalexin 12.5 mg/kg 6 hourly.
 E@8.26 Complications or disseminated zoster.
@@ -204,6 +225,8 @@ M! Over 3 months: cloxacillin 50 mg/kg 6 hourly; add ceftriaxone 100 mg/kg if gr
 M 1–3 months: cloxacillin plus ceftriaxone.
 M Newborn: cloxacillin plus cefotaxime, interval by age.
 M!@8.31 Osteomyelitis in children: cloxacillin plus ceftriaxone.
+M@8.31 Penetrating foot bone injury: ceftazidime IV 50 mg/kg 6 hourly plus gentamicin IV 6 mg/kg once daily, replacing cefotaxime (as printed).
+M@8.31 MRSA: replace cloxacillin with vancomycin IV 15 mg/kg over 1 hour 6 hourly.
 M Arthritis: dexamethasone 0.15 mg/kg 6 hourly for 4 days.
 M Oral step-down when well and CRP under 30: clindamycin 6 mg/kg 6 hourly.
 E No progressive improvement.
@@ -213,6 +236,8 @@ E No progressive improvement.
 > Supportive care; refer MIS-C.
 x phc-covid covid-19
 M Mild: home care; no routine supplements or steroids.
-M Isolate 7 days from onset.
+M Isolate 7 days from symptom onset (asymptomatic: from date of test).
+M Moderate or severe: admit for supportive care and consult.
+M Moderate or severe: de-isolate 7 days after clinically stable (off oxygen, or back to baseline oxygen).
 E Needs 40% oxygen or more, worsening, or before steroids.
 E!@8.32.1 MIS-C (fever 3 days or more with multisystem signs): treat shock, refer all.

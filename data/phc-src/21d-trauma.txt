@@ -30,11 +30,15 @@ A Poisons Information Helpline 0861 555 777, 24 hours.
 > Start HIV PEP at once, within 72 hours; manage hepatitis B by vaccine and antibody status.
 x pep-occupational
 M! Start HIV PEP immediately, within 72 hours; do not wait for confirmatory tests. Avoid starting after 7 days.
-A No PEP for intact skin, HIV-negative source without seroconversion illness, or an HIV-positive health worker.
+A No PEP for intact skin, fluids with no risk (vomitus, urine, faeces, saliva), HIV-negative source without seroconversion illness, or an HIV-positive health worker.
+M Higher-risk exposure (deep injury, hollow needle, highly infectious source): consider starting beyond 72 hours, but not beyond 7 days.
 M! TDF 300 mg, 3TC 300 mg and DTG 50 mg once daily for 4 weeks (TDF only if eGFR above 50).
+M Source on ARVs now or before: start PEP, seek expert opinion, and store an extra source blood sample (EDTA) for resistance testing.
 M No TDF with other medicines that harm the kidney, such as aminoglycosides.
 M DTG not tolerated: TDF plus FTC 200 mg plus atazanavir/ritonavir 300/100 mg daily.
-M TDF contraindicated: AZT 300 mg and 3TC 150 mg, both 12 hourly.
+M TDF contraindicated, or source on a failing TDF-based regimen: AZT 300 mg and 3TC 150 mg, both 12 hourly.
 M Hepatitis B, source positive or unknown and worker unvaccinated or antibody below 10: HBIG 500 units IM plus vaccine.
+M Hepatitis B, source negative and worker unvaccinated, incomplete or antibody below 10: start vaccine (month 0, 1 and 6).
+M Give HBIG and the first vaccine dose at the same time, at different sites. Antibody result delayed more than 7 days: treat as antibody below 10.
 A Source: HIV, hepatitis B surface antigen, hepatitis C, syphilis. Worker: baseline, then 2 weeks, 6 weeks and 4 months.
 F Condoms for 4 months. Document the exposure for compensation.

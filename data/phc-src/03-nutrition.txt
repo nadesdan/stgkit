@@ -6,10 +6,13 @@ A Anaemia: Hb below 12 in women (11 pregnant), 13 in men, 10 at 1–5 years, 11 
 A Low MCV: iron deficiency. High: folate or B12. Normal: systemic disease or haemolysis.
 M@3.1.1 Adults: ferrous sulfate 170 mg or fumarate 200 mg 12 hourly; continue 3–6 months after Hb is normal.
 M@3.1.1 Under 5: elemental iron 1–2 mg/kg 8 hourly, and deworm.
+F@3.1.1 Under 5: Hb after 14 days; lower than before: refer; same or higher: continue and repeat after another 28 days. Continue for 3 months after Hb is normal.
 F@3.1.1 Hb should rise 2 g/dL in 4 weeks (adults).
-E@3.1.1 Iron deficiency in men, non-menstruating women or children over 5: look for blood loss.
+E@3.1.1 Iron deficiency in men, non-menstruating women or children over 5: usually blood loss; refer all to find and treat the cause.
 E Symptomatic, bleeding, organ enlargement, child with Hb 7 or less, or no response.
-M@3.1.2 Folate deficiency: folic acid 5 mg daily; exclude B12 deficiency, which folate can mask.
+E Also refer: unknown cause, heart failure, signs of chronic disease (test for HIV and TB first), menorrhagia, pregnant over 34 weeks with Hb below 7 g/dL, or other FBC or smear abnormalities.
+M@3.1.2 Folate deficiency: folic acid 5 mg daily until Hb is normal; check Hb monthly. Exclude B12 deficiency, which folate can mask.
+E@3.1.2 Refer suspected B12 deficiency, chronic diarrhoea, poor response within a month, or macrocytic anaemia of unknown cause.
 
 = phc-sam | Severe acute malnutrition | Emergency | 3.2.1 | em
 ~ SAM; kwashiorkor; marasmus | wasting; swollen feet
@@ -28,15 +31,17 @@ E! Urgent: all complicated SAM.
 > Supplements, vitamin A, deworm, test for TB and HIV, follow up.
 A MAM: WHZ -2 to -3 or arm circumference 11.5–12.5 cm.
 A Assess for TB and HIV and check feeding.
-M Ready-to-use food, daily multivitamin, vitamin A, deworm.
+M Ready-to-use food, daily multivitamin, vitamin A, deworm (not vitamin A or deworming if already given as an inpatient).
 F Until WHZ above -2 at two visits a month apart; follow 6 months.
 E No weight gain, oedema, danger signs or developmental delay.
+E MAM: refer all children except those whose problem is too little food (refer those to a social worker, if available); also no response or severe malnutrition.
 E@3.2.1.2 Uncomplicated SAM: refer if supplements or follow-up are impossible.
 
 = phc-obesity | Overweight and obesity | Nutrition and blood | 3.3
 ~ BMI | weight gain
 > Diet, activity and screening for risk.
-A Overweight BMI 25 or more; obese 30 or more.
+A Adults (over 19 years): overweight BMI 25 or more; obese 30 or more.
+A Children 5–19 years: BMI-for-age over +1 SD overweight, over +2 SD obese. Under 5: weight-for-height over +2 SD overweight, over +3 SD obese.
 M Low-fat, high-fibre diet; 150 minutes of brisk walking a week.
 A Screen for hypertension, diabetes and lipids.
 E Dietitian and support group.
@@ -55,6 +60,7 @@ E All with clinical signs.
 > Replace the vitamin; thiamine before glucose in those at risk.
 x dementia-wernicke
 M Pellagra, adults: nicotinamide 100 mg 8 hourly until skin heals (mild: daily for a week).
+M Pellagra, children: nicotinamide 50 mg 8 hourly until major signs resolve (mild: 50 mg daily for a week).
 M@3.5.2 Pyridoxine deficiency: 25 mg daily for 3 weeks (child 12.5 mg).
 M@3.5.2 Medicine neuropathy, adults: this section gives 200 mg daily for 3 weeks, then 25 mg. Section 23.1.3 (TB) gives 50 mg and says avoid over 100 mg.
 M@23.1.3 TB treatment neuropathy: pyridoxine 50 mg daily.

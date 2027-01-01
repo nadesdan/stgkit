@@ -3,7 +3,8 @@
 > Start antibiotics, relieve pain and refer to a dentist.
 M Adults: amoxicillin 500 mg 8 hourly with metronidazole 400 mg 8 hourly for 5 days.
 M Child: amoxicillin 10–20 mg/kg 8 hourly with metronidazole 7.5 mg/kg 8 hourly for 5 days.
-M Severe penicillin allergy: azithromycin 500 mg daily for 3 days (10 mg/kg under 18 kg).
+M Severe penicillin allergy: azithromycin daily for 3 days; child under 18 kg 10 mg/kg, over 35 kg and adults 500 mg.
+M Page 1.2 prints no azithromycin dose for children 18–35 kg; ask a doctor.
 M Paracetamol for pain.
 E All cases for dental treatment.
 

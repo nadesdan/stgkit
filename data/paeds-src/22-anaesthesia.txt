@@ -3,26 +3,27 @@
 > Stay within maximum dose; lipid emulsion at hand.
 x local-anaesthetic-toxicity
 M Lidocaine max 3 mg/kg plain, 7 mg/kg with adrenaline.
-M Bupivacaine max 2–3 mg/kg; 2 mg/kg under 12 months or liver disease.
+M Bupivacaine max 2–3 mg/kg; 2 mg/kg if under 12 months, overweight or liver disease; continuous catheter technique: max 2 mg/kg over 4–6 hours.
 A! No adrenaline in fingers, toes, penis or eyes.
-M Caudal volume 0.5–1 mL/kg sacral, 1–1.25 mL/kg lumbar, 1.25–1.5 mL/kg low thoracic.
+M Caudal: keep bupivacaine within the maximum dose for weight; dilute with 0.9% sodium chloride only. Volume 0.5–1 mL/kg sacral, 1–1.25 mL/kg high lumbar, 1.25–1.5 mL/kg low thoracic.
 
 = paed-anaesthesia-preparation | Fasting and premedication | Anaesthesia | 22.1.2.1
 ~ starvation times; anxiolytic | before theatre
 > Fast, prepare, sedate if needed.
-A Fast: clear fluid 1 hour, breast milk 4, solids and formula 6.
+A Fast: clear fluid (water, juice without pulp, tea without milk) 1 hour; breast milk 4; solids, formula and other milk 6.
 A No sedative under 6 months, with airway compromise, sleep apnoea or hypotonia.
 M Midazolam oral 0.25–0.5 mg/kg (max 15 mg).
 M Clonidine oral 3–5 mcg/kg for ADHD, autism or sleep apnoea.
+A Page 22.5 prints both "avoid sedative premedication" in obstructive sleep apnoea and clonidine as "preferred" in it; ask an anaesthetist which applies.
 
 = paed-general-anaesthesia | Induction, tubes and maintenance | Anaesthesia | 22.1.2.2
 ~ ETT size; reversal; PONV | intubation in theatre
 > Trained practitioner with full monitoring.
 x paed-rsi
-M Propofol up to 3.5 mg/kg, or ketamine 1–2 mg/kg, or etomidate 0.3 mg/kg.
-M Cuffed tube: age/4 + 3.5; uncuffed: age/4 + 4.
+M IV: propofol titrated up to 3.5 mg/kg, or ketamine 1–2 mg/kg, or etomidate 0.3 mg/kg slowly (reserved for cardiovascular collapse risk; one dose can suppress the adrenals). Reduce doses if an inhalational agent is also used.
+M Tube size (ID mm): cuffed age/4 + 3.5; uncuffed age/4 + 4. Cuff pressure 15–20 cmH2O, check 4-hourly; confirm bilateral air entry.
 M@22.1.2.3 Reversal: neostigmine 50 mcg/kg with glycopyrrolate 10 mcg/kg.
-M@22.1.2.3 PONV risk: dexamethasone 0.15 mg/kg, add ondansetron 0.15 mg/kg.
+M@22.1.2.3 PONV (POVOC factors: surgery over 30 minutes, age over 3, strabismus surgery, own or family history): 1 factor dexamethasone IV 0.15 mg/kg; 2 add ondansetron IV 0.15 mg/kg; 3–4 also intra-operative fluid up to 30 mL/kg.
 M@22.1.2.3 Hypotension: isotonic fluid 5–10 mL/kg.
 
 = paed-postop-pain | Post-operative analgesia | Anaesthesia | 22.1.3
@@ -30,7 +31,7 @@ M@22.1.2.3 Hypotension: isotonic fluid 5–10 mL/kg.
 > Regular, scheduled, by predicted severity.
 x perioperative-pain paed-acute-pain
 M Paracetamol, add ibuprofen, then morphine by severity.
-M Morphine infusion not ventilated: 5–20 mcg/kg/hour.
+M Morphine infusion, over 3 months, not ventilated: 5–20 mcg/kg/hour.
 M Ketamine 0.2–0.5 mg/kg/hour adjunct.
 F Continuous saturation monitoring on infusions.
 

@@ -35,25 +35,33 @@ E All, unless a previously investigated simple seizure with full recovery and no
 > Lamotrigine first line; no valproate where pregnancy is possible.
 x epilepsy
 A@15.7 Two unprovoked seizures over 24 hours apart, or one with high recurrence risk; a doctor diagnoses.
-M Lamotrigine 25 mg daily 2 weeks, 50 mg 2 weeks, then 100–200 mg (doctor initiated).
-M High risk of seizures: levetiracetam 250 mg 12 hourly, then 500 mg; max 1500 mg 12 hourly.
-M Carbamazepine 100 mg 12 hourly, up to 600 mg 12 hourly (focal; avoid with ART).
+M Lamotrigine monotherapy (or add-on without valproate or enzyme inducers): 25 mg daily weeks 1–2, 50 mg daily weeks 3–4, then 100–200 mg daily (doctor initiated).
+M Lamotrigine added to valproate: 25 mg on alternate days weeks 1–2, 25 mg daily weeks 3–4, then 100–200 mg daily.
+M Lamotrigine added to phenytoin, carbamazepine or phenobarbital: 50 mg daily weeks 1–2, 100 mg in two divided doses weeks 3–4, then 200–400 mg in two divided doses.
+M High risk of seizures: levetiracetam 250 mg 12 hourly, then 500 mg 12 hourly; increase by 500 mg 12 hourly every 2–4 weeks, max 1500 mg 12 hourly (doctor initiated). May cause neuropsychiatric effects.
+M Carbamazepine 100 mg 12 hourly, up to 600 mg 12 hourly (doctor initiated; focal; not for pregnant women or women of child-bearing potential; avoid with ART).
+M Carbamazepine interacts with hormonal contraceptives (except DMPA).
 M! Valproate is not for pregnancy or women who could become pregnant.
 M On enzyme inducers with dolutegravir: dolutegravir 50 mg 12 hourly.
 M Lamotrigine can cause Stevens-Johnson syndrome; restart titration after a week missed.
+M Lamotrigine dose may need increasing on lopinavir/ritonavir or atazanavir/ritonavir, and in pregnancy (discuss with a specialist).
 M Contraception: injectable progestin or IUCD.
-F Seizure diary; no driving or machinery until a year seizure free.
+F Seizure diary; no driving, swimming, working at heights or machinery until a year seizure free.
 E New epilepsy, not tonic-clonic, change or increase in seizures, 2 years seizure free.
 
 = phc-epilepsy-child | Epilepsy in children | Nervous system | 15.7.1
 ~ infantile spasms | child with fits
 > Doctor initiated monotherapy; refer spasms immediately.
-M Focal: lamotrigine first line (0.2 mg/kg daily, increased every 2 weeks).
-M Levetiracetam 10 mg/kg twice daily (1–6 months: 7 mg/kg), increased every 2 weeks.
-M Avoid valproate in girls who will need treatment after age 10.
+M Focal: lamotrigine first line (doctor initiated), monotherapy 0.2 mg/kg daily, increased slowly every 2 weeks to 1–5 mg/kg/dose 12–24 hourly.
+M Lamotrigine: rapid increases cause skin rash; can cause Stevens-Johnson syndrome.
+M Levetiracetam (doctor initiated), 6 months to under 4 years: 10 mg/kg twice daily, increase by 10 mg/kg every 2 weeks to 25 mg/kg twice daily.
+M Levetiracetam, 4–12 years: 10 mg/kg twice daily, increase by 10 mg/kg every 2 weeks to 30 mg/kg twice daily.
+M Levetiracetam, 1 to under 6 months: 7 mg/kg twice daily, increase by 7 mg/kg every 2 weeks to 21 mg/kg twice daily.
+M Avoid valproate in girls likely to need treatment after age 10, unless other medicines are not effective or not tolerated; if used, doctor prescribed with a yearly acknowledgement of risk form.
 M On ART: avoid carbamazepine, phenytoin and phenobarbital.
 E! Infantile epileptic spasms: emergency.
-E Myoclonic or mixed seizures, focal needing imaging, regression, secondary cause.
+E Myoclonic or mixed seizures, focal needing imaging, regression, secondary cause, or seizure-free 5 years or more on treatment.
+E Combined generalised and focal, or unknown/unclassified epilepsy: discuss with a specialist in all cases.
 
 = phc-meningitis | Meningitis | Emergency | 15.8.1 | em
 ~ meningococcal | fever with neck stiffness; confusion
@@ -71,8 +79,10 @@ M@15.8.2 Contacts: ciprofloxacin 500 mg once (6–12 years 250 mg; under 6 ceftr
 > Look for danger signs; simple analgesia.
 x headache
 A! Fever, neck stiffness, confusion, focal signs, seizures or vomiting suggest serious disease.
-M Paracetamol; relaxation; consider overuse of painkillers.
-E Child 3 days, adult new headache over a week, worsening, neurological signs.
+M Paracetamol: child 10–15 mg/kg 6 hourly when required; adults 500 mg–1 g 4–6 hourly as required, max 15 mg/kg/dose and 4 g in 24 hours.
+M Relaxation; exclude analgesia overuse headache.
+E! Suspected meningitis: refer immediately after initial treatment.
+E Child 3 days, adult new headache over a week, worsening, neurological signs, analgesia overuse headache.
 E Chronic headache not better after a month.
 
 = phc-neuropathy | Bell's palsy and peripheral neuropathy | Nervous system | 15.10.2
@@ -80,14 +90,16 @@ E Chronic headache not better after a month.
 > Early steroid for Bell's palsy; find the cause of neuropathy.
 x neuropathic-pain
 A Bell's: forehead involved too; test for HIV.
-M Prednisone 60 mg daily for 7 days within 72 hours (child 2 mg/kg); eye patch at night.
+M Prednisone 60 mg daily for 7 days, started within 72 hours, preferably within 48 hours (child 2 mg/kg daily); doctor prescribed; eye patch at night.
+E Bell's palsy: diagnosis uncertain or eye irritation needing lubrication; all cases to physiotherapy if available.
 M@15.10.3 Neuropathy: check glucose, HIV, syphilis, B12; stop offending medicine.
-M@15.10.3 Amitriptyline 25 mg at night, up to 75 mg.
+M@15.10.3 On isoniazid: increase pyridoxine to 25–50 mg 8 hourly for 3 weeks, then 25–50 mg daily.
+M@15.10.3 Amitriptyline 25 mg at night, titrate at two weekly intervals to max 75 mg at night (doctor prescribed).
 E@15.10.3 Children, weakness, foot drop, unsteady gait, severe sensory loss.
 
 = phc-cp-spinal | Cerebral palsy and spinal cord injury | Nervous system | 15.11
 ~ paraplegia | spasticity
 > Rehabilitation and prevention of complications.
-M Screen for infection, constipation, malnutrition and neglect.
+M Screen for infection, constipation, malnutrition, neglect and abuse.
 E Rehabilitation services.
-E@15.12 Spinal injury: multidisciplinary assessment; spasticity, bladder and clots.
+E@15.12 Spinal injury: multidisciplinary assessment; spasticity, bladder, clots and osteoporosis.

@@ -17,7 +17,7 @@ export const ICU_TOPICS = [
       ],
       management: [
         u('Antibiotics within 1 hour.'),
-        u('Balanced salt solution 30 mL/kg over 3 hours; MAP above 65. Further boluses by fluid responsiveness, lactate clearance over 20% in 2 hours, or capillary refill under 3 seconds. No colloids.', 'fluids'),
+        u('Balanced salt solution 30 mL/kg over 3 hours; MAP above 65. Further boluses by fluid responsiveness, lactate clearance over 20% in 2 hours, or capillary refill under 3 seconds. Avoid colloids for shock resuscitation in sepsis with acute kidney injury.', 'fluids'),
         u('Adrenaline 0.01–1 mcg/kg/min, target MAP above 65 within 30 minutes. Above 1 is not advised unless a reversible cause is being treated.', 'support'),
         u('Poor left ventricle and no response: dobutamine 500 mg in 200 mL saline, start 5 mL/h, step 2.5 mL/h; over 20 mL/h seldom needed. No dopamine.', 'support'),
         u('Adrenaline 0.25 mcg/kg/min or more for over 4 hours: hydrocortisone 50 mg 6-hourly until shock resolves.', 'adjunct'),
@@ -37,14 +37,14 @@ export const ICU_TOPICS = [
         u('Health-care associated risk: in hospital over 48 hours, antibiotics or admission in last 3 months, long-term care, chronic wounds. Check local antibiograms.'),
       ],
       management: [
-        u('Abdomen, urine or gynae: community amoxicillin/clavulanate (± gentamicin); hospital piperacillin/tazobactam (± amikacin); resistant: meropenem. Upper gut adds fluconazole for hospital or resistant.'),
+        u('Abdomen, urine or gynae: community amoxicillin/clavulanate (± gentamicin); hospital piperacillin/tazobactam (± amikacin); resistant: meropenem. Upper gut: add fluconazole in all three. Pelvic inflammatory disease: add metronidazole.'),
         u('Pneumonia: amoxicillin/clavulanate plus azithromycin; hospital piperacillin/tazobactam; resistant meropenem; vancomycin if MRSA risk. HIV with bilateral infiltrates: add cotrimoxazole and TB treatment.'),
         u('Meningitis: ceftriaxone; hospital or resistant meropenem. Skin: amoxicillin/clavulanate (clindamycin added for necrotising fasciitis).'),
         s('Beta-lactams may be extended: load over 30 minutes, then each dose over 4 hours (amoxicillin/clavulanate 1.2 g, piperacillin/tazobactam 4.5 g or meropenem 1 g, 6-hourly).'),
         s('Suspected fungus: amphotericin B 1 mg/kg daily, or fluconazole 800 mg then 400 mg daily.'),
         s('Do not reduce the first dose for kidney injury; adjust later doses.'),
       ],
-      escalation: [u('Carbapenem-resistant organisms: strict isolation; microbiology or infectious diseases. Ceftazidime-avibactam 2.5 g 8-hourly (specialist), at most 14 days.')],
+      escalation: [u('Carbapenem-resistant organisms: strict isolation; microbiology or infectious diseases. CRE bacteraemia proven sensitive on culture: ceftazidime-avibactam 2.5 g IV 8-hourly (microbiologist or infectious diseases specialist initiated), at most 14 days; avoid if poor prognosis.')],
       followup: [s('May stop 48 hours after response, or procalcitonin below 0.5 or down 80% from peak.')],
     },
   }),
@@ -82,7 +82,7 @@ export const ICU_TOPICS = [
       ],
       management: [
         s('Red cells one unit, then reassess. No IV iron or routine erythropoietin in ICU.'),
-        u('Platelets: below 20 (below 10 if stable and not septic); bleeding below 50. Before procedures: below 50; epidural 75; neurosurgery, eye or brain bleed 100.', 'platelets'),
+        u('Platelets: below 20 (below 10 if not septic, not bleeding and falling slowly); bleeding below 50; more than 4 units of red cells: give empirically. Before procedures: below 50; epidural placement or removal 75; neurosurgery, posterior eye surgery or brain bleed 100.', 'platelets'),
         u('Plasma 15 mL/kg for INR above 2 with bleeding or before a procedure.', 'plasma'),
         u('Cryoprecipitate 1 unit per 10 kg (or 1 pooled unit, Western Cape) for bleeding with fibrinogen below 2 g/L.', 'cryo'),
         u('Platelets fall over half 5–10 days into heparin: stop all heparin.', 'platelets'),
@@ -99,7 +99,7 @@ export const ICU_TOPICS = [
     summary: 'Call the blood bank, give 1:1:1, tranexamic acid within 3 hours.',
     sections: {
       assessment: [
-        u('Major haemorrhage: over 150 mL/min, half the blood volume in 3 hours, or more than 4 units in an hour.'),
+        u('Major haemorrhage: over 150 mL/min, half the blood volume in 3 hours, or the whole blood volume in 24 hours. Massive transfusion: more than 4 units of red cells in an hour.'),
         u('Activate if poor or short-lived response to resuscitation, or surgery needed at once.'),
       ],
       management: [
@@ -126,11 +126,11 @@ export const ICU_TOPICS = [
       ],
       management: [
         s('Morphine 2–10 mg then 2–5 mg/h; fentanyl 20–100 mcg then 50–100 mcg/h; ketamine 0.25–0.5 mg/kg then 0.05–0.4 mg/kg/h.'),
-        s('Paracetamol 1 g 6-hourly (IV is specialist initiated); tramadol 50–100 mg 6-hourly.'),
+        s('Paracetamol 1 g 6-hourly; IV only if nil by mouth, specialist initiated, for 24 hours (longer needs specialist authorisation). Tramadol 50–100 mg 6-hourly.'),
         s('Sedate only if needed (severe respiratory failure, status epilepticus, raised ICP, status asthmaticus). Exclude delirium first.', 'sedation'),
         s('Propofol 5–50 mcg/kg/min; midazolam 1–5 mg then 1–5 mg/h; lorazepam 1–4 mg then 1–5 mg/h. Benzodiazepines raise delirium risk.', 'sedation'),
       ],
-      escalation: [u('Check oxygenation, tube, pain and delirium before deepening sedation for agitation.', 'sedation')],
+      escalation: [u('Before deepening sedation for agitation: treat pain first and exclude delirium. Also check oxygenation and tube position (app addition, not in the STG).', 'sedation')],
       followup: [s('Score pain and sedation routinely.')],
     },
   }),
@@ -141,7 +141,7 @@ export const ICU_TOPICS = [
     summary: 'Screen daily, find the cause, use non-drug measures.',
     sections: {
       assessment: [
-        u('Screen daily with CAM-ICU-7 (calculator in Tools): 0–2 none, 3–5 mild to moderate, 6–7 severe. Quiet (hypoactive) delirium is easy to miss.'),
+        u('Screen daily, in the absence of sedative effects, with CAM-ICU-7 (calculator in Tools): 0–2 none, 3–5 mild to moderate, 6–7 severe. Quiet (hypoactive) delirium is easy to miss.'),
         u('Exclude alcohol withdrawal and psychiatric illness.'),
       ],
       management: [
@@ -164,15 +164,15 @@ export const ICU_TOPICS = [
         u('Ventilate for hypoxaemic failure, excessive or failing work of breathing, or brain protection.', 'vent'),
       ],
       management: [
-        s('VTE: enoxaparin 40 mg daily (20 mg if eGFR below 30), else heparin 5000 units 12-hourly; pneumatic compression if bleeding.', 'vte'),
+        s('VTE: enoxaparin 40 mg daily (20 mg if eGFR below 30; adjust for increased body mass), else heparin 5000 units 12-hourly. Active bleeding, significant coagulopathy or high bleeding risk: pneumatic compression instead.', 'vte'),
         s('Feed as soon as safe.', 'nutrition'),
         s('Pantoprazole 40 mg IV daily; stop once tolerating enteral feeds.', 'ulcer'),
         s('Head up 30–45 degrees; confirm nasogastric tube position; mouth care.', 'aspiration'),
         s('Diarrhoea: send stool; consider C. difficile and feeds.', 'diarrhoea'),
-        u('Glucose below 4: 20 g oral if alert; below 2.5 or obtunded: 50% dextrose 20 mL IV; recurrent: glucagon 1 mg SC. Check every 15 minutes.', 'hypo'),
+        u('Glucose below 4: 20 g oral if alert; below 2.5 or obtunded: 50% dextrose 20 mL IV; recurrent, or no 50% dextrose: glucagon 1 mg SC. Check every 15 minutes.', 'hypo'),
         s('Glucose target 6–10 mmol/L; insulin infusion if needed.', 'hyper'),
       ],
-      escalation: [s('Consult a dietitian; liver failure: transplant unit.', 'nutrition')],
+      escalation: [s('Consult a dietitian as appropriate; liver failure: consult a specialist unit about transplant suitability.', 'nutrition')],
       followup: [s('Review each measure on the daily round.')],
     },
   }),
@@ -194,7 +194,7 @@ export const ICU_TOPICS = [
         u('Thyroid crisis: balanced fluid, cooling, oxygen, atenolol 50 mg (up to 100), paracetamol; full regimen in the thyroid crisis topic.', 'crisis'),
       ],
       escalation: [u('These need ICU or high care.')],
-      followup: [s('Recheck thyroid function after recovery.')],
+      followup: [s('Abnormal thyroid tests in critical illness often return to normal within a few months of recovery; retest only if the clinical history suggests thyroid disease.')],
     },
   }),
   topic('abdominal-compartment', 'Abdominal compartment syndrome', {

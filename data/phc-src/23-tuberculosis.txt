@@ -3,6 +3,7 @@
 > TB-NAAT, then 2 months RHZE and 4 months RH by weight.
 x tuberculosis
 A Send one sputum for TB-NAAT. Smear microscopy at baseline if positive.
+A At risk of drug-resistant TB (previous TB treatment, prisoners, health care workers): send sputum to exclude isoniazid monoresistance if the TB-NAAT did not test for it.
 A TB-NAAT does not rule out TB with HIV: do chest X-ray, culture or urine LAM.
 A Treated within 2 years: confirm new disease with culture.
 M RHZE daily for 2 months, then RH daily for 4 months; 7 months continuation for meningitis or bone and joint TB.
@@ -11,10 +12,11 @@ M RH 300/150 instead: 1 tablet at 25 to under 30 kg, 2 at 40 to under 65 kg; not
 M Age 12 to under 15, non-severe TB: may qualify for 4 months in total. If unsure, treat for 6.
 M HIV, diabetes or alcohol use: pyridoxine 25 mg daily.
 M On dolutegravir: give it 12 hourly until 2 weeks after rifampicin stops.
-M Rifampicin weakens contraceptive pills and implants: advise IUD or DMPA, or add a method.
-M eGFR below 30: ethambutol and pyrazinamide three times weekly.
+M Rifampicin weakens contraceptive pills and implants: advise IUD or DMPA. Implant users: add a method until 2 weeks after rifampicin stops.
+M eGFR below 30, intensive phase: RHZE on Mon, Wed and Fri, and RH on Tue, Thu, Sat and Sun (ethambutol 15–25 mg/kg and pyrazinamide 20–30 mg/kg three times weekly). Continuation: RH daily, no change.
 F Smear at 7 and 23 weeks, not TB-NAAT. Weigh monthly.
 F Jaundice or persistent nausea: ALT and bilirubin. Jaundiced, or no ALT within 24 hours: stop TB treatment and cotrimoxazole, refer urgently. Vision change: stop ethambutol, urgent eye referral.
+F! Rash with fever, blisters, mucosal involvement or hepatitis: stop all medicines, refer urgently to hospital. Petechial rash on rifampicin: refer for a same-day platelet count.
 M Neuropathy: raise pyridoxine to 50 mg daily; over 100 mg may worsen it. (Section 3.5.2 gives 200 mg.)
 F Screen contacts.
 E Refer extrapulmonary TB (except confirmed node TB and simple effusion), poor response, serious adverse reactions.
@@ -27,27 +29,36 @@ A Under 2 years, HIV or severe malnutrition: do not delay investigations.
 A Tuberculin test positive at 10 mm, or 5 mm with HIV or malnutrition; negative does not exclude.
 A Specimens for TB-NAAT and culture; check HIV status.
 M May treat on the clinical picture even if tests are negative.
+M Intensive phase, 2 months: RHZ plus ethambutol daily, tablets by weight band (Table 23.2; not for TBM, CNS or miliary TB).
+M Continuation, RH daily: non-severe TB eligible for the short course (Table 23.1) 2 months; severe PTB and most EPTB 4 months; bone and joint TB 10 months. If unsure, give the longer course.
+M Pyridoxine daily while on isoniazid if breastfed, over 8 years, HIV, malnourished or neuropathy: under 6 kg 6.25 mg; 6 kg or more and under 5 years 12.5 mg; 5 years or older 25 mg.
+M HIV on dolutegravir and rifampicin: dolutegravir 12 hourly by weight band until 2 weeks after rifampicin stops.
 F Weigh at each visit; check the caregiver can give the doses.
-E Refer extrapulmonary or disseminated TB (except simple effusion or node TB), re-treatment, poor response, drug-resistant contact.
+F! Jaundice, tender or enlarged liver, or new or persistent vomiting: stop TB treatment and other liver-toxic medicines (e.g. ART, cotrimoxazole), refer same day.
+F! Rash with fever, blisters, mucosal involvement or hepatitis: stop all medicines, refer urgently. Vision change on ethambutol: stop it, urgent eye referral.
+E Refer extrapulmonary or disseminated TB (except simple effusion or node TB), cannot be managed as an outpatient, re-treatment, poor response, reactions needing single drugs, drug-resistant contact.
 
 = phc-tb-newborn | TB-exposed newborn | TB | 23.1.1
 ~ perinatal TB | mother with TB; unwell young infant
 > Assess for TB; refer if unwell, otherwise preventive therapy from a medical officer.
 A Exposed: mother started treatment under 2 months before birth, poor response, positive at delivery or diagnosed soon after.
+A Also exposed: shared an enclosed space with an adult or adolescent with PTB for 1 night or more, or often or for long daytime periods, while they were untreated or in the 3 months before they started treatment.
 A Poor feeding, fever, lethargy, jaundice, breathing trouble.
-M BCG repeated after preventive therapy or treatment started in the first 6 weeks.
+M If TPT or TB treatment starts in the first 6 weeks, repeat BCG one day after it ends. With HIV: repeat only if on ART, clinically well and CD4 above 25%.
 M Test for HIV by PCR if the mother is positive; screen the household.
 E! Suspected TB: refer to hospital.
 E Exposed and well: medical officer for preventive therapy.
+E Exposure to drug-resistant TB: discuss with an expert.
 
 = phc-tb-inh-resistant | Isoniazid-resistant TB | TB | 23.2.1
 ~ Hr-TB; monoresistance | positive TB-NAAT with INH resistance
 > Six months of RHZE plus levofloxacin if fluoroquinolone susceptible.
 x tuberculosis-resistant
 A Send a further sample for fluoroquinolone susceptibility; recheck rifampicin if found after 28 days.
-M@23.2.1.2 Adult: RHZE daily for 6 months plus levofloxacin: 500 mg if 24 to under 30 kg, 750 mg if 30 to under 46 kg, 1000 mg from 46 kg.
+M@23.2.1.2 12 years and over: RHZE daily for 6 months plus levofloxacin: 500 mg if 24 to under 30 kg, 750 mg if 30 to under 46 kg, 1000 mg from 46 kg.
+M Under 12: dose by weight band (Table 23.10); discuss TBM, miliary or bone and joint TB with an expert.
 M@23.2.1.2 HIV, diabetes or alcohol use: pyridoxine 25 mg daily.
-E@23.2.1.2 Medical officer starts treatment; discuss with an expert if also fluoroquinolone resistant.
+E@23.2.1.2 Medical officer starts treatment; discuss with an expert if also fluoroquinolone resistant, or if found late in a patient not responding to treatment.
 
 = phc-tb-rr | Rifampicin-resistant TB | TB | 23.2.3
 ~ RR-TB; MDR; BPaL-L; XDR | resistance on TB-NAAT
@@ -57,17 +68,31 @@ A@23.2 Rifampicin resistance on TB-NAAT is enough to start; send a further speci
 M Bedaquiline 400 mg daily for 2 weeks, then 100 mg daily to week 24.
 M Pretomanid 200 mg daily; linezolid 600 mg daily (300 mg if 30–35.9 kg).
 M Levofloxacin 750 mg (30 to 46 kg) or 1000 mg; stop if fluoroquinolone resistant.
-M Not for pregnancy, under 15, or severe extrapulmonary disease.
-F Hb below 8, falling vision or disabling neuropathy: linezolid problem, act.
-F QTcF 500 ms or more on repeat: withhold the medicines and discuss.
+M Not for pregnancy, under 15, severe extrapulmonary TB (meningitis, bone or joint, disseminated or miliary), or resistance to bedaquiline, linezolid, pretomanid or delamanid.
+M@23.2 Women and girls who could become pregnant: effective contraception for the whole DR-TB treatment.
+F Linezolid, Hb below 8 g/dL in the first 8 weeks: interrupt it, refer for transfusion, discuss with expert. After 8 weeks: may stop it if there is a clinical response.
+F Linezolid: platelets below 50 x 10⁹/L or neutrophils below 0.75 x 10⁹/L: stop it until better, discuss with expert. Falling vision: withhold it, refer to ophthalmologist.
+F Linezolid: neuropathy interfering with daily activities: stop it; before 8 weeks discuss with expert. Lactic acidosis: admit, stop it at once.
+F! QTcF 450 ms or more with syncope, chest pain, palpitations or dizziness: admit, withhold all QT-prolonging medicines.
+F QTcF 470 to under 500 ms, no symptoms: repeat ECG same day, then weekly until stable; check TSH, correct electrolytes.
+F QTcF 500 ms or more on repeat: withhold all QT-prolonging and all TB medicines, check TSH, correct electrolytes, discuss with expert.
+F! Nausea, vomiting, right upper quadrant pain or jaundice: urgent ALT. Jaundiced, or no ALT within 24 hours: stop all medicines, refer urgently.
+F ALT over 5 x upper limit of normal, or over 3 x with symptoms: stop BPaL-L and all liver-toxic medicines.
+F! Severe rash (blisters, mucosal involvement, fever, unwell or hepatitis): stop treatment, refer urgently.
+E Medical officer assesses before starting. Hb below 8 g/dL: refer for transfusion before linezolid.
+E Refer or discuss with expert: XDR-TB, not eligible for BPaL-L or a key drug stopped for toxicity, no response, too weak to attend, no home infection control, repeated interruption, reactions needing admission or a change of medicine.
 
 = phc-tb-preventive-child | TB preventive therapy, child | TB | 23.3.1
 ~ TPT; 3RH; INH prophylaxis | child TB contact
 > Exclude TB disease first; 3RH if HIV-negative, 6H with HIV.
 A@23.3 Exposed and under 5, or with HIV: well, normal X-ray, give preventive therapy.
 M@23.3 Never give preventive therapy with active TB.
-M HIV-negative and under 25 kg: rifampicin/isoniazid 75/50 mg tablets daily for 3 months, by weight band.
+M HIV-negative, or HIV-exposed not on nevirapine, and under 25 kg: rifampicin/isoniazid 75/50 mg tablets daily for 3 months, by weight band. 25 kg or more: adult formulations and doses.
 M HIV, or exposed on nevirapine: isoniazid 10 mg/kg daily for 6 months (maximum 300 mg).
-M Breastfed, malnourished or neuropathy: add pyridoxine.
+M Pyridoxine daily for the whole course if breastfed, malnourished or neuropathy, and for all with HIV on isoniazid: under 6 kg 6.25 mg; 6 kg or more and under 5 years 12.5 mg; 5 years or older 25 mg.
 M@23.3.2 Source isoniazid-resistant: rifampicin for 4 months (15 mg/kg under 10 years, else 10 mg/kg).
+M@23.3.2 HIV on dolutegravir and rifampicin TPT: dolutegravir 12 hourly by weight band until 2 weeks after rifampicin stops.
+M@23.3.2 Source rifampicin-monoresistant, confirmed isoniazid-susceptible: isoniazid 10 mg/kg daily for 6 months.
+M@23.3.2 Source rifampicin-resistant, fluoroquinolone-susceptible: levofloxacin 15–20 mg/kg daily for 6 months (maximum 1000 mg), or high-dose isoniazid 15–20 mg/kg daily for 6 months (maximum 600 mg) only if susceptible to it.
+E@23.3.2 Source pre-XDR or XDR-TB: refer or discuss with a specialist; close follow-up for at least 2 years.
 E All exposed children to a medical officer.

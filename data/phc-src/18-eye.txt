@@ -3,9 +3,11 @@
 > Treat by cause; refer one-sided, painful or vision-affecting disease.
 x conjunctivitis-dry-eye
 A Itch and watering: allergic. Pus: bacterial. Watery with node: viral.
-M@18.1.1 Allergic, over 6: oxymetazoline 0.025% 6 hourly up to 7 days; then cromoglycate 2% (doctor initiated).
+M@18.1.1 Allergic, over 6: oxymetazoline 0.025% 6 hourly up to 7 days; if no response in 7 days or recurrent/chronic, change to cromoglycate 2% (doctor initiated).
+E@18.1.1 Allergic: no response, contact lens wearer, or child under 2.
 M@18.1.2 Bacterial: chloramphenicol 1% ointment 6 hourly for 7 days.
 M@18.1.4 Viral: cold compresses; self-limiting.
+E@18.1.4 Viral: suspected herpes, one red eye for over 1 day, or no response after 5 days.
 M!@18.1.2 Gonococcal (sudden, copious pus): ceftriaxone 250 mg IM and azithromycin 1 g; refer.
 M!@18.1.2 Child 1 month to 11 years under 45 kg: ceftriaxone 125 mg.
 E@18.1.2 One-sided, vision loss, cloudy cornea, irregular pupil, or no response in 5 days.
@@ -47,7 +49,7 @@ M!@18.4 Acetazolamide 500 mg then 250 mg 6 hourly (doctor prescribed); ophthalmo
 > Measure acuity; pinhole and red reflex guide referral.
 A Snellen chart; below 6/12 try pinhole (improves: refractive error).
 A Absent red reflex: cataract, haemorrhage or detachment.
-E! Sudden loss, one red eye, hazy cornea in a child: within 24 hours.
-E New squint, white pupil, glaucoma: within days.
+E! Within 12–24 hours: sudden visual loss, pain or redness in one eye only, recent proptosis, enlarged eye or hazy cornea in a child, one watery eye.
+E Within days: new squint or squint never seen by an ophthalmologist, white pupil, glaucoma, double vision after injury, visual loss with diabetes or other systemic disease.
 E Cataract and refraction: routine.
 E@18.6 Ingrowing lashes, lid turning, ptosis: refer.

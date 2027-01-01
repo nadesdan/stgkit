@@ -23,7 +23,7 @@ M Tetanus toxoid 0.5 mL IM if not immunised within 5 years.
 M Amoxicillin/clavulanic acid 875/125 mg 12 hourly for 5 days; child up to 35 kg 45 mg/kg amoxicillin component 12 hourly (maximum 1.5 g per dose).
 M Severe penicillin allergy: azithromycin 500 mg daily for 3 days plus metronidazole 400 mg 8 hourly for 5 days. Child: azithromycin 10 mg/kg daily for 3 days plus metronidazole 7.5 mg/kg 8 hourly for 5 days.
 M Bite deep enough to bleed: hepatitis B prophylaxis. HIV prophylaxis is not indicated.
-E Refer deep or large wounds, shock or bleeding, hand bites, infection not responding.
+E Refer deep or large wounds needing suturing, shock or bleeding, hand bites, severely infected wounds, or infection not responding to oral antibiotics.
 
 = phc-stings | Insect, scorpion and spider stings | Emergency | 21.3.1.3
 ~ scorpion sting; spider bite; bee sting | sting; swelling; itch; weakness
@@ -35,6 +35,8 @@ M Calamine lotion; severe itch chlorphenamine 4 mg 6–8 hourly (child 0.1 mg/kg
 M Paracetamol 500 mg to 1 g 4 to 6 hourly, maximum 15 mg/kg per dose and 4 g a day (child 10 to 15 mg/kg 6 hourly).
 M Very painful scorpion sting: lidocaine 2%, 2 mL around the sting; ice if tolerated.
 M No prophylactic antibiotics. Tetanus toxoid 0.5 mL IM if not immunised within 5 years.
+M Secondary skin infection (red, swollen, hot, tender, pus): manage as cellulitis.
+E Secondary infection not responding to first-line antibiotics.
 E! Refer systemic signs for possible antivenom and intensive care; send the creature if available.
 A Poisons Information Helpline 0861 555 777.
 
