@@ -127,7 +127,7 @@ A! No phenytoin.
 E@18.1.18 Seizures or very high level: dialysis.
 
 = paed-scorpion-spider | Scorpion, spider and insect stings | Emergency | 18.2.2 | em
-~ antivenom; button spider | sting; cramps
+~ antivenom; button spider; bee sting; wasp sting | sting; cramps
 > Antivenom for systemic signs.
 x phc-tick-bite
 A Thick tail, small pincers is dangerous: observe 12 hours.
@@ -136,6 +136,10 @@ M Cramps: calcium gluconate 10% 0.5 mL/kg slowly.
 M!@18.2.5.1 Button spider with systemic signs: antivenom 5–10 mL.
 M! Antivenom only for systemic signs; opioids with caution (breathing). Monitor ECG during calcium.
 A! Be ready for anaphylaxis.
+A@18.2.1 Insect bites and stings: usually local only; allergy ranges from local swelling to anaphylaxis.
+M!@18.2.1 Insect sting anaphylaxis: treat as anaphylaxis (section 1.1.3).
+M@18.2.1 Insect sting pain: paracetamol 15 mg/kg 6 hourly as needed.
+A!@18.2.1 Many bee stings: toxicity may come later and may need ICU; do not discharge early.
 
 = paed-snakebite | Snakebite | Emergency | 18.2.3 | em
 ~ antivenom; cobra; adder; mamba | bite; swelling; weakness

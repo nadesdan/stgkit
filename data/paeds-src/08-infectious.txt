@@ -1,5 +1,5 @@
 = paed-worms | Intestinal worms, larva migrans and hydatid | Infections | 8.1
-~ helminths; deworming; tapeworm; echinococcus | worms; itchy anus
+~ helminths; deworming; tapeworm; echinococcus; cutaneous larva migrans; dog hookworm | worms; itchy anus; itchy skin track
 > Mebendazole for most; albendazole for tapeworm and hydatid.
 x phc-worms
 M Most worms: mebendazole 100 mg 12 hourly for 3 days (1–2 years) or 500 mg once.
@@ -10,6 +10,8 @@ M@8.4 Hydatid duration: 3–6 months by imaging response if inoperable; or 14–
 F@8.4 Hydatid on albendazole: LFT and FBC monthly.
 A!@8.4 Never aspirate a hydatid cyst to diagnose it.
 M@8.2 Amoebiasis: metronidazole 15 mg/kg 8 hourly for 7 days (10 if severe).
+A@8.3 Cutaneous larva migrans (dog hookworm): itchy serpiginous skin track; self-limiting.
+M@8.3 Larva migrans: albendazole daily for 3 days, 200 mg at 1–2 years, 400 mg over 2 years. Deworm dogs; wear shoes.
 E@8.4 Liver cysts; obstruction or larval migration complications.
 
 = paed-bilharzia | Schistosomiasis | Infections | 8.5

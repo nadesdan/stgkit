@@ -4,6 +4,9 @@
 x phc-gum-disease phc-mouth-ulcers
 M Chlorhexidine 0.2% mouthwash 15 mL 2–4 times daily for 5 days.
 M Paracetamol 15 mg/kg 6 hourly, max 4 doses a day.
+A@2.1.2 Periodontitis: gingivitis that has eroded the bone, with loose teeth.
+M@2.1.2 Periodontitis: oral hygiene advice and chlorhexidine 0.2% mouthwash 15 mL 2–4 times daily for 5 days.
+E@2.1.2 Periodontitis: all to a dentist.
 M@2.1.3 Necrotising periodontitis: add amoxicillin/clavulanate 45 mg/kg (amoxicillin) 12 hourly for 5 days.
 M@2.1.6 Herpes gingivostomatitis, more than minor fever blisters: aciclovir 250 mg/m2 by mouth 6 hourly for 7 days.
 M@2.1.6 Very severe infection: consider aciclovir 250 mg/m2 IV 8 hourly for 7 days.
@@ -124,10 +127,13 @@ M Afterwards: omeprazole and propranolol 2 mg/kg a day in 3 doses.
 E! All, once resuscitation and octreotide started.
 
 = paed-hepatitis | Viral, toxic and autoimmune hepatitis | Liver | 2.3.4
-~ hepatitis A; hepatitis B; Impila | jaundice; dark urine
+~ hepatitis A; hepatitis B; hepatitis C; autoimmune hepatitis; Impila | jaundice; dark urine
 > Notifiable viral hepatitis; watch for liver failure.
 x hepatitis-b
+A@2.3.6 Hepatitis C from the mother: anti-HCV antibody (maternal antibody can last to 18 months) and quantitative HCV RNA.
+A@2.3.8 Autoimmune hepatitis: jaundice, big liver and spleen, signs of chronic liver disease; raised bilirubin and transaminases, globulin or IgG over 1.5 times the upper limit; liver biopsy confirms.
 M Isolate hepatitis A for 7–10 days from onset of jaundice.
+M@2.3.8 Autoimmune hepatitis: specialist starts corticosteroids, then azathioprine to maintain.
 M@2.3.7 Toxin: stop hepatotoxic medicines including paracetamol.
 E Bleeding or altered consciousness, prolonged jaundice.
 E@2.3.5 Chronic hepatitis B: to confirm diagnosis and start treatment.
