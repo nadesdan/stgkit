@@ -36,6 +36,25 @@ export const CHAPTERS = {
   16: { title: 'Respiratory Disorders', version: '2025-9 Review Version 1.3, 10 December 2026', url: W + '2026/12/Adult-Hospital-Chapter-16-Respiratory-Disorders-with-supporting-NEMLC-Report-and-Reviews-2025-9-Review-Version-1.3-10-December-2026.pdf' },
   19: { title: 'Poisoning', version: 'Version 2.0, 27 March 2025', url: W + '2025/04/Adult-Hospital-Chapter-19-Poisoning-with-supporting-NEMLC-report-2020-4-Version-2.0-27-March-2025.pdf' },
   20: { title: 'Emergencies and Injuries', version: 'Version 1.0, 28 June 2024', url: W + '2024/07/Adult-Hospital-Ch-20_Emerg-and-Injuries-and-supporting-NEMLC-report-and-reviews_2020-4_Version-1.0_28-June-2024.pdf' },
+  6: { title: 'Obstetrics', version: '2025-9 Review Version 2.0, 26 March 2026', url: W + '2026/05/Adult-Hospital-Chapter-6-Obstetrics-with-supporting-NEMLC-report-review-2025-9-Version-2.0-26-March-2026.pdf' },
+  10: { title: 'HIV and AIDS', version: '2025-9 Version 1.0, 26 February 2026', url: W + '2026/03/Adult-Hospital-Chapter-10-HIV-and-AIDS-with-supporting-NEMLC-Report-Reviews-2025-9-Version-1.0-26-February-2026.pdf' },
+  11: { title: 'Surgical Prophylaxis', version: '21 July 2025', url: W + '2025/08/Adult-Hospital-Chapter-11-Surgical-Prophylaxis-with-supporting-NEMLC-repot-21-July-2025.pdf' },
+  12: { title: 'Anaesthesiology and Intensive Care', version: '2025-9 Version 1.0, 26 February 2026', url: W + '2026/03/Adult-Hospital-Chapter-12-Anaesthesiology-and-Intensive-Care-with-supporting-NEMLC-Report-2025-9-Version-1.0-26-February-2026.pdf' },
+  13: { title: 'Musculoskeletal Conditions', version: '21 July 2025', url: W + '2025/08/Adult-Hospital-Chapter-13-Musculoskeletal-Conditions-with-supporting-NEMLC-report-21-July-2025.pdf' },
+  15: { title: 'Mental Health Conditions and Substance Misuse', version: '2020-3 review', url: W + '2024/04/Adult-Hospital-Chapter15_MentalHealthConditionsSubstanceMisuse-2020-3-wit-supporting-NEMLC-report-1.pdf' },
+  17: { title: 'Ear, Nose and Throat Disorders', version: '21 July 2025', url: W + '2025/08/Adult-Hospital-Chapter-17-Ear-Nose-and-Throat-Disorders-with-supporting-NEMLC-report-21-July-2025.pdf' },
+  18: { title: 'Eye Disorders', version: 'Version 2.0, 12 December 2025', url: W + '2025/12/Adult-Hospital-Chapter-18-Eye-Disorders-with-supporting-NEMLC-report-2020-4-review-Version-2.0-12-December-2025.pdf' },
+  21: { title: 'Oncologic Emergencies', version: '21 July 2025', url: W + '2025/08/Adult-Hospital-Chapter-21-Oncologic-Emergencies-with-supporting-NEMLC-report-21-July-2025.pdf' },
+  22: { title: 'Medicines Used for Diagnosis', version: '2025-9 review, 8 June 2026', url: W + '2026/06/Adult-Hospital-Chapter-22-Medicines-Used-for-Diagnosis-with-supporting-NEMLC-report-and-review-2025-9-review-8-June-2026.pdf' },
+  23: { title: 'Adult Critical Care', version: '2020-3 review', url: W + '2024/04/Adult-Hospital-Chapter-23-Critical-Care_2020-3-with-supporting-NEMLC-report-1.pdf' },
+  24: { title: 'Medicines Used in Palliative Care', version: 'Version 1.0, 7 November 2024', url: W + '2024/11/Adult-Hospital-Chapter-24_Medicines-Used-in-Palliative-C-with-supporting-NEMLC-report-review-2020-4-review-Version-1.0-7-November-2024.pdf' },
+  25: { title: 'Pain', version: 'Version 1.0, 7 November 2024', url: W + '2024/11/Adult-Hospital-Chapter-25_Pain-with-supporting-NEMLC-report-2020-4-Version-1.0-7-November-2024.pdf' },
+  26: { title: 'Sexually Transmitted Infections', version: '2017-2019 Review, Version 2.0', url: W + '2026/10/Adult-Hospital-Chapter-26-Sexually-Transmitted-Infections-with-supporting-NEMLC-Report-2017-2019-Review-Version-2.0.pdf' },
+  // Appendices V to VIII have no chapter file of their own: they are in the consolidated book.
+  'Appendix V': { title: 'Appendices', version: EDITION.edition, url: EDITION.url },
+  'Appendix VI': { title: 'Appendices', version: EDITION.edition, url: EDITION.url },
+  'Appendix VII': { title: 'Appendices', version: EDITION.edition, url: EDITION.url },
+  'Appendix VIII': { title: 'Appendices', version: EDITION.edition, url: EDITION.url },
 };
 
 
